@@ -1,0 +1,33 @@
+[
+ {
+  "route": "login",
+  "suffix": "",
+  "url": "/login",
+  "status": 200,
+  "finalUrl": "/login",
+  "file": "guest/mobile/01-login.png"
+ },
+ {
+  "route": "password.request",
+  "suffix": "",
+  "url": "/forgot-password",
+  "status": 200,
+  "finalUrl": "/forgot-password",
+  "file": "guest/mobile/02-password.request.png"
+ },
+ {
+  "route": "password.reset",
+  "suffix": "",
+  "url": "/reset-password/demo-token?email=someone%40demo.local",
+  "status": 200,
+  "finalUrl": "/reset-password/demo-token?email=someone%40demo.local",
+  "file": "guest/mobile/03-password.reset.png"
+ },
+ {
+  "route": "login",
+  "suffix": "state-invalid-credentials",
+  "url": "/login",
+  "status": 200,
+  "file": "guest/mobile/04-login--state-invalid-credentials.png"
+ }
+]

@@ -1,0 +1,95 @@
+{
+  "index": [
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "01",
+      "screen": "login",
+      "file": "auth/light/01-login.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "02",
+      "screen": "login-validation-empty",
+      "file": "auth/light/02-login-validation-empty.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "03",
+      "screen": "login-validation-email-format",
+      "file": "auth/light/03-login-validation-email-format.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "04",
+      "screen": "login-wrong-password",
+      "file": "auth/light/04-login-wrong-password.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "05",
+      "screen": "login-english",
+      "file": "auth/light/05-login-english.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "06",
+      "screen": "forgot-password",
+      "file": "auth/light/06-forgot-password.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "07",
+      "screen": "forgot-password-validation",
+      "file": "auth/light/07-forgot-password-validation.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "dark",
+      "n": "01",
+      "screen": "login",
+      "file": "auth/dark/01-login.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "dark",
+      "n": "02",
+      "screen": "forgot-password",
+      "file": "auth/dark/02-forgot-password.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "auth",
+      "theme": "light",
+      "n": "08",
+      "screen": "login-device-mismatch",
+      "file": "auth/light/08-login-device-mismatch.png",
+      "note": "Single-device binding: account already bound to another device",
+      "needsDevice": false
+    }
+  ],
+  "errors": []
+}

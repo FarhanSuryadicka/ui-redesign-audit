@@ -1,0 +1,831 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR · SDM</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.tbl td small{display:block;font-size:11.5px;color:var(--text-3)}
+.tbl.tight td,.tbl.tight th{padding-left:10px;padding-right:10px}
+.svgt{font:600 11px "Plus Jakarta Sans",sans-serif;fill:var(--text-3)}
+.svgb{font:700 11px "Plus Jakarta Sans",sans-serif;fill:var(--text-2)}
+.typ{display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.typ .ai{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none}
+.typ .ai svg{width:13px;height:13px}
+.mini{display:flex;align-items:center;gap:8px}
+.mini .prog{min-width:60px}
+.cellbad{background:var(--danger-soft)!important;color:var(--danger)}
+.cellbad small{color:var(--danger)!important;font-weight:600}
+.cellwarn{background:var(--warn-soft)!important}
+.cellwarn small{color:var(--warn)!important;font-weight:600}
+.phead{display:flex;gap:18px;align-items:center}
+.phead .av.xl{width:84px;height:84px;border-radius:24px}
+.phead h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.phead .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);margin-top:6px}
+.phead .meta span{display:inline-flex;align-items:center;gap:5px}
+.pose{display:flex;gap:8px}
+.pose figure{width:96px}
+.pose .pic{width:96px;height:116px;border-radius:14px;overflow:hidden;background:var(--surface-3);position:relative}
+.pose .pic img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.pose .pic .q{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface);color:var(--text)}
+.pose .pic.bad{outline:2px solid var(--danger);outline-offset:-2px}
+.pose figcaption{font-size:11.5px;color:var(--text-3);font-weight:600;margin-top:4px;text-align:center}
+.content .org{display:flex;flex-direction:column;align-items:center}
+.onode{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px;min-width:0}
+.onode b{display:block;font-size:12.5px;white-space:nowrap}
+.onode small{display:block;font-size:11px;color:var(--text-3);white-space:nowrap}
+.onode.top{background:var(--text);color:var(--surface);border-color:var(--text)}
+.onode.top small{color:var(--surface);opacity:.7}
+.vline{width:2px;height:18px;background:var(--border-strong)}
+.obr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;position:relative;padding-top:18px}
+.obr::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:2px;background:var(--border-strong)}
+.ocol{display:flex;flex-direction:column;align-items:center;position:relative}
+.ocol::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:var(--border-strong)}
+.ocol .onode.grp{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+.ocol .onode.grp small{color:var(--brand);opacity:.8}
+.okids{display:flex;flex-direction:column;gap:6px;margin-top:10px;width:100%;border-left:2px solid var(--border-strong);padding-left:14px;margin-left:28px}
+.okids .onode{position:relative}
+.okids .onode::before{content:"";position:absolute;left:-16px;top:50%;width:14px;height:2px;background:var(--border-strong)}
+.okids .onode .n{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--text-2)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0}
+.chk+.chk{border-top:1px solid var(--border)}
+.chk b{display:block;font-size:13px}.chk small{display:block;font-size:12px;color:var(--text-3)}
+.chk .r{margin-left:auto;flex:none}
+.legend i.s1{background:var(--border-strong)}.legend i.s2{background:var(--ok)}.legend i.s3{background:var(--brand)}
+.cdh{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px}
+.cdh+.cdh{margin-top:8px}
+.big-n{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.mask{letter-spacing:.04em}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>HR · SDM (Management)</h1>
+    <p>Layar web untuk role <b>management</b> dengan contoh Rina Wulandari (Management): beranda, inbox persetujuan, data karyawan, struktur organisasi, karyawan keluar, dan registrasi wajah. Varian CEO (Budi Santoso) memakai role yang sama tetapi hanya melihat ringkasan dan persetujuan miliknya. R&amp;D Leader (Hendra Gunawan) hanya melihat timnya sendiri dan hanya muncul di alur pengajuan ke pusat (alur khusus · aktif untuk perusahaan tertentu (PTI)).</p>
+    <div class="doc-toc"><a href="#s1">01 · Beranda HRD</a><a href="#s2">02 · Beranda CEO</a><a href="#s3">03 · Inbox</a><a href="#s4">04 · Detail cuti</a><a href="#s5">05 · Inbox kosong</a><a href="#s6">06 · Daftar karyawan</a><a href="#s7">07 · Profil karyawan</a><a href="#s8">08 · Kehadiran karyawan</a><a href="#s9">09 · Tambah karyawan</a><a href="#s10">10 · Impor</a><a href="#s11">11 · Departemen</a><a href="#s12">12 · Posisi</a><a href="#s13">13 · Karyawan keluar</a><a href="#s14">14 · Registrasi wajah</a></div></div>
+
+  <!-- =========================================================== 01 BERANDA -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-SDM-01</span>Beranda Management (HRD) <span class="rt">/dashboard</span></h2>
+    <p class="d">Satu layar untuk memulai hari: kondisi kehadiran pagi ini, apa yang menunggu keputusan GM / Management, dan posisi siklus payroll November.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="beranda" data-crumb="Beranda" data-create="Buat">
+        <div class="ph"><div><h3>Selamat pagi, Rina</h3><p>Selasa, 17 November 2026 · 07.52 WIB · Kantor Pusat PTI, Cikarang</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Unduh ringkasan</span><span class="btn dark"><i data-i="inbox" class="sm"></i>Buka inbox · 22</span></div></div>
+        <div class="kpis">
+          <div class="kpi t2"><div class="h">Hadir hari ini<span class="ic"><i data-i="check" class="sm"></i></span></div><div class="v num">182<small> / 196</small></div><div class="f"><div class="prog"><i style="width:93%"></i></div>93%</div></div>
+          <div class="kpi t3"><div class="h">Terlambat<span class="ic"><i data-i="clock" class="sm"></i></span></div><div class="v num">7</div><div class="f">Rata-rata 14 menit <span class="trend dn">+2 vs kemarin</span></div></div>
+          <div class="kpi t4"><div class="h">Cuti &amp; izin<span class="ic"><i data-i="plane" class="sm"></i></span></div><div class="v num">5</div><div class="f">3 cuti · 2 sakit</div></div>
+          <div class="kpi t1"><div class="h">Belum absen<span class="ic"><i data-i="alertC" class="sm"></i></span></div><div class="v num">2</div><div class="f">Shift Reguler · lewat 08.00 <span class="btn link sm">Ingatkan</span></div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Perlu tindakan</h4><span class="cnt">22</span><span class="r">Tertua 3 hari · <span class="btn link sm">Buka inbox</span></span></div>
+            <div class="g g2" style="gap:0 22px">
+              <div class="list">
+                <div class="li"><span class="ai warn"><i data-i="face"></i></span><div><b>Absen perlu ditinjau</b><small>Skor wajah rendah atau di luar radius</small></div><div class="r"><b class="num">8</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+                <div class="li"><span class="ai vi"><i data-i="receipt"></i></span><div><b>Reimburse</b><small>semua diputuskan satu kali</small></div><div class="r"><b class="num">5</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+                <div class="li"><span class="ai info"><i data-i="plane"></i></span><div><b>Cuti &amp; izin</b><small>2 bentrok tanggal dengan rekan</small></div><div class="r"><b class="num">4</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+              </div>
+              <div class="list">
+                <div class="li"><span class="ai br"><i data-i="moonClock"></i></span><div><b>Lembur</b><small>1 mendekati batas 40 jam</small></div><div class="r"><b class="num">3</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+                <div class="li"><span class="ai ok"><i data-i="edit"></i></span><div><b>Koreksi absen</b><small>Lupa absen pulang</small></div><div class="r"><b class="num">2</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+                <div class="li"><span class="ai n"><i data-i="face"></i></span><div><b>Registrasi wajah</b><small>Di luar 22 · menu Registrasi wajah</small></div><div class="r"><b class="num">3</b><span class="go"><i data-i="chevR" class="sm"></i></span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Payroll November</h4><span class="r"><span class="st info dot">Tahap 2 dari 4</span></span></div>
+            <div class="row" style="gap:16px;align-items:center">
+              <div class="ring" style="width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" style="fill:none;stroke:var(--surface-3)" stroke-width="10"/><circle cx="52" cy="52" r="44" style="fill:none;stroke:var(--brand)" stroke-width="10" stroke-linecap="round" stroke-dasharray="138 277" transform="rotate(-90 52 52)"/></svg><span>2/4<small>tahap</small></span></div>
+              <div class="steps" style="flex:1">
+                <div class="step done" style="padding-bottom:8px"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Tarik data</b><small>Selesai 15 Nov</small></div></div>
+                <div class="step now" style="padding-bottom:8px"><span class="sd">2</span><div><b>Evaluasi pra-finalisasi</b><small>3 karyawan perlu dicek</small></div></div>
+                <div class="step" style="padding-bottom:0"><span class="sd">3</span><div><b>Finalisasi &amp; slip</b><small>25 Nov · bayar 28 Nov</small></div></div>
+              </div>
+            </div>
+            <div class="hr"></div>
+            <div class="row small"><span class="muted">Gaji bersih Okt</span><b class="mla num">Rp 1.284.650.000</b></div>
+          </div>
+        </div>
+        <div class="g g-21 mt16">
+          <div class="card">
+            <div class="ch"><h4>Kehadiran minggu ini</h4><div class="legend" style="margin-left:12px"><span><i class="s1"></i>Minggu lalu</span><span><i class="s2"></i>Minggu ini</span></div><span class="r">% hadir dari jadwal</span></div>
+            <svg class="chart" viewBox="0 0 580 190" height="190">
+              <line x1="44" y1="30" x2="570" y2="30" style="stroke:var(--border)" stroke-dasharray="3 4"/><line x1="44" y1="95" x2="570" y2="95" style="stroke:var(--border)" stroke-dasharray="3 4"/><line x1="44" y1="160" x2="570" y2="160" style="stroke:var(--border-strong)"/>
+              <text x="36" y="34" text-anchor="end" class="svgt">100%</text><text x="36" y="99" text-anchor="end" class="svgt">90%</text><text x="36" y="164" text-anchor="end" class="svgt">80%</text>
+              <g><rect x="74" y="69" width="26" height="91" rx="6" style="fill:var(--border-strong)"/><rect x="104" y="69" width="26" height="91" rx="6" style="fill:var(--ok)"/><text x="117" y="62" text-anchor="middle" class="svgb">94</text><text x="102" y="180" text-anchor="middle" class="svgt">Sen</text></g>
+              <g><rect x="179" y="62" width="26" height="98" rx="6" style="fill:var(--border-strong)"/><rect x="209" y="75" width="26" height="85" rx="6" style="fill:var(--ok)" opacity=".55"/><text x="222" y="68" text-anchor="middle" class="svgb">93</text><text x="207" y="180" text-anchor="middle" class="svgt">Sel · hari ini</text></g>
+              <g><rect x="284" y="75" width="26" height="85" rx="6" style="fill:var(--border-strong)"/><rect x="314" y="140" width="26" height="20" rx="6" style="fill:none;stroke:var(--border-strong)" stroke-dasharray="3 3"/><text x="312" y="180" text-anchor="middle" class="svgt">Rab</text></g>
+              <g><rect x="389" y="56" width="26" height="104" rx="6" style="fill:var(--border-strong)"/><rect x="419" y="140" width="26" height="20" rx="6" style="fill:none;stroke:var(--border-strong)" stroke-dasharray="3 3"/><text x="417" y="180" text-anchor="middle" class="svgt">Kam</text></g>
+              <g><rect x="494" y="88" width="26" height="72" rx="6" style="fill:var(--border-strong)"/><rect x="524" y="140" width="26" height="20" rx="6" style="fill:none;stroke:var(--border-strong)" stroke-dasharray="3 3"/><text x="522" y="180" text-anchor="middle" class="svgt">Jum</text></g>
+            </svg>
+            <div class="row small muted" style="margin-top:4px"><i data-i="info" class="sm"></i>Hari ini sementara sampai 07.52. Minggu lalu rata-rata 93,8%, terendah Jumat 91% (hujan, 9 terlambat).</div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Tidak masuk hari ini</h4><span class="cnt n">7</span><span class="r"><span class="btn link sm">Semua</span></span></div>
+            <div class="list">
+              <div class="li" style="padding:8px 0"><span class="av sm a2">DL</span><div><b>Dewi Lestari</b><small>Produksi · Cuti tahunan</small></div><div class="r"><span class="st info">Cuti</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a4">AF</span><div><b>Ahmad Fauzi</b><small>Maintenance · Sakit, surat dokter</small></div><div class="r"><span class="st vi">Sakit</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a3">MF</span><div><b>Maya Fitri</b><small>Gudang · Cuti tahunan</small></div><div class="r"><span class="st info">Cuti</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a5">BH</span><div><b>Bagus Hartono</b><small>Produksi · Sakit</small></div><div class="r"><span class="st vi">Sakit</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a6">NA</span><div><b>Nur Aini</b><small>Finance · Cuti tahunan</small></div><div class="r"><span class="st info">Cuti</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a1">EP</span><div><b>Eko Saputra</b><small>Sales · Reguler 08.00</small></div><div class="r"><span class="st dg dot">Belum absen</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a3">YK</span><div><b>Yoga Kurniawan</b><small>Gudang · Reguler 08.00</small></div><div class="r"><span class="st dg dot">Belum absen</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="g g3 mt16">
+          <div class="card">
+            <div class="ch"><h4>Ulang tahun bulan ini</h4><span class="r">4 orang</span></div>
+            <div class="list">
+              <div class="li" style="padding:8px 0"><span class="av sm"><img src="../../mobile/mockup/assets/photos/04.webp" alt=""></span><div><b>Sari Oktavia</b><small>HRD &amp; GA</small></div><div class="r"><span class="st br"><i data-i="cake" class="sm"></i>Hari ini</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a2">SN</span><div><b>Siti Nurhaliza</b><small>Quality Control</small></div><div class="r small muted">21 Nov</div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a4">RS</span><div><b>Rudi Setiawan</b><small>Produksi</small></div><div class="r small muted">26 Nov</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Kontrak habis bulan ini</h4><span class="r"><span class="st warn">3 perlu keputusan</span></span></div>
+            <div class="list">
+              <div class="li" style="padding:8px 0"><span class="av sm a5">AP</span><div><b>Andi Pratama</b><small>Kontrak 1 · habis 20 Nov</small></div><div class="r"><span class="st dg">3 hari</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a6">YK</span><div><b>Yoga Kurniawan</b><small>Percobaan · habis 24 Nov</small></div><div class="r"><span class="st warn">7 hari</span></div></div>
+              <div class="li" style="padding:8px 0"><span class="av sm a1">IR</span><div><b>Indah Rahayu</b><small>Kontrak 2 · habis 30 Nov</small></div><div class="r"><span class="st warn">13 hari</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Pengumuman</h4><span class="r"><span class="btn link sm">Buat</span></span></div>
+            <div class="list">
+              <div class="li" style="padding:8px 0;align-items:flex-start"><span class="ai br" style="width:32px;height:32px"><i data-i="mega" class="sm"></i></span><div><b>Medical check-up tahunan</b><small>24–26 Nov · dibaca 141/196</small></div></div>
+              <div class="li" style="padding:8px 0;align-items:flex-start"><span class="ai info" style="width:32px;height:32px"><i data-i="cal" class="sm"></i></span><div><b>Libur Natal &amp; cuti bersama</b><small>Terjadwal tayang 1 Des</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Urutan mengikuti pertanyaan pagi Management: siapa yang datang, apa yang harus saya putuskan, apakah payroll aman. Angka "Perlu tindakan" dipecah per jenis agar Rina bisa langsung ke antrian yang paling mendesak (absen ditinjau = 8).</div><div><b>State</b>Sebelum 07.00 KPI kehadiran menampilkan "Belum ada absen shift Reguler". Inbox 0 = kartu berubah hijau "Semua beres". Payroll terkunci setelah dibayar menampilkan gembok di cincin.</div><div><b>Beda role</b>CEO: lihat W-SDM-02. R&amp;D Leader: KPI dan "Tidak masuk" hanya untuk 9 anggota R&amp;D, kartu payroll dan kontrak disembunyikan, tanpa antrian persetujuan umum.</div></div>
+  </section>
+
+  <!-- =========================================================== 02 BERANDA CEO -->
+  <section class="scr-sec" id="s2">
+    <h2><span class="no">W-SDM-02</span>Beranda CEO (varian) <span class="rt">/dashboard · Budi Santoso</span></h2>
+    <p class="d">CEO memakai role management dengan izin terbatas: tidak ada modul operasional di sidebar, hanya ringkasan perusahaan dan persetujuan yang menunggu dirinya.</p>
+    <div class="stage">
+      <div class="web" data-ceo data-role="management" data-active="beranda" data-crumb="Beranda">
+        <div class="ph"><div><h3>Selamat pagi, Pak Budi</h3><p>Ringkasan PT Perseverance Technology Indonesia · 17 Nov 2026</p></div>
+          <div class="acts"><span class="pills"><a class="on" href="#">Bulan ini</a><a href="#">Kuartal</a><a href="#">Tahun</a></span><span class="btn ghost"><i data-i="print" class="sm"></i>Cetak</span></div></div>
+        <div class="kpis">
+          <div class="kpi t2"><div class="h">Kehadiran rata-rata<span class="ic"><i data-i="calCheck" class="sm"></i></span></div><div class="v num">93,4%</div><div class="f"><span class="trend dn">-1,6 poin</span>vs Okt</div></div>
+          <div class="kpi t4"><div class="h">Karyawan aktif<span class="ic"><i data-i="users" class="sm"></i></span></div><div class="v num">196</div><div class="f"><span class="trend up">+3</span>masuk 5 · keluar 2</div></div>
+          <div class="kpi t1"><div class="h">Biaya gaji Okt<span class="ic"><i data-i="wallet" class="sm"></i></span></div><div class="v num">Rp 1,28 M</div><div class="f"><span class="trend up">-0,8%</span>vs Sep</div></div>
+          <div class="kpi t3"><div class="h">Lembur Nov<span class="ic"><i data-i="moonClock" class="sm"></i></span></div><div class="v num">612<small> jam</small></div><div class="f">Produksi 71% · 2 orang &gt; 35 jam</div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Menunggu persetujuan Anda</h4><span class="cnt">4</span><span class="r"><span class="btn link sm">Buka inbox</span></span></div>
+            <div class="list">
+              <div class="li pad"><span class="ai vi"><i data-i="package"></i></span><div style="min-width:0"><b>Pengajuan dana · Mesin CNC spindle</b><small>Engineering · Haryanto · tahap CEO, berikutnya Taiwan</small></div><div class="r"><b class="num">Rp 48.500.000</b><span class="btn ghost sm">Tinjau</span></div></div>
+              <div class="li pad"><span class="ai vi"><i data-i="package"></i></span><div style="min-width:0"><b>Pengajuan dana · Lisensi CAD 5 seat</b><small>R&amp;D · Hendra Gunawan · 2 hari menunggu</small></div><div class="r"><b class="num">Rp 31.200.000</b><span class="btn ghost sm">Tinjau</span></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="plane"></i></span><div style="min-width:0"><b>Cuti tahunan · Rina Wulandari</b><small>Manager HRD · 8–12 Des (5 hari) · saldo 9 → 4</small></div><div class="r"><span class="btn ghost sm">Tolak</span><span class="btn sm">Setujui</span></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="plane"></i></span><div style="min-width:0"><b>Dinas luar · Teguh Wijaya</b><small>Head of Sales · Surabaya 1–3 Des</small></div><div class="r"><span class="btn ghost sm">Tolak</span><span class="btn sm">Setujui</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Payroll November</h4><span class="r"><span class="st n"><i data-i="eye" class="sm"></i>Pantau</span></span></div>
+            <div class="row" style="gap:14px">
+              <div class="ring" style="width:92px;height:92px"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" style="fill:none;stroke:var(--surface-3)" stroke-width="9"/><circle cx="46" cy="46" r="38" style="fill:none;stroke:var(--brand)" stroke-width="9" stroke-linecap="round" stroke-dasharray="119 239" transform="rotate(-90 46 46)"/></svg><span>2/4<small>tahap</small></span></div>
+              <div><b class="small">Evaluasi pra-finalisasi</b><div class="small muted">Finalisasi 25 Nov oleh HRD, pembayaran 28 Nov.</div><div class="small mt8">Estimasi bersih <b class="num">Rp 1,29 M</b></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="g g-21 mt16">
+          <div class="card">
+            <div class="ch"><h4>Tren kehadiran 6 bulan</h4><span class="r">rata-rata bulanan</span></div>
+            <svg class="chart" viewBox="0 0 560 170" height="170">
+              <line x1="40" y1="30" x2="540" y2="30" style="stroke:var(--border)" stroke-dasharray="3 4"/><line x1="40" y1="85" x2="540" y2="85" style="stroke:var(--border)" stroke-dasharray="3 4"/><line x1="40" y1="140" x2="540" y2="140" style="stroke:var(--border-strong)"/>
+              <text x="32" y="34" text-anchor="end" class="svgt">96%</text><text x="32" y="89" text-anchor="end" class="svgt">93%</text><text x="32" y="144" text-anchor="end" class="svgt">90%</text>
+              <path d="M60 64.8 L152 74 L244 88.7 L336 59.3 L428 48.3 L520 77.7 L520 140 L60 140 Z" style="fill:var(--ok-soft)"/>
+              <path d="M60 64.8 L152 74 L244 88.7 L336 59.3 L428 48.3 L520 77.7" style="fill:none;stroke:var(--ok)" stroke-width="2.5" stroke-linejoin="round"/>
+              <g style="fill:var(--surface);stroke:var(--ok)" stroke-width="2.5"><circle cx="60" cy="64.8" r="4"/><circle cx="152" cy="74" r="4"/><circle cx="244" cy="88.7" r="4"/><circle cx="336" cy="59.3" r="4"/><circle cx="428" cy="48.3" r="4"/><circle cx="520" cy="77.7" r="5"/></g>
+              <text x="428" y="38" text-anchor="middle" class="svgb">95,0</text><text x="520" y="67" text-anchor="middle" class="svgb">93,4</text>
+              <text x="60" y="160" text-anchor="middle" class="svgt">Jun</text><text x="152" y="160" text-anchor="middle" class="svgt">Jul</text><text x="244" y="160" text-anchor="middle" class="svgt">Agu</text><text x="336" y="160" text-anchor="middle" class="svgt">Sep</text><text x="428" y="160" text-anchor="middle" class="svgt">Okt</text><text x="520" y="160" text-anchor="middle" class="svgt">Nov (berjalan)</text>
+            </svg>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Karyawan per departemen</h4></div>
+            <div class="hbar"><span>Produksi</span><div class="prog b"><i style="width:100%"></i></div><b class="num">72</b></div>
+            <div class="hbar"><span>Gudang &amp; Logistik</span><div class="prog b"><i style="width:33%"></i></div><b class="num">24</b></div>
+            <div class="hbar"><span>Quality Control</span><div class="prog b"><i style="width:25%"></i></div><b class="num">18</b></div>
+            <div class="hbar"><span>Maintenance</span><div class="prog b"><i style="width:25%"></i></div><b class="num">18</b></div>
+            <div class="hbar"><span>Engineering</span><div class="prog b"><i style="width:22%"></i></div><b class="num">16</b></div>
+            <div class="hbar"><span>Sales</span><div class="prog b"><i style="width:19%"></i></div><b class="num">14</b></div>
+            <div class="hbar"><span>5 lainnya</span><div class="prog"><i style="width:47%;background:var(--text-3)"></i></div><b class="num">34</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>CEO jarang membuka sistem; yang ia butuhkan adalah angka bulan ini dan tombol putuskan. Persetujuan bisa diselesaikan langsung dari beranda tanpa membuka inbox penuh. Nominal pengajuan dana ditulis lengkap karena keputusan CEO berbasis biaya.</div><div><b>State</b>Tidak ada persetujuan: kartu kiri menjadi ringkasan "Keputusan terakhir Anda". Payroll hanya dipantau (tanpa tombol finalisasi).</div><div><b>Beda role</b>Sidebar CEO: Beranda, Inbox, Pengumuman, Dokumen, Laporan, Pengaturan. Tanpa Karyawan, Absensi, Payroll operasional. R&amp;D Leader memakai beranda W-SDM-01 versi tim.</div></div>
+  </section>
+
+  <!-- =========================================================== 03 INBOX -->
+  <section class="scr-sec" id="s3">
+    <h2><span class="no">W-SDM-03</span>Inbox persetujuan <span class="rt">/approvals</span></h2>
+    <p class="d">Semua jenis pengajuan dalam satu antrian. Satu keputusan oleh General Manager / Asisten GM / Management. Pilih banyak untuk disetujui sekaligus, kecuali yang wajib diputus satu per satu.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="inbox" data-crumb="Inbox / Persetujuan">
+        <div class="ph"><div><h3>Inbox persetujuan</h3><p>22 menunggu keputusan Anda · tertua 3 hari · rata-rata diputuskan dalam 5 jam</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="history" class="sm"></i>Riwayat keputusan</span><span class="btn ghost"><i data-i="gear" class="sm"></i>Aturan persetujuan</span></div></div>
+        <div class="tabs"><a class="on" href="#">Semua <span class="cnt">22</span></a><a href="#">Absen ditinjau <span class="cnt n">8</span></a><a href="#">Reimburse <span class="cnt n">5</span></a><a href="#">Cuti &amp; izin <span class="cnt n">4</span></a><a href="#">Lembur <span class="cnt n">3</span></a><a href="#">Koreksi absen <span class="cnt n">2</span></a></div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search sm"><i data-i="search" class="sm"></i>Cari nama atau nomor pengajuan</div><span class="fbtn">Departemen: Semua<i data-i="chevD" class="sm"></i></span><span class="fbtn on">Umur: &gt; 1 hari<span class="x"><i data-i="x" class="sm"></i></span></span><span class="fbtn">Pemutus: GM / Management<i data-i="chevD" class="sm"></i></span><span class="mla small muted">Urut: tertua dulu</span></div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border)">
+            <div class="bulk"><span class="cbx on"></span>3 dipilih<span class="small" style="opacity:.75;font-weight:500">Tiap pengajuan tetap satu keputusan; alasan wajib bila menolak</span><span class="mla"></span><span class="btn ghost sm">Batal pilih</span><span class="btn ghost sm">Tolak 3</span><span class="btn sm">Setujui 3</span></div>
+          </div>
+          <table class="tbl dense">
+            <tr><th class="cb"><span class="cbx"></span></th><th>Pengaju</th><th>Jenis</th><th>Detail</th><th class="r">Durasi / nominal</th><th>Umur</th><th>Status</th><th class="r">Aksi</th></tr>
+            <tr class="sel"><td><span class="cbx on"></span></td><td><div class="who"><span class="av sm a5">SN</span><div><b>Siti Nurhaliza</b><small>Quality Control</small></div></div></td><td><span class="typ"><span class="ai vi"><i data-i="receipt"></i></span>Reimburse</span></td><td>Kacamata kerja + lensa<small>Kesehatan · 2 lampiran</small></td><td class="r num"><b>Rp 6.750.000</b><small>&gt; Rp 5 jt</small></td><td><span class="st warn">3 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr class="sel"><td><span class="cbx on"></span></td><td><div class="who"><span class="av sm a2">DL</span><div><b>Dewi Lestari</b><small>Produksi</small></div></div></td><td><span class="typ"><span class="ai info"><i data-i="plane"></i></span>Cuti</span></td><td>Cuti tahunan 24–26 Nov<small>1 rekan cuti di tanggal sama</small></td><td class="r num"><b>3 hari</b><small>sisa 6</small></td><td><span class="st warn">2 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr class="sel"><td><span class="cbx on"></span></td><td><div class="who"><span class="av sm a4">BH</span><div><b>Bagus Hartono</b><small>Produksi</small></div></div></td><td><span class="typ"><span class="ai br"><i data-i="moonClock"></i></span>Lembur</span></td><td>Lembur 14 Nov 17.00–21.00<small>Target order PO-2211</small></td><td class="r num"><b>4 jam</b><small>bulan ini 37/40</small></td><td><span class="st n">2 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a3">YK</span><div><b>Yoga Kurniawan</b><small>Gudang &amp; Logistik</small></div></div></td><td><span class="typ"><span class="ai warn"><i data-i="face"></i></span>Absen</span></td><td>Masuk 16 Nov 07.58<small>Skor wajah 0,41 (ambang 0,45)</small></td><td class="r num"><b>—</b></td><td><span class="st n">1 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a6">AP</span><div><b>Andi Pratama</b><small>Produksi</small></div></div></td><td><span class="typ"><span class="ai warn"><i data-i="pin"></i></span>Absen</span></td><td>Masuk 16 Nov 06.55<small>212 m dari Gudang Karawang</small></td><td class="r num"><b>—</b></td><td><span class="st n">1 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a1">NA</span><div><b>Nur Aini</b><small>Finance</small></div></div></td><td><span class="typ"><span class="ai vi"><i data-i="receipt"></i></span>Reimburse</span></td><td>Bensin &amp; tol ke bank<small>Transport · 3 struk</small></td><td class="r num"><b>Rp 412.000</b></td><td><span class="st n">1 hari</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a2">AF</span><div><b>Ahmad Fauzi</b><small>Maintenance</small></div></div></td><td><span class="typ"><span class="ai info"><i data-i="plane"></i></span>Sakit</span></td><td>Sakit 17–18 Nov<small>Surat dokter terlampir</small></td><td class="r num"><b>2 hari</b></td><td><span class="st n">5 jam</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a5">RS</span><div><b>Rudi Setiawan</b><small>Produksi</small></div></div></td><td><span class="typ"><span class="ai ok"><i data-i="edit"></i></span>Koreksi</span></td><td>Lupa absen pulang 13 Nov<small>Diajukan pulang 17.06</small></td><td class="r num"><b>—</b></td><td><span class="st n">4 jam</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a4">MF</span><div><b>Maya Fitri</b><small>Gudang &amp; Logistik</small></div></div></td><td><span class="typ"><span class="ai br"><i data-i="moonClock"></i></span>Lembur</span></td><td>Stock opname 15 Nov<small>Sabtu 08.00–14.00</small></td><td class="r num"><b>6 jam</b><small>bulan ini 14/40</small></td><td><span class="st n">2 jam</span></td><td><span class="tag">Menunggu GM</span></td><td class="r"><span class="btn ghost sm">Buka</span></td></tr>
+          </table>
+          <div class="card-f">Menampilkan 9 dari 18 (filter umur &gt; 1 hari aktif)<div class="r pager"><a href="#"><i data-i="chevL" class="sm"></i></a><a class="on" href="#">1</a><a href="#">2</a><a href="#"><i data-i="chevR" class="sm"></i></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Satu kolom "Durasi / nominal" menampung hari, jam, atau rupiah sesuai jenis, dengan konteks batas di bawahnya (sisa cuti, jam lembur 37/40). Umur pengajuan diberi warna agar yang tertua terlihat. Bar aksi massal muncul begitu ada baris terpilih.</div><div><b>State</b>Tombol "Setujui 3" aktif untuk pilihan campuran karena tiap pengajuan hanya butuh satu keputusan. Tab kosong: lihat W-SDM-05.</div><div><b>Beda role</b>CEO dan R&amp;D Leader tidak punya antrian pengajuan umum; keduanya hanya muncul di alur pengajuan ke pusat (alur khusus PTI). Catatan kode: batch approve saat ini hanya untuk lembur (<code>/approvals/batch-overtimes</code>).</div></div>
+  </section>
+
+  <!-- =========================================================== 04 DRAWER CUTI -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-SDM-04</span>Inbox + detail cuti (drawer) <span class="rt">/approvals?open=LV-2611-0042</span></h2>
+    <p class="d">Klik baris membuka drawer kanan berisi semua yang dibutuhkan untuk memutus cuti tanpa pindah halaman: saldo, bentrok jadwal tim, lampiran, dan jejak persetujuan.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="inbox" data-crumb="Inbox / Persetujuan">
+        <div class="ph"><div><h3>Inbox persetujuan</h3><p>22 menunggu keputusan Anda</p></div></div>
+        <div class="tabs"><a href="#">Semua <span class="cnt n">22</span></a><a href="#">Absen ditinjau <span class="cnt n">8</span></a><a href="#">Reimburse <span class="cnt n">5</span></a><a class="on" href="#">Cuti &amp; izin <span class="cnt">4</span></a><a href="#">Lembur <span class="cnt n">3</span></a></div>
+        <div class="card p0">
+          <table class="tbl">
+            <tr><th>Pengaju</th><th>Jenis</th><th>Tanggal</th><th class="r">Durasi</th><th>Umur</th></tr>
+            <tr class="sel"><td><div class="who"><span class="av sm a2">DL</span><div><b>Dewi Lestari</b><small>Produksi</small></div></div></td><td>Cuti tahunan</td><td>24–26 Nov</td><td class="r">3 hari</td><td><span class="st warn">2 hari</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a2">AF</span><div><b>Ahmad Fauzi</b><small>Maintenance</small></div></div></td><td>Sakit</td><td>17–18 Nov</td><td class="r">2 hari</td><td><span class="st n">5 jam</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a6">AP</span><div><b>Andi Pratama</b><small>Produksi</small></div></div></td><td>Cuti tahunan</td><td>25 Nov</td><td class="r">1 hari</td><td><span class="st n">1 hari</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a3">EK</span><div><b>Eko Saputra</b><small>Sales</small></div></div></td><td>Izin</td><td>19 Nov</td><td class="r">½ hari</td><td><span class="st n">3 jam</span></td></tr>
+          </table>
+        </div>
+        <div style="height:330px"></div>
+        <div class="overlay right"><div class="drawer" style="width:500px">
+          <div class="dh"><span class="ai info" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="plane" class="sm"></i></span><div><b>Cuti tahunan · LV-2611-0042</b><div class="small muted">Diajukan 15 Nov 2026, 19.42 via aplikasi</div></div><span class="mla icon-btn b"><i data-i="x" class="sm"></i></span></div>
+          <div class="db" style="gap:12px">
+            <div class="row"><span class="av lg a2">DL</span><div><b>Dewi Lestari</b><div class="small muted">Operator Produksi · Line A · Shift Pagi</div></div><span class="mla st ok dot">Tetap</span></div>
+            <div class="kv" style="grid-template-columns:1fr 1fr 1fr;background:var(--surface-2);border-radius:14px;padding:12px">
+              <div><small>Tanggal</small><b>24–26 Nov</b></div><div><small>Durasi</small><b>3 hari kerja</b></div><div><small>Saldo cuti</small><b class="num">9 → <span style="color:var(--brand)">6</span></b></div>
+            </div>
+            <div class="small t2"><b style="color:var(--text)">Alasan:</b> Acara keluarga di Purwokerto. Serah terima ke Andi Pratama sudah dibicarakan dengan supervisor.</div>
+            <div class="alert warn"><i data-i="alert" class="sm"></i><div><b>1 rekan setim cuti di tanggal yang sama</b><span class="alert-txt">Andi Pratama (Line A) cuti 25 Nov, menunggu. Line A Shift Pagi tersisa 12 dari 14 operator, minimal 11.</span></div></div>
+            <div>
+              <div class="small b" style="margin-bottom:6px">Lampiran</div>
+              <div class="cdh"><span class="ai n" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><i data-i="fileText" class="sm"></i></span><div><b class="small">serah-terima-line-a.pdf</b><div class="xs muted">182 KB</div></div><span class="mla btn ghost sm"><i data-i="eye" class="sm"></i>Lihat</span></div>
+            </div>
+            <div>
+              <div class="small b" style="margin-bottom:8px">Riwayat persetujuan</div>
+              <div class="steps">
+                <div class="step done" style="padding-bottom:10px"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Diajukan · Dewi Lestari</b><small>15 Nov, 19.42</small></div></div>
+                <div class="step now" style="padding-bottom:0"><span class="sd">2</span><div><b>Keputusan · GM / Management (Anda)</b><small>Menunggu sejak 2 hari</small></div></div>
+              </div>
+            </div>
+            <div class="fld"><label>Catatan untuk pengaju</label><div class="inp area ph">Opsional. Wajib diisi bila menolak.</div></div>
+          </div>
+          <div class="df"><span class="btn danger"><i data-i="x" class="sm"></i>Tolak</span><span class="btn"><i data-i="check" class="sm"></i>Setujui cuti</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Saldo ditulis sebelum → sesudah agar dampak terlihat. Peringatan bentrok memakai ambang minimal operator per line, bukan sekadar daftar nama, sehingga pemutus tahu apakah aman menyetujui keduanya.</div><div><b>State</b>Saldo tidak cukup: angka sesudah merah + tombol Setujui nonaktif dengan alasan. Sakit &gt; 1 hari tanpa surat: alert merah "Surat dokter wajib". Setelah diputus, drawer menutup dan baris berikutnya terbuka otomatis.</div><div><b>Beda role</b>Asisten GM melihat drawer yang sama. CEO dan R&amp;D Leader tidak memutus cuti.</div></div>
+  </section>
+
+  <!-- =========================================================== 05 INBOX KOSONG -->
+  <section class="scr-sec" id="s5">
+    <h2><span class="no">W-SDM-05</span>Inbox kosong + toast sukses <span class="rt">/approvals</span></h2>
+    <p class="d">Setelah keputusan terakhir, inbox memberi penutup yang jelas dan jalan pintas ke riwayat, bukan halaman kosong.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="inbox" data-crumb="Inbox / Persetujuan">
+        <div class="ph"><div><h3>Inbox persetujuan</h3><p>Tidak ada pengajuan menunggu</p></div><div class="acts"><span class="btn ghost"><i data-i="history" class="sm"></i>Riwayat keputusan</span></div></div>
+        <div class="tabs"><a class="on" href="#">Semua <span class="cnt n">0</span></a><a href="#">Absen ditinjau <span class="cnt n">0</span></a><a href="#">Reimburse <span class="cnt n">0</span></a><a href="#">Cuti &amp; izin <span class="cnt n">0</span></a><a href="#">Lembur <span class="cnt n">0</span></a><a href="#">Koreksi absen <span class="cnt n">0</span></a></div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="empty" style="padding:56px 20px">
+              <div class="em" style="background:var(--ok-soft);color:var(--ok)"><i data-i="check" class="xl"></i></div>
+              <b>Semua sudah diputuskan</b>
+              <p>22 pengajuan selesai hari ini. Pengajuan baru akan muncul di sini dan dikirim sebagai notifikasi.</p>
+              <div class="row"><span class="btn ghost"><i data-i="history" class="sm"></i>Lihat riwayat</span><span class="btn soft"><i data-i="clock" class="sm"></i>Buka kehadiran harian</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Ringkasan hari ini</h4></div>
+            <div class="g g2" style="gap:10px">
+              <div style="background:var(--ok-soft);border-radius:14px;padding:12px"><div class="small t2">Disetujui</div><div class="big-n num" style="color:var(--ok)">19</div></div>
+              <div style="background:var(--danger-soft);border-radius:14px;padding:12px"><div class="small t2">Ditolak</div><div class="big-n num" style="color:var(--danger)">2</div></div>
+            </div>
+            <div class="list mt12">
+              <div class="li" style="padding:8px 0"><span class="ai info" style="width:30px;height:30px"><i data-i="plane" class="sm"></i></span><div><b class="small">Cuti Dewi Lestari</b><small>Disetujui 09.14</small></div><span class="r st ok">Setuju</span></div>
+              <div class="li" style="padding:8px 0"><span class="ai warn" style="width:30px;height:30px"><i data-i="face" class="sm"></i></span><div><b class="small">Absen Yoga Kurniawan</b><small>Ditolak 09.10 · minta ulang</small></div><span class="r st dg">Tolak</span></div>
+              <div class="li" style="padding:8px 0"><span class="ai vi" style="width:30px;height:30px"><i data-i="receipt" class="sm"></i></span><div><b class="small">Reimburse Siti Nurhaliza</b><small>Disetujui 09.12 · masuk payroll</small></div><span class="r st ok">Setuju</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="toast" style="position:absolute;right:28px;bottom:24px;z-index:5"><span class="ok"><i data-i="check"></i></span>3 lembur disetujui, karyawan sudah diberi notifikasi<span class="btn link sm" style="color:#fff;text-decoration:underline;margin-left:6px">Batalkan</span></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Hijau dan kalimat "Semua sudah diputuskan" memberi rasa selesai. Ringkasan di kanan menjawab "apa saja yang tadi saya putuskan" dan menampilkan hasil tiap pengajuan.</div><div><b>State</b>Toast muncul 6 detik dengan "Batalkan" (hanya selama notifikasi belum terkirim). Gagal simpan: toast merah dengan "Coba lagi". Tab tertentu kosong tetapi tab lain berisi: pesan "Tidak ada di Lembur, 5 di Reimburse".</div><div><b>Beda role</b>Sama untuk GM, Asisten GM, dan Management.</div></div>
+  </section>
+
+  <!-- =========================================================== 06 DAFTAR KARYAWAN -->
+  <section class="scr-sec" id="s6">
+    <h2><span class="no">W-SDM-06</span>Daftar karyawan <span class="rt">/employees</span></h2>
+    <p class="d">Tabel padat untuk mencari, menyaring, dan mengecek kelengkapan data (shift, kontrak, wajah) 196 karyawan.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan">
+        <div class="ph"><div><h3>Karyawan</h3><p>196 aktif · 12 masa percobaan · 14 belum daftar wajah</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span><span class="btn ghost"><i data-i="upload" class="sm"></i>Impor</span><span class="btn"><i data-i="userPlus" class="sm"></i>Tambah karyawan</span></div></div>
+        <div class="row mb12"><span class="pills"><a class="on" href="#">Semua 196</a><a href="#">Tetap 126</a><a href="#">Kontrak 58</a><a href="#">Percobaan 12</a></span><span class="small muted" style="margin-left:6px">Filter tersimpan:</span><span class="fbtn"><i data-i="star" class="sm"></i>Kontrak habis ≤ 30 hari</span><span class="fbtn"><i data-i="star" class="sm"></i>Belum daftar wajah</span></div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search sm"><i data-i="search" class="sm"></i>Cari nama, NIK, atau email</div><span class="fbtn on">Departemen: Produksi<span class="x"><i data-i="x" class="sm"></i></span></span><span class="fbtn">Status: Aktif<i data-i="chevD" class="sm"></i></span><span class="fbtn">Tipe kontrak<i data-i="chevD" class="sm"></i></span><span class="fbtn dash"><i data-i="plus" class="sm"></i>Filter</span><span class="mla btn link sm"><i data-i="star" class="sm"></i>Simpan filter</span></div>
+          <table class="tbl dense tight">
+            <tr><th class="cb"><span class="cbx"></span></th><th>Karyawan</th><th>NIK</th><th>Departemen · posisi</th><th>Shift</th><th>Kontrak</th><th>Wajah</th><th>Status</th><th></th></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a4">RS</span><div><b>Rudi Setiawan</b><small>rudi.s@pti.co.id</small></div></div></td><td class="mono">PTI-0087</td><td>Produksi<small>Supervisor Produksi</small></td><td>Pagi</td><td><span class="st ok">Tetap</span></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a2">DL</span><div><b>Dewi Lestari</b><small>dewi.l@pti.co.id</small></div></div></td><td class="mono">PTI-0132</td><td>Produksi<small>Operator Produksi</small></td><td>Pagi</td><td><span class="st ok">Tetap</span></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st info dot">Cuti</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a5">BH</span><div><b>Bagus Hartono</b><small>bagus.h@pti.co.id</small></div></div></td><td class="mono">PTI-0158</td><td>Produksi<small>Operator CNC</small></td><td>Siang</td><td><span class="st info">Kontrak 2</span><small>s.d. 14 Mar 2027</small></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st vi dot">Sakit</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a6">AP</span><div><b>Andi Pratama</b><small>andi.p@pti.co.id</small></div></div></td><td class="mono">PTI-0219</td><td>Produksi<small>Operator Produksi</small></td><td>Pagi</td><td><span class="st warn">Kontrak 1</span><small>habis 20 Nov</small></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm"><img src="../../mobile/mockup/assets/photos/03.webp" alt=""></span><div><b>Ahmad Habibi</b><small>ahmad.h@pti.co.id</small></div></div></td><td class="mono">PTI-0224</td><td>Produksi<small>Operator Produksi</small></td><td>Malam</td><td><span class="st info">Kontrak 1</span><small>s.d. 2 Jun 2027</small></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm"><img src="../../mobile/mockup/assets/photos/06.webp" alt=""></span><div><b>Azilzah Nur Zanafa</b><small>azilzah@pti.co.id</small></div></div></td><td class="mono">PTI-0233</td><td>Produksi<small>Admin Produksi</small></td><td>Reguler</td><td><span class="st info">Kontrak 1</span><small>s.d. 8 Agu 2027</small></td><td><span class="st warn dot">Menunggu</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a1">IR</span><div><b>Indah Rahayu</b><small>indah.r@pti.co.id</small></div></div></td><td class="mono">PTI-0176</td><td>Produksi<small>Operator Packing</small></td><td>Siang</td><td><span class="st warn">Kontrak 2</span><small>habis 30 Nov</small></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a3">FN</span><div><b>Fajar Nugroho</b><small>fajar.n@pti.co.id</small></div></div></td><td class="mono">PTI-0244</td><td>Produksi<small>Operator Produksi</small></td><td>Malam</td><td><span class="st vi">Percobaan</span><small>s.d. 1 Feb 2027</small></td><td><span class="st dg dot">Belum</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a2">LH</span><div><b>Lina Herawati</b><small>lina.h@pti.co.id</small></div></div></td><td class="mono">PTI-0109</td><td>Produksi<small>Leader Line B</small></td><td>Siang</td><td><span class="st ok">Tetap</span></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a5">SP</span><div><b>Slamet Purnomo</b><small>slamet.p@pti.co.id</small></div></div></td><td class="mono">PTI-0064</td><td>Produksi<small>Operator Mesin Press</small></td><td>Pagi</td><td><span class="st ok">Tetap</span></td><td><span class="st ok dot">Terdaftar</span></td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av sm a4">WS</span><div><b>Wahyu Sutrisno</b><small>wahyu.s@pti.co.id</small></div></div></td><td class="mono">PTI-0245</td><td>Produksi<small>Operator Produksi</small></td><td><span class="muted">Belum diatur</span></td><td><span class="st vi">Percobaan</span><small>s.d. 10 Feb 2027</small></td><td><span class="st dg dot">Belum</span></td><td><span class="st n dot">Draf akun</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+          </table>
+          <div class="card-f">Menampilkan 1–11 dari 72 di Produksi<div class="r pager"><span style="margin-right:6px">Baris per halaman 25</span><a href="#"><i data-i="chevL" class="sm"></i></a><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#"><i data-i="chevR" class="sm"></i></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Departemen dan posisi digabung dalam satu kolom dua baris agar sembilan kolom muat di 1280 px tanpa mengecilkan huruf. Kolom Wajah dan Shift ditampilkan karena keduanya penyebab utama absen gagal. Kontrak menyertakan tanggal habis untuk yang tidak tetap.</div><div><b>State</b>Pencarian kosong: "Tidak ada karyawan bernama 'xyz' di Produksi" + tombol hapus filter. Memuat: 8 baris kerangka. Pilih baris: bar aksi massal (atur shift, ubah departemen, ekspor, kirim pengingat wajah).</div><div><b>Beda role</b>CEO tidak memiliki menu ini. R&amp;D Leader hanya melihat 9 anggota R&amp;D tanpa tombol Tambah/Impor dan tanpa email. Hapus permanen hanya Super Admin (kode: <code>DELETE /employees/{id}</code>).</div></div>
+  </section>
+
+  <!-- =========================================================== 07 DETAIL PROFIL -->
+  <section class="scr-sec" id="s7">
+    <h2><span class="no">W-SDM-07</span>Detail karyawan · Profil <span class="rt">/employees/{id}</span></h2>
+    <p class="d">Satu halaman per orang: identitas di kepala, data lengkap per kelompok, dan ringkasan kehadiran serta cuti di samping agar HRD tidak bolak-balik tab.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan / Haryanto">
+        <div class="card mb16">
+          <div class="phead">
+            <span class="av xl"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span>
+            <div style="flex:1;min-width:0"><div class="row"><h3>Haryanto</h3><span class="st ok dot">Aktif</span><span class="st ok">Tetap</span></div>
+              <div class="meta"><span><i data-i="briefcase" class="sm"></i>Supervisor Engineering</span><span><i data-i="building" class="sm"></i>Engineering</span><span class="mono">PTI-0118</span><span><i data-i="cal" class="sm"></i>Bergabung 12 Jan 2019 · 7 th 10 bln</span><span><i data-i="clock" class="sm"></i>Reguler 08.00–17.00</span></div></div>
+            <div class="row" style="align-self:flex-start"><span class="btn ghost"><i data-i="phone" class="sm"></i>Reset perangkat</span><span class="btn ghost"><i data-i="edit" class="sm"></i>Edit</span><span class="icon-btn b"><i data-i="moreV" class="sm"></i></span></div>
+          </div>
+        </div>
+        <div class="tabs"><a class="on" href="#"><i data-i="user" class="sm"></i>Profil</a><a href="#"><i data-i="clock" class="sm"></i>Kehadiran</a><a href="#"><i data-i="plane" class="sm"></i>Cuti</a><a href="#"><i data-i="wallet" class="sm"></i>Payroll</a><a href="#"><i data-i="folder" class="sm"></i>Dokumen <span class="cnt n">6</span></a><a href="#"><i data-i="history" class="sm"></i>Riwayat</a></div>
+        <div class="g g-21">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Data pribadi</h4><span class="r"><span class="btn link sm">Edit</span></span></div>
+              <dl class="dl" style="grid-template-columns:150px 1fr 130px 1fr">
+                <dt>NIK KTP</dt><dd class="mono">3216 •••• •••• 0417</dd><dt>Jenis kelamin</dt><dd>Laki-laki</dd>
+                <dt>Tanggal lahir</dt><dd>4 Apr 1986 (40 th)</dd><dt>Pendidikan</dt><dd>D3 Teknik Mesin</dd>
+                <dt>Telepon</dt><dd>0812-8841-2207</dd><dt>Email</dt><dd>haryanto@pti.co.id</dd>
+                <dt>Alamat</dt><dd style="grid-column:span 3">Perum Graha Asri Blok C4/12, Cikarang Utara, Bekasi 17530</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Pekerjaan</h4></div>
+              <dl class="dl" style="grid-template-columns:150px 1fr 130px 1fr">
+                <dt>Departemen</dt><dd>Engineering</dd><dt>Atasan langsung</dt><dd>Budi Santoso (CEO)</dd>
+                <dt>Posisi · level</dt><dd>Supervisor Engineering · L3</dd><dt>Bawahan</dt><dd>15 orang</dd>
+                <dt>Tipe kontrak</dt><dd>Tetap sejak 12 Jul 2019</dd><dt>Lokasi absen</dt><dd>Kantor Pusat PTI</dd>
+              </dl>
+            </div>
+            <div class="g g2">
+              <div class="card">
+                <div class="ch"><h4>Rekening &amp; BPJS</h4><span class="r"><span class="tag"><i data-i="lock" class="sm"></i>Tersamar</span></span></div>
+                <dl class="dl" style="grid-template-columns:110px 1fr">
+                  <dt>Bank</dt><dd>BCA · a.n. Haryanto</dd><dt>No. rekening</dt><dd class="mono">•••• •• 4821</dd>
+                  <dt>BPJS Kes</dt><dd class="mono">0001•••••3390</dd><dt>BPJS TK</dt><dd class="mono">19•••••7712</dd><dt>NPWP</dt><dd class="mono">08.•••.•••.•-413.000</dd>
+                </dl>
+              </div>
+              <div class="card">
+                <div class="ch"><h4>Kontak darurat</h4></div>
+                <div class="who"><span class="av a5">SW</span><div><b>Sri Wahyuni</b><small>Istri</small></div></div>
+                <dl class="dl mt12" style="grid-template-columns:90px 1fr"><dt>Telepon</dt><dd>0813-1177-5502</dd><dt>Alamat</dt><dd>Sama dengan karyawan</dd></dl>
+              </div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Kehadiran November</h4><span class="r">s.d. 17 Nov</span></div>
+              <div class="row" style="align-items:baseline;gap:6px"><span class="big-n num">11</span><span class="muted small">dari 12 hari kerja</span></div>
+              <div class="prog lg mt8"><i style="width:92%"></i></div>
+              <div class="g g3 mt12" style="gap:8px;text-align:center">
+                <div style="background:var(--surface-2);border-radius:12px;padding:8px"><b class="num">1</b><div class="xs muted">Terlambat</div></div>
+                <div style="background:var(--surface-2);border-radius:12px;padding:8px"><b class="num">1</b><div class="xs muted">Izin</div></div>
+                <div style="background:var(--surface-2);border-radius:12px;padding:8px"><b class="num">6,5</b><div class="xs muted">Jam lembur</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Saldo cuti 2026</h4></div>
+              <div class="row" style="gap:14px">
+                <div class="ring" style="width:86px;height:86px"><svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="35" style="fill:none;stroke:var(--surface-3)" stroke-width="9"/><circle cx="43" cy="43" r="35" style="fill:none;stroke:var(--info)" stroke-width="9" stroke-linecap="round" stroke-dasharray="128 220" transform="rotate(-90 43 43)"/></svg><span>7<small>sisa</small></span></div>
+                <div class="small"><div class="row"><span class="muted">Jatah</span><b class="mla">12 hari</b></div><div class="row"><span class="muted">Terpakai</span><b class="mla">5 hari</b></div><div class="row"><span class="muted">Menunggu</span><b class="mla">0</b></div><div class="xs muted mt8">Hangus 31 Mar 2027</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Akun &amp; perangkat</h4></div>
+              <div class="list">
+                <div class="li" style="padding:6px 0"><span class="ai ok" style="width:30px;height:30px"><i data-i="face" class="sm"></i></span><div><b class="small">Wajah terdaftar</b><small>3 pose · 14 Feb 2025</small></div></div>
+                <div class="li" style="padding:6px 0"><span class="ai n" style="width:30px;height:30px"><i data-i="phone" class="sm"></i></span><div><b class="small">Samsung A54</b><small>Terakhir aktif 07.48 hari ini</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Data sensitif (NIK, rekening, BPJS, NPWP) tersamar secara bawaan; tombol "Tampilkan" meminta konfirmasi ulang dan tercatat di audit log. Kolom kanan menjawab pertanyaan paling sering: "masuk berapa hari bulan ini, sisa cuti berapa".</div><div><b>State</b>Tanpa foto: avatar inisial besar + tombol "Unggah foto". Karyawan percobaan: banner kuning "Percobaan berakhir 1 Feb 2027 · Evaluasi" (kode: <code>probation-evaluation</code>). Keluar: banner abu "Nonaktif sejak …" dan semua tombol edit hilang.</div><div><b>Beda role</b>R&amp;D Leader melihat tab Profil terbatas (tanpa rekening, BPJS, gaji) dan tidak melihat tab Payroll. CEO tidak membuka halaman ini.</div></div>
+  </section>
+
+  <!-- =========================================================== 08 DETAIL KEHADIRAN -->
+  <section class="scr-sec" id="s8">
+    <h2><span class="no">W-SDM-08</span>Detail karyawan · Kehadiran <span class="rt">/employees/{id}?tab=kehadiran</span></h2>
+    <p class="d">Kalender bulan untuk pola, tabel absen untuk bukti: jam, lokasi, dan skor wajah per kejadian.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan / Haryanto">
+        <div class="card mb16" style="padding:14px 18px">
+          <div class="phead"><span class="av lg"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span><div style="flex:1"><div class="row"><b style="font-size:17px">Haryanto</b><span class="st ok dot">Aktif</span></div><div class="small muted">Supervisor Engineering · Engineering · PTI-0118 · Reguler 08.00–17.00</div></div><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor absen</span></div>
+        </div>
+        <div class="tabs"><a href="#"><i data-i="user" class="sm"></i>Profil</a><a class="on" href="#"><i data-i="clock" class="sm"></i>Kehadiran</a><a href="#"><i data-i="plane" class="sm"></i>Cuti</a><a href="#"><i data-i="wallet" class="sm"></i>Payroll</a><a href="#"><i data-i="folder" class="sm"></i>Dokumen</a><a href="#"><i data-i="history" class="sm"></i>Riwayat</a></div>
+        <div class="kpis k5" style="grid-template-columns:repeat(5,1fr)">
+          <div class="kpi"><div class="h">Hadir</div><div class="v num">11<small> / 12</small></div></div>
+          <div class="kpi"><div class="h">Terlambat</div><div class="v num">1<small> · 17 mnt</small></div></div>
+          <div class="kpi"><div class="h">Izin / cuti</div><div class="v num">1</div></div>
+          <div class="kpi"><div class="h">Rata-rata masuk</div><div class="v num">07.51</div></div>
+          <div class="kpi"><div class="h">Skor wajah rata-rata</div><div class="v num">0,84</div></div>
+        </div>
+        <div class="g" style="grid-template-columns:330px 1fr">
+          <div class="card">
+            <div class="ch"><h4>November 2026</h4><span class="r"><span class="icon-btn b"><i data-i="chevL" class="sm"></i></span><span class="icon-btn b"><i data-i="chevR" class="sm"></i></span></span></div>
+            <div class="cal">
+              <div class="dh">Sen</div><div class="dh">Sel</div><div class="dh">Rab</div><div class="dh">Kam</div><div class="dh">Jum</div><div class="dh">Sab</div><div class="dh">Min</div>
+              <div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d l">1</div>
+              <div class="d h">2</div><div class="d h">3</div><div class="d h">4</div><div class="d h">5</div><div class="d c">6</div><div class="d l">7</div><div class="d l">8</div>
+              <div class="d h">9</div><div class="d h">10</div><div class="d h">11</div><div class="d t">12</div><div class="d h">13</div><div class="d l">14</div><div class="d l">15</div>
+              <div class="d h">16</div><div class="d h today">17</div><div class="d">18</div><div class="d">19</div><div class="d">20</div><div class="d l">21</div><div class="d l">22</div>
+              <div class="d">23</div><div class="d">24</div><div class="d">25</div><div class="d">26</div><div class="d">27</div><div class="d l">28</div><div class="d l">29</div>
+              <div class="d">30</div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d o"></div>
+            </div>
+            <div class="legend mt12"><span><i style="background:var(--ok)"></i>Hadir</span><span><i style="background:var(--warn)"></i>Terlambat</span><span><i style="background:var(--info)"></i>Izin</span><span><i style="background:var(--danger)"></i>Alpa</span></div>
+            <div class="alert n mt12 small"><i data-i="info" class="sm"></i><div>12 Nov: terlambat 17 menit, alasan "ban bocor" (sudah dibaca supervisor).</div></div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Riwayat absen</h4><span class="r"><span class="fbtn">Semua kejadian<i data-i="chevD" class="sm"></i></span></span></div>
+            <table class="tbl dense">
+              <tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Lokasi</th><th>Wajah</th><th>Status</th></tr>
+              <tr><td><b>Sel, 17 Nov</b></td><td class="num">07.48</td><td class="muted">—</td><td>Kantor Pusat PTI<small>18 m dari titik</small></td><td class="num">0,86 · 0,99</td><td><span class="st ok dot">Hadir</span></td></tr>
+              <tr><td><b>Sen, 16 Nov</b></td><td class="num">07.52</td><td class="num">17.21</td><td>Kantor Pusat PTI<small>24 m</small></td><td class="num">0,83 · 0,99</td><td><span class="st ok dot">Hadir</span></td></tr>
+              <tr><td><b>Jum, 13 Nov</b></td><td class="num">07.45</td><td class="num">17.08</td><td>Kantor Pusat PTI<small>11 m</small></td><td class="num">0,88 · 0,98</td><td><span class="st ok dot">Hadir</span></td></tr>
+              <tr><td><b>Kam, 12 Nov</b></td><td class="num" style="color:var(--warn);font-weight:700">08.17</td><td class="num">17.30</td><td>Kantor Pusat PTI<small>32 m</small></td><td class="num">0,79 · 0,99</td><td><span class="st warn dot">Terlambat 17 mnt</span></td></tr>
+              <tr><td><b>Rab, 11 Nov</b></td><td class="num">07.50</td><td class="num">19.40</td><td>Gudang Karawang<small>64 m · dinas</small></td><td class="num">0,81 · 0,97</td><td><span class="st ok dot">Hadir</span><small>+2,5 jam lembur</small></td></tr>
+              <tr><td><b>Sel, 10 Nov</b></td><td class="num">07.55</td><td class="num">17.04</td><td>Kantor Pusat PTI<small>20 m</small></td><td class="num">0,85 · 0,99</td><td><span class="st ok dot">Hadir</span></td></tr>
+              <tr><td><b>Sen, 9 Nov</b></td><td class="num">07.49</td><td class="num">17.02</td><td>Kantor Pusat PTI<small>15 m</small></td><td class="num">0,87 · 0,99</td><td><span class="st ok dot">Hadir</span></td></tr>
+              <tr><td><b>Jum, 6 Nov</b></td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td><span class="st info dot">Izin</span><small>Urusan keluarga</small></td></tr>
+            </table>
+            <div class="card-f">Skor wajah: kecocokan · anti-spoof (ambang 0,45 · 0,60)<div class="r"><span class="btn link sm">Lihat semua</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kalender memperlihatkan pola (misal terlambat tiap Kamis) yang tidak terlihat di tabel. Skor wajah dan jarak ditampilkan agar HRD bisa menilai sendiri ketika ada sanggahan, tanpa membuka log teknis.</div><div><b>State</b>Hari dengan absen ditinjau: ikon peringatan di kalender + baris kuning "Menunggu tinjauan HRD". Bulan tanpa jadwal: kalender abu "Belum ada jadwal kerja". Klik tanggal membuka foto absen (bila diizinkan).</div><div><b>Beda role</b>R&amp;D Leader melihat tab ini untuk timnya tanpa kolom skor wajah. Foto absen hanya untuk HRD.</div></div>
+  </section>
+
+  <!-- =========================================================== 09 FORM TAMBAH -->
+  <section class="scr-sec" id="s9">
+    <h2><span class="no">W-SDM-09</span>Tambah karyawan <span class="rt">/employees/create</span></h2>
+    <p class="d">Form panjang dibagi empat bagian dengan penjelasan di kiri. Tombol simpan selalu terlihat di bawah.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan / Tambah">
+        <div class="ph"><div><h3>Tambah karyawan</h3><p>Kolom bertanda <span style="color:var(--brand)">*</span> wajib. Draf tersimpan otomatis.</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="upload" class="sm"></i>Impor banyak dari Excel</span></div></div>
+        <div class="alert dg mb12"><i data-i="alertC" class="sm"></i><div><b>1 kolom perlu diperbaiki</b><span class="alert-txt">NIK KTP di bagian Data pribadi.</span></div></div>
+        <div class="card p0">
+          <div style="padding:0 22px">
+            <div class="form-sec">
+              <div><h5>1 · Data pribadi</h5><p>Sesuai KTP. NIK dipakai untuk BPJS dan PPh 21.</p></div>
+              <div class="form">
+                <div class="fld full"><label>Nama lengkap <span class="req">*</span></label><div class="inp">Wahyu Sutrisno</div></div>
+                <div class="fld"><label>NIK KTP <span class="req">*</span></label><div class="inp bad num">321603120598004<span class="suf">15/16</span></div><div class="err"><i data-i="alertC" class="sm"></i>NIK harus 16 digit angka.</div></div>
+                <div class="fld"><label>Tanggal lahir <span class="req">*</span></label><div class="inp">12 Mei 1998<span class="suf"><i data-i="cal" class="sm"></i></span></div></div>
+                <div class="fld"><label>Jenis kelamin <span class="req">*</span></label><div class="row" style="min-height:40px;gap:16px"><span class="row small" style="gap:6px"><span class="radio on"></span>Laki-laki</span><span class="row small" style="gap:6px"><span class="radio"></span>Perempuan</span></div></div>
+                <div class="fld"><label>Pendidikan terakhir</label><div class="inp sel">SMK</div></div>
+                <div class="fld"><label>Telepon <span class="req">*</span></label><div class="inp">0857-2210-4431</div></div>
+                <div class="fld"><label>Email pribadi</label><div class="inp">wahyu.sutrisno98@gmail.com</div></div>
+                <div class="fld full"><label>Alamat</label><div class="inp">Kp. Cibeber RT 03/05, Cikarang Barat, Bekasi</div></div>
+              </div>
+            </div>
+            <div class="form-sec">
+              <div><h5>2 · Pekerjaan</h5><p>Menentukan atasan langsung (data organisasi), shift, dan lokasi absen.</p></div>
+              <div class="form">
+                <div class="fld"><label>Kode karyawan</label><div class="inp mono">PTI-0245<span class="suf">otomatis</span></div></div>
+                <div class="fld"><label>Tanggal bergabung <span class="req">*</span></label><div class="inp">10 Nov 2026</div></div>
+                <div class="fld"><label>Departemen <span class="req">*</span></label><div class="inp sel">Produksi</div></div>
+                <div class="fld"><label>Posisi <span class="req">*</span></label><div class="inp sel">Operator Produksi · L1</div><div class="hint">Atasan langsung: Rudi Setiawan</div></div>
+                <div class="fld full"><label>Tipe kontrak <span class="req">*</span></label>
+                  <div class="g g3" style="gap:10px"><div class="opt"><span class="radio"></span><div><b class="small">Tetap</b><div class="xs muted">PKWTT</div></div></div><div class="opt"><span class="radio"></span><div><b class="small">Kontrak</b><div class="xs muted">PKWT, ada tanggal akhir</div></div></div><div class="opt on"><span class="radio on"></span><div><b class="small">Percobaan</b><div class="xs muted">Maks. 3 bulan</div></div></div></div></div>
+                <div class="fld"><label>Akhir percobaan</label><div class="inp">10 Feb 2027</div></div>
+                <div class="fld"><label>Shift default</label><div class="inp sel">Malam 23.00–07.00</div></div>
+              </div>
+            </div>
+            <div class="form-sec">
+              <div><h5>3 · Gaji &amp; rekening</h5><p>Dipakai saat tarik data payroll. Berlaku mulai periode berikutnya.</p></div>
+              <div class="form">
+                <div class="fld"><label>Gaji pokok <span class="req">*</span></label><div class="inp num">Rp 5.320.000<span class="suf">/bulan</span></div><div class="hint">UMK Kab. Bekasi 2026</div></div>
+                <div class="fld"><label>Tunjangan tetap</label><div class="inp num">Rp 600.000</div></div>
+                <div class="fld"><label>Bank</label><div class="inp sel">BRI</div></div>
+                <div class="fld"><label>No. rekening</label><div class="inp mono">0331 0110 4482 509</div></div>
+                <div class="fld full"><div class="row w" style="gap:22px"><span class="row small"><span class="tog on"></span>BPJS Kesehatan</span><span class="row small"><span class="tog on"></span>BPJS Ketenagakerjaan</span><span class="row small"><span class="tog"></span>Punya NPWP</span></div></div>
+              </div>
+            </div>
+            <div class="form-sec">
+              <div><h5>4 · Akun aplikasi</h5><p>Karyawan masuk aplikasi mobile untuk absen dan pengajuan.</p></div>
+              <div class="form">
+                <div class="fld full"><div class="row"><span class="tog on"></span><div><b class="small">Buat akun aplikasi sekarang</b><div class="xs muted">Undangan dikirim ke telepon dan email; wajah didaftarkan saat login pertama.</div></div></div></div>
+                <div class="fld"><label>Login dengan</label><div class="inp">wahyu.sutrisno98@gmail.com</div></div>
+                <div class="fld"><label>Peran</label><div class="inp sel">Karyawan</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sticky-act"><span class="small muted mla" style="margin-right:auto;margin-left:0"><i data-i="check" class="sm"></i> Draf tersimpan 07.50</span><span class="btn ghost">Batal</span><span class="btn ghost">Simpan &amp; tambah lagi</span><span class="btn">Simpan karyawan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Bagian bernomor dengan penjelasan "dipakai untuk apa" mengurangi isian asal. Tipe kontrak dibuat pilihan kartu karena menentukan field berikutnya (akhir percobaan / akhir kontrak). Ringkasan error di atas + error di field.</div><div><b>State</b>Error validasi muncul setelah kirim atau keluar field; fokus pindah ke field pertama yang salah. NIK sudah terdaftar: error "NIK dipakai PTI-0132 Dewi Lestari". Gagal kirim undangan: karyawan tetap tersimpan, toast kuning.</div><div><b>Beda role</b>Hanya HRD/Admin (izin <code>manage_employees</code>). Kode belum punya field kontak darurat dan shift default di form ini; perlu ditambah bila desain disetujui.</div></div>
+  </section>
+
+  <!-- =========================================================== 10 IMPOR -->
+  <section class="scr-sec" id="s10">
+    <h2><span class="no">W-SDM-10</span>Impor karyawan dari Excel <span class="rt">/employees/import → /preview</span></h2>
+    <p class="d">Unggah, periksa, baru impor. Baris bermasalah ditandai per sel sehingga perbaikan bisa dilakukan di file asal.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Impor">
+        <div class="ph"><div><h3>Impor karyawan</h3><p>Format .xlsx atau .csv, maksimal 1.000 baris, sesuai template PTI.</p></div>
+          <div class="acts" style="min-width:420px"><div class="hsteps" style="width:420px"><div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Unggah</b></div><div class="hstep now"><span class="sd">2</span><b>Pratinjau</b></div><div class="hstep"><span class="sd">3</span><b>Selesai</b></div></div></div></div>
+        <div class="g" style="grid-template-columns:290px 1fr">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>1 · Unggah file</h4></div>
+              <div class="drop"><i data-i="upload" class="lg"></i><b>Tarik file ke sini</b>atau <span class="btn link sm">pilih dari komputer</span></div>
+              <div class="cdh mt12"><span class="ai ok" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center"><i data-i="file" class="sm"></i></span><div style="min-width:0"><b class="small">karyawan-baru-nov.xlsx</b><div class="xs muted">192 baris · 48 KB · 07.41</div></div><span class="mla icon-btn"><i data-i="x" class="sm"></i></span></div>
+              <div class="hr"></div>
+              <div class="small b">Belum punya format?</div>
+              <div class="xs muted mt8">Template berisi 24 kolom, daftar departemen dan posisi yang valid.</div>
+              <span class="btn ghost sm mt12" style="display:flex"><i data-i="download" class="sm"></i>Unduh template .xlsx</span>
+              <span class="btn link sm mt12"><i data-i="copy" class="sm"></i>Atau tempel langsung dari Excel</span>
+            </div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>2 · Pratinjau hasil</h4><span class="r small muted">192 baris dibaca</span></div>
+            <div class="g g3" style="padding:14px 18px 4px;gap:10px">
+              <div style="background:var(--ok-soft);border-radius:14px;padding:12px"><div class="small t2 row"><i data-i="check" class="sm"></i>Valid</div><div class="big-n num" style="color:var(--ok)">176</div></div>
+              <div style="background:var(--warn-soft);border-radius:14px;padding:12px"><div class="small t2 row"><i data-i="alert" class="sm"></i>Peringatan · tetap diimpor</div><div class="big-n num" style="color:var(--warn)">8</div></div>
+              <div style="background:var(--danger-soft);border-radius:14px;padding:12px"><div class="small t2 row"><i data-i="alertC" class="sm"></i>Error · dilewati</div><div class="big-n num" style="color:var(--danger)">8</div></div>
+            </div>
+            <div class="toolbar" style="border-bottom:0"><span class="pills"><a href="#">Semua</a><a class="on" href="#">Bermasalah 16</a></span></div>
+            <table class="tbl dense tight">
+              <tr><th>Baris</th><th>Nama</th><th>NIK</th><th>Departemen</th><th>Posisi</th><th>Bergabung</th><th>Hasil</th></tr>
+              <tr><td class="mono">14</td><td>Rahmat Hidayat</td><td class="mono cellbad">32160411<small>Kurang dari 16 digit</small></td><td>Produksi</td><td>Operator Produksi</td><td>3 Nov 2026</td><td><span class="st dg dot">Error</span></td></tr>
+              <tr><td class="mono">27</td><td>Putri Ayu Lestari</td><td class="mono">3216025507990002</td><td class="cellbad">Gudang<small>Tidak dikenal, maksud "Gudang &amp; Logistik"?</small></td><td>Staf Gudang</td><td>3 Nov 2026</td><td><span class="st dg dot">Error</span></td></tr>
+              <tr><td class="mono">41</td><td>Dedi Kurnia</td><td class="mono cellbad">3216031203950008<small>Sudah dipakai PTI-0158</small></td><td>Produksi</td><td>Operator CNC</td><td>3 Nov 2026</td><td><span class="st dg dot">Error</span></td></tr>
+              <tr><td class="mono">58</td><td>Rina Marlina</td><td class="mono">3216054408010003</td><td>Quality Control</td><td class="cellbad">QC Senior<small>Posisi tidak ada di QC</small></td><td>10 Nov 2026</td><td><span class="st dg dot">Error</span></td></tr>
+              <tr><td class="mono">63</td><td>Joko Prasetyo</td><td class="mono">3216011908970001</td><td>Maintenance</td><td>Teknisi Maintenance</td><td class="cellwarn">10/11/26<small>Dibaca 10 Nov 2026</small></td><td><span class="st warn dot">Peringatan</span></td></tr>
+              <tr><td class="mono">88</td><td>Ani Suryani</td><td class="mono">3216064102000005</td><td>Produksi</td><td>Operator Packing</td><td class="cellbad">31 Nov 2026<small>Tanggal tidak valid</small></td><td><span class="st dg dot">Error</span></td></tr>
+              <tr><td class="mono">102</td><td class="cellwarn">dian permata<small>Diubah: Dian Permata</small></td><td class="mono">3216074403990004</td><td>Sales</td><td>Sales Executive</td><td>10 Nov 2026</td><td><span class="st warn dot">Peringatan</span></td></tr>
+            </table>
+            <div class="card-f"><span class="btn link sm"><i data-i="download" class="sm"></i>Unduh laporan error (.xlsx)</span><div class="r"><span class="btn ghost sm">Ganti file</span><span class="btn sm"><i data-i="upload" class="sm"></i>Impor 184 baris valid</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Error ditandai di sel yang salah lengkap dengan saran ("maksud Gudang &amp; Logistik?"), sehingga HRD tahu persis apa yang diperbaiki. Peringatan (format tanggal, kapitalisasi) diperbaiki otomatis dan tetap diimpor; tombol menyebut jumlah pasti 184.</div><div><b>State</b>Template salah (kolom hilang): seluruh pratinjau diganti alert merah "Kolom NIK tidak ditemukan". Semua valid: tombol hijau "Impor 192 baris". Proses: progress bar per 50 baris, lalu langkah 3 Selesai dengan tautan ke daftar.</div><div><b>Beda role</b>Hanya HRD/Admin. Kode sudah punya alur <code>import/preview</code> dan <code>import/process</code> serta mode tempel (<code>pasted_text</code>).</div></div>
+  </section>
+
+  <!-- =========================================================== 11 DEPARTEMEN -->
+  <section class="scr-sec" id="s11">
+    <h2><span class="no">W-SDM-11</span>Departemen &amp; struktur <span class="rt">/departments</span></h2>
+    <p class="d">Daftar 11 departemen dengan kepala dan kehadiran hari ini, ditambah bagan struktur sederhana di bawahnya.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="departemen" data-crumb="Karyawan / Departemen">
+        <div class="ph"><div><h3>Departemen</h3><p>11 departemen · 196 karyawan · hadir 182 (93%)</p></div>
+          <div class="acts"><span class="pills"><a class="on" href="#"><i data-i="list" class="sm"></i> Tabel</a><a href="#"><i data-i="tree" class="sm"></i> Struktur</a></span><span class="btn"><i data-i="plus" class="sm"></i>Tambah departemen</span></div></div>
+        <div class="card p0">
+          <table class="tbl dense">
+            <tr><th>Departemen</th><th>Kepala</th><th class="r">Karyawan</th><th>Kehadiran hari ini</th><th>Lokasi</th><th></th></tr>
+            <tr><td><b>Produksi</b><small>PRD</small></td><td><div class="who"><span class="av sm a4">AW</span><b>Agus Wibowo</b></div></td><td class="r num">72</td><td><div class="mini"><div class="prog"><i style="width:92%"></i></div><span class="num small">66/72</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Gudang &amp; Logistik</b><small>GDL</small></td><td><div class="who"><span class="av sm a2">BP</span><b>Bambang Prasetyo</b></div></td><td class="r num">24</td><td><div class="mini"><div class="prog"><i style="width:92%"></i></div><span class="num small">22/24</span></div></td><td>Gudang Karawang</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Quality Control</b><small>QC</small></td><td><div class="who"><span class="av sm a5">LH</span><b>Lestari Handayani</b></div></td><td class="r num">18</td><td><div class="mini"><div class="prog"><i style="width:94%"></i></div><span class="num small">17/18</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Maintenance</b><small>MTC</small></td><td><div class="who"><span class="av sm a3">JS</span><b>Joko Susilo</b></div></td><td class="r num">18</td><td><div class="mini"><div class="prog w"><i style="width:89%"></i></div><span class="num small">16/18</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Engineering</b><small>ENG</small></td><td><div class="who"><span class="av sm"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span><b>Haryanto</b></div></td><td class="r num">16</td><td><div class="mini"><div class="prog"><i style="width:94%"></i></div><span class="num small">15/16</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Sales</b><small>SLS</small></td><td><div class="who"><span class="av sm a6">TW</span><b>Teguh Wijaya</b></div></td><td class="r num">14</td><td><div class="mini"><div class="prog w"><i style="width:86%"></i></div><span class="num small">12/14</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>R&amp;D</b><small>RND</small></td><td><div class="who"><span class="av sm a3">HG</span><b>Hendra Gunawan</b></div></td><td class="r num">9</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="num small">9/9</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>HRD &amp; GA</b><small>HRD</small></td><td><div class="who"><span class="av sm a1">RW</span><b>Rina Wulandari</b></div></td><td class="r num">8</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="num small">8/8</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Finance</b><small>FIN</small></td><td><div class="who"><span class="av sm a5">YK</span><b>Yuliana Kusuma</b></div></td><td class="r num">7</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="num small">7/7</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>IT</b><small>IT</small></td><td><div class="who"><span class="av sm a2">RR</span><b>Rizky Ramadhan</b></div></td><td class="r num">6</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="num small">6/6</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+            <tr><td><b>Management</b><small>MGT</small></td><td><div class="who"><span class="av sm a3">BS</span><b>Budi Santoso</b></div></td><td class="r num">4</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="num small">4/4</span></div></td><td>Kantor Pusat PTI</td><td class="r"><span class="go"><i data-i="chevR" class="sm"></i></span></td></tr>
+          </table>
+        </div>
+        <div class="card mt16">
+          <div class="ch"><h4>Struktur organisasi</h4><span class="r">Ditarik dari kepala departemen dan atasan langsung · <span class="btn link sm">Ekspor PDF</span></span></div>
+          <div class="org">
+            <div class="onode top"><span class="av sm a3">BS</span><div><b>Budi Santoso</b><small>CEO · Management (4)</small></div></div>
+            <div class="vline"></div>
+            <div class="obr">
+              <div class="ocol"><div class="onode grp"><i data-i="layers" class="sm"></i><div><b>Operasional</b><small>148 orang</small></div></div>
+                <div class="okids"><div class="onode"><div><b>Produksi</b><small>Agus Wibowo</small></div><span class="n">72</span></div><div class="onode"><div><b>Gudang &amp; Logistik</b><small>Bambang Prasetyo</small></div><span class="n">24</span></div><div class="onode"><div><b>Quality Control</b><small>Lestari Handayani</small></div><span class="n">18</span></div><div class="onode"><div><b>Maintenance</b><small>Joko Susilo</small></div><span class="n">18</span></div><div class="onode"><div><b>Engineering</b><small>Haryanto</small></div><span class="n">16</span></div></div></div>
+              <div class="ocol"><div class="onode grp"><i data-i="briefcase" class="sm"></i><div><b>Bisnis &amp; inovasi</b><small>23 orang</small></div></div>
+                <div class="okids"><div class="onode"><div><b>Sales</b><small>Teguh Wijaya</small></div><span class="n">14</span></div><div class="onode"><div><b>R&amp;D</b><small>Hendra Gunawan</small></div><span class="n">9</span></div></div></div>
+              <div class="ocol"><div class="onode grp"><i data-i="shield" class="sm"></i><div><b>Pendukung</b><small>21 orang</small></div></div>
+                <div class="okids"><div class="onode"><div><b>HRD &amp; GA</b><small>Rina Wulandari</small></div><span class="n">8</span></div><div class="onode"><div><b>Finance</b><small>Yuliana Kusuma</small></div><span class="n">7</span></div><div class="onode"><div><b>IT</b><small>Rizky Ramadhan</small></div><span class="n">6</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kolom kehadiran hari ini menjadikan halaman master data juga alat pantau. Batang kuning untuk di bawah 90%. Bagan pohon dua tingkat cukup untuk 11 departemen dan mudah dicetak untuk induk di Taiwan.</div><div><b>State</b>Departemen tanpa kepala: kolom "Belum ditentukan" kuning. Hapus departemen yang masih berisi karyawan ditolak dengan pesan "Pindahkan 24 karyawan dulu". Kelompok Operasional/Bisnis/Pendukung adalah usulan, belum ada di kode.</div><div><b>Beda role</b>CEO dapat melihat bagan (read-only) dari Laporan. R&amp;D Leader hanya melihat baris R&amp;D. Ubah/tambah hanya HRD/Admin (<code>manage_employees</code>).</div></div>
+  </section>
+
+  <!-- =========================================================== 12 POSISI -->
+  <section class="scr-sec" id="s12">
+    <h2><span class="no">W-SDM-12</span>Posisi &amp; jabatan <span class="rt">/positions</span></h2>
+    <p class="d">Katalog posisi dengan level dan rentang gaji. Nominal tersamar bawaan agar layar aman saat dibuka di rapat.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="posisi" data-crumb="Karyawan / Posisi &amp; jabatan">
+        <div class="ph"><div><h3>Posisi &amp; jabatan</h3><p>38 posisi · 5 level · 3 posisi tanpa pemegang</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="eye" class="sm"></i>Tampilkan gaji</span><span class="btn"><i data-i="plus" class="sm"></i>Tambah posisi</span></div></div>
+        <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+          <div class="kpi"><div class="h">L1 · Operator/Staf</div><div class="v num">142</div></div>
+          <div class="kpi"><div class="h">L2 · Senior/Leader</div><div class="v num">31</div></div>
+          <div class="kpi"><div class="h">L3 · Supervisor</div><div class="v num">12</div></div>
+          <div class="kpi"><div class="h">L4 · Manager</div><div class="v num">9</div></div>
+          <div class="kpi"><div class="h">L5 · Direksi</div><div class="v num">2</div></div>
+        </div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search sm"><i data-i="search" class="sm"></i>Cari posisi</div><span class="fbtn">Departemen: Semua<i data-i="chevD" class="sm"></i></span><span class="fbtn">Level: Semua<i data-i="chevD" class="sm"></i></span><span class="mla small muted"><i data-i="lock" class="sm"></i> Gaji tersamar · dibuka dengan konfirmasi PIN</span></div>
+          <table class="tbl dense">
+            <tr><th>Posisi</th><th>Level</th><th>Departemen</th><th class="r">Pemegang</th><th>Rentang gaji pokok</th><th></th></tr>
+            <tr><td><b>Operator Produksi</b><small>PRD-OP</small></td><td><span class="tag">L1</span></td><td>Produksi</td><td class="r num">54</td><td class="num mask">Rp 5.3••.••• – 6.2••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Operator CNC</b><small>PRD-CNC</small></td><td><span class="tag">L1</span></td><td>Produksi</td><td class="r num">9</td><td class="num mask">Rp 5.6••.••• – 6.8••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Leader Line</b><small>PRD-LDR</small></td><td><span class="tag">L2</span></td><td>Produksi</td><td class="r num">6</td><td class="num mask">Rp 6.5••.••• – 7.8••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Supervisor Produksi</b><small>PRD-SPV</small></td><td><span class="tag">L3</span></td><td>Produksi</td><td class="r num">2</td><td class="num mask">Rp 8.5••.••• – 11.•••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>QC Inspector</b><small>QC-INS</small></td><td><span class="tag">L1</span></td><td>Quality Control</td><td class="r num">14</td><td class="num mask">Rp 5.5••.••• – 6.6••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Staf Gudang</b><small>GDL-STF</small></td><td><span class="tag">L1</span></td><td>Gudang &amp; Logistik</td><td class="r num">17</td><td class="num mask">Rp 5.3••.••• – 6.1••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Teknisi Maintenance</b><small>MTC-TEK</small></td><td><span class="tag">L1</span></td><td>Maintenance</td><td class="r num">15</td><td class="num mask">Rp 5.8••.••• – 7.2••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Software Engineer</b><small>ENG-SWE</small></td><td><span class="tag">L2</span></td><td>Engineering</td><td class="r num">4</td><td class="num mask">Rp 7.5••.••• – 12.•••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Supervisor Engineering</b><small>ENG-SPV</small></td><td><span class="tag">L3</span></td><td>Engineering</td><td class="r num">1</td><td class="num mask">Rp 11.•••.••• – 15.•••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>HR Staff</b><small>HRD-STF</small></td><td><span class="tag">L1</span></td><td>HRD &amp; GA</td><td class="r num">5</td><td class="num mask">Rp 6.0••.••• – 7.5••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>Manager HRD</b><small>HRD-MGR</small></td><td><span class="tag">L4</span></td><td>HRD &amp; GA</td><td class="r num">1</td><td class="num mask">Rp 16.•••.••• – 22.•••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><b>QA Engineer</b><small>QC-QAE</small></td><td><span class="tag">L2</span></td><td>Quality Control</td><td class="r"><span class="st warn">0 · lowongan</span></td><td class="num mask">Rp 7.0••.••• – 9.5••.•••</td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+          </table>
+          <div class="card-f">Menampilkan 12 dari 38<div class="r pager"><a href="#"><i data-i="chevL" class="sm"></i></a><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#"><i data-i="chevR" class="sm"></i></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Rentang gaji tetap memperlihatkan digit awal (cukup untuk membandingkan level) tetapi tidak nominal lengkap. KPI per level memberi gambaran piramida organisasi sekilas.</div><div><b>State</b>Klik "Tampilkan gaji" meminta PIN/2FA dan berlaku 5 menit, tercatat di audit log. Posisi tanpa pemegang ditandai "lowongan". Hapus posisi berpemegang ditolak.</div><div><b>Beda role</b>R&amp;D Leader melihat daftar tanpa kolom gaji. CEO tidak memiliki menu ini. Catatan: kode posisi saat ini belum menyimpan rentang gaji dan level; perlu kolom baru.</div></div>
+  </section>
+
+  <!-- =========================================================== 13 KARYAWAN KELUAR -->
+  <section class="scr-sec" id="s13">
+    <h2><span class="no">W-SDM-13</span>Karyawan keluar + proses resign <span class="rt">/employees/resigned</span></h2>
+    <p class="d">Daftar karyawan yang keluar beserta kemajuan exit checklist. Modal "Proses resign" memastikan aset, akses, dan payroll akhir tidak terlewat.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="resign" data-crumb="Karyawan / Karyawan keluar">
+        <div class="ph"><div><h3>Karyawan keluar</h3><p>2026: 19 keluar · turnover 9,7% · 2 sedang diproses</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span><span class="btn"><i data-i="userX" class="sm"></i>Proses resign</span></div></div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search sm"><i data-i="search" class="sm"></i>Cari nama</div><span class="fbtn on">Tahun 2026<i data-i="chevD" class="sm"></i></span><span class="fbtn">Alasan: Semua<i data-i="chevD" class="sm"></i></span></div>
+          <table class="tbl dense">
+            <tr><th>Karyawan</th><th>Departemen</th><th>Efektif</th><th>Alasan</th><th>Exit checklist</th><th>Status</th></tr>
+            <tr><td><div class="who"><span class="av sm a3">YK</span><div><b>Yoga Kurniawan</b><small>PTI-0201 · Staf Gudang</small></div></div></td><td>Gudang &amp; Logistik</td><td>30 Nov 2026</td><td>Mengundurkan diri<small>Pindah kota</small></td><td><div class="mini"><div class="prog w"><i style="width:40%"></i></div><span class="small num">2/5</span></div></td><td><span class="st warn dot">Diproses</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a6">AP</span><div><b>Andi Pratama</b><small>PTI-0219 · Operator</small></div></div></td><td>Produksi</td><td>20 Nov 2026</td><td>Kontrak tidak diperpanjang</td><td><div class="mini"><div class="prog w"><i style="width:60%"></i></div><span class="small num">3/5</span></div></td><td><span class="st warn dot">Diproses</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a5">DS</span><div><b>Dina Safitri</b><small>PTI-0190 · QC Inspector</small></div></div></td><td>Quality Control</td><td>31 Okt 2026</td><td>Mengundurkan diri<small>Melanjutkan studi</small></td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="small num">5/5</span></div></td><td><span class="st n dot">Selesai</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a2">HS</span><div><b>Hadi Sumarno</b><small>PTI-0042 · Teknisi</small></div></div></td><td>Maintenance</td><td>15 Okt 2026</td><td>Pensiun</td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="small num">5/5</span></div></td><td><span class="st n dot">Selesai</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a4">RA</span><div><b>Reza Aditya</b><small>PTI-0228 · Operator</small></div></div></td><td>Produksi</td><td>30 Sep 2026</td><td>PHK · pelanggaran<small>SP3</small></td><td><div class="mini"><div class="prog"><i style="width:100%"></i></div><span class="small num">5/5</span></div></td><td><span class="st n dot">Selesai</span></td></tr>
+          </table>
+        </div>
+        <div style="height:250px"></div>
+        <div class="overlay"><div class="modal wide">
+          <div class="mh"><span class="ai dg" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center"><i data-i="userX"></i></span><div><h4>Proses resign · Yoga Kurniawan</h4><p>Staf Gudang · Gudang &amp; Logistik · bergabung 4 Feb 2024</p></div><span class="mla icon-btn b"><i data-i="x" class="sm"></i></span></div>
+          <div class="mb">
+            <div class="form" style="grid-template-columns:1fr 1fr 1fr">
+              <div class="fld"><label>Tanggal efektif <span class="req">*</span></label><div class="inp">30 Nov 2026<span class="suf"><i data-i="cal" class="sm"></i></span></div></div>
+              <div class="fld"><label>Alasan <span class="req">*</span></label><div class="inp sel">Mengundurkan diri</div></div>
+              <div class="fld"><label>Surat resign</label><div class="inp"><i data-i="paperclip" class="sm"></i>surat-resign-yoga.pdf</div></div>
+            </div>
+            <div class="small b mt16" style="margin-bottom:2px">Exit checklist · 2 dari 5 selesai</div>
+            <div class="chk"><span class="cbx on"></span><div><b>Serah terima aset</b><small>ID card, seragam 2 stel, handy scanner GD-07 · diterima Bambang Prasetyo 16 Nov</small></div><span class="r st ok">Selesai</span></div>
+            <div class="chk"><span class="cbx on"></span><div><b>Serah terima pekerjaan</b><small>Dokumen stock opname diserahkan ke Maya Fitri</small></div><span class="r st ok">Selesai</span></div>
+            <div class="chk"><span class="cbx"></span><div><b>Akses aplikasi dinonaktifkan</b><small>Akun mobile dan perangkat terdaftar dinonaktifkan otomatis 30 Nov 2026, 23.59</small></div><span class="r row"><span class="tog on"></span><span class="small">Jadwalkan</span></span></div>
+            <div class="chk"><span class="cbx"></span><div><b>Payroll akhir</b><small>Gaji penuh Nov + sisa cuti 5 hari Rp 1.209.000 · masuk siklus November, bayar 28 Nov</small></div><span class="r st info">Ikut payroll Nov</span></div>
+            <div class="chk"><span class="cbx"></span><div><b>Surat keterangan kerja &amp; BPJS</b><small>Dibuat setelah tanggal efektif · Paklaring dikirim ke email pribadi</small></div><span class="r st n">Menunggu</span></div>
+          </div>
+          <div class="mf"><span class="small muted" style="margin-right:auto;align-self:center">Status menjadi "Keluar" pada tanggal efektif</span><span class="btn ghost">Batal</span><span class="btn ghost">Simpan draf</span><span class="btn">Proses resign</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Resign bukan sekadar mengubah status: checklist mencegah akun aktif setelah keluar dan payroll akhir terlupa. Penonaktifan akses dijadwalkan ke tanggal efektif, bukan saat tombol ditekan, agar karyawan masih bisa absen sampai hari terakhir.</div><div><b>State</b>Checklist belum lengkap saat tanggal efektif: status "Keluar, checklist 3/5" kuning dan muncul di "Perlu tindakan" beranda. Batalkan resign mungkin sebelum tanggal efektif.</div><div><b>Beda role</b>Hanya HRD/Admin. Kode saat ini hanya menyimpan <code>status</code> + <code>resigned_at</code>; exit checklist, alasan terstruktur, dan penjadwalan nonaktif akun belum ada.</div></div>
+  </section>
+
+  <!-- =========================================================== 14 REGISTRASI WAJAH -->
+  <section class="scr-sec" id="s14">
+    <h2><span class="no">W-SDM-14</span>Registrasi wajah <span class="rt">/face-enrollments</span></h2>
+    <p class="d">Antrian foto 3 pose dari aplikasi mobile. HRD memastikan kualitas dan identitas sebelum wajah dipakai untuk absen.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="wajah" data-crumb="SDM / Registrasi wajah">
+        <div class="ph"><div><h3>Registrasi wajah</h3><p>3 menunggu persetujuan · 182 terdaftar · 14 belum mendaftar</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="bell" class="sm"></i>Ingatkan 14 karyawan</span></div></div>
+        <div class="tabs"><a class="on" href="#">Menunggu <span class="cnt">3</span></a><a href="#">Disetujui <span class="cnt n">182</span></a><a href="#">Ditolak <span class="cnt n">6</span></a><a href="#">Belum daftar <span class="cnt n">14</span></a></div>
+        <div class="g" style="grid-template-columns:1fr 280px">
+          <div class="stack">
+            <div class="card">
+              <div class="row" style="align-items:flex-start;gap:18px">
+                <div style="width:190px;flex:none"><div class="who"><span class="av"><img src="../../mobile/mockup/assets/photos/02.webp" alt=""></span><div><b>Farhan Suryadicka</b><small>IT · PTI-0246</small></div></div>
+                  <div class="xs muted mt12">Dikirim 17 Nov, 07.31<br>Xiaomi Redmi Note 13</div>
+                  <div class="mt8"><span class="st ok dot">Kualitas baik</span></div></div>
+                <div class="pose">
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/02.webp" alt=""><span class="q">0,94</span></div><figcaption>Depan</figcaption></figure>
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/02.webp" alt="" style="object-position:30% top"><span class="q">0,91</span></div><figcaption>Kiri</figcaption></figure>
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/02.webp" alt="" style="object-position:70% top;transform:scaleX(-1)"><span class="q">0,90</span></div><figcaption>Kanan</figcaption></figure>
+                </div>
+                <div style="flex:1;min-width:0"><dl class="dl" style="grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px"><dt>Konsistensi antar pose</dt><dd class="num">0,92</dd><dt>Anti-spoof</dt><dd class="num">0,99</dd><dt>Mirip karyawan lain</dt><dd>Tidak ada</dd></dl>
+                  <div class="row mt12"><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Minta ulang</span><span class="btn sm"><i data-i="check" class="sm"></i>Setujui</span></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="row" style="align-items:flex-start;gap:18px">
+                <div style="width:190px;flex:none"><div class="who"><span class="av"><img src="../../mobile/mockup/assets/photos/05.webp" alt=""></span><div><b>Sella Rahmadaniah</b><small>Finance · PTI-0243</small></div></div>
+                  <div class="xs muted mt12">Dikirim 16 Nov, 16.12<br>iPhone 12</div>
+                  <div class="mt8"><span class="st ok dot">Kualitas baik</span></div></div>
+                <div class="pose">
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/05.webp" alt=""><span class="q">0,92</span></div><figcaption>Depan</figcaption></figure>
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/05.webp" alt="" style="object-position:30% top"><span class="q">0,88</span></div><figcaption>Kiri</figcaption></figure>
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/05.webp" alt="" style="object-position:70% top;transform:scaleX(-1)"><span class="q">0,89</span></div><figcaption>Kanan</figcaption></figure>
+                </div>
+                <div style="flex:1;min-width:0"><dl class="dl" style="grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px"><dt>Konsistensi antar pose</dt><dd class="num">0,90</dd><dt>Anti-spoof</dt><dd class="num">0,98</dd><dt>Mirip karyawan lain</dt><dd>Tidak ada</dd></dl>
+                  <div class="row mt12"><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Minta ulang</span><span class="btn sm"><i data-i="check" class="sm"></i>Setujui</span></div></div>
+              </div>
+            </div>
+            <div class="card" style="border-color:var(--warn)">
+              <div class="row" style="align-items:flex-start;gap:18px">
+                <div style="width:190px;flex:none"><div class="who"><span class="av"><img src="../../mobile/mockup/assets/photos/07.webp" alt=""></span><div><b>Valleryan Virgil</b><small>Engineering · PTI-0241</small></div></div>
+                  <div class="xs muted mt12">Dikirim 16 Nov, 21.47<br>Oppo A78</div>
+                  <div class="mt8"><span class="st warn dot">1 pose kurang</span></div></div>
+                <div class="pose">
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/07.webp" alt=""><span class="q">0,87</span></div><figcaption>Depan</figcaption></figure>
+                  <figure><div class="pic"><img src="../../mobile/mockup/assets/photos/07.webp" alt="" style="object-position:30% top"><span class="q">0,81</span></div><figcaption>Kiri</figcaption></figure>
+                  <figure><div class="pic bad"><img src="../../mobile/mockup/assets/photos/07.webp" alt="" style="object-position:70% top;transform:scaleX(-1);filter:brightness(.45)"><span class="q" style="color:var(--danger)">0,52</span></div><figcaption style="color:var(--danger)">Kanan · gelap</figcaption></figure>
+                </div>
+                <div style="flex:1;min-width:0"><dl class="dl" style="grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px"><dt>Konsistensi antar pose</dt><dd class="num">0,71</dd><dt>Anti-spoof</dt><dd class="num">0,96</dd><dt>Pencahayaan</dt><dd style="color:var(--warn)">Kurang</dd></dl>
+                  <div class="alert warn mt8 small" style="padding:8px 10px"><i data-i="alert" class="sm"></i><div>Disarankan minta ulang pose kanan di tempat terang.</div></div>
+                  <div class="row mt8"><span class="btn soft sm"><i data-i="refresh" class="sm"></i>Minta ulang</span><span class="btn ghost sm">Setujui</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Riwayat</h4><span class="r"><span class="btn link sm">Semua</span></span></div>
+            <div class="steps">
+              <div class="step done" style="padding-bottom:12px"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Azilzah Nur Zanafa</b><small>Disetujui Rina · 16 Nov, 10.05</small></div></div>
+              <div class="step no" style="padding-bottom:12px"><span class="sd"><i data-i="x" class="sm"></i></span><div><b>Fajar Nugroho</b><small>Diminta ulang Sari · 15 Nov · "memakai masker"</small></div></div>
+              <div class="step done" style="padding-bottom:12px"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Mareta Aliana</b><small>Disetujui Sari · 14 Nov, 13.40</small></div></div>
+              <div class="step done" style="padding-bottom:12px"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Ahmad Habibi</b><small>Disetujui Rina · 12 Nov, 08.22</small></div></div>
+              <div class="step" style="padding-bottom:0"><span class="sd"><i data-i="refresh" class="sm"></i></span><div><b>Bagus Hartono</b><small>Direset Rina · 10 Nov · ganti HP</small></div></div>
+            </div>
+            <div class="hr"></div>
+            <div class="small muted">Ambang absen: kecocokan 0,45 · anti-spoof 0,60. Kualitas pose minimal 0,70.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Tiga pose berdampingan dengan skor per foto membuat masalah langsung terlihat (pose kanan gelap). Tombol utama berpindah: untuk kualitas baik "Setujui" merah, untuk yang bermasalah "Minta ulang" yang ditonjolkan. Cek "mirip karyawan lain" mencegah titip absen dengan wajah orang lain.</div><div><b>State</b>Antrian kosong: empty state "Tidak ada registrasi menunggu" + daftar 14 yang belum mendaftar. Minta ulang wajib alasan (dikirim ke HP). Reset wajah tersedia di tab Disetujui (kode: <code>face-enrollments/{id}/reset</code>).</div><div><b>Beda role</b>Hanya HRD/Admin dengan <code>manage_employees</code>. CEO dan R&amp;D Leader tidak memiliki menu ini.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+<script>
+/* varian CEO: ganti identitas sidebar dan sembunyikan modul operasional */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.web[data-ceo]').forEach(function (w) {
+    var me = w.querySelector('.side .me'); if (!me) return;
+    var av = me.querySelector('.av'); av.textContent = 'BS'; av.className = 'av a3';
+    me.querySelector('b').textContent = 'Budi Santoso'; me.querySelector('small').textContent = 'Management · CEO';
+    var keep = ['Beranda', 'Inbox', 'Pengumuman', 'Dokumen', 'Laporan', 'Pengaturan'];
+    w.querySelectorAll('.side a.nv').forEach(function (a) {
+      var t = a.querySelector('span').textContent;
+      if (keep.indexOf(t) < 0) { var s = a.nextElementSibling; if (s && s.classList.contains('sub')) s.remove(); a.remove(); }
+      else if (t === 'Inbox') a.querySelector('.bd').textContent = '4';
+    });
+    w.querySelectorAll('.side .grp').forEach(function (g) { var n = g.nextElementSibling; if (!n || !n.classList.contains('nv')) g.remove(); });
+  });
+});
+</script>
+</body></html>

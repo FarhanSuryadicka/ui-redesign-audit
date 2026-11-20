@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referensi Pola UI/UX Sistem HR — Riset Redesain HRMS</title>
+<style>
+  :root{
+    --bg:#f6f5f3; --surface:#ffffff; --ink:#1c1b1a; --muted:#66625d; --line:#e4e1dc;
+    --brand:#c8102e; --brand-soft:#fbeaec; --ok:#1f7a4d; --ok-soft:#e6f4ec;
+    --warn:#9a6700; --warn-soft:#fff4d6; --info:#1d5fa8; --info-soft:#e7f0fa;
+    --danger:#b3400c; --danger-soft:#fdebdf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  header.top{border-bottom:3px solid var(--brand);padding-bottom:20px;margin-bottom:28px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+  h3{font-size:18px;margin:28px 0 8px}
+  h4{font-size:15px;margin:16px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  p{margin:8px 0}
+  .lead{color:var(--muted);max-width:75ch}
+  a{color:var(--info)}
+  ul{margin:6px 0 10px;padding-left:22px}
+  li{margin:4px 0}
+  nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;columns:2;column-gap:32px}
+  nav.toc a{display:block;padding:3px 0;text-decoration:none}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0}
+  .card h3{margin-top:0}
+  .note{background:var(--warn-soft);border-left:4px solid var(--warn);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .rec{background:var(--ok-soft);border-left:4px solid var(--ok);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+  .t-web{background:var(--info-soft);color:var(--info)}
+  .t-mob{background:var(--ok-soft);color:var(--ok)}
+  .t-both{background:#ece9f7;color:#4b3a99}
+  .u{display:inline-block;font-size:11.5px;font-weight:600;padding:0 7px;border-radius:999px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+  .src{font-size:13px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#efedea;font-weight:600;position:sticky;top:0}
+  tr:last-child td{border-bottom:0}
+  td:first-child,th:first-child{font-weight:600;white-space:nowrap}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .sw{display:inline-block;width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-4px;margin-right:4px}
+  code{background:#efedea;padding:1px 5px;border-radius:4px;font-size:13px}
+  .pat{counter-increment:pat}
+  .pat h3::before{content:"P" counter(pat) " · ";color:var(--brand)}
+  #pola{counter-reset:pat}
+  .small{font-size:13.5px;color:var(--muted)}
+  @media (max-width:700px){nav.toc{columns:1} h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Referensi Pola UI/UX Sistem HR</h1>
+  <p class="lead">Riset pembanding untuk redesain HRMS (web Laravel untuk admin HR/manajemen/eksekutif + aplikasi Android untuk karyawan &amp; approver). Yang direkayasa-balik adalah <strong>pola</strong> — bukan aset, logo, atau copy. Tanggal riset: 17 November 2026.</p>
+</header>
+
+<div class="note">
+  <strong>Cara membaca tingkat keyakinan.</strong> Setiap klaim diberi tautan sumber. Sebagian besar sumber publik adalah halaman pemasaran, pusat bantuan, dan deskripsi toko aplikasi; hampir tidak ada yang merinci tata letak layar. Klaim yang berasal dari pengetahuan umum penulis tentang produk tersebut dan <em>tidak</em> berhasil dikonfirmasi dari sumber yang diambil pada riset ini ditandai <span class="u">belum terverifikasi</span>. Perlakukan tanda itu sebagai hipotesis yang harus dicek lewat akun trial/demo sebelum dijadikan dasar keputusan. Tidak ada tangkapan layar pihak ketiga yang diunduh atau disematkan. Beberapa halaman (pusat bantuan Talenta, Personio, studi heuristik Talenta di core.ac.uk) menolak diambil langsung (HTTP 403); isinya hanya diketahui dari ringkasan hasil pencarian.
+</div>
+
+<nav class="toc">
+  <a href="#ringkas">1. Ringkasan eksekutif</a>
+  <a href="#produk">2. Catatan per produk (12)</a>
+  <a href="#tabel">3. Tabel perbandingan</a>
+  <a href="#pola">4. Pola yang layak diadopsi (22)</a>
+  <a href="#anti">5. Anti-pola yang harus dihindari</a>
+  <a href="#arah">6. Tiga kandidat arah visual</a>
+  <a href="#merah">7. Merah merek vs merah bahaya</a>
+  <a href="#batas">8. Keterbatasan &amp; tindak lanjut</a>
+  <a href="#sumber">9. Daftar sumber</a>
+</nav>
+
+<h2 id="ringkas">1. Ringkasan eksekutif</h2>
+<div class="card">
+<ul>
+  <li><strong>Beranda berbasis tindakan, bukan statistik.</strong> Produk yang paling sering dipuji menaruh "yang perlu saya kerjakan" di paling atas: BambooHR (<em>What's Happening</em> / <em>Needs Your Attention</em>), Factorial (Inbox To-do), Talenta (Inbox › Approval List), Personio (widget tugas &amp; inbox). Statistik berada di bawahnya.</li>
+  <li><strong>Satu kotak masuk persetujuan lintas modul</strong> dengan tab/filter per jenis, detail yang bisa dibuka di tempat, dan setujui massal adalah pola dominan (Talenta, Factorial, BambooHR, Workday My Tasks, Zoho People).</li>
+  <li><strong>Absensi mobile = satu tombol utama di beranda</strong>, lokasi diambil otomatis, lalu selfie; riwayat menyimpan foto + lokasi untuk transparansi. Keluhan terbesar di pasar Indonesia justru di sini: lokasi meleset, clock-out tidak tercatat, sinkronisasi lambat. Umpan balik status yang jujur dan jalur koreksi adalah pembeda nyata.</li>
+  <li><strong>Reimbursement:</strong> foto struk → isi otomatis (OCR) → lengkapi → kirim; status berbasis daftar (Pending/Approved/Rejected/Canceled); draf bisa diedit, yang sudah dikirim bisa ditarik kembali.</li>
+  <li><strong>Keluhan lintas produk</strong> yang berulang: terlalu banyak klik untuk tugas sederhana (Rippling, Workday), navigasi sulit ditemukan saat modul banyak, aplikasi mobile tidak selengkap web, status jam kerja basi setelah aplikasi dibuka ulang.</li>
+  <li><strong>Rekomendasi arah visual: "Tenang &amp; berorientasi data"</strong> (Arah A) — permukaan netral, merah PTI dipakai hemat sebagai identitas dan satu aksi utama, warna bahaya digeser ke merah-oranye dan selalu disertai ikon + teks. Detail di <a href="#arah">bagian 6</a>.</li>
+</ul>
+</div>
+
+<h2 id="produk">2. Catatan per produk</h2>
+
+<div class="card">
+<h3>2.1 Talenta (Mekari) — pembanding lokal terpenting</h3>
+<h4>Arsitektur informasi &amp; beranda</h4>
+<ul>
+  <li>Web memiliki menu <strong>Inbox</strong> dengan tab: Approval List, Overtime, Time Off, Attendance, Change Data, Reimbursement, Cash Advance, Add Employee, Employee Transfer, Forms, Payroll. <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9098255786777">[Help Center: Inbox]</a></li>
+  <li>Approval List: setujui/tolak satu per satu <em>atau sekaligus</em>; filter jenis aktivitas, tahun, dan bulan pengajuan. <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9098856584217">[Help Center: Approval List]</a></li>
+  <li>Ada delegasi persetujuan dari Inbox. <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9170113068185-How-to-Manage-Delegation-on-the-Inbox-Menu">[Help Center: Delegation]</a></li>
+  <li>Mobile: navigasi bawah (Home, Employee, Request, Inbox, Account) dan grid pintasan di beranda. <span class="u">belum terverifikasi</span></li>
+</ul>
+<h4>Absensi mobile</h4>
+<ul>
+  <li>Alur: Live Attendance → Clock In → selfie → kirim; lokasi terdeteksi otomatis. <a class="src" href="https://www.talenta.co/blog/cara-absensi-online-mudah-dengan-talenta/">[Blog Talenta]</a></li>
+  <li>Selfie dicocokkan dengan foto profil, ada validasi liveness; selfie bisa wajib/opsional per tim. <a class="src" href="https://www.talenta.co/fitur/absensi-face-recognition/">[Fitur face recognition]</a></li>
+  <li>Geofence per titik + radius, satu karyawan bisa punya beberapa lokasi; pengguna diminta mematikan fake GPS; ada mode offline yang menyimpan clock in/out di perangkat; riwayat menampilkan selfie + lokasi GPS. <a class="src" href="https://www.talenta.co/solusi/absensi-mobile/">[Absensi mobile]</a></li>
+</ul>
+<h4>Reimbursement &amp; notifikasi</h4>
+<ul>
+  <li>Daftar reimbursement difilter per status <strong>Pending / Approved / Rejected / Canceled</strong>; detail memuat tanggal pengajuan, persetujuan, dan nominal; lampiran bukti; tombol <em>Cancel Request</em> selama masih Pending. <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/11156809296025">[Reimbursement mobile]</a> <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/11584022619801">[Riwayat]</a></li>
+  <li>Foto/unggah struk dibaca otomatis (AI/OCR). <a class="src" href="https://www.talenta.co/en/features/payroll-software/expense-management-reimbursement/">[AI Reimbursement — pemasaran]</a></li>
+  <li>Karyawan memantau hasil persetujuan dari halaman notifikasi di Inbox. <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/11336855558169">[Notifikasi mobile]</a></li>
+</ul>
+<h4>Bahasa visual</h4>
+<ul><li>Memakai design system internal "Pixel" (komponen, token semantik seperti <code>brand.mekari</code>, <code>red.400</code>). <a class="src" href="https://docs.mekari.design/docs/faq.html">[docs.mekari.design]</a> Palet/tipografi persisnya tidak terkonfirmasi.</li></ul>
+<h4>Kekuatan &amp; keluhan</h4>
+<ul>
+  <li>Dipuji "user-friendly dan intuitif"; modul lengkap dan terhubung. <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Jibble — ulasan pesaing, baca dengan hati-hati]</a></li>
+  <li>Keluhan: clock-out sering tidak tercatat sehingga harus mengajukan ulang; absen belum masuk walau sudah di kantor; geotag kurang akurat dan lambat memperbarui saat pindah lokasi; sinkronisasi lambat; pembaruan penting "tenggelam di dalam aplikasi". <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Jibble]</a></li>
+  <li>Pin peta sedikit meleset dari lokasi yang ditentukan; pengaturan tingkat approval terasa lambat. <a class="src" href="https://www.capterra.com/p/241697/Talenta/reviews/">[Capterra]</a> Error live attendance saat maintenance sore hari. <a class="src" href="https://www.softwareadvice.co.uk/software/339255/talenta">[SoftwareAdvice]</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.2 Gadjian (+ Hadirr)</h3>
+<ul>
+  <li>Semua modul (payroll, absensi, cuti, rekrutmen) diklaim berada dalam satu dasbor. <a class="src" href="https://gadjian.com/features">[Fitur Gadjian]</a></li>
+  <li>ESS karyawan (aplikasi GadjianKu + Portal Personalia web): ajukan cuti/izin, pantau rekap &amp; status, lihat/unduh slip gaji PDF, laporan kehadiran, sisa cuti, kalender libur nasional &amp; cuti bersama. <a class="src" href="https://gadjian.com/en/features/hr-mobile-apps">[Aplikasi mobile karyawan]</a></li>
+  <li>Persetujuan cuti berjenjang: atasan lalu HR memberi persetujuan akhir; approver mendapat notifikasi. <a class="src" href="https://gadjian.com/features/aplikasi-cuti-izin-sakit">[Cuti, izin, sakit]</a></li>
+  <li>Hadirr: absensi selfie + GPS, wajah dipelajari saat pertama pakai lalu diverifikasi HR, mode offline, deteksi fake GPS (absen diblokir sampai dimatikan). <a class="src" href="https://www.gadjian.com/blog/2023/10/24/absensi-selfie/">[Blog Gadjian]</a></li>
+  <li><strong>Catatan struktur:</strong> absensi/reimbursement berada di aplikasi terpisah (Hadirr) dari payroll (Gadjian). <a class="src" href="https://www.gadjian.com/blog/2020/06/29/panduan-memilih-aplikasi-gadjian-hadirr/">[Gadjian vs Hadirr]</a> Pemecahan dua aplikasi adalah beban bagi karyawan — kita sebaiknya satu aplikasi.</li>
+  <li>Keluhan: akurasi GPS/geolokasi sering bermasalah, clock in/out tidak selalu tercatat, kadang lambat. <a class="src" href="https://www.jibble.io/id/review/hadirr">[Jibble — ulasan pesaing]</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.3 LinovHR</h3>
+<ul>
+  <li>Absensi mobile dengan face recognition / sidik jari / PIN, GPS anti-fake, deteksi root/jailbreak. <a class="src" href="https://www.linovhr.com/en/features/modul-mobbile-attendance">[Mobile Attendance]</a></li>
+  <li>Fitur ESS yang tercantum: Team Activity, Attendance Correction, Overtime Request; dasbor real-time untuk HR. <a class="src" href="https://www.linovhr.com/blog/mobile-attendance-apps/">[Blog LinovHR]</a> <a class="src" href="https://www.linovhr.com/en/hris-software/">[HRIS]</a></li>
+  <li>Tidak ada sumber publik yang merinci tata letak layar; istilah geofencing tidak muncul eksplisit di halaman resminya.</li>
+  <li><strong>Pelajaran:</strong> "Koreksi absensi" diperlakukan sebagai fitur kelas satu, bukan jalan belakang.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.4 Gusto</h3>
+<ul>
+  <li>Dasbor: menu panel kiri; di tengah pembayaran terakhir dengan satu tombol jelas ke slip gaji; di kanan status pembayaran berikutnya + tautan pengingat kalender. Ilustrasi berwarna dan animasi tunggu yang ringan; nada copy ramah. <a class="src" href="https://goodux.appcues.com/blog/gustos-delightful-user-interface">[Appcues GoodUX]</a></li>
+  <li>Rebrand menghasilkan design system (Workbench), konsolidasi pola, perbaikan aksesibilitas, dan semua komponen responsif agar payroll bisa dijalankan dari ponsel. <a class="src" href="https://robinrendle.com/projects/gusto-rebrand/">[Robin Rendle]</a> <a class="src" href="https://gusto.com/company-news/gusto-brand-refresh">[Gusto brand refresh]</a></li>
+  <li>Mobile karyawan: tab <strong>Time</strong> → Clock in; Time off → Request Time Off; saldo, permintaan, dan pembatalan di satu tempat; tab hanya muncul jika fitur diaktifkan perusahaan. <a class="src" href="https://support.gusto.com/article/207607681100000/Gusto-mobile-app-Employee-experience">[Gusto Support]</a></li>
+  <li>Jalankan payroll sebagai wizard 3 langkah (jam &amp; pendapatan → cuti → tinjau &amp; kirim) dengan ringkasan total sebelum kirim. <span class="u">belum terverifikasi</span></li>
+  <li>Merek berwarna koral-merah ("guava") tetapi tombol aksi produk memakai warna lain (hijau-teal tua). <span class="u">belum terverifikasi</span> — preseden relevan untuk konflik merah kita.</li>
+  <li>Keluhan: status clock in/out tidak tampil di beranda aplikasi (satu pengulas). <a class="src" href="https://connecteam.com/reviews/gusto/">[Connecteam]</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.5 BambooHR</h3>
+<ul>
+  <li>Beranda: widget Time Off bersebelahan dengan panel <em>What's Happening</em> yang dipaku di atas; dasbor Insights di bawahnya. Widget lain bisa diseret-ulang, tetapi My Time, What's Happening, Time Off, dan My Team statis di atas. <a class="src" href="https://www.bamboohr.com/product-updates/introducing-insights-dashboard-and-a-redesigned-home">[Redesain Home]</a> <a class="src" href="https://bamboohr.screenstepslive.com/m/53917/l/587797-bamboohr-home">[BambooHR Home]</a></li>
+  <li><em>What's Happening</em> memuat item yang butuh tindakan (cuti, perubahan data, persetujuan kustom, tanda tangan). Item hilang otomatis jika diselesaikan dari widget. <a class="src" href="https://bamboohr.screenstepslive.com/m/53917/l/651792-what-s-happening-widget">[What's Happening]</a></li>
+  <li><em>Needs Your Attention</em> (beta): hanya muncul bila ada yang menunggu, dikelompokkan per jenis, item bisa dibentangkan untuk melihat konteks keputusan (tanggal, <strong>saldo cuti</strong>, perubahan kompensasi) tanpa pindah halaman; kategori bisa dinyalakan/dimatikan; pesan konfirmasi saat semua selesai. <a class="src" href="https://www.bamboohr.com/product-updates/needs-your-attention-widget-beta">[Needs Your Attention]</a></li>
+  <li>Mobile: Inbox dipindah menjadi tab tersendiri di navigasi bawah; pengumuman perusahaan pindah ke pojok kanan atas beranda. <a class="src" href="https://www.bamboohr.com/product-updates/mobile-navigation-redesign">[Mobile nav redesign]</a></li>
+  <li>Web memakai navigasi horizontal atas (Home, My Info, People, Hiring, Reports, Files) dengan profil karyawan bertab; identitas hijau, ramah, longgar. <span class="u">belum terverifikasi</span></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.6 Rippling</h3>
+<ul>
+  <li>Rantai persetujuan kustom multi-approver, termasuk pengalihan otomatis jika approver utama sedang cuti, dan routing bersyarat berdasarkan ambang nilai. <a class="src" href="https://www.rippling.com/platform/permissions">[Rippling Permissions/Approvals]</a></li>
+  <li>Jam kerja mobile: clock in/out + istirahat; radius GPS wajib untuk clock in. <a class="src" href="https://www.rippling.com/mobile-time-clock">[Mobile Time Clock]</a> <a class="src" href="https://www.rippling.com/products/hr/time-and-attendance">[Time &amp; Attendance]</a></li>
+  <li>Aplikasi mobile yang didesain ulang: ajukan expense, setujui transaksi dari ponsel. <a class="src" href="https://www.rippling.com/blog/august-2025-product-updates">[Rilis Agustus 2025]</a></li>
+  <li>Pencarian global di bilah atas sebagai navigasi utama saat modul banyak. <span class="u">belum terverifikasi</span></li>
+  <li>Keluhan: "Not Intuitive" dan "Poor Navigation" termasuk keluhan umum; terasa berlebihan dengan terlalu banyak modul; sulit menemukan tombol kembali ke beranda; satu pengulas menyebut terlalu banyak klik dan halaman hanya untuk mengajukan cuti sehari. Di sisi lain "Navigation Ease" juga sering dipuji. <a class="src" href="https://www.g2.com/products/rippling/reviews">[G2]</a> <a class="src" href="https://www.capterra.com/p/172127/Rippling/reviews/">[Capterra]</a></li>
+  <li>Aplikasi mobile lebih ditujukan bagi karyawan &amp; manajer daripada admin. <a class="src" href="https://connecteam.com/reviews/rippling/">[Connecteam]</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.7 Deel</h3>
+<ul>
+  <li>Persetujuan diatur di tingkat tim (berlaku untuk semua kontrak dalam tim); jika ada beberapa manajer, item harus disetujui semuanya; semua item (expense, bonus, lembur) bisa disetujui sekaligus dari dasbor. <a class="src" href="https://www.deel.com/blog/streamlined-approvals/">[Streamlined approvals]</a></li>
+  <li>Mobile: ajukan &amp; kelola cuti, kirim &amp; lacak expense. <a class="src" href="https://www.deel.com/en-gb/mobile-app/">[Deel Mobile]</a> Expense yang disetujui otomatis dibayar di siklus gaji berikutnya. <a class="src" href="https://deel.com/blog/deel-expenses-global-payroll">[Deel Expenses]</a></li>
+  <li>Tampilan visual rantai multi-level dan OCR struk tidak terkonfirmasi dari sumber.</li>
+  <li><strong>Pelajaran:</strong> beri tahu karyawan <em>kapan</em> uang reimbursement akan dibayar, bukan hanya "disetujui".</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.8 HiBob</h3>
+<ul>
+  <li>Beranda bergaya media sosial: Shoutouts (sambutan/pengumuman), Kudos (apresiasi), reaksi emoji dan komentar. <a class="src" href="https://www.hibob.com/platform/core/mobile-app/">[HiBob Mobile]</a></li>
+  <li>Mobile: clock in/out langsung dari beranda; siapa yang cuti, baru bergabung, berulang tahun minggu ini; ajukan cuti, lihat sisa saldo, batalkan/ubah permintaan; manajer menyetujui dari notifikasi, dengan permintaan, status, dan saldo tim di satu tempat. <a class="src" href="https://www.hibob.com/platform/core/mobile-app/">[HiBob Mobile]</a></li>
+  <li>Keluhan: pemuatan lambat yang menunda clock in; aplikasi mobile tidak selengkap web. <a class="src" href="https://apps.apple.com/us/app/id1297148884">[App Store]</a></li>
+  <li><strong>Pelajaran:</strong> umpan sosial cocok untuk budaya perusahaan teknologi; untuk kita cukup ambil "siapa yang cuti hari ini" dan pengumuman, tanpa umpan sosial penuh.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.9 Personio</h3>
+<ul>
+  <li>Redesain 2024: widget menunjukkan proses HR yang paling butuh perhatian dan bisa diklik untuk detail; beranda memberi pandangan KPI penting; report builder dengan templat. <a class="src" href="https://www.personio.com/about-personio/press/personio-redesign/">[Siaran pers redesain]</a></li>
+  <li>Perbaikan dari masukan komunitas: mulai/berhenti pelacakan waktu dari beranda, kirim waktu massal, cuti &amp; kehadiran di satu tempat, tampilan lini masa kapasitas tim, <strong>saldo terlihat sebelum memesan cuti</strong>, widget Payroll dengan ikhtisar siklus. <a class="src" href="https://community.personio.de/product-spotlight-en-260/a-new-personio-how-we-got-here-thanks-to-you-14795">[Komunitas Personio]</a></li>
+  <li>Kalender tim dengan libur nasional; widget slip gaji. <a class="src" href="https://www.personio.com/blog/meaningful-moments-keynote-recap/">[Keynote 2025]</a></li>
+  <li>Widget Inbox di beranda memiliki "Approve all" untuk permintaan kehadiran yang dikelompokkan. <a class="src" href="https://support.personio.de/hc/en-us/articles/21479538813085">[Personio Support — hanya dari ringkasan pencarian]</a></li>
+  <li>Mobile: jika lupa clock out, aplikasi memberi tahu dan memandu perbaikannya (isi jam selesai atau clock in untuk hari ini). Catatan rilis juga memuat perbaikan bug status jam yang basi setelah aplikasi dibuka ulang. <a class="src" href="https://apps.apple.com/app/id1470197212">[App Store]</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.10 Factorial</h3>
+<ul>
+  <li><strong>Inbox</strong> di sidebar: My Tasks (To-do / Completed) dan My Tickets. To-do difilter per kategori (Compensation, Documents, Finance, Performance, Spending, Surveys, Time off); admin memfilter per tanggal atau atribut karyawan (departemen, lokasi, peran) lalu menindak hasilnya secara massal. Baris dibentangkan di tempat untuk melihat detail + lampiran lalu setujui/tolak. Completed menyimpan riwayat. <a class="src" href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">[Help: Inbox]</a></li>
+  <li>Expense: tombol "+ Expense baru" → unggah foto/berkas (JPG/PNG/PDF) → OCR mengisi kategori, tanggal, total, mata uang, nomor dokumen, vendor → lengkapi → kirim untuk persetujuan. Hanya draf yang bisa diedit; yang menunggu persetujuan bisa "dikembalikan ke draf". Tanggal masa depan ditolak. <a class="src" href="https://help.factorialhr.com/en_US/how-to-create-an-expense-from-the-web-or-mobile-app">[Help: Expense]</a></li>
+  <li>Clock in mobile dengan geolokasi; opsi pindai QR. <a class="src" href="https://factorialhr.com/features">[Fitur]</a></li>
+  <li>Identitas merek merah-merah muda terang, UI produk tetap netral dengan merah sebagai aksen. <span class="u">belum terverifikasi</span> — preseden merek merah lain.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.11 Workday</h3>
+<ul>
+  <li>Navigasi mobile kini mencerminkan sidebar desktop: tab Apps menjadi Menu; tab Profile dihapus dan diganti ikon profil; tidak semua menu desktop tersedia di mobile dan sebagian nama berbeda. <a class="src" href="https://www.wisconsin.edu/workday/2026/10/01/enhanced-experience-on-workday-mobile/">[Univ. Wisconsin]</a></li>
+  <li>Inbox diganti menjadi "My Tasks" demi kegunaan; tersedia Bulk Approve. <a class="src" href="https://workdayproject.simmons.edu/whats-new">[Simmons Univ.]</a> <a class="src" href="https://tamuserp2.wpengine.com/workdayservices/training/job_aid/bulk-approve-under-my-tasks/">[Job aid Bulk Approve]</a></li>
+  <li>My Tasks berupa daftar di kiri + panel detail di kanan dengan filter tersimpan. <span class="u">belum terverifikasi</span></li>
+  <li>Keluhan: "semuanya 10 klik jauhnya, menu kustom demi menu kustom". <a class="src" href="https://www.trustradius.com/reviews/rippling-2025-01-16-00-12-14">[TrustRadius — dikutip pengulas pembanding]</a> Crash setelah pembaruan aplikasi. <a class="src" href="https://apps.apple.com/in/app/workday/id316800034">[App Store]</a></li>
+  <li><strong>Pelajaran:</strong> kekuatan konfigurasi enterprise dibayar dengan kedalaman klik; jangan tiru strukturnya, tiru hanya My Tasks.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>2.12 Zoho People</h3>
+<ul>
+  <li>Beranda mobile dibagi tiga "Space": <strong>My Space</strong> (aktivitas, cuti, kehadiran, shift, berkas — tab bisa diatur ulang), <strong>Team Space</strong> (bawahan langsung, Approvals), <strong>Organization Space</strong> (pengumuman, kebijakan, ulang tahun, karyawan baru). Bilah bawah: Home, Quick Add (+), More, dan pintasan layanan. Bilah atas: profil kiri; pencarian karyawan &amp; notifikasi kanan. <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Panduan mobile]</a></li>
+  <li>Quick Add membuka lembar berisi aksi: Ajukan Cuti, Regularisasi Kehadiran, dll., tergantung peran. <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Panduan mobile]</a></li>
+  <li>Check-in: ketuk Check In → GPS diambil otomatis → kamera depan bila diwajibkan. Tersedia face recognition dengan deteksi spoof, widget layar utama, pembatasan IP/geo. <a class="src" href="https://apps.apple.com/app/id680525956">[App Store]</a> <a class="src" href="https://help.zoho.com/portal/en/kb/people/administrator-guide/attendance-management/settings/articles/check-in-and-check-out-preferences">[Preferensi check-in]</a></li>
+  <li>Approvals: tab per kategori (cuti, regularisasi, izin, dinas, lembur pengganti, shift); ketuk → tinjau → Setujui/Tolak + komentar → konfirmasi; filter tanggal, karyawan, status. Saldo cuti menampilkan <em>tersedia / terpakai / menunggu</em> per jenis. Pengajuan cuti punya langkah Pratinjau sebelum Kirim. <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Panduan mobile]</a></li>
+  <li>Tema terang / gelap / ikuti sistem. <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Panduan mobile]</a></li>
+  <li>Dinilai ramah pengguna tetapi pelaporan lanjutan terbatas. <a class="src" href="https://connecteam.com/reviews/zoho-people/">[Connecteam]</a></li>
+</ul>
+</div>
+
+<h2 id="tabel">3. Tabel perbandingan</h2>
+<p class="small">Tanda ≈ berarti sel diisi dari pengetahuan umum dan belum terverifikasi sumber. Tanda — berarti tidak ditemukan bukti publik.</p>
+<div class="tblwrap">
+<table>
+<thead><tr>
+  <th>Produk</th><th>Navigasi &amp; beranda</th><th>Absensi mobile</th><th>Inbox persetujuan</th><th>Reimbursement / slip gaji</th><th>Karakter visual</th><th>Keluhan utama</th>
+</tr></thead>
+<tbody>
+<tr><td>Talenta</td><td>Inbox bertab per jenis; ≈ nav bawah 5 item + grid pintasan</td><td>Clock In → selfie → kirim; lokasi otomatis; liveness; offline; riwayat foto+GPS</td><td>Approval List lintas modul; setujui semua; filter jenis/bulan; delegasi</td><td>Status Pending/Approved/Rejected/Canceled; batalkan saat pending; OCR struk</td><td>Design system "Pixel"; ≈ netral, rapi</td><td>Lokasi meleset, clock-out tak tercatat, sinkron lambat, info tenggelam</td></tr>
+<tr><td>Gadjian</td><td>Satu dasbor semua modul; ESS web + mobile</td><td>Di app terpisah (Hadirr): selfie + GPS, offline, blok fake GPS</td><td>Cuti berjenjang atasan → HR; notifikasi ke approver</td><td>Slip gaji PDF + arsip bulanan; reimbursement di Hadirr</td><td>—</td><td>GPS bermasalah, absen tak tercatat, dua aplikasi</td></tr>
+<tr><td>LinovHR</td><td>Dasbor real-time HR</td><td>Wajah / sidik jari / PIN; GPS anti-fake; anti-root</td><td>Lembur, cuti, koreksi absensi</td><td>—</td><td>—</td><td>— (bukti publik minim)</td></tr>
+<tr><td>Gusto</td><td>Sidebar kiri; beranda: gaji terakhir + satu CTA</td><td>Tab Time → Clock in</td><td>—</td><td>Slip gaji menonjol di beranda; ≈ wizard payroll 3 langkah</td><td>Hangat, ilustrasi, copy ramah; ≈ merek koral tapi tombol teal</td><td>Status jam tak tampil di beranda</td></tr>
+<tr><td>BambooHR</td><td>What's Happening dipaku di atas; widget bisa diatur; ≈ nav atas horizontal</td><td>—</td><td>Needs Your Attention: per jenis, bentang di tempat, tampilkan saldo; tab Inbox di mobile</td><td>—</td><td>≈ Ramah, longgar, hijau</td><td>—</td></tr>
+<tr><td>Rippling</td><td>≈ Pencarian global + sidebar aplikasi</td><td>Clock in/out + istirahat; radius GPS wajib</td><td>Rantai kustom, routing bersyarat, alih otomatis saat approver cuti</td><td>Expense &amp; persetujuan dari ponsel</td><td>≈ Enterprise padat</td><td>Navigasi tidak intuitif, terlalu banyak klik</td></tr>
+<tr><td>Deel</td><td>Dasbor dengan persetujuan terpusat</td><td>—</td><td>Aturan per tim; semua manajer harus setuju; setujui semua</td><td>Expense dibayar di siklus gaji berikutnya</td><td>—</td><td>—</td></tr>
+<tr><td>HiBob</td><td>Beranda bergaya umpan sosial</td><td>Clock in dari beranda</td><td>Setujui dari notifikasi; status + saldo tim</td><td>—</td><td>Konsumer, ceria</td><td>Lambat memuat, mobile tak selengkap web</td></tr>
+<tr><td>Personio</td><td>Widget "butuh perhatian"; KPI; widget payroll</td><td>Clock in/out; panduan jika lupa clock out</td><td>Widget Inbox dengan Approve all</td><td>Widget slip gaji</td><td>≈ Tenang, modern, netral</td><td>Status jam basi (sudah diperbaiki), mobile bisa lebih baik</td></tr>
+<tr><td>Factorial</td><td>Inbox di sidebar: To-do / Completed</td><td>Geolokasi; QR</td><td>Filter kategori + atribut karyawan; bentang di tempat; massal</td><td>Foto struk → OCR → kirim; draf; kembalikan ke draf</td><td>≈ Merek merah, UI netral</td><td>—</td></tr>
+<tr><td>Workday</td><td>Menu mobile = sidebar desktop; ikon profil</td><td>—</td><td>My Tasks; Bulk Approve</td><td>—</td><td>≈ Enterprise formal</td><td>"10 klik untuk apa pun", crash</td></tr>
+<tr><td>Zoho People</td><td>3 Space (Saya/Tim/Organisasi); nav bawah + Quick Add</td><td>Check In → GPS → kamera; anti-spoof; widget</td><td>Tab per kategori; komentar; filter</td><td>—</td><td>Tema terang/gelap/sistem</td><td>Pelaporan terbatas</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="pola">4. Pola yang layak diadopsi (22)</h2>
+<p class="small">Label: <span class="tag t-web">Web</span> <span class="tag t-mob">Mobile</span> <span class="tag t-both">Keduanya</span>. Sumber menunjuk catatan produk di bagian 2.</p>
+
+<div class="card pat"><h3>Beranda "Perlu Tindakan" di paling atas <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Dasbor web semua peran; beranda mobile approver.</p>
+<p>Blok pertama beranda adalah daftar hal yang menunggu pengguna, dikelompokkan per jenis dengan jumlah. Blok ini hilang saat kosong dan menampilkan pesan "semua beres". Statistik berada di bawahnya.</p>
+<p><strong>Alasan:</strong> pola paling konsisten di produk yang dipuji. <a class="src" href="https://www.bamboohr.com/product-updates/needs-your-attention-widget-beta">[BambooHR]</a> <a class="src" href="https://www.personio.com/about-personio/press/personio-redesign/">[Personio]</a></p></div>
+
+<div class="card pat"><h3>Beranda berbeda per peran <span class="tag t-web">Web</span></h3>
+<p><strong>Modul:</strong> Dasbor.</p>
+<p>Admin HR: antrean kerja + pengecualian absensi hari ini + tenggat payroll. Manajemen/approver: persetujuan + siapa yang tidak hadir di tim. Eksekutif: KPI ringkas (headcount, kehadiran, biaya lembur/reimbursement) + persetujuan tingkat akhir. Zoho memisahkan Saya / Tim / Organisasi; BambooHR memungkinkan kategori dinyalakan per peran.</p>
+<p><a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho]</a> <a class="src" href="https://www.bamboohr.com/product-updates/needs-your-attention-widget-beta">[BambooHR]</a></p></div>
+
+<div class="card pat"><h3>Satu kotak masuk persetujuan lintas modul <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Cuti &amp; izin, lembur, reimbursement, koreksi absensi.</p>
+<p>Satu tempat untuk semua permintaan, dengan tab/chip per jenis dan lencana jumlah. Jangan paksa approver membuka empat modul.</p>
+<p><a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9098255786777">[Talenta]</a> <a class="src" href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">[Factorial]</a></p></div>
+
+<div class="card pat"><h3>Tab Inbox tersendiri di navigasi bawah <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Navigasi mobile.</p>
+<p>Usulan 4–5 item: <strong>Beranda · Pengajuan · Inbox · Slip Gaji · Profil</strong> (Inbox hanya menonjol bagi approver; karyawan biasa melihat notifikasi di sana). BambooHR memisahkan Inbox dari beranda agar beranda tidak penuh.</p>
+<p><a class="src" href="https://www.bamboohr.com/product-updates/mobile-navigation-redesign">[BambooHR]</a></p></div>
+
+<div class="card pat"><h3>Konteks keputusan di dalam kartu persetujuan <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Inbox persetujuan.</p>
+<p>Setiap item bisa dibentangkan di tempat dan memperlihatkan apa yang dibutuhkan untuk memutuskan: tanggal, sisa saldo cuti pemohon, siapa lagi di tim yang cuti pada tanggal itu, nominal + lampiran struk, total jam lembur bulan ini.</p>
+<p><a class="src" href="https://www.bamboohr.com/product-updates/needs-your-attention-widget-beta">[BambooHR]</a> <a class="src" href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">[Factorial]</a></p></div>
+
+<div class="card pat"><h3>Setujui massal dengan filter lebih dulu <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Inbox persetujuan (terutama lembur dan koreksi absensi).</p>
+<p>Filter per jenis/departemen/periode → pilih semua → Setujui. Penolakan massal wajib alasan. Untuk reimbursement bernilai besar, matikan aksi massal.</p>
+<p><a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9098856584217">[Talenta]</a> <a class="src" href="https://workdayproject.simmons.edu/whats-new">[Workday]</a> <a class="src" href="https://www.deel.com/blog/streamlined-approvals/">[Deel]</a></p></div>
+
+<div class="card pat"><h3>Pelacak tahap persetujuan berjenjang <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Reimbursement 4 tingkat hingga HQ Taiwan; juga cuti &amp; lembur.</p>
+<p>Stepper horizontal (web) / vertikal (mobile) yang menampilkan tiap tingkat: nama + jabatan approver, status, waktu, komentar. Tingkat aktif ditandai "Menunggu sejak N hari". Tingkat HQ diberi label lokasi + zona waktu agar karyawan paham kenapa lebih lama.</p>
+<p><strong>Alasan:</strong> ini celah di pembanding — tidak ada sumber publik yang memperlihatkan visualisasi rantai dengan baik; Talenta hanya menyebut "approval" di detail <a class="src" href="https://help-center.talenta.co/hc/en-us/articles/11584022619801">[Talenta]</a>, Gadjian mendeskripsikan urutan atasan → HR <a class="src" href="https://gadjian.com/features/aplikasi-cuti-izin-sakit">[Gadjian]</a>. Pola stepper sendiri adalah <span class="u">rekomendasi penulis</span>.</p></div>
+
+<div class="card pat"><h3>Delegasi &amp; pengalihan saat approver tidak ada <span class="tag t-web">Web</span></h3>
+<p><strong>Modul:</strong> Pengaturan persetujuan; profil approver.</p>
+<p>Approver bisa menunjuk pengganti untuk rentang tanggal; sistem menyarankan delegasi saat cuti approver disetujui. Mencegah permintaan macet di rantai 4 tingkat.</p>
+<p><a class="src" href="https://help-center.talenta.co/hc/en-us/articles/9170113068185-How-to-Manage-Delegation-on-the-Inbox-Menu">[Talenta]</a> <a class="src" href="https://www.rippling.com/platform/permissions">[Rippling]</a></p></div>
+
+<div class="card pat"><h3>Kartu absensi sebagai elemen utama beranda mobile <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Check-in/out.</p>
+<p>Satu kartu besar di atas beranda: jam sekarang, shift hari ini, status ("Belum masuk" / "Masuk 08.02" / "Sudah pulang"), dan satu tombol utama yang berganti label. Jangan sembunyikan di dalam tab.</p>
+<p><a class="src" href="https://www.hibob.com/platform/core/mobile-app/">[HiBob]</a> <a class="src" href="https://community.personio.de/product-spotlight-en-260/a-new-personio-how-we-got-here-thanks-to-you-14795">[Personio]</a>; keluhan sebaliknya pada <a class="src" href="https://connecteam.com/reviews/gusto/">[Gusto]</a></p></div>
+
+<div class="card pat"><h3>Pra-cek lokasi sebelum kamera <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Check-in/out (geofence + liveness).</p>
+<p>Urutan: (1) kartu beranda sudah menunjukkan "Di dalam area Kantor X · akurasi ±12 m" atau "Di luar area · 240 m dari Kantor X" sebelum tombol diketuk; (2) kamera liveness; (3) layar hasil. Jika di luar radius atau akurasi GPS buruk, beri tahu <em>sebelum</em> selfie dan tawarkan "Segarkan lokasi" / "Ajukan absen di luar area".</p>
+<p><strong>Alasan:</strong> keluhan nomor satu di Talenta &amp; Hadirr adalah lokasi meleset. <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Jibble/Talenta]</a> <a class="src" href="https://www.jibble.io/id/review/hadirr">[Jibble/Hadirr]</a> <a class="src" href="https://www.capterra.com/p/241697/Talenta/reviews/">[Capterra]</a>. Urutan pra-cek adalah <span class="u">rekomendasi penulis</span>.</p></div>
+
+<div class="card pat"><h3>Bukti absensi yang tegas dan tersimpan <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Check-in/out; riwayat kehadiran.</p>
+<p>Layar sukses satu layar penuh: jam tercatat (dari server), lokasi, miniatur selfie, dan status sinkron ("Terkirim" vs "Tersimpan di perangkat, akan dikirim"). Riwayat menyimpan foto + lokasi untuk tiap entri. Status kartu beranda selalu diambil ulang saat aplikasi dibuka.</p>
+<p><a class="src" href="https://www.talenta.co/solusi/absensi-mobile/">[Talenta]</a>; bug status basi di <a class="src" href="https://apps.apple.com/app/id1470197212">[Personio]</a>; clock-out tak tercatat di <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Jibble/Talenta]</a></p></div>
+
+<div class="card pat"><h3>Pemulihan "lupa clock out" &amp; koreksi absensi <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Absensi; Inbox persetujuan.</p>
+<p>Saat membuka aplikasi dengan sesi kemarin yang belum ditutup, tampilkan ajakan yang langsung membuka formulir koreksi yang sudah terisi tanggalnya. Koreksi masuk ke inbox yang sama sebagai jenis tersendiri.</p>
+<p><a class="src" href="https://apps.apple.com/app/id1470197212">[Personio]</a> <a class="src" href="https://www.linovhr.com/blog/mobile-attendance-apps/">[LinovHR]</a> <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho]</a></p></div>
+
+<div class="card pat"><h3>Mode offline dengan status antre yang terlihat <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Check-in/out.</p>
+<p>Jika jaringan buruk, absen tetap bisa direkam dan ditandai "Menunggu dikirim" dengan lencana di kartu beranda sampai tersinkron. Relevan untuk lokasi pabrik/lapangan.</p>
+<p><a class="src" href="https://www.talenta.co/solusi/absensi-mobile/">[Talenta]</a> <a class="src" href="https://www.gadjian.com/blog/2023/10/24/absensi-selfie/">[Hadirr]</a></p></div>
+
+<div class="card pat"><h3>Saldo terlihat sebelum &amp; selama mengajukan cuti <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Cuti &amp; izin.</p>
+<p>Kartu saldo per jenis dengan tiga angka: <strong>tersedia · terpakai · menunggu</strong>. Di formulir, tampilkan "Sisa setelah pengajuan ini: N hari" yang berubah langsung saat tanggal dipilih, plus libur nasional &amp; cuti bersama di kalender.</p>
+<p><a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho]</a> <a class="src" href="https://community.personio.de/product-spotlight-en-260/a-new-personio-how-we-got-here-thanks-to-you-14795">[Personio]</a> <a class="src" href="https://gadjian.com/en/features/hr-mobile-apps">[Gadjian]</a></p></div>
+
+<div class="card pat"><h3>Formulir pengajuan satu layar + pratinjau <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Cuti, izin, lembur.</p>
+<p>Formulir pendek satu layar (jenis, tanggal, setengah hari, alasan, lampiran) → ringkasan → kirim. Bukan wizard banyak halaman. Stepper hanya untuk proses yang memang panjang (payroll, tambah karyawan).</p>
+<p><a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho]</a>; keluhan terlalu banyak halaman di <a class="src" href="https://www.capterra.com/p/172127/Rippling/reviews/">[Rippling]</a></p></div>
+
+<div class="card pat"><h3>Lembar aksi cepat "Ajukan" <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Navigasi mobile; semua pengajuan.</p>
+<p>Satu titik masuk (item tengah navigasi bawah atau tombol di beranda) yang membuka bottom sheet: Cuti · Izin · Lembur · Reimbursement · Koreksi Absensi. Isi mengikuti peran.</p>
+<p><a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho Quick Add]</a></p></div>
+
+<div class="card pat"><h3>Reimbursement dimulai dari struk <span class="tag t-mob">Mobile</span></h3>
+<p><strong>Modul:</strong> Reimbursement.</p>
+<p>Langkah pertama adalah kamera/unggah; kolom (tanggal, nominal, vendor, kategori) terisi otomatis bila OCR tersedia, atau diisi manual di samping pratinjau struk. Validasi langsung: tanggal masa depan ditolak, nominal klaim tidak boleh melebihi nominal struk. Simpan sebagai draf.</p>
+<p><a class="src" href="https://help.factorialhr.com/en_US/how-to-create-an-expense-from-the-web-or-mobile-app">[Factorial]</a> <a class="src" href="https://www.talenta.co/en/features/payroll-software/expense-management-reimbursement/">[Talenta]</a></p></div>
+
+<div class="card pat"><h3>Daftar pengajuan berfilter status + tarik kembali <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Riwayat cuti, lembur, reimbursement.</p>
+<p>Chip status tetap: Draf · Menunggu · Disetujui · Ditolak · Dibatalkan (+ "Dibayar" untuk reimbursement, dengan perkiraan tanggal bayar). Selama masih menunggu, pemohon bisa membatalkan atau mengembalikan ke draf.</p>
+<p><a class="src" href="https://help-center.talenta.co/hc/en-us/articles/11156809296025">[Talenta]</a> <a class="src" href="https://help.factorialhr.com/en_US/how-to-create-an-expense-from-the-web-or-mobile-app">[Factorial]</a> <a class="src" href="https://deel.com/blog/deel-expenses-global-payroll">[Deel]</a></p></div>
+
+<div class="card pat"><h3>Slip gaji: angka bersih dulu, rincian kemudian <span class="tag t-both">Keduanya</span></h3>
+<p><strong>Modul:</strong> Payroll &amp; slip gaji.</p>
+<p>Kartu periode terakhir menampilkan gaji bersih besar + satu tombol "Lihat slip"; rincian pendapatan/potongan dalam bagian yang bisa dilipat; unduh PDF; arsip per bulan. Di web admin, beri widget siklus payroll (tahap, tenggat, jumlah karyawan belum lengkap).</p>
+<p><a class="src" href="https://goodux.appcues.com/blog/gustos-delightful-user-interface">[Gusto]</a> <a class="src" href="https://gadjian.com/en/features/hr-mobile-apps">[Gadjian]</a> <a class="src" href="https://community.personio.de/product-spotlight-en-260/a-new-personio-how-we-got-here-thanks-to-you-14795">[Personio]</a>. Penyembunyian nominal secara bawaan (ketuk untuk tampil) adalah <span class="u">rekomendasi penulis</span>.</p></div>
+
+<div class="card pat"><h3>Wizard hanya untuk proses panjang berisiko <span class="tag t-web">Web</span></h3>
+<p><strong>Modul:</strong> Jalankan payroll; tambah karyawan; penyiapan perusahaan (multi-tenant).</p>
+<p>Stepper bernomor dengan langkah tinjau sebelum komit, total dan selisih terhadap periode lalu, dan simpan-lanjutkan. Formulir lain cukup satu halaman dengan bagian berjudul dan validasi inline.</p>
+<p>Wizard payroll Gusto <span class="u">belum terverifikasi</span>; responsivitas komponen Gusto di <a class="src" href="https://robinrendle.com/projects/gusto-rebrand/">[Robin Rendle]</a></p></div>
+
+<div class="card pat"><h3>Tabel dengan filter atribut, tampilan tersimpan, aksi massal <span class="tag t-web">Web</span></h3>
+<p><strong>Modul:</strong> Direktori karyawan, rekap absensi, laporan, daftar reimbursement.</p>
+<p>Bilah filter di atas tabel (departemen, lokasi, status, periode) yang bisa digabung; chip filter aktif; simpan sebagai tampilan; centang baris → bilah aksi massal; pilihan kerapatan baris; kolom pertama lengket.</p>
+<p>Filter atribut + tindak massal di <a class="src" href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">[Factorial]</a>; report builder bertemplat di <a class="src" href="https://www.personio.com/about-personio/press/personio-redesign/">[Personio]</a>. Tampilan tersimpan &amp; kerapatan adalah <span class="u">rekomendasi penulis</span>.</p></div>
+
+<div class="card pat"><h3>Pencarian global &amp; sidebar dangkal <span class="tag t-web">Web</span></h3>
+<p><strong>Modul:</strong> Navigasi web.</p>
+<p>Sidebar maksimal dua tingkat dengan 5–6 grup, misalnya: <strong>Beranda · Inbox · Karyawan · Waktu</strong> (Absensi, Cuti &amp; Izin, Lembur) <strong>· Keuangan</strong> (Payroll, Reimbursement) <strong>· Perusahaan</strong> (Pengumuman, Dokumen, Laporan) <strong>· Pengaturan</strong>. Pemilih perusahaan (tenant) di atas sidebar. Pencarian global (karyawan, menu, pengajuan) dengan pintasan papan ketik. Logo selalu kembali ke beranda.</p>
+<p><strong>Alasan:</strong> keluhan navigasi Rippling &amp; Workday. <a class="src" href="https://www.g2.com/products/rippling/reviews">[G2 Rippling]</a> <a class="src" href="https://www.capterra.com/p/172127/Rippling/reviews/">[Capterra Rippling]</a>. Struktur grup adalah <span class="u">rekomendasi penulis</span>.</p></div>
+
+<h3>Pola pendukung (tanpa nomor)</h3>
+<ul>
+  <li><strong>Siapa yang tidak hadir hari ini</strong> di beranda manajer dan karyawan. <a class="src" href="https://www.hibob.com/platform/core/mobile-app/">[HiBob]</a> <a class="src" href="https://gadjian.com/en/features/hr-mobile-apps">[Gadjian]</a></li>
+  <li><strong>Pengumuman di pojok kanan atas beranda mobile</strong>, terpisah dari notifikasi transaksi agar tidak tenggelam. <a class="src" href="https://www.bamboohr.com/product-updates/mobile-navigation-redesign">[BambooHR]</a>; keluhan "tenggelam" di <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Jibble/Talenta]</a></li>
+  <li><strong>Tema terang / gelap / ikuti sistem</strong> di mobile. <a class="src" href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">[Zoho]</a></li>
+  <li><strong>Fitur yang tidak aktif disembunyikan</strong>, bukan ditampilkan nonaktif. <a class="src" href="https://support.gusto.com/article/207607681100000/Gusto-mobile-app-Employee-experience">[Gusto]</a></li>
+  <li><strong>Riwayat "Selesai"</strong> di inbox sebagai jejak audit approver. <a class="src" href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">[Factorial]</a></li>
+</ul>
+
+<h2 id="anti">5. Anti-pola yang harus dihindari</h2>
+<div class="card">
+<ol>
+  <li><strong>Banyak klik/halaman untuk tugas harian.</strong> Mengajukan cuti sehari tidak boleh lebih dari satu layar + konfirmasi. <a class="src" href="https://www.capterra.com/p/172127/Rippling/reviews/">[Rippling]</a> <a class="src" href="https://www.trustradius.com/reviews/rippling-2025-01-16-00-12-14">[Workday via TrustRadius]</a></li>
+  <li><strong>Menu kustom bertingkat dalam</strong> dan nama menu yang berbeda antara web dan mobile. <a class="src" href="https://www.wisconsin.edu/workday/2026/10/01/enhanced-experience-on-workday-mobile/">[Workday]</a></li>
+  <li><strong>Kegagalan absensi yang diam.</strong> Clock-out yang "tidak ter-register" tanpa pemberitahuan memaksa karyawan mengajukan ulang. Selalu tampilkan hasil dari server, bukan asumsi klien. <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Talenta]</a></li>
+  <li><strong>Menolak absen karena lokasi tanpa penjelasan atau jalan keluar.</strong> Tampilkan jarak, akurasi, dan opsi pengajuan. <a class="src" href="https://www.capterra.com/p/241697/Talenta/reviews/">[Talenta]</a> <a class="src" href="https://www.jibble.io/id/review/hadirr">[Hadirr]</a></li>
+  <li><strong>Status basi</strong> setelah aplikasi dibuka ulang atau entri diubah. <a class="src" href="https://apps.apple.com/app/id1470197212">[Personio]</a></li>
+  <li><strong>Memecah fungsi karyawan ke beberapa aplikasi.</strong> <a class="src" href="https://www.gadjian.com/blog/2020/06/29/panduan-memilih-aplikasi-gadjian-hadirr/">[Gadjian/Hadirr]</a></li>
+  <li><strong>Mobile yang jauh lebih miskin dari web</strong> untuk alur approver. <a class="src" href="https://apps.apple.com/us/app/id1297148884">[HiBob]</a> <a class="src" href="https://connecteam.com/reviews/rippling/">[Rippling]</a></li>
+  <li><strong>Info penting tenggelam</strong> di antara notifikasi rutin. Pisahkan pengumuman, tindakan, dan informasi. <a class="src" href="https://www.jibble.io/id/review/mekari-talenta">[Talenta]</a></li>
+  <li><strong>Beranda penuh grafik hias</strong> tanpa tindakan. Statistik hanya jika mengarah ke keputusan. (Kebalikan dari pola BambooHR/Personio di atas.)</li>
+  <li><strong>Grid ikon pintasan 12–16 item</strong> di beranda mobile sebagai navigasi utama — memindahkan beban memilih ke pengguna. <span class="u">penilaian penulis</span></li>
+  <li><strong>Umpan sosial penuh</strong> (kudos, polling) untuk organisasi yang kebutuhannya operasional. <a class="src" href="https://www.hibob.com/platform/core/mobile-app/">[HiBob sebagai kontras]</a></li>
+  <li><strong>Merah merek dipakai untuk segalanya</strong> — tombol utama, tautan, lencana, sekaligus galat dan hapus. Lihat <a href="#merah">bagian 7</a>. <a class="src" href="https://uxmovement.substack.com/p/why-you-shouldnt-use-your-brand-color">[UX Movement]</a></li>
+  <li><strong>Status hanya dengan warna.</strong> Selalu ikon + label teks. <a class="src" href="https://ux.redhat.com/foundations/color/usage">[Red Hat]</a></li>
+  <li><strong>Aksi massal tanpa pagar</strong> pada item bernilai uang besar atau penolakan tanpa alasan. <span class="u">penilaian penulis</span></li>
+  <li><strong>Animasi pemuatan yang menunda clock-in.</strong> Kartu absensi harus tampil lebih dulu dari konten lain. <a class="src" href="https://apps.apple.com/us/app/id1297148884">[HiBob]</a></li>
+</ol>
+</div>
+
+<h2 id="arah">6. Tiga kandidat arah visual</h2>
+<p class="small">Nilai hex di bawah adalah ilustrasi pendekatan. Merah PTI yang sebenarnya harus diambil dari pedoman merek; <code>#C8102E</code> hanya pengganti sementara.</p>
+
+<div class="grid3">
+<div class="card">
+<h3>Arah A — Tenang &amp; berorientasi data <span class="tag t-both">Direkomendasikan</span></h3>
+<p><strong>Rujukan pola:</strong> Personio pascaredesain, Factorial, Talenta.</p>
+<ul>
+  <li><strong>Palet:</strong> permukaan netral hangat (<span class="sw" style="background:#f6f5f3"></span>latar, <span class="sw" style="background:#fff"></span>kartu), tinta <span class="sw" style="background:#1c1b1a"></span>. Merah PTI <span class="sw" style="background:#c8102e"></span> hanya untuk identitas, indikator menu aktif, dan <em>satu</em> aksi utama per layar. Bahaya digeser ke merah-oranye <span class="sw" style="background:#b3400c"></span>. Status: hijau <span class="sw" style="background:#1f7a4d"></span>, kuning tua <span class="sw" style="background:#9a6700"></span>, biru <span class="sw" style="background:#1d5fa8"></span>, abu.</li>
+  <li><strong>Tipografi:</strong> satu keluarga sans humanis yang jelas pada ukuran kecil (mis. Inter atau Plus Jakarta Sans); angka tabular untuk tabel dan nominal; 14 px badan di web, 16 px di mobile.</li>
+  <li><strong>Kerapatan:</strong> sedang; tabel 44 px/baris dengan pilihan rapat 36 px.</li>
+  <li><strong>Radius/bayangan:</strong> 8–10 px; garis tepi 1 px, bayangan hanya untuk lapisan melayang (menu, sheet, dialog).</li>
+  <li><strong>Ikon/ilustrasi:</strong> ikon garis 1,5 px; ilustrasi hanya di keadaan kosong, monokrom.</li>
+</ul>
+<p><strong>Cocok karena:</strong> admin HR bekerja lama di tabel; eksekutif butuh angka terbaca; merah yang hemat justru membuat merek terasa lebih kuat dan tidak bertabrakan dengan galat.</p>
+</div>
+
+<div class="card">
+<h3>Arah B — Ramah &amp; hangat ala aplikasi konsumer</h3>
+<p><strong>Rujukan pola:</strong> Gusto, HiBob, BambooHR.</p>
+<ul>
+  <li><strong>Palet:</strong> latar krem, tint merah muda lembut dari merah PTI untuk kartu sorotan, aksen sekunder (teal/kuning) untuk ilustrasi. Bahaya tetap merah-oranye.</li>
+  <li><strong>Tipografi:</strong> sans membulat, judul lebih besar, copy bernada sapaan.</li>
+  <li><strong>Kerapatan:</strong> longgar; kartu besar.</li>
+  <li><strong>Radius/bayangan:</strong> 16–20 px, bayangan lembut.</li>
+  <li><strong>Ilustrasi:</strong> banyak, berwarna; animasi mikro saat sukses.</li>
+</ul>
+<p><strong>Kelebihan:</strong> menyenangkan bagi karyawan di mobile. <strong>Risiko:</strong> tabel web jadi boros ruang; tint merah luas menaikkan rasa "peringatan"; terasa kurang serius untuk eksekutif dan HQ; biaya ilustrasi tinggi.</p>
+</div>
+
+<div class="card">
+<h3>Arah C — Enterprise padat</h3>
+<p><strong>Rujukan pola:</strong> Rippling, Workday.</p>
+<ul>
+  <li><strong>Palet:</strong> abu dingin, sidebar gelap, merah PTI hanya di logo; aksi utama biru tua atau tinta.</li>
+  <li><strong>Tipografi:</strong> sans sistem 13 px, hierarki lewat bobot.</li>
+  <li><strong>Kerapatan:</strong> tinggi; baris 32 px; banyak kolom.</li>
+  <li><strong>Radius/bayangan:</strong> 4 px, nyaris datar.</li>
+  <li><strong>Ilustrasi:</strong> tidak ada.</li>
+</ul>
+<p><strong>Kelebihan:</strong> efisien untuk pengguna ahli. <strong>Risiko:</strong> berlawanan dengan tujuan "lebih mudah dipakai"; pembanding dengan gaya ini paling banyak dikeluhkan soal navigasi; tidak cocok untuk aplikasi karyawan.</p>
+</div>
+</div>
+
+<div class="rec">
+<strong>Rekomendasi: Arah A</strong>, dengan dua pinjaman dari Arah B khusus mobile — radius sedikit lebih besar (12 px) dan layar sukses absensi yang hangat. Alasannya: (1) pengguna web kita dominan pekerja tabel dan pengambil keputusan; (2) Arah A paling aman menyelesaikan konflik merah; (3) biaya implementasi rendah di Laravel/Blade dan Android karena hampir tanpa ilustrasi; (4) mendukung dwibahasa ID/EN karena kerapatan sedang memberi ruang untuk label Indonesia yang lebih panjang.
+</div>
+
+<h2 id="merah">7. Merah merek vs merah bahaya</h2>
+<div class="card">
+<p>Jika tombol utama berwarna merah, pengguna bisa mengetuk aksi berbahaya karena mengira itu aksi biasa. <a class="src" href="https://uxmovement.substack.com/p/why-you-shouldnt-use-your-brand-color">[UX Movement]</a> Praktik umum yang ditemukan:</p>
+<ul>
+  <li><strong>Geser rona bahaya.</strong> Red Hat mempertahankan merah sebagai merek dan memakai merah-oranye untuk bahaya/galat; merah diperlakukan sebagai aksen, bukan pengisi bidang luas. <a class="src" href="https://ux.redhat.com/foundations/color/usage">[Red Hat Design System]</a></li>
+  <li><strong>Keluarga warna galat tersendiri</strong> yang tetap terbedakan, alih-alih mengubah warna merek. <a class="src" href="https://app.uxcel.com/courses/design-systems-intro/color-systems-439/handling-edge-cases-and-functional-conflicts-7079">[Uxcel]</a></li>
+  <li><strong>Jangan andalkan warna saja:</strong> ikon galat + teks deskriptif; token dinamai menurut fungsi (<code>destructive</code>), bukan menurut warna. <a class="src" href="https://ux.redhat.com/foundations/color/usage">[Red Hat]</a></li>
+  <li>Bacaan lanjut (tidak berhasil diambil langsung, HTTP 403): <a class="src" href="https://www.designsystemscollective.com/a-study-in-red-clashing-colors-in-app-design-603b1a663f30">[A Study in Red]</a></li>
+</ul>
+<h4>Aturan yang diusulkan untuk produk kita</h4>
+<ol>
+  <li><strong>Token terpisah:</strong> <code>brand</code> (merah PTI) dan <code>danger</code> (merah-oranye, lebih gelap) — tidak pernah saling menggantikan.</li>
+  <li><strong>Merah merek</strong> untuk: logo, indikator menu aktif, tombol utama (paling banyak satu per layar), tombol Check In di mobile, fokus.</li>
+  <li><strong>Bahaya</strong> selalu: rona merah-oranye + ikon + kata kerja eksplisit ("Hapus karyawan", "Tolak"). Tombol destruktif bergaya garis tepi, bukan isi penuh; isi penuh hanya di dialog konfirmasi.</li>
+  <li><strong>Setujui / Tolak</strong> di inbox: "Setujui" tombol utama; "Tolak" tombol netral bergaris dengan ikon — bukan pasangan hijau/merah yang bersaing dengan merek.</li>
+  <li><strong>Check Out</strong> memakai gaya netral/tinta, bukan merah, supaya "merah = masuk kerja (merek)" tidak terbaca sebagai "merah = berhenti".</li>
+  <li><strong>Status "Ditolak" / "Terlambat" / "Alpa"</strong>: lencana latar pucat merah-oranye + ikon + teks. "Menunggu" kuning tua, "Disetujui" hijau, "Draf/Dibatalkan" abu.</li>
+  <li><strong>Galat validasi formulir:</strong> teks merah-oranye + ikon di bawah kolom, garis tepi kolom ikut berubah; jangan pernah memakai merah merek.</li>
+  <li><strong>Uji:</strong> kontras minimal 4,5:1 untuk teks; simulasikan buta warna merah-hijau untuk memastikan <code>brand</code> dan <code>danger</code> masih terbedakan lewat ikon dan bentuk.</li>
+</ol>
+<p class="small">Alternatif yang ditolak: mengganti aksi utama menjadi tinta/hitam sepenuhnya (aman, tetapi merek hampir hilang dari produk) — layak menjadi rencana cadangan bila uji pengguna menunjukkan tombol merah masih terbaca berbahaya.</p>
+</div>
+
+<h2 id="batas">8. Keterbatasan &amp; tindak lanjut</h2>
+<div class="card">
+<ul>
+  <li><strong>Tidak ada inspeksi layar langsung.</strong> Riset memakai halaman publik; tidak ada akun trial yang dibuka dan tidak ada tangkapan layar yang ditinjau. Detail visual (palet, tipografi, tata letak pasti) sebagian besar tidak terkonfirmasi.</li>
+  <li><strong>Bias sumber.</strong> Banyak klaim fitur berasal dari pemasaran vendor. Ulasan Talenta dan Hadirr yang paling rinci ditulis Jibble, pesaing langsung. Angka keluhan G2 berasal dari ringkasan otomatis.</li>
+  <li><strong>Tidak terjangkau:</strong> ulasan Play Store mentah; pusat bantuan Talenta dan Personio (403); studi evaluasi heuristik daftar kehadiran Talenta <a class="src" href="https://core.ac.uk/outputs/684518974">[core.ac.uk]</a> (403) — layak dibaca manual.</li>
+  <li><strong>Bukti tipis</strong> untuk LinovHR, Deel, dan Workday pada aspek UI.</li>
+  <li><strong>Tidak ditemukan:</strong> pola geser (swipe) untuk setujui/tolak di produk mana pun; visualisasi rantai persetujuan multi-level; presentasi slip gaji terperinci.</li>
+  <li><strong>Tindak lanjut yang disarankan:</strong> buka trial Talenta + Zoho People + Factorial (ketiganya paling relevan dan paling terdokumentasi) untuk memverifikasi butir bertanda; uji 5 pengguna pada alur absensi dan inbox sebelum mengunci arah visual.</li>
+</ul>
+</div>
+
+<h2 id="sumber">9. Daftar sumber</h2>
+<div class="card src">
+<p><strong>Talenta:</strong>
+<a href="https://www.talenta.co/fitur/absensi-face-recognition/">face recognition</a> ·
+<a href="https://www.talenta.co/solusi/absensi-mobile/">absensi mobile</a> ·
+<a href="https://www.talenta.co/blog/cara-absensi-online-mudah-dengan-talenta/">cara absensi online</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/9098255786777">Inbox</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/9098856584217">Approval List</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/9170113068185-How-to-Manage-Delegation-on-the-Inbox-Menu">Delegation</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/11156809296025">Reimbursement mobile</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/11584022619801">Riwayat reimbursement</a> ·
+<a href="https://help-center.talenta.co/hc/en-us/articles/11336855558169">Notifikasi mobile</a> ·
+<a href="https://www.talenta.co/en/features/payroll-software/expense-management-reimbursement/">AI reimbursement</a> ·
+<a href="https://docs.mekari.design/docs/faq.html">Mekari Pixel</a> ·
+<a href="https://www.jibble.io/id/review/mekari-talenta">ulasan Jibble</a> ·
+<a href="https://www.capterra.com/p/241697/Talenta/reviews/">Capterra</a> ·
+<a href="https://www.softwareadvice.co.uk/software/339255/talenta">SoftwareAdvice</a></p>
+<p><strong>Gadjian / Hadirr:</strong>
+<a href="https://gadjian.com/features">fitur</a> ·
+<a href="https://gadjian.com/en/features/hr-mobile-apps">mobile karyawan</a> ·
+<a href="https://gadjian.com/features/aplikasi-cuti-izin-sakit">cuti izin sakit</a> ·
+<a href="https://www.gadjian.com/blog/2023/10/24/absensi-selfie/">absensi selfie</a> ·
+<a href="https://www.gadjian.com/blog/2020/06/29/panduan-memilih-aplikasi-gadjian-hadirr/">Gadjian vs Hadirr</a> ·
+<a href="https://www.jibble.io/id/review/hadirr">ulasan Jibble</a></p>
+<p><strong>LinovHR:</strong>
+<a href="https://www.linovhr.com/en/features/modul-mobbile-attendance">mobile attendance</a> ·
+<a href="https://www.linovhr.com/blog/mobile-attendance-apps/">blog</a> ·
+<a href="https://www.linovhr.com/en/hris-software/">HRIS</a></p>
+<p><strong>Gusto:</strong>
+<a href="https://goodux.appcues.com/blog/gustos-delightful-user-interface">Appcues GoodUX</a> ·
+<a href="https://robinrendle.com/projects/gusto-rebrand/">Robin Rendle</a> ·
+<a href="https://gusto.com/company-news/gusto-brand-refresh">brand refresh</a> ·
+<a href="https://support.gusto.com/article/207607681100000/Gusto-mobile-app-Employee-experience">mobile support</a> ·
+<a href="https://connecteam.com/reviews/gusto/">Connecteam</a></p>
+<p><strong>BambooHR:</strong>
+<a href="https://www.bamboohr.com/product-updates/introducing-insights-dashboard-and-a-redesigned-home">redesain Home</a> ·
+<a href="https://bamboohr.screenstepslive.com/m/53917/l/651792-what-s-happening-widget">What's Happening</a> ·
+<a href="https://www.bamboohr.com/product-updates/needs-your-attention-widget-beta">Needs Your Attention</a> ·
+<a href="https://www.bamboohr.com/product-updates/mobile-navigation-redesign">mobile nav</a> ·
+<a href="https://bamboohr.screenstepslive.com/m/53917/l/587797-bamboohr-home">Home</a></p>
+<p><strong>Rippling:</strong>
+<a href="https://www.rippling.com/platform/permissions">approvals</a> ·
+<a href="https://www.rippling.com/mobile-time-clock">mobile time clock</a> ·
+<a href="https://www.rippling.com/products/hr/time-and-attendance">time &amp; attendance</a> ·
+<a href="https://www.rippling.com/blog/august-2025-product-updates">rilis Agustus 2025</a> ·
+<a href="https://www.g2.com/products/rippling/reviews">G2</a> ·
+<a href="https://www.capterra.com/p/172127/Rippling/reviews/">Capterra</a> ·
+<a href="https://connecteam.com/reviews/rippling/">Connecteam</a></p>
+<p><strong>Deel:</strong>
+<a href="https://www.deel.com/blog/streamlined-approvals/">approvals</a> ·
+<a href="https://www.deel.com/en-gb/mobile-app/">mobile</a> ·
+<a href="https://deel.com/blog/deel-expenses-global-payroll">expenses</a></p>
+<p><strong>HiBob:</strong>
+<a href="https://www.hibob.com/platform/core/mobile-app/">mobile app</a> ·
+<a href="https://apps.apple.com/us/app/id1297148884">App Store</a></p>
+<p><strong>Personio:</strong>
+<a href="https://www.personio.com/about-personio/press/personio-redesign/">siaran pers redesain</a> ·
+<a href="https://community.personio.de/product-spotlight-en-260/a-new-personio-how-we-got-here-thanks-to-you-14795">komunitas</a> ·
+<a href="https://www.personio.com/blog/meaningful-moments-keynote-recap/">keynote 2025</a> ·
+<a href="https://support.personio.de/hc/en-us/articles/21479538813085">support inbox</a> ·
+<a href="https://apps.apple.com/app/id1470197212">App Store</a></p>
+<p><strong>Factorial:</strong>
+<a href="https://help.factorialhr.com/en_US/about-your-inbox-notifications-and-requests-centralized">Inbox</a> ·
+<a href="https://help.factorialhr.com/en_US/how-to-create-an-expense-from-the-web-or-mobile-app">Expense</a> ·
+<a href="https://factorialhr.com/features">fitur</a></p>
+<p><strong>Workday:</strong>
+<a href="https://www.wisconsin.edu/workday/2026/10/01/enhanced-experience-on-workday-mobile/">Univ. Wisconsin</a> ·
+<a href="https://workdayproject.simmons.edu/whats-new">Simmons</a> ·
+<a href="https://tamuserp2.wpengine.com/workdayservices/training/job_aid/bulk-approve-under-my-tasks/">Bulk Approve</a> ·
+<a href="https://apps.apple.com/in/app/workday/id316800034">App Store</a> ·
+<a href="https://www.trustradius.com/reviews/rippling-2025-01-16-00-12-14">TrustRadius</a></p>
+<p><strong>Zoho People:</strong>
+<a href="https://help.zoho.com/portal/en/kb/people/mobile/mobile-app-guide/articles/zoho-people-mobile-application-help-guide">panduan mobile</a> ·
+<a href="https://apps.apple.com/app/id680525956">App Store</a> ·
+<a href="https://help.zoho.com/portal/en/kb/people/administrator-guide/attendance-management/settings/articles/check-in-and-check-out-preferences">preferensi check-in</a> ·
+<a href="https://connecteam.com/reviews/zoho-people/">Connecteam</a></p>
+<p><strong>Warna:</strong>
+<a href="https://ux.redhat.com/foundations/color/usage">Red Hat Design System</a> ·
+<a href="https://uxmovement.substack.com/p/why-you-shouldnt-use-your-brand-color">UX Movement</a> ·
+<a href="https://app.uxcel.com/courses/design-systems-intro/color-systems-439/handling-edge-cases-and-functional-conflicts-7079">Uxcel</a> ·
+<a href="https://www.designsystemscollective.com/a-study-in-red-clashing-colors-in-app-design-603b1a663f30">A Study in Red</a></p>
+</div>
+
+</div>
+</body>
+</html>

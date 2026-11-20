@@ -1,0 +1,535 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login & umum</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.stk{display:flex;flex-direction:column;gap:22px;width:1280px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:1280px}
+.pane{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:84px 76px 44px;min-height:600px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.pane h2,.form-side h2{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.lead{color:var(--text-2);font-size:13.5px;margin-top:-6px}
+.brandm{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.brandm small{display:block;font-size:11px;color:var(--text-3);font-weight:600}
+.cap{position:absolute;top:28px;right:28px;font:600 11px "JetBrains Mono",monospace;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);padding:3px 8px;border-radius:6px}
+.bigic{width:60px;height:60px;border-radius:20px;display:grid;place-items:center}
+.bigic.br{background:var(--brand-soft);color:var(--brand)}.bigic.ok{background:var(--ok-soft);color:var(--ok)}.bigic.warn{background:var(--warn-soft);color:var(--warn)}.bigic.dg{background:var(--danger-soft);color:var(--danger)}.bigic.info{background:var(--info-soft);color:var(--info)}.bigic.n{background:var(--surface-2);color:var(--text-2)}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2)}
+.or{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--text-3);font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+.appcard{display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:var(--surface-2);border-radius:14px;padding:12px 14px}
+.appcard b{font-size:13px;display:block}.appcard small{font-size:12px;color:var(--text-3);display:block}
+.store{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--surface);border-radius:10px;padding:7px 12px;font-size:11px;line-height:1.1;font-weight:600;white-space:nowrap;margin-left:auto}
+.store b{font-size:13px;display:block}
+.fs-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-top:8px}
+/* sisi seni pra-login: bahasa visual sama dengan hero mobile (gradasi radial merek + garis diagonal halus + cincin), diperkaya dengan teks */
+.auth .art{background:radial-gradient(120% 90% at 85% 10%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);padding:40px 48px 32px;justify-content:space-between;gap:28px}
+.auth .art::before{inset:0;width:auto;height:auto;border:0;border-radius:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.auth .art::after{right:-150px;top:-130px;width:520px;height:520px;background:none;border:1px solid rgba(255,255,255,.16)}
+.auth .art .rg{position:absolute;right:-50px;top:-30px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.art>*{position:relative;z-index:1}
+.art>.rg{position:absolute}
+.art .brand{display:flex;align-items:center;gap:12px}
+.art .lgw{width:44px;height:44px;border-radius:14px;background:white;color:var(--brand-strong);display:grid;place-items:center}
+.app.dark .art .lgw{color:var(--brand-deep)}
+.art .brand b{font-size:15px;display:block}.art .brand small{font-size:12px;opacity:.75}
+.art .mid{display:flex;flex-direction:column;gap:30px;margin-top:auto}
+.art .tagl h3{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1.08;max-width:none}
+.art .tagl p{opacity:.85;font-size:15.5px;margin-top:14px;max-width:400px;line-height:1.5}
+.art .caps{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.art .caps div{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.art .caps .ct{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.art .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:12px;opacity:.8;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);margin-top:28px}
+.art .meta span{display:inline-flex;align-items:center;gap:6px}
+.art .meta .cp{margin-left:auto}
+/* varian ringan W-UM-02..05 */
+.auth.lite{height:auto;min-height:640px;grid-template-columns:430px 1fr}
+.auth.lite .art{padding:36px 40px 28px}
+.auth.lite .art::after{width:420px;height:420px;right:-130px;top:-120px}
+.auth.lite .art .rg{width:270px;height:270px;right:-40px;top:-40px}
+.auth.lite .art .tagl{margin-top:auto}
+.auth.lite .tagl h3{font-size:32px;max-width:340px}
+.auth.lite .tagl p{font-size:14px;max-width:330px}
+/* sisi form */
+.auth .form-side{position:relative}
+.auth.lite .form-side{padding:78px 110px 48px;justify-content:center}
+.fs-lang{position:absolute;top:24px;right:28px;display:flex;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.fs-lang span{padding:4px 11px;border-radius:999px;font-weight:700;font-size:11.5px;color:var(--text-2)}
+.fs-lang span.on{background:var(--text);color:var(--surface)}
+.auth .cap{right:auto;left:40px;top:28px}
+.auth .inp.focus,.auth .otp span.on{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--text) 14%,transparent)}
+.auth .inp.bad,.auth .inp.bad.focus{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+.auth .form-side .or{margin-top:4px}
+/* otp & qr */
+.otp{display:flex;gap:10px;align-items:center}
+.otp span{width:52px;height:60px;border:1px solid var(--border-strong);border-radius:12px;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--surface);color:var(--text)}
+.otp span.on{border-color:var(--brand);box-shadow:var(--focus)}
+.otp span.e{color:var(--text-3);font-weight:500}
+.otp.bad span{border-color:var(--danger)}
+.otp i.sep{width:10px;height:2px;background:var(--border-strong);border-radius:2px}
+.qr{width:176px;height:176px;background:white;border-radius:16px;padding:10px;border:1px solid var(--border);flex:none;position:relative}
+.qr svg{width:100%;height:100%;fill:black;display:block}
+.qr .qlogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:10px;background:var(--brand);color:white;font-size:10px;font-weight:800;display:grid;place-items:center;border:3px solid white}
+.keybox{font:500 15px "JetBrains Mono",monospace;letter-spacing:.06em;background:var(--surface-2);border:1px dashed var(--border-strong);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.codes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.codes span{font:500 13px "JetBrains Mono",monospace;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px 10px;color:var(--text);display:flex;justify-content:space-between}
+.codes span.used{color:var(--text-3);text-decoration:line-through}
+/* kekuatan sandi */
+.meter{display:flex;gap:6px}.meter i{flex:1;height:6px;border-radius:9px;background:var(--surface-3)}
+.meter i.on{background:var(--ok)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--text-2)}
+.rules span{display:flex;align-items:center;gap:6px}
+.rules span.y{color:var(--ok);font-weight:600}
+.rules span.n{color:var(--text-3)}
+/* hitung mundur */
+.cd{position:relative;width:120px;height:120px;flex:none}
+.cd span{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1}
+.cd span small{display:block;font-size:11px;color:var(--text-3);font-weight:600;letter-spacing:0;margin-top:4px}
+/* skeleton */
+@keyframes skp{0%,100%{opacity:1}50%{opacity:.7}}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--surface-3) 0%,var(--border-strong) 50%,var(--surface-3) 100%);animation:skp 1.6s ease-in-out infinite}
+.sk.t{height:10px}.sk.m{height:14px}.sk.l{height:22px}.sk.xl{height:30px}
+.sk.c{border-radius:50%}
+.sk.r{border-radius:12px}
+.skrow{display:flex;align-items:center;gap:14px;padding:13px 18px;border-top:1px solid var(--border)}
+.sk-note{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3);font-weight:600}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid var(--surface-3);border-top-color:var(--brand);display:inline-block}
+/* halaman galat tanpa shell */
+.errp{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:20px;min-height:560px;display:flex;flex-direction:column;padding:24px 28px;position:relative;overflow:hidden;box-shadow:0 30px 60px -34px rgba(0,0,0,.28)}
+.errp .eh{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.errp .eh b{font-size:13px;display:block}.errp .eh small{font-size:11px;color:var(--text-3)}
+.errp .eb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;position:relative;z-index:1;padding:10px 30px}
+.errp .eb h4{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.errp .eb p{color:var(--text-2);font-size:13.5px;max-width:420px}
+.errp .ef{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-3);position:relative;z-index:1}
+.ecode{font-size:104px;font-weight:800;letter-spacing:-.06em;line-height:.9;background:linear-gradient(160deg,var(--brand-500),var(--brand-800));-webkit-background-clip:text;background-clip:text;color:transparent}
+.app.dark .ecode{background-image:linear-gradient(160deg,#FF8589,#E5484D)}
+.errp .rg{position:absolute;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--border)}
+.errp .rg+.rg{width:360px;height:360px}
+.errp .rg+.rg+.rg{width:200px;height:200px;background:var(--surface);opacity:.6}
+.svc{display:flex;flex-direction:column;gap:6px;width:340px;text-align:left;font-size:12.5px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px}
+.svc div{display:flex;align-items:center;gap:8px}.svc div .st{margin-left:auto}
+/* pola umum */
+.netbar{display:flex;align-items:center;gap:10px;background:var(--text);color:var(--surface);border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.netbar .btn{margin-left:auto}
+.toasts{position:absolute;right:26px;bottom:26px;display:flex;flex-direction:column;gap:8px;z-index:5;align-items:flex-end}
+.toast .bad{color:lightsalmon}
+.toast .x2{opacity:.55;margin-left:6px}
+.toast .undo{color:lightsalmon;font-weight:800;margin-left:6px}
+.toast.lt{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.toast small{display:block;font-weight:500;opacity:.7;font-size:12px}
+.hl{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 3px}
+.kbd{font:500 11px "JetBrains Mono",monospace;border:1px solid var(--border);border-radius:5px;padding:1px 6px;background:var(--surface)}
+.typed{display:flex;align-items:center;gap:6px}
+.caret{width:2px;height:16px;background:var(--brand)}
+.sessrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.sessrow+.sessrow{border-top:1px solid var(--border)}
+.sessrow .ai{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.sessrow b{font-size:13px;display:block}.sessrow small{font-size:12px;color:var(--text-3);display:block}
+.sessrow .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.photo-ed{display:flex;align-items:center;gap:16px}
+.photo-ed .av.xl{width:84px;height:84px;font-size:26px}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Login & umum</h1><p>Layar yang dipakai semua role web (layar pra-login memakai panel kiri merah yang sama): masuk, pemulihan sandi, 2FA, pengaturan akun, halaman galat, keadaan memuat, dan pola umum (konfirmasi, toast, banner jaringan, hasil kosong). Pesan galat memakai teks dari server (<code class="mono">lang/id/auth.php</code>) apa adanya. Batas percobaan masuk mengikuti kode: 5 kali per menit per email + IP.</p>
+    <div class="doc-toc"><a href="#s1">1 · Login</a><a href="#s2">2 · Login gagal & terkunci</a><a href="#s3">3 · Lupa sandi</a><a href="#s4">4 · Reset sandi</a><a href="#s5">5 · Tantangan 2FA</a><a href="#s6">6 · Aktivasi 2FA</a><a href="#s7">7 · Pengaturan akun</a><a href="#s8">8 · Halaman galat</a><a href="#s9">9 · Memuat</a><a href="#s10">10 · Pola umum</a></div></div>
+
+  <!-- ============ 1 LOGIN ============ -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-UM-01</span>Login <span class="rt">/login</span></h2>
+    <p class="d">Satu pintu masuk untuk Super Admin, Admin Perusahaan, Management, dan Taiwan Account. Sisi kiri adalah panel merah merek yang sama dengan hero aplikasi mobile (gradasi radial, garis diagonal halus, cincin di pojok), diperkaya dengan teks saja: tanda produk, judul besar, tiga kemampuan utama sebagai baris teks, dan baris info Web, Android, serta bahasa. Sisi kanan hanya berisi yang perlu diisi. Karyawan diarahkan ke aplikasi mobile.</p>
+    <div class="stage">
+      <div class="auth app">
+        <div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="mid"><div class="tagl"><h3>Urusan HR, lebih rapi.</h3><p>Absen, cuti, dan gaji untuk seluruh tim, dalam satu tempat yang tenang dan mudah dipakai.</p></div><div class="caps"><div><span class="ct"><i data-i="scan" class="sm"></i></span>Absen wajah &amp; lokasi</div><div><span class="ct"><i data-i="fileText" class="sm"></i></span>Pengajuan &amp; persetujuan dalam satu alur</div><div><span class="ct"><i data-i="lock" class="sm"></i></span>Slip gaji aman, hanya pemiliknya</div></div></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span>Tersedia dalam Bahasa Indonesia, English, 中文</span><span class="cp">© 2026 HRMS</span></div></div>
+        <div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div>
+          <div><h2>Masuk ke akun</h2><p class="lead" style="margin-top:6px">Masukkan email kantor dan kata sandi Anda.</p></div>
+          <div class="fld"><label>Email kantor</label><div class="inp focus"><i data-i="mail" class="sm"></i>nama@perusahaan.co.id</div><span class="hint">Perusahaan dikenali otomatis dari email kantor Anda.</span></div>
+          <div class="fld"><label style="display:flex">Kata sandi<a class="btn link mla" style="font-size:12.5px">Lupa kata sandi?</a></label><div class="inp"><i data-i="lock" class="sm"></i><span style="letter-spacing:.2em">••••••••••</span><span class="suf"><i data-i="eye" class="sm"></i></span></div></div>
+          <label class="chk"><span class="cbx on"></span>Ingat saya di perangkat ini</label>
+          <span class="btn lg block">Masuk<i data-i="arrowR" class="sm"></i></span>
+          <div class="or">Karyawan? Absen lewat aplikasi</div>
+          <div class="appcard"><div class="li"><span class="ai br" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center"><i data-i="phone"></i></span></div><div><b>Absen & slip gaji ada di aplikasi</b><small>Unduh aplikasi HRMS untuk Android</small></div><span class="store"><i data-i="download" class="sm"></i><span>Unduh di<b>Google Play</b></span></span></div>
+          <div class="fs-foot"><span>Butuh bantuan? Hubungi HRD perusahaan Anda</span><span>Web v2.6.0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Login tampil sebelum perusahaan dan pengguna dikenali (produk multi-tenant), jadi tidak ada data apa pun di sini, bahkan contoh: tanpa pratinjau aplikasi, jam, nama, status, angka, atau daftar fitur. Panel kiri sengaja mengulang hero aplikasi mobile supaya web dan aplikasi terasa satu produk; versi web lebih kaya lewat konten dan tipografi, bukan dekorasi, ilustrasi, atau data. Tiga kemampuan ditulis sebagai pernyataan biasa tanpa angka atau status. Baris bawah hanya memuat hal yang pasti benar (platform, bahasa, hak cipta). Mode gelap memakai panel yang sama karena itu warna merek tetap; hanya sisi form yang berganti. Fokus input memakai cincin gelap netral agar tidak terbaca sebagai galat.</div><div><b>State</b>Tombol Masuk menampilkan spinner dan terkunci saat dikirim. Enter dari kolom sandi = kirim. Pilihan bahasa (ID/EN/中文) ada di pojok kanan atas dan disimpan sebelum login.</div><div><b>Beda role</b>Semua role memakai layar yang sama; setelah masuk diarahkan sesuai peran. Akun <code class="mono">employee</code> yang masuk via web hanya mendapat halaman akun & keamanan.</div></div>
+  </section>
+
+  <!-- ============ 2 LOGIN GAGAL ============ -->
+  <section class="scr-sec" id="s2">
+    <h2><span class="no">W-UM-02</span>Login gagal & terkunci <span class="rt">/login · 422 / 429</span></h2>
+    <p class="d">Pesan dari server tampil apa adanya di atas form dan kolom yang salah ditandai. Setelah 5 percobaan dalam semenit, server mengembalikan 429 dan form dikunci dengan hitung mundur.</p>
+    <div class="stage"><div class="stk">
+      <div class="auth lite app">
+        <div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Akun Anda dilindungi.</h3><p>Percobaan masuk dibatasi per email dan alamat IP. Aktifkan 2FA di Pengaturan akun untuk lapisan kedua.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div>
+        <div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div>
+          <span class="cap" style="position:static;align-self:flex-start">salah sandi · percobaan 3 dari 5</span>
+          <div><h2>Masuk ke akun</h2><p class="lead" style="margin-top:6px">Masukkan email kantor dan kata sandi Anda.</p></div>
+          <div class="alert dg"><i data-i="alertC"></i><div><b>Identitas tersebut tidak cocok dengan data kami.</b><span class="alert-txt">Sisa 2 percobaan sebelum masuk dikunci sementara.</span></div></div>
+          <div class="fld"><label>Email kantor</label><div class="inp bad"><i data-i="mail" class="sm"></i>dimas.aditya@perusahaan.co.id</div></div>
+          <div class="fld"><label style="display:flex">Kata sandi<a class="btn link mla" style="font-size:12.5px">Lupa kata sandi?</a></label><div class="inp bad focus"><i data-i="lock" class="sm"></i><span class="muted">Ketik ulang kata sandi</span><span class="suf"><i data-i="eye" class="sm"></i></span></div><span class="err"><i data-i="alertC" class="sm"></i>Periksa huruf besar/kecil dan Caps Lock.</span></div>
+          <label class="chk"><span class="cbx"></span>Ingat saya di perangkat ini</label>
+          <span class="btn lg block">Masuk<i data-i="arrowR" class="sm"></i></span>
+        </div>
+      </div>
+      <div class="stk">
+        <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Akun dikunci sementara.</h3><p>Percobaan masuk dibatasi per email dan alamat IP.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">429 · throttle</span>
+          <div class="row" style="gap:20px">
+            <div class="cd"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-3)" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--danger)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 60 60)" style="stroke-dasharray:327;stroke-dashoffset:10"/></svg><span>00.58<small>detik</small></span></div>
+            <div><h2>Masuk dikunci sementara</h2><p class="lead" style="margin-top:6px">Terlalu banyak upaya masuk. Silakan coba lagi dalam 58 detik.</p></div>
+          </div>
+          <div class="fld"><label>Email kantor</label><div class="inp" style="background:var(--surface-2)"><i data-i="mail" class="sm"></i>dimas.aditya@perusahaan.co.id</div></div>
+          <span class="btn lg block dis"><i data-i="lock" class="sm"></i>Coba lagi dalam 00.58</span>
+          <div class="alert n"><i data-i="info"></i><div class="alert-txt">Lupa kata sandi? Reset lewat email tetap bisa dipakai saat terkunci. <a class="btn link" style="font-size:13px">Reset kata sandi</a></div></div>
+        </div></div>
+        <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Akun tidak aktif.</h3><p>Hubungi administrator perusahaan Anda.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">akun nonaktif</span>
+          <div class="bigic n"><i data-i="userX" class="xl"></i></div>
+          <div><h2>Akun tidak bisa dipakai</h2><p class="lead" style="margin-top:6px">Akun Anda dinonaktifkan. Hubungi administrator.</p></div>
+          <div class="card flat" style="padding:14px">
+            <div class="dl" style="grid-template-columns:120px 1fr"><dt>Email</dt><dd>yoga.kurniawan@perusahaan.co.id</dd><dt>Admin HR</dt><dd>Rina Wulandari · hrd@perusahaan.co.id</dd><dt>Telepon HRD</dt><dd>(021) 8990 1234 ext. 210</dd></div>
+          </div>
+          <div class="row"><span class="btn ghost"><i data-i="arrowL" class="sm"></i>Kembali ke login</span><span class="btn soft"><i data-i="mail" class="sm"></i>Email HRD</span></div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Teks galat datang dari server (<code class="mono">auth.failed</code>, <code class="mono">auth.throttle</code>, <code class="mono">auth.inactive</code>) dan tidak ditulis ulang di klien, agar terjemahan EN/中文 tetap satu sumber.</div><div><b>State</b>Hitung mundur memakai detik dari respons 429; ketika 0, tombol aktif lagi tanpa memuat ulang. Email tetap terisi (<code class="mono">old('email')</code>), sandi selalu dikosongkan.</div><div><b>Dari kode</b>Kunci 5/menit per email + IP dan 20/menit per IP. Ini kunci sementara 60 detik, bukan penguncian akun permanen; "Sisa 2 percobaan" perlu angka dari server bila ingin ditampilkan.</div></div>
+  </section>
+
+  <!-- ============ 3 LUPA SANDI ============ -->
+  <section class="scr-sec" id="s3">
+    <h2><span class="no">W-UM-03</span>Lupa kata sandi <span class="rt">/forgot-password</span></h2>
+    <p class="d">Satu kolom email. Setelah dikirim, layar berganti ke konfirmasi yang tidak membocorkan apakah email terdaftar.</p>
+    <div class="stage"><div class="stk">
+      <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Pulihkan akses dengan aman.</h3><p>Tautan reset dikirim ke email kantor dan berlaku 60 menit.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">form</span>
+        <a class="back"><i data-i="arrowL" class="sm"></i>Kembali ke login</a>
+        <div><h2>Lupa kata sandi?</h2><p class="lead" style="margin-top:6px">Masukkan email kantor. Kami kirim tautan untuk membuat kata sandi baru, berlaku 60 menit.</p></div>
+        <div class="fld"><label>Email kantor <span style="color:var(--brand)">*</span></label><div class="inp focus"><i data-i="mail" class="sm"></i>sari.oktavia@perusahaan.co.id</div><span class="hint">Gunakan email yang terdaftar di HRD, bukan email pribadi.</span></div>
+        <span class="btn lg block"><i data-i="send" class="sm"></i>Kirim tautan reset</span>
+        <p class="small muted" style="text-align:center">Karyawan pengguna aplikasi? Reset sandi dari layar masuk aplikasi HRMS.</p>
+      </div></div>
+      <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Pulihkan akses dengan aman.</h3><p>Tautan reset dikirim ke email kantor dan berlaku 60 menit.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">terkirim</span>
+        <div class="bigic ok"><i data-i="mail" class="xl"></i></div>
+        <div><h2>Periksa email Anda</h2><p class="lead" style="margin-top:6px">Jika <b>sari.oktavia@perusahaan.co.id</b> terdaftar, tautan reset sudah dikirim. Tautan berlaku sampai 08.52 WIB.</p></div>
+        <div class="steps" style="margin-top:4px">
+          <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Tautan dikirim</b><small>17 Nov 2026 · 07.52 · dari no-reply@perusahaan.co.id</small></div></div>
+          <div class="step now"><span class="sd">2</span><div><b>Buka email dan klik "Atur ulang kata sandi"</b><small>Cek folder Spam bila tidak ada dalam 2 menit</small></div></div>
+          <div class="step"><span class="sd">3</span><div><b>Buat kata sandi baru</b><small>Minimal 8 karakter</small></div></div>
+        </div>
+        <div class="row"><span class="btn ghost"><i data-i="arrowL" class="sm"></i>Kembali ke login</span><span class="btn link mla dis">Kirim ulang (00.45)</span></div>
+      </div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Konfirmasi netral mencegah orang luar menebak email karyawan. Langkah berikutnya ditulis eksplisit karena pengguna sering menunggu di layar ini.</div><div><b>State</b>Kirim ulang dibatasi (<code class="mono">passwords.throttled</code>: "Harap tunggu sebelum mencoba kembali."). Format email salah: kolom merah + pesan di bawahnya.</div><div><b>Beda role</b>Sama untuk semua role web. Rute dibatasi <code class="mono">throttle:6,1</code>.</div></div>
+  </section>
+
+  <!-- ============ 4 RESET ============ -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-UM-04</span>Reset kata sandi <span class="rt">/reset-password/{token}</span></h2>
+    <p class="d">Kata sandi baru dengan indikator kekuatan dan syarat yang dicentang langsung saat mengetik. Tautan kedaluwarsa punya layar sendiri.</p>
+    <div class="stage"><div class="stk">
+      <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Buat kata sandi baru.</h3><p>Pilih kata sandi yang kuat dan belum pernah Anda pakai.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">form · kuat</span>
+        <div><h2>Buat kata sandi baru</h2><p class="lead" style="margin-top:6px">Untuk akun <b>sari.oktavia@perusahaan.co.id</b></p></div>
+        <div class="fld"><label>Kata sandi baru <span style="color:var(--brand)">*</span></label><div class="inp focus"><i data-i="lock" class="sm"></i><span class="mono">Cikarang#2026hr</span><span class="suf"><i data-i="eyeOff" class="sm"></i></span></div>
+          <div class="row" style="gap:10px"><div class="meter" style="flex:1"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="st ok dot">Kuat</span></div></div>
+        <div class="rules">
+          <span class="y"><i data-i="check" class="sm"></i>Minimal 8 karakter</span>
+          <span class="y"><i data-i="check" class="sm"></i>Huruf besar & kecil</span>
+          <span class="y"><i data-i="check" class="sm"></i>Mengandung angka</span>
+          <span class="y"><i data-i="check" class="sm"></i>Simbol (#, @, !)</span>
+          <span class="n"><i data-i="minus" class="sm"></i>Tidak memuat nama Anda</span>
+          <span class="y"><i data-i="check" class="sm"></i>Beda dari sandi lama</span>
+        </div>
+        <div class="fld"><label>Ulangi kata sandi <span style="color:var(--brand)">*</span></label><div class="inp"><i data-i="lock" class="sm"></i><span style="letter-spacing:.2em">••••••••••••••</span><span class="suf" style="color:var(--ok)"><i data-i="check" class="sm"></i></span></div></div>
+        <span class="btn lg block">Simpan kata sandi</span>
+        <p class="small muted">Setelah disimpan, semua sesi lain akan keluar otomatis.</p>
+      </div></div>
+      <div class="stk">
+        <div class="auth lite app" style="min-height:460px"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Akun Anda aman.</h3><p>Semua sesi lain sudah dikeluarkan.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">berhasil</span>
+          <div class="row" style="gap:16px;align-items:flex-start"><div class="bigic ok"><i data-i="shieldCheck" class="xl"></i></div><div><h2 style="font-size:22px">Kata sandi diperbarui</h2><p class="lead" style="margin-top:6px">Silakan masuk dengan kata sandi baru. 2 sesi lain sudah dikeluarkan.</p></div></div>
+          <span class="btn lg block">Masuk sekarang<i data-i="arrowR" class="sm"></i></span>
+        </div></div>
+        <div class="auth lite app" style="min-height:460px"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Tautan perlu diperbarui.</h3><p>Tautan reset berlaku 60 menit dan sekali pakai.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">token kedaluwarsa</span>
+          <div class="row" style="gap:16px;align-items:flex-start"><div class="bigic warn"><i data-i="clock" class="xl"></i></div><div><h2 style="font-size:22px">Tautan sudah kedaluwarsa</h2><p class="lead" style="margin-top:6px">Tautan reset hanya berlaku 60 menit dan sekali pakai. Minta tautan baru untuk melanjutkan.</p></div></div>
+          <div class="row"><span class="btn"><i data-i="send" class="sm"></i>Kirim tautan baru</span><span class="btn ghost">Kembali ke login</span></div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Syarat ditampilkan sebelum gagal, bukan sesudah. Meter 4 tingkat: Lemah / Cukup / Kuat / Sangat kuat, selalu dengan teks.</div><div><b>State</b>Sandi tidak sama: kolom kedua merah "Konfirmasi kata sandi tidak cocok." Token tidak valid: layar kedaluwarsa.</div><div><b>Catatan kode</b>Validasi server saat ini minimal 8 karakter; syarat lain bersifat saran di klien, kecuali tim memutuskan memperketat aturan <code class="mono">Password::defaults()</code>.</div></div>
+  </section>
+
+  <!-- ============ 5 TANTANGAN 2FA ============ -->
+  <section class="scr-sec" id="s5">
+    <h2><span class="no">W-UM-05</span>Tantangan 2FA <span class="rt">/login/two-factor</span></h2>
+    <p class="d">Muncul setelah sandi benar untuk akun yang mengaktifkan 2FA. Enam kotak kode dengan tempel otomatis; kode pemulihan sebagai jalan cadangan.</p>
+    <div class="stage"><div class="stk">
+      <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Satu langkah lagi.</h3><p>Verifikasi dua langkah menjaga akun tetap milik Anda.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">kode autentikator</span>
+        <div><h2>Masukkan kode verifikasi</h2><p class="lead" style="margin-top:6px">Buka aplikasi autentikator Anda, lalu masukkan kode enam digit yang sedang ditampilkan.</p></div>
+        <div class="row small t2"><span class="av sm a1">RW</span>rina.wulandari@perusahaan.co.id <a class="btn link mla" style="font-size:12.5px">Bukan Anda?</a></div>
+        <div class="otp"><span>4</span><span>8</span><span>2</span><i class="sep"></i><span>9</span><span class="on">1</span><span class="e">·</span></div>
+        <label class="chk"><span class="cbx on"></span>Percayai perangkat ini selama 30 hari</label>
+        <span class="btn lg block">Verifikasi</span>
+        <div class="or">ATAU</div>
+        <a class="btn ghost block"><i data-i="key" class="sm"></i>Pakai kode pemulihan</a>
+        <p class="small muted" style="text-align:center">Kode berganti tiap 30 detik. <a class="btn link" style="font-size:12px">Kembali ke login</a></p>
+      </div></div>
+      <div class="auth lite app"><div class="art"><i class="rg"></i><div class="brand"><div class="lgw"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div><div class="tagl"><h3>Satu langkah lagi.</h3><p>Verifikasi dua langkah menjaga akun tetap milik Anda.</p></div><div class="meta"><span><i data-i="globe" class="sm"></i>Web</span><span><i data-i="phone" class="sm"></i>Android</span><span class="cp">© 2026 HRMS</span></div></div><div class="form-side"><div class="fs-lang"><span class="on">ID</span><span>EN</span><span>中文</span></div><span class="cap">kode pemulihan · salah</span>
+        <div class="bigic warn"><i data-i="key" class="xl"></i></div>
+        <div><h2>Pakai kode pemulihan</h2><p class="lead" style="margin-top:6px">Kehilangan perangkat? Masukkan salah satu kode pemulihan Anda. Tiap kode hanya bisa dipakai sekali.</p></div>
+        <div class="fld"><label>Kode pemulihan</label><div class="inp bad focus mono">K7QD-29XP-LM4T</div><span class="err"><i data-i="alertC" class="sm"></i>Kode yang Anda masukkan tidak valid.</span></div>
+        <span class="btn lg block">Verifikasi</span>
+        <a class="btn ghost block"><i data-i="arrowL" class="sm"></i>Pakai kode autentikator</a>
+        <div class="alert n"><i data-i="help"></i><div class="alert-txt">Tidak punya kode? Minta Admin Perusahaan (Dimas Aditya) menonaktifkan 2FA akun Anda setelah verifikasi identitas.</div></div>
+      </div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Satu kolom kode dalam kode diubah jadi 6 kotak untuk keterbacaan; tempel 6 digit mengisi semua kotak dan langsung mengirim.</div><div><b>State</b>Kode salah: kotak merah + goyang, isian dikosongkan. Limiter sama dengan login, dikunci per id pengguna tertunda.</div><div><b>Beda role</b>Semua role web. "Percayai perangkat" adalah usulan baru, belum ada di kode.</div></div>
+  </section>
+
+  <!-- ============ 6 AKTIVASI 2FA ============ -->
+  <section class="scr-sec" id="s6">
+    <h2><span class="no">W-UM-06</span>Aktivasi 2FA <span class="rt">/settings/account/two-factor/setup</span></h2>
+    <p class="d">Tiga langkah dalam satu layar: pindai QR, verifikasi kode, simpan kode pemulihan. Kode pemulihan hanya tampil sekali setelah verifikasi berhasil.</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="pengaturan" data-crumb="Akun saya / Autentikasi dua faktor">
+        <div class="ph"><div><a class="back"><i data-i="arrowL" class="sm"></i>Akun saya</a><h3>Aktifkan autentikasi dua faktor</h3><p>Pindai kode QR dengan Google Authenticator, Authy, atau aplikasi sejenis, lalu masukkan kode yang muncul.</p></div><div class="acts"><span class="btn ghost">Batal</span></div></div>
+        <div class="card" style="margin-bottom:14px;padding:16px 24px"><div class="hsteps">
+          <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Pindai QR</b><small>Aplikasi autentikator</small></div>
+          <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Verifikasi kode</b><small>6 digit</small></div>
+          <div class="hstep now"><span class="sd">3</span><b>Simpan kode pemulihan</b><small>Hanya tampil sekali</small></div>
+        </div></div>
+        <div class="g g3">
+          <div class="card">
+            <div class="ch"><span class="st ok"><i data-i="check" class="sm"></i>1</span><h4>Pindai kode QR</h4></div>
+            <div class="row" style="justify-content:center;margin:6px 0 14px"><div class="qr"><span class="qlogo">HR</span></div></div>
+            <div class="small muted" style="margin-bottom:6px">Tidak bisa memindai? Masukkan kunci manual:</div>
+            <div class="keybox">JBSW Y3DP EHPK 3PXP<i data-i="copy" class="sm mla"></i></div>
+            <div class="small muted mt8">Akun: HRMS (rina.wulandari@pti.co.id)</div>
+          </div>
+          <div class="card">
+            <div class="ch"><span class="st ok"><i data-i="check" class="sm"></i>2</span><h4>Verifikasi kode</h4></div>
+            <p class="small t2" style="margin-bottom:12px">Masukkan kode 6 digit dari aplikasi autentikator.</p>
+            <div class="otp" style="gap:6px"><span style="width:44px;height:52px;font-size:20px">7</span><span style="width:44px;height:52px;font-size:20px">3</span><span style="width:44px;height:52px;font-size:20px">0</span><span style="width:44px;height:52px;font-size:20px">5</span><span style="width:44px;height:52px;font-size:20px">1</span><span style="width:44px;height:52px;font-size:20px">8</span></div>
+            <div class="alert ok mt12"><i data-i="check"></i><div><b>2FA aktif sejak 17 Nov 2026, 07.55</b><span class="alert-txt">Saat masuk berikutnya Anda akan diminta kode.</span></div></div>
+            <div class="hr"></div>
+            <div class="li" style="padding:0"><span class="ai info"><i data-i="phone"></i></span><div><b>Aplikasi yang didukung</b><small>Google Authenticator, Microsoft Authenticator, Authy</small></div></div>
+          </div>
+          <div class="card" style="border-color:var(--brand)">
+            <div class="ch"><span class="st br">3</span><h4>Simpan kode pemulihan</h4></div>
+            <p class="small t2" style="margin-bottom:12px">Kode ini hanya ditampilkan sekali. Simpan di tempat aman; tiap kode bisa dipakai satu kali bila kehilangan perangkat.</p>
+            <div class="codes"><span>K7QD-29XP</span><span>M4TR-8WLA</span><span>ZC3N-Q61B</span><span>HV9E-T2KD</span><span>P5WS-7YRM</span><span>B8GJ-4NUX</span><span>R2FL-K9EC</span><span>D6XA-3MPV</span></div>
+            <div class="row mt12"><span class="btn ghost sm"><i data-i="copy" class="sm"></i>Salin semua</span><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh .txt</span></div>
+            <label class="chk mt12"><span class="cbx on"></span>Saya sudah menyimpan kode ini</label>
+            <span class="btn block mt12">Selesai</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kode lama: QR + kunci manual + kolom kode, lalu kode pemulihan tampil di halaman akun. Digabung jadi satu alur bertahap agar pengguna tidak melewatkan langkah simpan.</div><div><b>State</b>Kode salah: "Kode yang Anda masukkan tidak valid." dan langkah 3 terkunci. Buat ulang kode cadangan minta konfirmasi sandi saat ini (modal "Buat Ulang Kode Cadangan?").</div><div><b>Beda role</b>Tersedia untuk semua role termasuk employee (rute di luar middleware <code class="mono">portal</code>).</div></div>
+  </section>
+
+  <!-- ============ 7 PENGATURAN AKUN ============ -->
+  <section class="scr-sec" id="s7">
+    <h2><span class="no">W-UM-07</span>Pengaturan akun <span class="rt">/settings/account</span></h2>
+    <p class="d">Profil, foto, ganti kata sandi, bahasa, 2FA, dan sesi perangkat dalam satu halaman. Contoh: Rina Wulandari (Management · HRD).</p>
+    <div class="stage">
+      <div class="web" data-role="management" data-active="pengaturan" data-crumb="Pengaturan / Akun saya">
+        <div class="ph"><div><h3>Akun saya</h3><p>Kelola profil pribadi, kata sandi, status 2FA, dan perangkat yang sedang masuk.</p></div><div class="acts"><span class="st ok dot">2FA aktif</span><span class="tag">Login terakhir 17 Nov 2026, 07.41 · 103.47.12.8</span></div></div>
+        <div class="tabs"><a class="on"><i data-i="user" class="sm"></i>Profil & keamanan</a><a><i data-i="bell" class="sm"></i>Notifikasi</a><a><i data-i="history" class="sm"></i>Aktivitas keamanan</a></div>
+        <div class="g g-21">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Profil</h4><span class="r">Tampil di persetujuan & audit log</span></div>
+              <div class="photo-ed mb16"><div class="av xl a1">RW</div><div><b style="font-size:15px">Rina Wulandari</b><div class="small muted">Manager HRD · HRD & GA · PTI-0012</div><div class="row mt8"><span class="btn ghost sm"><i data-i="upload" class="sm"></i>Ganti foto</span><span class="btn link sm" style="color:var(--text-3)">Hapus</span><span class="xs muted">JPG/PNG, maks 2 MB</span></div></div></div>
+              <div class="form">
+                <div class="fld"><label>Nama lengkap</label><div class="inp">Rina Wulandari</div></div>
+                <div class="fld"><label>Email</label><div class="inp">rina.wulandari@pti.co.id</div></div>
+                <div class="fld"><label>Peran</label><div class="inp" style="background:var(--surface-2)"><i data-i="key" class="sm"></i>Management · HRD<span class="suf"><i data-i="lock" class="sm"></i></span></div><span class="hint">Diubah oleh Admin Perusahaan</span></div>
+                <div class="fld"><label>Data karyawan tertaut</label><div class="inp" style="background:var(--surface-2)"><i data-i="briefcase" class="sm"></i>PTI-0012 · HRD & GA<span class="suf"><i data-i="lock" class="sm"></i></span></div></div>
+              </div>
+              <div class="row mt16"><span class="btn mla">Simpan profil</span></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Sesi perangkat aktif</h4><span class="cnt n">3</span><span class="r"><span class="btn danger sm"><i data-i="logout" class="sm"></i>Keluar dari perangkat lain</span></span></div>
+              <div class="sessrow"><span class="ai ok"><i data-i="globe"></i></span><div><b>Chrome 131 · Windows 11 <span class="st ok dot" style="margin-left:6px">Perangkat ini</span></b><small>Cikarang, ID · 103.47.12.8 · aktif sekarang</small></div></div>
+              <div class="sessrow"><span class="ai info"><i data-i="phone"></i></span><div><b>Sapa 2.6.0 · Samsung Galaxy S23</b><small>Bekasi, ID · 114.124.6.201 · 16 Nov 2026, 21.14</small></div><div class="r"><span class="btn ghost sm">Keluarkan</span></div></div>
+              <div class="sessrow"><span class="ai n"><i data-i="globe"></i></span><div><b>Safari 18 · MacBook Air</b><small>Jakarta, ID · 180.252.88.14 · 12 Nov 2026, 10.02</small></div><div class="r"><span class="btn ghost sm">Keluarkan</span></div></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Ganti kata sandi</h4></div>
+              <div class="stack" style="gap:12px">
+                <div class="fld"><label>Kata sandi saat ini</label><div class="inp"><span style="letter-spacing:.2em">••••••••</span></div></div>
+                <div class="fld"><label>Kata sandi baru</label><div class="inp focus"><span style="letter-spacing:.2em">•••••••••••</span></div><div class="row"><div class="meter" style="flex:1"><i class="on"></i><i class="on"></i><i></i><i></i></div><span class="st warn dot">Cukup</span></div></div>
+                <div class="fld"><label>Ulangi kata sandi baru</label><div class="inp ph">Ketik ulang</div></div>
+                <span class="btn ghost block">Perbarui kata sandi</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Autentikasi dua faktor</h4><span class="r"><span class="st ok dot">Aktif</span></span></div>
+              <p class="small t2">Diaktifkan 2 Sep 2026. Sisa 6 dari 8 kode pemulihan.</p>
+              <div class="row mt12"><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Buat ulang kode</span><span class="btn danger sm mla">Nonaktifkan</span></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Bahasa tampilan</h4></div>
+              <div class="stack" style="gap:8px">
+                <div class="opt on"><span class="radio on"></span><div><b class="small">Bahasa Indonesia</b><div class="xs muted">Default perusahaan</div></div></div>
+                <div class="opt"><span class="radio"></span><div><b class="small">English</b></div></div>
+                <div class="opt"><span class="radio"></span><div><b class="small">中文 (繁體)</b><div class="xs muted">Dipakai kantor pusat Taiwan</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Halaman lama sudah memuat profil, sandi, 2FA, dan aktivitas keamanan. Foto, bahasa, dan sesi perangkat ditambahkan agar pengguna tidak mencarinya di tempat lain.</div><div><b>State</b>Simpan berhasil: toast "Profil disimpan". Sandi saat ini salah: galat di kolom pertama. Keluar dari perangkat lain minta konfirmasi sandi.</div><div><b>Dari kode</b>Kontroler akun belum punya daftar sesi, unggah foto, maupun pilihan bahasa per pengguna; perlu endpoint baru (mis. <code class="mono">Auth::logoutOtherDevices</code>). Peran & karyawan tertaut baca saja.</div></div>
+  </section>
+
+  <!-- ============ 8 GALAT ============ -->
+  <section class="scr-sec" id="s8">
+    <h2><span class="no">W-UM-08</span>Halaman galat <span class="rt">403 · 404 · 419 · 500 · 503</span></h2>
+    <p class="d">403 tetap di dalam shell agar pengguna bisa langsung pindah menu. 404, 419, 500, dan pemeliharaan tampil tanpa shell karena sesi atau server mungkin tidak tersedia.</p>
+    <div class="stage"><div class="stk">
+      <div class="web" data-role="management" data-active="beranda" data-crumb="Perusahaan & klien" style="min-height:600px">
+        <div class="card" style="min-height:820px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+          <div style="text-align:center;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div class="bigic warn"><i data-i="lock" class="xl"></i></div>
+            <span class="tag mono">403 · /companies</span>
+            <h3 style="font-size:24px;font-weight:800;letter-spacing:-.025em">Halaman ini bukan untuk peran Anda</h3>
+            <p class="t2" style="font-size:13.5px">"Perusahaan & klien" hanya untuk Super Admin platform. Peran Anda saat ini <b>Management · HRD</b>. Bila Anda perlu akses, minta Admin Perusahaan menambahkan izin.</p>
+            <div class="row" style="margin-top:6px"><span class="btn"><i data-i="home" class="sm"></i>Ke Beranda</span><span class="btn ghost"><i data-i="mail" class="sm"></i>Minta akses ke Dimas Aditya</span></div>
+            <div class="small muted mt8">Kode referensi: 7F2A-91C4 · 17 Nov 2026, 07.52</div>
+          </div>
+        </div>
+      </div>
+      <div class="duo">
+        <div class="errp app"><span class="rg"></span><span class="rg"></span><span class="rg"></span>
+          <div class="eh"><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+          <div class="eb"><div class="ecode">404</div><h4>Halaman tidak ditemukan</h4><p>Tautan mungkin salah ketik atau data sudah dihapus. Coba cari dari Beranda.</p>
+            <div class="search" style="min-width:320px"><i data-i="search" class="sm"></i>Cari karyawan, pengajuan, menu…<kbd>Ctrl K</kbd></div>
+            <div class="row"><span class="btn"><i data-i="home" class="sm"></i>Ke Beranda</span><span class="btn ghost"><i data-i="arrowL" class="sm"></i>Kembali</span></div></div>
+          <div class="ef"><span>/karyawan/PTI-9999</span><span>17 Nov 2026 · 07.52</span></div>
+        </div>
+        <div class="errp app"><span class="rg"></span><span class="rg"></span><span class="rg"></span>
+          <div class="eh"><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+          <div class="eb"><div class="bigic info"><i data-i="clock" class="xl"></i></div><span class="tag mono">419</span><h4>Sesi Anda sudah habis</h4><p>Demi keamanan, halaman yang terbuka terlalu lama perlu dimuat ulang. Isian formulir yang belum dikirim mungkin hilang.</p>
+            <div class="alert warn" style="text-align:left;max-width:420px"><i data-i="alert"></i><div><b>Draf terakhir tersimpan</b><span class="alert-txt">Formulir "Ajukan lembur" disimpan otomatis 07.48 dan akan dipulihkan.</span></div></div>
+            <div class="row"><span class="btn"><i data-i="refresh" class="sm"></i>Muat ulang & masuk</span></div></div>
+          <div class="ef"><span>Token CSRF kedaluwarsa</span><span>17 Nov 2026 · 07.52</span></div>
+        </div>
+        <div class="errp app"><span class="rg"></span><span class="rg"></span><span class="rg"></span>
+          <div class="eh"><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+          <div class="eb"><div class="ecode">500</div><h4>Terjadi kesalahan di server</h4><p>Bukan karena Anda. Tim teknis sudah menerima laporan otomatis. Coba lagi beberapa saat lagi.</p>
+            <div class="keybox" style="font-size:12.5px">ID insiden: req_8f21c0a4<i data-i="copy" class="sm"></i></div>
+            <div class="row"><span class="btn"><i data-i="refresh" class="sm"></i>Coba lagi</span><span class="btn ghost"><i data-i="home" class="sm"></i>Ke Beranda</span></div></div>
+          <div class="ef"><span>Sertakan ID insiden saat menghubungi support@aranus.id</span><span>07.52</span></div>
+        </div>
+        <div class="errp app"><span class="rg"></span><span class="rg"></span><span class="rg"></span>
+          <div class="eh"><div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+          <div class="eb"><div class="bigic br"><i data-i="gear" class="xl"></i></div><span class="tag mono">503 · pemeliharaan</span><h4>Sedang pemeliharaan terjadwal</h4><p>Pembaruan sistem payroll. Perkiraan selesai <b>22.00 WIB</b>, Selasa 17 Nov 2026.</p>
+            <div class="svc">
+              <div><i data-i="face" class="sm"></i>Absen wajah di aplikasi<span class="st ok dot">Tetap jalan</span></div>
+              <div><i data-i="globe" class="sm"></i>Portal web<span class="st warn dot">Pemeliharaan</span></div>
+              <div><i data-i="wallet" class="sm"></i>Payroll & slip gaji<span class="st warn dot">Pemeliharaan</span></div>
+            </div></div>
+          <div class="ef"><span>Info: status.aranus.id</span><span>Mulai 20.00 WIB</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>403 menyebut peran dan siapa yang bisa memberi akses, bukan hanya "Forbidden". Halaman tanpa shell tetap bermerek dan selalu punya satu aksi utama.</div><div><b>State</b>419 mencoba memulihkan draf formulir dari penyimpanan lokal. 503 menampilkan layanan yang tetap berjalan (absen tetap tercatat di aplikasi dan disinkronkan).</div><div><b>Dari kode</b>Ada <code class="mono">errors/403, 404, 419, 500, 503</code> + <code class="mono">guest-layout</code>. 403 saat ini tanpa shell; usulan memakai <code class="mono">layouts.app</code> bila pengguna sudah masuk.</div></div>
+  </section>
+
+  <!-- ============ 9 SKELETON ============ -->
+  <section class="scr-sec" id="s9">
+    <h2><span class="no">W-UM-09</span>Memuat (skeleton) <span class="rt">beranda · tabel</span></h2>
+    <p class="d">Kerangka abu mengikuti bentuk konten akhir agar tata letak tidak melompat. Shell dan judul langsung tampil; hanya data yang menunggu.</p>
+    <div class="stage"><div class="stk">
+      <div class="web" data-role="management" data-active="beranda" data-crumb="Beranda" style="min-height:700px">
+        <div class="ph"><div><h3>Selamat pagi, Rina</h3><p>Selasa, 17 November 2026</p></div><div class="acts"><span class="sk-note"><span class="spin"></span>Memuat data hari ini…</span></div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="h"><span class="sk m" style="width:90px"></span><span class="sk r" style="width:30px;height:30px"></span></div><span class="sk xl" style="width:110px"></span><span class="sk t" style="width:70%"></span></div>
+          <div class="kpi"><div class="h"><span class="sk m" style="width:70px"></span><span class="sk r" style="width:30px;height:30px"></span></div><span class="sk xl" style="width:80px"></span><span class="sk t" style="width:60%"></span></div>
+          <div class="kpi"><div class="h"><span class="sk m" style="width:100px"></span><span class="sk r" style="width:30px;height:30px"></span></div><span class="sk xl" style="width:60px"></span><span class="sk t" style="width:75%"></span></div>
+          <div class="kpi"><div class="h"><span class="sk m" style="width:80px"></span><span class="sk r" style="width:30px;height:30px"></span></div><span class="sk xl" style="width:96px"></span><span class="sk t" style="width:55%"></span></div>
+        </div>
+        <div class="g g-21">
+          <div class="card"><div class="ch"><span class="sk m" style="width:160px"></span><span class="r"><span class="sk m" style="width:90px"></span></span></div>
+            <div style="display:flex;align-items:flex-end;gap:12px;height:220px;padding-top:10px">
+              <span class="sk" style="flex:1;height:55%"></span><span class="sk" style="flex:1;height:72%"></span><span class="sk" style="flex:1;height:64%"></span><span class="sk" style="flex:1;height:86%"></span><span class="sk" style="flex:1;height:80%"></span><span class="sk" style="flex:1;height:38%"></span><span class="sk" style="flex:1;height:92%"></span><span class="sk" style="flex:1;height:70%"></span><span class="sk" style="flex:1;height:76%"></span><span class="sk" style="flex:1;height:60%"></span>
+            </div></div>
+          <div class="card"><div class="ch"><span class="sk m" style="width:130px"></span></div>
+            <div class="list">
+              <div class="li"><span class="sk r" style="width:38px;height:38px"></span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk m" style="width:70%"></span><span class="sk t" style="width:45%"></span></div></div>
+              <div class="li"><span class="sk r" style="width:38px;height:38px"></span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk m" style="width:60%"></span><span class="sk t" style="width:40%"></span></div></div>
+              <div class="li"><span class="sk r" style="width:38px;height:38px"></span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk m" style="width:75%"></span><span class="sk t" style="width:50%"></span></div></div>
+              <div class="li"><span class="sk r" style="width:38px;height:38px"></span><div style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk m" style="width:55%"></span><span class="sk t" style="width:35%"></span></div></div>
+            </div></div>
+        </div>
+      </div>
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan" data-create="Tambah karyawan" style="min-height:640px">
+        <div class="ph"><div><h3>Daftar karyawan</h3><p>196 karyawan aktif · PT Perseverance Technology Indonesia</p></div></div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search"><i data-i="search" class="sm"></i>Cari nama, NIK, departemen…</div><span class="fbtn"><i data-i="filter" class="sm"></i>Departemen</span><span class="fbtn"><i data-i="filter" class="sm"></i>Status</span><span class="sk-note mla"><span class="spin"></span>Memuat 25 baris…</span></div>
+          <table class="tbl"><thead><tr><th class="cb"><span class="cbx"></span></th><th>Karyawan</th><th>NIK</th><th>Departemen</th><th>Shift</th><th>Status</th><th class="r">Aksi</th></tr></thead><tbody>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:140px"></span><span class="sk t" style="width:90px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:110px"></span></td><td><span class="sk m" style="width:80px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:120px"></span><span class="sk t" style="width:80px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:90px"></span></td><td><span class="sk m" style="width:70px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:160px"></span><span class="sk t" style="width:100px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:120px"></span></td><td><span class="sk m" style="width:84px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:130px"></span><span class="sk t" style="width:76px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:100px"></span></td><td><span class="sk m" style="width:76px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:110px"></span><span class="sk t" style="width:88px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:96px"></span></td><td><span class="sk m" style="width:80px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:16px;height:16px;border-radius:5px"></span></td><td><div class="row"><span class="sk c" style="width:32px;height:32px"></span><div style="display:flex;flex-direction:column;gap:5px"><span class="sk m" style="width:150px"></span><span class="sk t" style="width:96px"></span></div></div></td><td><span class="sk m" style="width:72px"></span></td><td><span class="sk m" style="width:112px"></span></td><td><span class="sk m" style="width:70px"></span></td><td><span class="sk" style="width:64px;height:20px;border-radius:99px"></span></td><td class="r"><span class="sk m" style="width:28px;margin-left:auto"></span></td></tr>
+          </tbody></table>
+          <div class="card-f"><span class="sk t" style="width:160px"></span><span class="r"><span class="sk" style="width:30px;height:30px;border-radius:8px"></span><span class="sk" style="width:30px;height:30px;border-radius:8px"></span><span class="sk" style="width:30px;height:30px;border-radius:8px"></span></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Header tabel, filter, dan judul tidak ikut di-skeleton karena tidak bergantung data; pengguna bisa mulai mengetik pencarian.</div><div><b>State</b>Skeleton tampil bila respons &gt; 300 ms. Lebih dari 8 detik: teks "Masih memuat… koneksi lambat" + tombol Batal. Gagal: kartu galat dengan Coba lagi.</div><div><b>Aksesibilitas</b>Denyut dimatikan bila <code class="mono">prefers-reduced-motion</code>; wadah diberi <code class="mono">aria-busy="true"</code>.</div></div>
+  </section>
+
+  <!-- ============ 10 POLA UMUM ============ -->
+  <section class="scr-sec" id="s10">
+    <h2><span class="no">W-UM-10</span>Pola umum <span class="rt">konfirmasi · toast · jaringan · hasil kosong</span></h2>
+    <p class="d">Komponen yang dipakai di semua modul. Bingkai pertama: pencarian tanpa hasil saat koneksi terputus, dengan tumpukan toast. Bingkai kedua: modal konfirmasi hapus.</p>
+    <div class="stage"><div class="stk">
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan" data-create="Tambah karyawan" style="min-height:700px">
+        <div class="netbar"><i data-i="wifi" class="sm"></i>Anda sedang offline. Perubahan akan dikirim saat koneksi kembali.<span class="xs" style="opacity:.7">Dicoba lagi dalam 12 detik</span><span class="btn sm ghost" style="background:transparent;color:var(--surface);border-color:var(--text-3)"><i data-i="refresh" class="sm"></i>Coba sekarang</span></div>
+        <div class="alert warn mb12"><i data-i="activity"></i><div><b>Koneksi lambat</b><span class="alert-txt">Memuat data butuh lebih lama dari biasanya. Foto karyawan disembunyikan sementara untuk menghemat kuota.</span></div></div>
+        <div class="ph"><div><h3>Daftar karyawan</h3><p>196 karyawan aktif</p></div></div>
+        <div class="card p0">
+          <div class="toolbar"><div class="search" style="min-width:320px;color:var(--text)"><i data-i="search" class="sm"></i><span class="typed">Andika Pramudya<span class="caret"></span></span><i data-i="x" class="sm mla"></i></div><span class="fbtn on">Departemen: Engineering<i data-i="x" class="sm x"></i></span><span class="fbtn on">Status: Aktif<i data-i="x" class="sm x"></i></span><span class="btn link sm mla">Hapus semua filter</span></div>
+          <div class="empty" style="padding:56px 20px">
+            <div class="em"><i data-i="search" class="xl"></i></div>
+            <b>Tidak ada hasil untuk "Andika Pramudya"</b>
+            <p>Di Engineering dengan status Aktif tidak ada nama atau NIK yang cocok. Coba hapus filter atau periksa ejaan.</p>
+            <div class="row"><span class="btn ghost"><i data-i="x" class="sm"></i>Hapus filter</span><span class="btn soft"><i data-i="userX" class="sm"></i>Cari di karyawan keluar</span></div>
+            <div class="small muted" style="margin-top:16px">Mungkin maksud Anda: <a class="btn link" style="font-size:12px">Andi Pratama</a> · <a class="btn link" style="font-size:12px">Andi Saputra</a></div>
+          </div>
+        </div>
+        <div class="toasts">
+          <div class="toast"><i data-i="check" class="ok"></i><div>Data karyawan disimpan<small>Sari Oktavia · HR Staff</small></div><span class="x2"><i data-i="x" class="sm"></i></span></div>
+          <div class="toast"><i data-i="trash" class="sm"></i><div>Dokumen "Kontrak 2025.pdf" dihapus</div><span class="undo">Urungkan</span></div>
+          <div class="toast"><i data-i="alertC" class="bad"></i><div>Gagal mengirim ekspor<small>Koneksi terputus. Dicoba lagi otomatis.</small></div><span class="x2"><i data-i="x" class="sm"></i></span></div>
+        </div>
+      </div>
+      <div class="web" data-role="management" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan" data-create="Tambah karyawan" style="min-height:620px">
+        <div class="ph"><div><h3>Daftar karyawan</h3><p>196 karyawan aktif</p></div></div>
+        <div class="card p0">
+          <table class="tbl"><thead><tr><th>Karyawan</th><th>NIK</th><th>Departemen</th><th>Shift</th><th>Status</th><th class="r">Aksi</th></tr></thead><tbody>
+            <tr><td><div class="who"><div class="av a2">YK</div><div><b>Yoga Kurniawan</b><small>Staf Gudang</small></div></div></td><td class="mono">PTI-0188</td><td>Gudang & Logistik</td><td>Pagi 07.00–15.00</td><td><span class="st n dot">Nonaktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr class="sel"><td><div class="who"><div class="av a4">MF</div><div><b>Maya Fitri</b><small>Admin Gudang</small></div></div></td><td class="mono">PTI-0207</td><td>Gudang & Logistik</td><td>Reguler 08.00–17.00</td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><div class="av a3">BH</div><div><b>Bagus Hartono</b><small>Operator CNC</small></div></div></td><td class="mono">PTI-0215</td><td>Produksi</td><td>Siang 15.00–23.00</td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><div class="av a5">NA</div><div><b>Nur Aini</b><small>Finance Staff</small></div></div></td><td class="mono">PTI-0098</td><td>Finance</td><td>Reguler 08.00–17.00</td><td><span class="st ok dot">Aktif</span></td><td class="r"><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+          </tbody></table>
+        </div>
+        <div class="overlay"><div class="modal">
+          <div class="mh"><div class="bigic dg" style="width:44px;height:44px;border-radius:14px"><i data-i="trash"></i></div><div><h4>Hapus data Maya Fitri?</h4><p>Karyawan PTI-0207 · Admin Gudang · Gudang & Logistik</p></div></div>
+          <div class="mb">
+            <div class="alert dg"><i data-i="alert"></i><div><b>Tindakan ini tidak bisa dibatalkan</b><span class="alert-txt">Ikut terhapus: 412 catatan absensi, 3 pengajuan cuti, 18 slip gaji, dan registrasi wajah.</span></div></div>
+            <div class="alert n mt12"><i data-i="info"></i><div class="alert-txt">Ingin menyimpan riwayat? Pakai <strong>Tandai keluar (resign)</strong>; data tetap ada untuk laporan dan audit.</div></div>
+            <div class="fld mt12"><label>Ketik <span class="mono">PTI-0207</span> untuk konfirmasi</label><div class="inp focus mono">PTI-02<span class="caret"></span></div></div>
+          </div>
+          <div class="mf"><span class="btn ghost">Batal</span><span class="btn ghost"><i data-i="userX" class="sm"></i>Tandai keluar</span><span class="btn dis" style="background:var(--danger)">Hapus permanen</span></div>
+        </div></div>
+      </div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Toast hanya untuk hasil singkat (4 detik, gagal tetap tampil sampai ditutup). Hapus permanen menyebut dampak nyata dan memberi alternatif yang lebih aman.</div><div><b>State</b>Banner offline gelap menempel di atas konten; koneksi lambat memakai banner kuning. Hasil kosong selalu menyebut kata kunci dan filter aktif, plus saran ejaan.</div><div><b>Beda role</b>Tombol hapus hanya untuk Admin Perusahaan/Management dengan izin hapus; Taiwan Account tidak pernah melihat aksi hapus.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var N=25,s=7,g=[],d='',x,y;function r(){s=s*16807%2147483647;return s/2147483647}for(y=0;y<N;y++){g[y]=[];for(x=0;x<N;x++)g[y][x]=r()<.47}function f(a,b){for(var j=-1;j<8;j++)for(var i=-1;i<8;i++){var X=a+i,Y=b+j;if(X<0||Y<0||X>=N||Y>=N)continue;var e=Math.max(Math.abs(i-3),Math.abs(j-3));g[Y][X]=e==3||e<=1}}f(0,0);f(N-7,0);f(0,N-7);for(y=0;y<N;y++)for(x=0;x<N;x++)if(g[y][x])d+='M'+x+' '+y+'h1v1h-1z';document.querySelectorAll('.qr').forEach(function(q){q.insertAdjacentHTML('afterbegin','<svg viewBox="-1 -1 27 27"><path d="'+d+'"/></svg>')})});</script>
+</body></html>

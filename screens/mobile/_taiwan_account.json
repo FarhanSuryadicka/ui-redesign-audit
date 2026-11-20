@@ -1,0 +1,34 @@
+{
+  "role": "taiwan_account",
+  "email": "taiwan_account@demo.local",
+  "loggedIn": false,
+  "index": [
+    {
+      "role": "taiwan_account",
+      "theme": "light",
+      "n": "01",
+      "screen": "login-failed",
+      "file": "taiwan_account/light/01-login-failed.png",
+      "note": "Login did not reach tabs",
+      "needsDevice": false
+    }
+  ],
+  "errors": [
+    {
+      "role": "taiwan_account",
+      "theme": "light",
+      "kind": "http",
+      "msg": "POST /auth/login -> 403"
+    },
+    {
+      "role": "taiwan_account",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    }
+  ],
+  "notes": [
+    "LOGIN FAILED: Sapa | Halo, | selamat datang kembali | Masuk untuk absen, cek slip gaji, dan ajukan cuti. | Email kantor | Kata sandi | ✓ | Ingat saya | Lupa kata sandi? | Akun Anda tidak terhubung dengan data karyawan. | Masuk | Versi 0.1.2 · Bahasa Indonesia"
+  ],
+  "approvals": []
+}

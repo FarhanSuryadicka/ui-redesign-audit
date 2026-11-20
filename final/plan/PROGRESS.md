@@ -1,0 +1,700 @@
+F0: SELESAI 2026-11-18 05:24 — commit (none)
+F1: SELESAI 2026-11-18 05:46 — commit mobile 25a7467..bdaf50d, web 303452d..28e478d
+FB-1: SELESAI 2026-11-18 07:25 — commit ba256b8..e6af5fe
+F2: SELESAI 2026-11-18 07:45 — commit 56b7294..4136720
+FB-2a: SELESAI 2026-11-18 08:28 — commit 64f128b..9f6c035
+FB-3a: SELESAI 2026-11-20 01:16 — commit 385d5e0..43325e5
+FB-3b: SELESAI 2026-11-20 02:15 — commit 34e82db..21912d4
+F3: SELESAI 2026-11-20 05:35 — commit 9c70057..0e5d65c
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+FB-5: SELESAI 2026-11-20 06:27 — commit 0c504a0..6d9046c
+FB-2b: SELESAI 2026-11-20 08:06 — commit 3c91685..fc756ef
+
+
+### Laporan F0 · Persiapan
+- **Fase**: F0 — Persiapan
+- **Repo/branch**: web + mobile @ redesign/ui-v2, commit: -
+- **Layar selesai**: - (tidak ada layar)
+- **File diubah**: - (tidak ada perubahan file kode)
+- **Gate**:
+  - Web:
+    - `vendor/bin/pint --test`: PASSED
+    - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+    - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4027 kalimat, 0 tanpa terjemahan)
+    - `php artisan test --compact`: FAILED (862 passed, 2 failed)
+      - `Tests\Feature\EmployeeBatchImportTest::test_preview_valid_xlsx_file` (kegagalan bawaan lingkungan tanpa ext-zip)
+      - `Tests\Feature\EmployeeLifecycleAndProbationTest::test_internship_cannot_request_annual_leave_via_api` (kegagalan bawaan karena tanggal dinamis `now()->addDays(3..4)` jatuh di akhir pekan)
+  - Mobile:
+    - `npm run typecheck`: PASSED (0 errors)
+    - `npm run lint`: PASSED (0 errors, 0 warnings)
+    - `npx vitest run`: PASSED (51 files, 294 tests)
+    - `npx jest --ci`: PASSED (8 suites, 27 tests)
+- **Selisih dengan mockup (disengaja)**: Tidak ada (fase persiapan)
+- **Keputusan terbuka yang ditemui**:
+  - `test_internship_cannot_request_annual_leave_via_api` gagal karena tanggal dinamis jatuh pada akhir pekan (Sabtu/Minggu), memicu validasi hari kerja sebelum validasi jenis karyawan magang.
+- **Screenshot**: -
+
+
+### Laporan F1 · Token desain & merek produk
+- **Fase**: F1 — Token desain & merek produk
+- **Repo/branch**: web + mobile @ redesign/ui-v2, commit: mobile 25a7467..bdaf50d, web 303452d..28e478d
+- **Layar selesai**: - (fondasi global token warna/font, tidak ada perubahan susunan layar)
+- **File diubah**:
+  - mobile:
+    - `app.json`
+    - `src/theme.ts`
+    - `src/components/ui/ProductMark.tsx` (BARU)
+    - `src/navigation/CustomTabBar.tsx`
+    - `src/screens/ApprovalsScreen.tsx`
+    - `src/screens/AttendanceSuccessScreen.tsx`
+    - `src/screens/LockScreenPreview.tsx`
+    - `src/screens/TeamTodayScreen.tsx`
+    - `src/services/attendanceRecap.ts`
+    - `src/services/geofence.ts`
+  - web:
+    - `config/product.php` (BARU)
+    - `resources/views/components/product-mark.blade.php` (BARU)
+    - `resources/css/app.css`
+    - `resources/css/clean-ui.css`
+    - `resources/js/app.js`
+    - `resources/views/layouts/app.blade.php`
+    - `resources/views/attendances/pdf/monthly_card.blade.php`
+    - `resources/views/emails/new_employee_welcome.blade.php`
+    - `resources/views/emails/password_reset.blade.php`
+    - `resources/views/payrolls/pdf.blade.php`
+    - `resources/views/payrolls/slip.blade.php`
+- **Gate**:
+  - Web:
+    - `vendor/bin/pint --test`: PASSED
+    - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+    - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4027 kalimat, 0 tanpa terjemahan)
+    - `php artisan test --compact`: 862 passed, 2 failed (kegagalan bawaan lingkungan F0)
+  - Mobile:
+    - `npm run typecheck`: PASSED (0 errors)
+    - `npm run lint`: PASSED (0 errors, 0 warnings)
+    - `npx vitest run`: PASSED (51 files, 294 tests)
+    - `npx jest --ci`: PASSED (8 suites, 27 tests)
+- **Selisih dengan mockup (disengaja)**:
+  - Tab tidak aktif dibalik dari mockup demi kontras WCAG: terang `#71717A` (4,83:1), gelap `#A1A1AA` (6,63:1) (01 §2.7).
+  - Susunan layar belum diubah (sesuai spesifikasi F1).
+- **Keputusan terbuka yang ditemui**:
+  - Tombol utama gelap teks putih di atas `#E5484D` rasio 3,91:1 (01 §9 VERIFIKASI 7); dipertahankan sesuai spesifikasi token 01 §6.
+  - Gambar file splash/ikon (.png) tetap memakai aset lama sampai keputusan logo resmi pemilik (K2).
+- **Screenshot**:
+  - `web-dashboard-light.png`, `web-dashboard-dark.png`, `web-login-light.png`, `web-login-dark.png`, `mobile-login-light.png` di `C:\Users\farha\.gemini\antigravity\brain\c7be095b-7124-4384-be7c-8994d9b6f1e2\screens\`
+
+
+### Laporan FB-1 · Login, Akun & Isolasi Tenant
+- **Fase**: FB-1 — Login, Akun & Isolasi Tenant
+- **Repo/branch**: web @ redesign/ui-v2, commit: ba256b8..e6af5fe
+- **Layar selesai**: Backend & fondasi ESS web (W-UM-01, W-UM-02, W-UM-03, W-UM-04, W-UM-07, W-UM-08, W-KRY-01, W-KRY-02, W-KRY-03, W-KRY-04)
+- **File diubah**:
+  - `config/platform.php` (BARU)
+  - `database/migrations/2026_11_19_100000_add_device_meta_to_personal_access_tokens_table.php` (BARU)
+  - `database/migrations/2026_11_19_100100_add_avatar_to_users_and_personal_email_to_employees.php` (BARU)
+  - `app/Models/User.php`
+  - `app/Models/Employee.php`
+  - `app/Support/IncidentReference.php` (BARU)
+  - `app/Support/TenantContext.php`
+  - `app/Support/UserAgentLabel.php` (BARU)
+  - `app/Services/StepUpConfirmationService.php` (BARU)
+  - `app/Services/DeviceSessionService.php` (BARU)
+  - `app/Services/LoginAttemptService.php` (BARU)
+  - `app/Services/ProfilePhotoService.php` (BARU)
+  - `app/Services/ApprovalNotificationPreferenceService.php` (BARU)
+  - `app/Services/ApprovalPushService.php`
+  - `app/Http/Middleware/EnsureRecentConfirmation.php` (BARU)
+  - `app/Http/Middleware/EnsureMobileAccountAllowed.php` (BARU)
+  - `app/Http/Middleware/SetLocaleMiddleware.php`
+  - `app/Http/Middleware/EnsurePortalAccess.php`
+  - `app/Http/Requests/Account/ConfirmAccessRequest.php` (BARU)
+  - `app/Http/Requests/Account/UpdateProfilePhotoRequest.php` (BARU)
+  - `app/Http/Requests/Account/RevokeSessionRequest.php` (BARU)
+  - `app/Http/Requests/Account/UpdateLocaleRequest.php` (BARU)
+  - `app/Http/Requests/Account/UpdatePersonalContactRequest.php` (BARU)
+  - `app/Http/Controllers/StepUpController.php` (BARU)
+  - `app/Http/Controllers/AccountSecurityController.php` (BARU)
+  - `app/Http/Controllers/MobileAppPageController.php` (BARU)
+  - `app/Http/Controllers/LocaleController.php`
+  - `app/Http/Controllers/SettingController.php`
+  - `app/Http/Controllers/Auth/PasswordResetController.php`
+  - `app/Http/Controllers/Auth/LoginController.php`
+  - `app/Http/Controllers/Api/AuthController.php`
+  - `app/Http/Controllers/Api/EmployeeController.php`
+  - `app/Http/Controllers/Api/FaceApiController.php`
+  - `app/Http/Controllers/Api/NotificationApiController.php`
+  - `app/Console/Commands/SendApprovalDigest.php` (BARU)
+  - `bootstrap/app.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `resources/views/auth/confirm-access.blade.php` (BARU)
+  - `resources/views/auth/reset-expired.blade.php` (BARU)
+  - `resources/views/auth/login.blade.php`
+  - `resources/views/app/mobile.blade.php` (BARU)
+  - `resources/views/errors/portal-mobile-only.blade.php`
+  - `resources/views/errors/403.blade.php`
+  - `resources/views/errors/404.blade.php`
+  - `resources/views/errors/419.blade.php`
+  - `resources/views/errors/500.blade.php`
+  - `resources/views/errors/503.blade.php`
+  - `lang/id/audit_logs.php`
+  - `lang/en/audit_logs.php`
+  - `lang/en.json`
+  - `tests/Feature/StepUpConfirmationTest.php` (BARU)
+  - `tests/Feature/DeviceSessionServiceTest.php` (BARU)
+  - `tests/Feature/PasswordResetNeutralTest.php` (BARU)
+  - `tests/Feature/LocalePersistenceTest.php` (BARU)
+  - `tests/Feature/AccountSecurityTest.php` (BARU)
+  - `tests/Feature/MobileAppPageTest.php` (BARU)
+  - `tests/Feature/ErrorIncidentReferenceTest.php` (BARU)
+  - `tests/Feature/PortalAccessTest.php`
+  - `tests/Feature/EmployeeLifecycleAndProbationTest.php`
+  - `tests/Feature/MobileSingleDeviceBindingTest.php`
+  - `tests/Feature/ReimbursementFourTierApprovalTest.php`
+  - `tests/Feature/RouteAuthorizationMatrixTest.php`
+  - `tests/Feature/Api/FaceStatusNotApplicableTest.php` (BARU)
+  - `tests/Feature/Api/WebOnlyRoleLoginTest.php` (BARU)
+  - `tests/Feature/Api/ProfileTenantInfoTest.php` (BARU)
+  - `tests/Feature/Api/ApprovalNotificationPreferenceTest.php` (BARU)
+  - `tests/Feature/Api/ApprovalApiTest.php`
+- **Gate**:
+  - Web:
+    - `vendor/bin/pint --test`: PASSED (0 issues)
+    - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+    - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4093 kalimat, 0 tanpa terjemahan)
+    - `php artisan test --compact`: 933 passed, 1 failed (hanya 1 kegagalan bawaan lingkungan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa ext-zip)
+- **Selisih dengan mockup (disengaja)**:
+  - Tidak ada perbedaan desain di backend; semua kontrak API, schema DTO, dan route nama sesuai spesifikasi FB-1.
+  - Sesuai instruksi FB-1 G86: `errors/portal-mobile-only.blade.php` tetap `@extends('errors.guest-layout')` karena perombakan 3-menu minimal shell di `layouts.app` ditugaskan di fase F8h.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan default `config/platform.php` (`play_store_url` kosong, disembunyikan sampai tautan Play Store resmi diisi).
+  - Bahasa disinkronkan hanya ID & EN (sesuai keputusan pemilik 18 Nov, tanpa `zh`).
+  - G7 butir 1d (M8): error field `device` tetap disertakan untuk kompatibilitas klien lama, namun menggunakan teks ramah `['device' => [__('Perangkat tidak sesuai.')]]` alih-alih `bound`.
+  - Catatan G7 serah terima ke fase berikutnya: M2 dan M8 selesai di FB-1; W8, W9, W10, W11, W13, M1, M3–M7, M9–M15 menjadi milik fase FB-2a/FB-2b/FB-3a/FB-3b/FB-5/F3–F8a.
+  - Tes `ReimbursementFourTierApprovalTest`: tier 4 (Taiwan Account) diuji via `super_admin` pada mobile API dan menegaskan `web_only_role` untuk `taiwan_account`.
+- **Screenshot**: - (fase backend & template dasar error/ESS)
+
+
+### Laporan F2 · Mobile: Komponen dasar
+- **Fase**: F2 — Mobile: Komponen dasar
+- **Repo/branch**: mobile @ redesign/ui-v2, commit: 56b7294..4136720
+- **Layar selesai**: - (fondasi komponen atom/home; integrasi HeroCard di Beranda M-05 & CustomTabBar)
+- **File diubah / dibuat**:
+  - `App.tsx`
+  - `src/components/ui/BrandSurface.tsx` (BARU)
+  - `src/components/ui/BottomSheet.tsx` (BARU)
+  - `src/components/ui/Toast.tsx` (BARU)
+  - `src/components/ui/EmptyState.tsx` (BARU)
+  - `src/components/ui/LoginHero.tsx` (BARU)
+  - `src/components/home/CutoutPhoto.tsx` (BARU)
+  - `src/components/home/WeekStrip.tsx` (BARU)
+  - `src/components/home/BentoTiles.tsx` (BARU)
+  - `src/components/home/AnnounceCard.tsx` (BARU)
+  - `src/components/home/HeroCompactBar.tsx` (BARU)
+  - `src/components/home/deriveHero.ts` (BARU)
+  - `src/components/home/deriveHero.test.ts` (BARU)
+  - `src/components/home/HeroCard.tsx`
+  - `src/components/home/HomeHeader.tsx`
+  - `src/screens/HomeScreen.tsx`
+  - `src/navigation/CustomTabBar.tsx`
+  - `src/components/ui/StatusPill.tsx`
+  - `src/components/ui/AppButton.tsx`
+  - `src/components/ui/TextField.tsx`
+  - `src/components/ui/FieldError.tsx`
+  - `src/components/ui/Segmented.tsx`
+  - `src/components/ui/Chip.tsx`
+  - `src/components/ui/ScreenHeader.tsx`
+  - `src/components/ui/Card.tsx`
+  - `src/components/ui/ListRow.tsx`
+  - `src/components/ui/IconTile.tsx`
+  - `src/components/ui/LoadErrorCard.tsx`
+  - `src/components/ui/SyncErrorNotice.tsx`
+  - `src/components/ui/TierStepper.tsx`
+  - `src/services/tierSteps.ts`
+  - `src/services/tierSteps.test.ts`
+  - `src/screens/ReimburseScreen.tsx`
+  - `src/screens/__tests__/ApprovalDetailScreen.test.tsx`
+- **Gate**:
+  - Mobile:
+    - `node --stack-size=16384 node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit`: PASSED (0 errors)
+    - `npx.cmd eslint . --max-warnings 0`: PASSED (0 errors, 0 warnings)
+    - `npx.cmd vitest run`: PASSED (52 files, 302 tests)
+    - `npx.cmd jest --ci`: PASSED (8 suites, 27 tests)
+- **Selisih dengan mockup (disengaja)**:
+  - `CutoutPhoto` memakai fallback RN `Image` + gradient overlay (bukan SVG mask) karena keterbatasan prop `onError` pada `react-native-svg` (sesuai dokumen 02 §A-2 & F2 §10).
+  - Beranda belum membaca GPS: `distanceMeters: null` sehingga chip menampilkan status kehadiran ("Belum absen hari ini" / "Selesai hari ini") alih-alih jarak meter (sesuai spesifikasi F2 §10).
+  - Pulang lebih awal tetap diizinkan (`allowEarlyCheckOut: true`) sesuai keputusan 18 Nov & F2 §7 (peringatan ada di layar scan).
+  - Susunan layar menyeluruh milik fase F3–F6; F2 fokus pada penyediaan komponen dasar dan wiring HeroCard/CustomTabBar.
+- **Keputusan terbuka yang ditemui**:
+  - Tier 4 `TierStepper` disesuaikan hanya aktif pada permintaan alur pusat (`central_request`); reimburse lokal menampilkan status teks alur standar.
+- **Screenshot**: - (fase komponen dasar; verifikasi visual interaktif vision-camera/native modules dituntaskan di F3/HP riil).
+
+
+### Laporan FB-2a · Backend — Absensi: koreksi, tinjauan, kunci rekap, evaluasi, wajah, ekspor
+- **Fase**: FB-2a — Backend — Absensi: koreksi, tinjauan, kunci rekap, evaluasi, wajah, ekspor (G4, G29, G30, G31, G32, G33, G34, G40)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 64f128b..9f6c035
+- **Layar selesai**: - (fase backend; fondasi endpoint & domain untuk W-WKT-01..07, W-SDM-08/14, A-06, M-06)
+- **File diubah / dibuat**:
+  - `web/database/migrations/2026_11_20_100000_create_attendance_corrections_table.php` (BARU)
+  - `web/database/migrations/2026_11_20_100100_create_attendance_period_locks_table.php` (BARU)
+  - `web/database/migrations/2026_11_20_100200_create_attendance_warnings_table.php` (BARU)
+  - `web/database/migrations/2026_11_20_100300_add_scoring_columns_to_employee_faces_table.php` (BARU)
+  - `web/database/migrations/2026_11_20_100400_add_review_fields_to_attendances_table.php` (BARU)
+  - `web/app/Models/AttendanceCorrection.php` (BARU)
+  - `web/app/Models/AttendancePeriodLock.php` (BARU)
+  - `web/app/Models/AttendanceWarning.php` (BARU)
+  - `web/app/Models/Attendance.php`
+  - `web/app/Models/Employee.php`
+  - `web/app/Models/EmployeeFace.php`
+  - `web/app/Services/AttendanceCorrectionService.php` (BARU)
+  - `web/app/Services/AttendancePeriodLockService.php` (BARU)
+  - `web/app/Services/AttendanceReviewService.php` (BARU)
+  - `web/app/Services/LateEvaluationInsightService.php` (BARU)
+  - `web/app/Services/FaceEnrollmentInsightService.php` (BARU)
+  - `web/app/Support/AttendanceMatrixLegend.php` (BARU)
+  - `web/app/Services/ApprovalAuthorizationService.php`
+  - `web/app/Services/LeaveService.php`
+  - `web/app/Http/Controllers/AttendanceCorrectionController.php` (BARU)
+  - `web/app/Http/Controllers/AttendanceWarningController.php` (BARU)
+  - `web/app/Http/Controllers/EmployeeAttendanceExportController.php` (BARU)
+  - `web/app/Http/Controllers/Api/AttendanceCorrectionApiController.php` (BARU)
+  - `web/app/Http/Controllers/Api/AttendanceReviewApiController.php` (BARU)
+  - `web/app/Http/Controllers/AttendanceController.php`
+  - `web/app/Http/Controllers/AttendanceRecapController.php`
+  - `web/app/Http/Controllers/FaceEnrollmentController.php`
+  - `web/app/Http/Controllers/Api/FaceApiController.php`
+  - `web/app/Http/Controllers/Api/AttendanceApiController.php`
+  - `web/app/Http/Requests/Attendance/StoreAttendanceCorrectionRequest.php` (BARU)
+  - `web/app/Http/Requests/Attendance/DecideAttendanceCorrectionRequest.php` (BARU)
+  - `web/app/Http/Requests/Attendance/LockAttendancePeriodRequest.php` (BARU)
+  - `web/app/Http/Requests/Attendance/StoreAttendanceWarningRequest.php` (BARU)
+  - `web/app/Http/Requests/Attendance/RequestClarificationRequest.php` (BARU)
+  - `web/app/Policies/AttendanceCorrectionPolicy.php` (BARU)
+  - `web/app/Policies/AttendancePolicy.php`
+  - `web/app/Providers/AppServiceProvider.php`
+  - `web/config/attendance.php`
+  - `web/resources/views/attendances/warnings/pdf.blade.php` (BARU)
+  - `web/routes/web.php`
+  - `web/routes/api.php`
+  - `web/lang/en.json`
+  - `web/lang/en/audit_logs.php`
+  - `web/lang/id/audit_logs.php`
+  - `web/tests/Feature/AttendanceCorrectionTest.php` (BARU)
+  - `web/tests/Feature/Api/AttendanceCorrectionApiTest.php` (BARU)
+  - `web/tests/Feature/AttendanceReviewQueueTest.php` (BARU)
+  - `web/tests/Feature/AttendancePeriodLockTest.php` (BARU)
+  - `web/tests/Feature/AttendanceWarningTest.php` (BARU)
+  - `web/tests/Feature/AttendanceDetailExtrasTest.php` (BARU)
+  - `web/tests/Feature/FaceEnrollmentScoringTest.php` (BARU)
+  - `web/tests/Feature/EmployeeAttendanceExportTest.php` (BARU)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4152 kalimat, 0 tanpa terjemahan)
+  - `php artisan test --compact`: PASSED (963 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa ext-zip)
+  - 8 Feature test suite FB-2a: PASSED (30 tests, 92 assertions)
+- **Selisih dengan mockup (disengaja)**:
+  - Sub-item NANTI (G32 "terima massal", G29 "deteksi mirip", G34 "e-sign digital") TIDAK dibangun sesuai FB-00 §4.
+  - Pulang lebih awal tetap diizinkan (bukan pelanggaran/tinjauan) sesuai pembaruan 18 Nov.
+  - FaceServiceAlert membaca status live via `checkHealth()` (cache 60 detik) karena `sync_logs` di database dipakai integrasi berkas, bukan face-service.
+- **Keputusan terbuka yang ditemui**:
+  - Role pemutus `manager_hrd` digunakan untuk pengujian review & koreksi (di database tidak ada role `general_manager`).
+  - Efek kunci periode rekap: finalisasi evaluasi tidak mengunci otomatis (kunci/buka-kunci dilakukan manual oleh HR/Admin via endpoint/rekap).
+- **Screenshot**: - (fase backend)
+
+
+### Laporan FB-3a · Persetujuan inti
+- **Fase**: FB-3a — Persetujuan inti (toggle pusat, riwayat keputusan, ringkasan approver, inbox, eskalasi)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 385d5e0..43325e5
+- **Layar selesai**: - (fase backend pondasi persetujuan)
+- **File diubah / dibuat**:
+  - `web/database/migrations/2026_11_22_100000_add_central_request_enabled_to_companies_table.php` (BARU)
+  - `web/database/migrations/2026_11_22_100100_create_approval_decisions_table.php` (BARU)
+  - `web/database/migrations/2026_11_22_100200_add_escalation_to_approval_settings_table.php` (BARU)
+  - `web/database/migrations/2026_11_22_100300_create_approval_escalations_table.php` (BARU)
+  - `web/app/Models/Company.php`
+  - `web/app/Models/User.php`
+  - `web/app/Models/ApprovalSetting.php`
+  - `web/app/Models/ApprovalDecision.php` (BARU)
+  - `web/app/Models/ApprovalEscalation.php` (BARU)
+  - `web/app/Services/ApprovalAuthorizationService.php`
+  - `web/app/Services/ApprovalDecisionRecorder.php` (BARU)
+  - `web/app/Services/ApprovalInboxQuery.php` (BARU)
+  - `web/app/Services/LeaveApprovalService.php`
+  - `web/app/Services/OvertimeApprovalService.php`
+  - `web/app/Services/ReimbursementApprovalService.php`
+  - `web/app/Http/Controllers/ApprovalController.php`
+  - `web/app/Http/Controllers/Api/ApprovalApiController.php`
+  - `web/app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `web/app/Http/Controllers/ReimbursementController.php`
+  - `web/app/Http/Controllers/SettingController.php`
+  - `web/app/Http/Controllers/Api/EmployeeController.php`
+  - `web/app/Http/Controllers/Api/DashboardController.php`
+  - `web/app/Console/Commands/EscalateStaleApprovals.php` (BARU)
+  - `web/app/Support/StandardLeaveSettings.php`
+  - `web/resources/views/components/sidebar.blade.php`
+  - `web/routes/web.php`
+  - `web/routes/api.php`
+  - `web/routes/console.php`
+  - `web/lang/en.json`
+  - `web/tests/Feature/CentralRequestToggleTest.php` (BARU)
+  - `web/tests/Feature/ApprovalDecisionHistoryTest.php` (BARU)
+  - `web/tests/Feature/Api/ApprovalSummaryApiTest.php` (BARU)
+  - `web/tests/Feature/Api/ApprovalInboxFiltersApiTest.php` (BARU)
+  - `web/tests/Feature/ApprovalEscalationTest.php` (BARU)
+  - `web/tests/Feature/CompanyPolicySettingsTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4200 kalimat, 0 tanpa terjemahan)
+  - `php artisan test tests/Feature/CentralRequestToggleTest.php tests/Feature/ApprovalDecisionHistoryTest.php tests/Feature/Api/ApprovalSummaryApiTest.php tests/Feature/Api/ApprovalInboxFiltersApiTest.php tests/Feature/ApprovalEscalationTest.php`: PASSED (28 tests, 108 assertions)
+  - `php artisan test tests/Feature/CompanyPolicySettingsTest.php`: PASSED (6 tests, 44 assertions)
+  - `php artisan test tests/Feature/Api/ApprovalApiTest.php tests/Feature/ApprovalInboxTest.php tests/Feature/ApprovalPushDeepLinkTest.php tests/Feature/ReimbursementFourTierApprovalTest.php`: PASSED (32 tests, 300 assertions)
+  - `php artisan test --compact`: PASSED (989 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa ext-zip)
+- **Selisih dengan mockup (disengaja)**:
+  - Sub-item G22 "setujui massal campuran" = TOLAK sesuai FB-00 §4 & FB-3a §1. Tidak ada bulk approve.
+  - Urung ("Batalkan" 5 detik) diselesaikan client-side delay di mobile/web tanpa endpoint server untuk menjaga invariansi idempotensi keputusan.
+  - Item tinjauan presensi (`attendance_review`) read-only di inbox approver; approve/reject mengembalikan HTTP 400 `invalid_type` karena keputusan melalui route review FB-2a.
+- **Keputusan terbuka yang ditemui**:
+  - Default FB-00 §6 pertanyaan 7: saklar `central_request_enabled` otomatis aktif (1) untuk perusahaan kode `PTI` dan mati (0) untuk perusahaan lain.
+  - Default FB-00 §6 pertanyaan 8: `ApprovalController::batchApproveOvertimes` dibiarkan ada untuk kompatibilitas web lama namun tidak diperluas dan tidak digunakan UI redesign.
+  - Default FB-3a §6.G2: `PUT /settings/approval-flow/central` diizinkan untuk `super_admin` dan `company_admin`.
+  - Default FB-3a §6.G65: eskalasi otomatis hanya mengirim pemberitahuan/notifikasi; tidak memberikan hak memutus tambahan (tetap single decision GM/Management).
+  - Update ekspektasi test lama: `CompanyPolicySettingsTest` diperbarui ekspektasi jumlah aturan persetujuan default dari 3 menjadi 4 karena penambahan `attendance_correction`.
+- **Screenshot**: - (fase backend)
+
+
+
+### Laporan FB-3b · Backend cuti & lembur
+- **Fase**: FB-3b — Backend cuti & lembur (G9, G10, G11, G14, G15, G37, G38, G39, G64)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 34e82db..21912d4
+- **Layar selesai**: - (fase backend; fondasi data & endpoint untuk F4 M-23/24/28/29/30, F6 A-03/A-04, F8a W-SDM-03/04, F8b W-WKT-10..16, F8e W-ADM-09/10)
+- **File diubah / dibuat**:
+  - `web/database/migrations/2026_11_23_100000_add_policy_columns_to_leave_types_table.php` (BARU)
+  - `web/database/migrations/2026_11_23_100100_add_backdate_and_submitter_to_leave_requests_table.php` (BARU)
+  - `web/database/migrations/2026_11_23_100200_add_estimate_override_cancel_columns_to_overtimes_table.php` (BARU)
+  - `web/database/migrations/2026_11_23_100300_create_overtime_rules_table.php` (BARU)
+  - `web/database/migrations/2026_11_23_100400_add_ledger_columns_to_leave_quota_adjustments_table.php` (BARU)
+  - `web/app/Models/OvertimeRule.php` (BARU)
+  - `web/app/Models/LeaveType.php`
+  - `web/app/Models/LeaveRequest.php`
+  - `web/app/Models/Overtime.php`
+  - `web/app/Models/LeaveQuotaAdjustment.php`
+  - `web/app/Models/Payroll.php`
+  - `web/app/Services/LeaveContextService.php` (BARU)
+  - `web/app/Services/OvertimeEstimateService.php` (BARU)
+  - `web/app/Services/LeaveQuotaService.php`
+  - `web/app/Services/ApprovalInboxQuery.php`
+  - `web/app/Services/ApprovalPushService.php`
+  - `web/app/Services/OvertimeApprovalService.php`
+  - `web/app/Services/Payroll/PayrollEvaluationRules.php`
+  - `web/app/Support/Api/OvertimeDto.php`
+  - `web/app/Support/StandardLeaveSettings.php`
+  - `web/app/Http/Controllers/LeaveRequestController.php`
+  - `web/app/Http/Controllers/OvertimeController.php`
+  - `web/app/Http/Controllers/SettingController.php`
+  - `web/app/Http/Controllers/CompanyController.php`
+  - `web/app/Http/Controllers/PayrollController.php`
+  - `web/app/Http/Controllers/Api/LeaveRequestController.php`
+  - `web/app/Http/Controllers/Api/OvertimeController.php`
+  - `web/app/Http/Controllers/Api/ApprovalApiController.php`
+  - `web/routes/web.php`
+  - `web/routes/api.php`
+  - `web/lang/en.json`
+  - `web/lang/en/audit_logs.php`
+  - `web/lang/id/audit_logs.php`
+  - `web/lang/en/leave.php`
+  - `web/lang/id/leave.php`
+  - `web/lang/en/overtimes.php`
+  - `web/lang/id/overtimes.php`
+  - `web/tests/Feature/LeaveContextServiceTest.php` (BARU)
+  - `web/tests/Feature/LeaveRequestContextEndpointTest.php` (BARU)
+  - `web/tests/Feature/Api/LeaveContextApiTest.php` (BARU)
+  - `web/tests/Feature/Api/ApprovalItemContextTest.php` (BARU)
+  - `web/tests/Feature/OvertimeEstimateServiceTest.php` (BARU)
+  - `web/tests/Feature/Api/OvertimeCancelRemindApiTest.php` (BARU)
+  - `web/tests/Feature/OvertimeMultiEmployeeTest.php` (BARU)
+  - `web/tests/Feature/LeaveQuotaBulkAdjustTest.php` (BARU)
+  - `web/tests/Feature/LeaveTypePolicyColumnsTest.php` (BARU)
+  - `web/tests/Feature/OvertimeRuleSettingsTest.php` (BARU)
+  - `web/tests/Feature/Api/LeaveOvertimePayrollApiTest.php`
+  - `web/tests/Feature/Api/MobileApiTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4244 kalimat, 0 tanpa terjemahan)
+  - 10 Feature test suite FB-3b (`LeaveContext|OvertimeEstimate|OvertimeCancel|OvertimeMulti|LeaveQuotaBulk|LeaveTypePolicy|OvertimeRule|ApprovalItemContext`): PASSED (53 tests, 213 assertions)
+  - Regresi suite lama (86 tests): PASSED
+  - `php artisan test --compact`: PASSED (1048 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa ext-zip)
+- **Selisih dengan mockup (disengaja)**:
+  - Tarif lembur bertingkat (jam ke-1 ×1,5, berikutnya ×2) belum diterapkan karena belum ada di kode sumber dan memerlukan konfirmasi pemilik; rumus kanonik UU 1/173 × 1,5 dipertahankan via `OvertimeRule` (FB-3b §6.G11 & §10.13).
+  - Estimasi upah lembur tidak ditampilkan di daftar tabel lembur publik HRD (hanya di form pembuatan lembur & API detail pemohon) demi privasi komponen gaji (FB-3b §6.G39).
+- **Keputusan terbuka yang ditemui**:
+  - Penegakan lampiran cuti sakit > 1 hari aktif per default via migrasi data `attachment_min_days = 1` pada jenis cuti `sick` (FB-3b §6.G37).
+  - Pengajuan cuti susulan (`is_backdated = true`) hanya diizinkan untuk HRD/admin atas nama karyawan melalui web; pengajuan susulan via mobile karyawan ditolak (FB-3b §6.G37).
+  - Multi-employee overtime assignment bersifat atomik (`DB::transaction`): bila ada karyawan melebihi batas lembur bulanan dan checkbox override tidak dicentang, seluruh batch dibatalkan dengan detail error per karyawan (FB-3b §6.G39).
+  - Pembatalan lembur (`cancelled`) dan pengingat GM (`remind`) dibatasi laju throttle 6 jam, eksklusif untuk pemilik pengajuan dalam status `pending` (FB-3b §6.G15).
+  - Penyesuaian kuota massal (`bulk-adjust`) bukan persetujuan massal melainkan adjustment data oleh HRD berizin `manage_leave` (FB-00 §5 G38).
+- **Screenshot**: - (fase backend)
+
+
+### Laporan F3 · Mobile: Masuk & Absen (M-02 … M-15)
+- **Fase**: F3 — Mobile: Masuk & Absen (M-02 … M-15)
+- **Repo/branch**: mobile @ redesign/ui-v2, commit: 9c70057..0e5d65c
+- **Layar selesai**: M-02 (Masuk), M-03/M-04 (Daftar Wajah), M-05/M-06/M-07 (Beranda), M-08 (Scan Wajah + Liveness), M-09 (Memverifikasi), M-10 (Berhasil), M-11 (Gagal), M-12 (Di Luar Area), M-13 (Klarifikasi), M-14 (Riwayat Kehadiran), M-15 (Kondisi Khusus: Kamera Ditolak, Lokasi Mati, Offline)
+- **File diubah**:
+  - `mobile/src/context/AuthContext.tsx`
+  - `mobile/src/components/ui/LoginHero.tsx`
+  - `mobile/src/screens/LoginScreen.tsx`
+  - `mobile/src/screens/__tests__/LoginScreen.test.tsx`
+  - `mobile/src/screens/FaceEnrollScreen.tsx`
+  - `mobile/src/components/home/FaceStatusBanner.tsx`
+  - `mobile/src/components/home/HeroCard.tsx`
+  - `mobile/src/components/home/MonthSummaryCard.tsx`
+  - `mobile/src/components/home/PendingRequestsCard.tsx`
+  - `mobile/src/screens/HomeScreen.tsx`
+  - `mobile/src/services/overtime.ts`
+  - `mobile/src/components/attendance/AttendanceBlockedView.tsx` (BARU)
+  - `mobile/src/components/attendance/LivenessDock.tsx` (BARU)
+  - `mobile/src/components/attendance/VerifyingView.tsx` (BARU)
+  - `mobile/src/components/attendance/OutsideReasonSheet.tsx` (BARU)
+  - `mobile/src/screens/AttendanceScanScreen.tsx`
+  - `mobile/src/screens/AttendanceSuccessScreen.tsx`
+  - `mobile/src/screens/AttendanceFailedScreen.tsx`
+  - `mobile/src/screens/AttendanceOutsideScreen.tsx`
+  - `mobile/src/screens/ClarificationScreen.tsx`
+  - `mobile/src/screens/AttendanceHistoryScreen.tsx`
+  - `mobile/src/components/attendance/HistoryCalendarCard.tsx`
+  - `mobile/src/components/attendance/AttendanceDayModal.tsx`
+- **Gate**:
+  - `npm run typecheck`: PASSED (0 errors)
+  - `npm run lint`: PASSED (0 errors, 0 warnings)
+  - `npx vitest run`: PASSED (52 files, 302 tests)
+  - `npx jest --ci`: PASSED (8 suites, 28 tests)
+- **Selisih dengan mockup (disengaja)**:
+  - Login sidik jari / biometric tidak dibangun karena paket expo biometrik tidak ada di `package.json` (USULAN, ditunda).
+  - Beranda tidak membaca GPS di latar belakang untuk menghemat daya, sehingga jarak kantor di hero card null.
+  - `TeamStatusCard` dipertahankan di Beranda di bawah pengumuman (data `teamLeaves` sudah disediakan oleh API).
+  - Teks review absen luar area diubah dari "ditinjau HRD" menjadi "ditinjau Management" sesuai M-10/M-12.
+  - Antrean absen offline tidak dibangun di mobile karena server mewajibkan verifikasi liveness langsung (hanya cuti/lembur/reimburse yang mengantre offline).
+  - Ringkasan kalender riwayat menyajikan 3 tile (`Hadir`, `Terlambat`, `Cuti`) karena `monthlyStats` belum menghitung `Alpa`.
+- **Keputusan terbuka yang ditemui**:
+  - K1: Login email kantor saja tanpa kode perusahaan / NIK.
+  - K3: Deep link scheme tidak diubah.
+  - K5: Foto cutout hanya dari server (`cutoutUrl`), fallback monogram inisial nama.
+  - Konsen pendaftaran wajah tetap memakai `consent_version: '1'`.
+- **Screenshot**:
+  - Tersedia di `C:\Users\farha\.gemini\antigravity\brain\e250cd1f-be01-4f45-94e0-c709907dce34\screens\`
+- **Catatan Titik Cek**:
+  `TITIK CEK — perlu review pemilik sebelum fase berikutnya`
+
+
+### Laporan FB-5 · Perusahaan (Pengumuman, Dokumen, Laporan, Audit, Notifikasi, Penyamaran)
+- **Fase**: FB-5 — Perusahaan: Pengumuman, Dokumen, Laporan, Audit, Notifikasi, Penyamaran
+- **Repo/branch**: web @ redesign/ui-v2, commit: 0c504a0..6d9046c
+- **Layar/Fitur selesai**:
+  - G60: Penyamaran turnover dan komponen gaji (`DataMasker`, `ReportController@turnover`, `ReportExportController@exportTurnover`)
+  - G51: Pengumuman status draft/published/archived, penjadwalan publish, targeting per company/dept/emp, push & konfirmasi baca (`AnnouncementPublisher`, `PublishScheduledAnnouncements`, `AnnouncementApiController@acknowledge`)
+  - G52: Statistik keterbacaan pengumuman, pengingat belum baca rate-limited 24 jam (`AnnouncementReadStatsService`, `AnnouncementController@stats/@remind`)
+  - G53: Dokumen bersama: folder, kuota penyimpanan, scope akses (all/dept/emp), versi (`SharedFileStorageService`, `SharedFilePolicy`, `SharedFileController@store/@download/@storeFolder/@storeVersion/@downloadVersion/@remind`)
+  - G12: Konfirmasi pengakuan wajib dokumen bersama (`SharedFileAcknowledgementService`, `SharedFileApiController@index/@acknowledge`)
+  - G54: Riwayat ekspor (`ReportExport`), laporan terjadwal (`ScheduledReport`, `SendScheduledReports`), laporan gabungan payroll & lembur (`CombinedPayrollOvertimeExport`, `ScheduledReportService@combinedPayrollOvertime`)
+  - G55: Audit log category `suspicious`, `system` (khusus `super_admin`), ekspor antrean latar >90 hari (`SuspiciousActivityDetector`, `GenerateReportExportJob`, `ReportExportController@downloadExport`)
+  - G56: Notifikasi decision state (`decided_at`, `decision = 'approved'|'rejected'`, `decided_by_name`), pengelompokan waktu (`today`, `yesterday`, `this_week`, `older`), TOLAK tombol approve langsung
+- **File diubah / dibuat**:
+  - `web/app/Support/DataMasker.php` (BARU)
+  - `web/database/migrations/2026_11_26_100000_add_publishing_fields_to_announcements_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100100_create_announcement_targets_tables.php` (BARU)
+  - `web/database/migrations/2026_11_26_100200_add_acknowledgement_to_announcement_reads_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100300_create_shared_file_folders_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100400_add_folder_access_and_acknowledgement_to_shared_files_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100500_create_shared_file_versions_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100600_create_shared_file_acknowledgements_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100700_add_storage_quota_to_companies_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100800_create_scheduled_reports_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_100900_create_report_exports_table.php` (BARU)
+  - `web/database/migrations/2026_11_26_101000_add_decision_fields_to_user_notifications_table.php` (BARU)
+  - `web/app/Models/Announcement.php`
+  - `web/app/Models/AnnouncementRead.php`
+  - `web/app/Models/AnnouncementTarget.php` (BARU)
+  - `web/app/Models/SharedFile.php`
+  - `web/app/Models/SharedFileFolder.php` (BARU)
+  - `web/app/Models/SharedFileVersion.php` (BARU)
+  - `web/app/Models/SharedFileAcknowledgement.php` (BARU)
+  - `web/app/Models/ScheduledReport.php` (BARU)
+  - `web/app/Models/ReportExport.php` (BARU)
+  - `web/app/Models/UserNotification.php`
+  - `web/app/Models/Company.php`
+  - `web/app/Models/Payroll.php`
+  - `web/app/Models/Overtime.php`
+  - `web/app/Models/User.php`
+  - `web/app/Services/AnnouncementPublisher.php` (BARU)
+  - `web/app/Services/AnnouncementReadStatsService.php` (BARU)
+  - `web/app/Services/SharedFileStorageService.php` (BARU)
+  - `web/app/Services/SharedFileAcknowledgementService.php` (BARU)
+  - `web/app/Services/ScheduledReportService.php` (BARU)
+  - `web/app/Services/SuspiciousActivityDetector.php` (BARU)
+  - `web/app/Services/UserNotificationService.php`
+  - `web/app/Services/NotificationService.php`
+  - `web/app/Services/LeaveApprovalService.php`
+  - `web/app/Services/OvertimeApprovalService.php`
+  - `web/app/Services/ReimbursementApprovalService.php`
+  - `web/app/Services/Reports/ReportExporter.php`
+  - `web/app/Policies/SharedFilePolicy.php` (BARU)
+  - `web/app/Console/Commands/PublishScheduledAnnouncements.php` (BARU)
+  - `web/app/Console/Commands/SendScheduledReports.php` (BARU)
+  - `web/app/Jobs/GenerateReportExportJob.php` (BARU)
+  - `web/app/Exports/CombinedPayrollOvertimeExport.php` (BARU)
+  - `web/app/Mail/ScheduledReportMail.php` (BARU)
+  - `web/app/Http/Requests/StoreAnnouncementRequest.php` (BARU)
+  - `web/app/Http/Requests/UpdateAnnouncementRequest.php` (BARU)
+  - `web/app/Http/Requests/StoreSharedFileRequest.php` (BARU)
+  - `web/app/Http/Requests/Report/StoreScheduledReportRequest.php` (BARU)
+  - `web/app/Http/Controllers/AnnouncementController.php`
+  - `web/app/Http/Controllers/SharedFileController.php`
+  - `web/app/Http/Controllers/ReportController.php`
+  - `web/app/Http/Controllers/ReportExportController.php`
+  - `web/app/Http/Controllers/ScheduledReportController.php` (BARU)
+  - `web/app/Http/Controllers/AuditLogController.php`
+  - `web/app/Http/Controllers/NotificationController.php`
+  - `web/app/Http/Controllers/Auth/LoginController.php`
+  - `web/app/Http/Controllers/Api/AnnouncementApiController.php`
+  - `web/app/Http/Controllers/Api/SharedFileApiController.php`
+  - `web/app/Http/Controllers/Api/NotificationApiController.php`
+  - `web/config/security.php` (BARU)
+  - `web/resources/views/reports/pdf/payroll_overtime.blade.php` (BARU)
+  - `web/routes/web.php`
+  - `web/routes/api.php`
+  - `web/routes/console.php`
+  - `web/lang/en.json`
+  - `web/lang/en/audit_logs.php`
+  - `web/lang/id/audit_logs.php`
+  - `web/tests/Unit/DataMaskerTest.php` (BARU)
+  - `web/tests/Feature/TurnoverMaskingTest.php` (BARU)
+  - `web/tests/Feature/AnnouncementTargetingTest.php` (BARU)
+  - `web/tests/Feature/AnnouncementReadStatsTest.php` (BARU)
+  - `web/tests/Feature/SharedFileQuotaScopeTest.php` (BARU)
+  - `web/tests/Feature/SharedFileAcknowledgementTest.php` (BARU)
+  - `web/tests/Feature/ScheduledReportTest.php` (BARU)
+  - `web/tests/Feature/AuditSuspiciousTest.php` (BARU)
+  - `web/tests/Feature/NotificationDecisionTest.php` (BARU)
+  - `web/tests/Feature/ReportManagementTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4317 kalimat, 0 tanpa terjemahan)
+  - `php artisan schedule:list`: PASSED (terdaftar `reports:send-scheduled` dan `announcements:publish-scheduled`)
+  - Rollback down() 11 migrasi: PASSED
+  - 8 Feature test suite FB-5: PASSED (47 tests, 194 assertions)
+  - `php artisan test --compact`: PASSED (1092 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa ext-zip sesuai catatan F0 di PROGRESS.md)
+- **Selisih dengan mockup (disengaja)**:
+  - Tombol "Setujui" langsung dari item notifikasi TIDAK dibuat (sesuai triase FB-00 §4 status TOLAK; approval wajib dilakukan melalui halaman/modal verifikasi detail pengajuan).
+  - Ekspor riwayat audit > 90 hari otomatis dialihkan ke pemrosesan latar belakang (`queued`) melalui `GenerateReportExportJob`, pengguna diarahkan mengunduh dari Riwayat Ekspor (G55).
+- **Keputusan terbuka yang ditemui**:
+  - Kuota penyimpanan default perusahaan 1.073.741.824 byte (1 GB), dengan fallback unlimited untuk multi-tenant root.
+  - Pengingat pengumuman dan dokumen unread/unacknowledged dibatasi laju throttle 24 jam per pengguna.
+  - Test lama `ReportManagementTest::test_excel_exports_work_for_all_six_reports` dan `test_pdf_exports_work_for_all_six_reports` diperbarui ekspektasinya dengan parameter rentang tanggal 1 bulan untuk audit logs, karena ekspor audit log tanpa rentang tanggal sekarang dialihkan ke queue latar belakang.
+- **Screenshot**: - (fase backend)
+
+
+### Laporan FB-2b · Jadwal, Libur & Data SDM
+- **Fase**: FB-2b — Jadwal, Libur & Data SDM
+- **Repo/branch**: web @ redesign/ui-v2, commit: 3c91685..fc756ef
+- **Layar selesai**: Backend untuk W-SDM-06…14 (karyawan, departemen, posisi, struktur, draf, impor error, pengungkapan field sensitif, proses keluar/resign), W-WKT-08 (jadwal kerja: publikasi, salin minggu, isi otomatis, konflik, coverage, seret-lepas assign), W-WKT-09 (hari libur: kalender tahunan, dampak, kunci periode payroll, impor SKB).
+- **File diubah/dibuat**:
+  - `database/migrations/2026_11_21_100001_add_hr_fields_to_employees_table.php` (BARU)
+  - `database/migrations/2026_11_21_100002_create_employee_exit_tables.php` (BARU)
+  - `database/migrations/2026_11_21_100003_add_hiring_and_salary_range_to_positions_table.php` (BARU)
+  - `database/migrations/2026_11_21_100004_add_structure_fields_to_departments_table.php` (BARU)
+  - `database/migrations/2026_11_21_100005_create_saved_filters_table.php` (BARU)
+  - `database/migrations/2026_11_21_100006_create_form_drafts_table.php` (BARU)
+  - `database/migrations/2026_11_21_100007_add_publication_and_staffing_to_schedules.php` (BARU)
+  - `database/migrations/2026_11_21_100008_scope_holiday_date_unique_per_company.php` (BARU)
+  - `app/Models/Employee.php`
+  - `app/Models/Department.php`
+  - `app/Models/Position.php`
+  - `app/Models/Shift.php`
+  - `app/Models/EmployeeSchedule.php`
+  - `app/Models/Holiday.php`
+  - `app/Models/SavedFilter.php` (BARU)
+  - `app/Models/FormDraft.php` (BARU)
+  - `app/Models/EmployeeExitProcess.php` (BARU)
+  - `app/Models/EmployeeExitChecklistItem.php` (BARU)
+  - `app/Policies/EmployeePolicy.php`
+  - `app/Policies/DepartmentPolicy.php`
+  - `app/Policies/PositionPolicy.php`
+  - `app/Policies/EmployeeSchedulePolicy.php`
+  - `app/Policies/HolidayPolicy.php`
+  - `app/Http/Middleware/EnsureUserCanManageEmployees.php`
+  - `app/Http/Controllers/EmployeeController.php`
+  - `app/Http/Controllers/EmployeeBatchController.php`
+  - `app/Http/Controllers/EmployeeExitController.php` (BARU)
+  - `app/Http/Controllers/EmployeeSensitiveController.php` (BARU)
+  - `app/Http/Controllers/DepartmentController.php`
+  - `app/Http/Controllers/DepartmentStructureController.php` (BARU)
+  - `app/Http/Controllers/PositionController.php`
+  - `app/Http/Controllers/PositionSalaryController.php` (BARU)
+  - `app/Http/Controllers/SavedFilterController.php` (BARU)
+  - `app/Http/Controllers/FormDraftController.php` (BARU)
+  - `app/Http/Controllers/ScheduleController.php`
+  - `app/Http/Controllers/HolidayController.php`
+  - `app/Http/Controllers/Api/ScheduleApiController.php`
+  - `app/Http/Requests/Employee/StoreEmployeeRequest.php`
+  - `app/Http/Requests/Employee/UpdateEmployeeRequest.php`
+  - `app/Http/Requests/Employee/BulkEmployeeActionRequest.php`
+  - `app/Http/Requests/Employee/StartEmployeeExitRequest.php` (BARU)
+  - `app/Services/Employees/EmployeeNikLookup.php` (BARU)
+  - `app/Services/Employees/EmployeeImportReport.php` (BARU)
+  - `app/Services/Employees/EmployeeBulkActionExtended.php` (BARU)
+  - `app/Services/Employees/EmployeeExitService.php` (BARU)
+  - `app/Services/Employees/DepartmentStructureService.php` (BARU)
+  - `app/Services/Holidays/HolidayImpactService.php` (BARU)
+  - `app/Services/Holidays/PayrollMonthLock.php` (BARU)
+  - `app/Services/Holidays/HolidayImportService.php` (BARU)
+  - `app/Services/Schedules/ScheduleService.php` (BARU)
+  - `app/Services/Schedules/ScheduleConflictDetector.php` (BARU)
+  - `app/Exports/EmployeeImportErrorsExport.php` (BARU)
+  - `app/Exports/HolidayImportTemplateExport.php` (BARU)
+  - `app/Console/Commands/ApplyScheduledEmployeeDeactivation.php` (BARU)
+  - `config/attendance.php`
+  - `resources/views/employees/index.blade.php`
+  - `resources/views/employees/show.blade.php`
+  - `resources/views/departments/pdf/structure.blade.php` (BARU)
+  - `routes/web.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `lang/id/employees.php`
+  - `lang/en/employees.php`
+  - `lang/id/departments.php`
+  - `lang/en/departments.php`
+  - `lang/id/positions.php`
+  - `lang/en/positions.php`
+  - `tests/Feature/EmployeeManagementScopeTest.php` (BARU)
+  - `tests/Feature/EmployeeBulkActionExtendedTest.php` (BARU)
+  - `tests/Feature/EmployeeExitProcessTest.php` (BARU)
+  - `tests/Feature/DepartmentStructureTest.php` (BARU)
+  - `tests/Feature/PositionSalaryAndHiringTest.php` (BARU)
+  - `tests/Feature/SavedFilterAndDraftTest.php` (BARU)
+  - `tests/Feature/HolidayImpactAndImportTest.php` (BARU)
+  - `tests/Feature/ScheduleWorkflowTest.php` (BARU)
+  - `tests/Feature/RouteAuthorizationMatrixTest.php` (diperbarui)
+  - `tests/Feature/MultiRoleAccessAndScopingTest.php` (diperbarui)
+  - `tests/Feature/ScheduleManagementTest.php` (diperbarui)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4372 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:rollback --step=8 && php artisan migrate`: PASSED (semua migrasi idempotent dengan down() teruji)
+  - `php artisan route:list | grep -E "employees\.(exit|reveal|draft|import)|saved-filters|schedules\.(publish|copy|auto|conflicts|coverage)|holidays\.(impact|import)|departments\.structure|positions\.salary"`: PASSED (semua route terdaftar)
+  - `php artisan test`: 1153 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` (ketiadaan ext-zip pada lingkungan lokal test runner sesuai catatan F0).
+- **Selisih dengan mockup (disengaja)**:
+  - Setujui massal untuk cuti/izin/lembur tidak dibangun pada aksi massal jadwal/karyawan (sesuai FB-00 §4 status TOLAK).
+  - Drag-and-drop jadwal menggunakan endpoint `schedules.assign` dan `schedules.swap` yang sudah ada (dengan respons JSON tambahan) tanpa menambah endpoint seret-lepas baru.
+- **Keputusan terbuka yang ditemui**:
+  - `ScheduleApiController@index` difilter hanya mengembalikan jadwal yang telah berstatus terbit (`whereNotNull('published_at')`). Jadwal draf tidak ditampilkan di aplikasi mobile.
+  - Test lama yang perilakunya sengaja diselaraskan:
+    1. `RouteAuthorizationMatrixTest::test_access_widens_consistently_from_employee_up_to_super_admin`: peran `company_admin` kini memiliki akses setara management HRD untuk pengelolaan karyawan perusahaan sendiri (G87).
+    2. `MultiRoleAccessAndScopingTest::test_role_route_access_matrix_and_boundaries`: `company_admin` diizinkan pada seluruh rute CRUD karyawan (G87).
+    3. `ScheduleManagementTest::test_api_v1_schedules_returns_authenticated_employee_weekly_schedule`: diperbarui ekspektasinya untuk menguji jadwal draf vs terbit pada mobile API (G35).
+- **Screenshot**: - (fase backend)

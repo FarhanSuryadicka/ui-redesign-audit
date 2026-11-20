@@ -1,0 +1,779 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taiwan Account</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.tw-cur{font-size:11.5px;color:var(--text-3);display:block;font-weight:600}
+.tw-req{color:var(--brand);font-style:normal}
+.tw-mini{font-size:12px;color:var(--text-3)}
+.tw-big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tw-chart{width:100%;display:block}
+.tw-tz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tw-tz>div{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:14px}
+.tw-tz b{font-size:26px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.tw-tz small{color:var(--text-3);font-size:12px;display:block}
+.tw-cmt{display:flex;gap:10px;padding:10px 0}
+.tw-cmt+.tw-cmt{border-top:1px solid var(--border)}
+.tw-cmt p{font-size:13px;color:var(--text-2);margin-top:2px}
+.tw-cmt .mla{font-size:11.5px;color:var(--text-3)}
+.tw-file{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);font-size:12.5px}
+.tw-file b{display:block;font-size:13px}
+.tw-lock{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-3);font-weight:600}
+.tw-403{max-width:620px;margin:40px auto 0;text-align:center}
+.tw-403 .code{display:inline-block}
+.tw-bil{font-size:12.5px;color:var(--text-3);margin-top:4px}
+.tw-rep{display:flex;flex-direction:column;gap:8px}
+.tw-rep a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);text-decoration:none;color:var(--text);font-size:13px;font-weight:600;border:1px solid transparent}
+.tw-rep a.on{background:var(--brand-soft);color:var(--brand)}
+.tw-rep a small{display:block;font-weight:500;color:var(--text-3);font-size:11.5px}
+.tw-slip{max-width:640px;margin:0 auto}
+.tw-sliprow{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.tw-sliprow.tot{border-bottom:0;font-weight:800;font-size:14px;padding-top:10px}
+.tw-split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Taiwan Account</h1><p>Akun kantor pusat Taiwan (Lin Wei-Ting) untuk memantau PT Perseverance Technology Indonesia. Bisa <b>membaca</b> hampir semua data (karyawan, absensi, cuti, lembur, payroll, reimburse, laporan, dokumen yang dibagikan) tanpa bisa mengubah. Satu-satunya aksi tulis: <b>memutuskan Pengajuan ke pusat</b> (Setujui, Tolak, Minta info) dan mengekspor laporan. Hanya web, bahasa ID/EN/中文, zona waktu Asia/Taipei.</p>
+    <div class="doc-toc">
+      <a href="#s1">1 · Beranda pusat</a><a href="#s2">2 · Beranda (EN)</a><a href="#s3">3 · Pengajuan · daftar</a><a href="#s4">4 · Pengajuan · detail</a><a href="#s5">5 · Tolak pengajuan</a><a href="#s6">6 · Karyawan</a><a href="#s7">7 · Detail karyawan</a><a href="#s8">8 · Absensi</a><a href="#s9">9 · Cuti &amp; izin</a><a href="#s10">10 · Lembur</a><a href="#s11">11 · Payroll</a><a href="#s12">12 · Slip contoh</a><a href="#s13">13 · Reimburse</a><a href="#s14">14 · Laporan turnover</a><a href="#s15">15 · Laporan payroll</a><a href="#s16">16 · Dokumen</a><a href="#s17">17 · Akun &amp; bahasa</a><a href="#s18">18 · 403</a><a href="#s19">19 · Hanya web</a>
+    </div></div>
+
+  <!-- ============ 1 BERANDA ID ============ -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-TW-01</span>Beranda pusat <span class="rt">/dashboard</span></h2>
+    <p class="d">Ringkasan eksekutif PTI untuk kantor pusat: tren headcount, kehadiran, biaya payroll dan lembur, turnover, plus antrean pengajuan yang menunggu keputusan Taiwan. Menjawab: "Apakah PTI sehat bulan ini, dan apa yang harus saya putuskan?"</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="beranda" data-crumb="Beranda">
+        <div class="ph"><div><h3>Selamat pagi, Lin Wei-Ting</h3><p>Selasa, 17 Nov 2026 · 08.52 Taipei (07.52 WIB) · data PTI per 16 Nov 2026</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Unduh ringkasan PDF</span><span class="btn"><i data-i="package" class="sm"></i>4 pengajuan menunggu</span></div></div>
+        <div class="kpis k5">
+          <div class="kpi t4"><div class="h">Headcount<span class="ic"><i data-i="users" class="sm"></i></span></div><div class="v num">196</div><div class="f"><span class="trend up">+3</span>vs Okt 193</div></div>
+          <div class="kpi t2"><div class="h">Kehadiran Nov<span class="ic"><i data-i="calCheck" class="sm"></i></span></div><div class="v num">94,2<small>%</small></div><div class="f"><span class="trend up">+0,6 pt</span>Okt 93,6%</div></div>
+          <div class="kpi t1"><div class="h">Payroll Nov (est.)<span class="ic"><i data-i="wallet" class="sm"></i></span></div><div class="v num" style="font-size:22px">Rp 1,30 M</div><div class="f"><span class="trend dn">+1,3%</span>Okt Rp 1,28 M</div></div>
+          <div class="kpi t3"><div class="h">Lembur Nov<span class="ic"><i data-i="moonClock" class="sm"></i></span></div><div class="v num">1.284<small> jam</small></div><div class="f">Rp 68,4 jt · s.d. 16 Nov</div></div>
+          <div class="kpi"><div class="h">Turnover 12 bln<span class="ic"><i data-i="userX" class="sm"></i></span></div><div class="v num">8,4<small>%</small></div><div class="f"><span class="trend up">-0,9 pt</span>Nov: 1 keluar, 4 masuk</div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Biaya payroll &amp; headcount 6 bulan</h4><span class="r tw-mini">Gaji bersih · miliar Rp</span></div>
+            <svg class="tw-chart" viewBox="0 0 600 190" height="190">
+              <g stroke="var(--border)" stroke-width="1"><line x1="40" y1="20" x2="590" y2="20"/><line x1="40" y1="70" x2="590" y2="70"/><line x1="40" y1="120" x2="590" y2="120"/><line x1="40" y1="160" x2="590" y2="160"/></g>
+              <g fill="var(--text-3)" font-size="11"><text x="4" y="24">1,32</text><text x="4" y="74">1,28</text><text x="4" y="124">1,24</text></g>
+              <g fill="var(--brand-soft)"><rect x="62" y="113" width="52" height="47" rx="7"/><rect x="152" y="105" width="52" height="55" rx="7"/><rect x="242" y="98" width="52" height="62" rx="7"/><rect x="332" y="86" width="52" height="74" rx="7"/><rect x="422" y="69" width="52" height="91" rx="7"/></g>
+              <rect x="512" y="49" width="52" height="111" rx="7" fill="var(--brand)"/>
+              <polyline points="88,104 178,92 268,86 358,80 448,74 538,56" fill="none" stroke="var(--info)" stroke-width="2.5"/>
+              <g fill="var(--info)"><circle cx="88" cy="104" r="4"/><circle cx="178" cy="92" r="4"/><circle cx="268" cy="86" r="4"/><circle cx="358" cy="80" r="4"/><circle cx="448" cy="74" r="4"/><circle cx="538" cy="56" r="4"/></g>
+              <g fill="var(--text-2)" font-size="11" text-anchor="middle"><text x="88" y="178">Jun</text><text x="178" y="178">Jul</text><text x="268" y="178">Agu</text><text x="358" y="178">Sep</text><text x="448" y="178">Okt</text><text x="538" y="178">Nov est.</text></g>
+              <g fill="var(--info)" font-size="10.5" text-anchor="middle" font-weight="700"><text x="88" y="96">188</text><text x="538" y="46">196</text></g>
+            </svg>
+            <div class="legend" style="margin-top:6px"><span><i style="background:var(--brand)"></i>Gaji bersih (Nov estimasi Rp 1.301.200.000)</span><span><i style="background:var(--info)"></i>Headcount aktif</span></div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Pengajuan ke pusat menunggu</h4><span class="r"><span class="st br dot">4 · Rp 101,48 jt</span></span></div>
+            <div class="list">
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>Osiloskop digital 4 kanal</b><small>REQ-2026-118 · Haryanto · 2 hari</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">Rp 48,6 jt</b></div></div>
+              <div class="li pad"><span class="ai warn"><i data-i="money" class="sm"></i></span><div style="min-width:0"><b>Dana perbaikan mesin injeksi #3</b><small>REQ-2026-115 · Rudi Setiawan · 4 hari</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">Rp 27,5 jt</b></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>Rak pallet selektif 6 unit</b><small>REQ-2026-109 · Maya Fitri · 12 hari</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">Rp 21,9 jt</b></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>Lisensi JetBrains 2 seat</b><small>REQ-2026-112 · Andi Saputra · 10 hari</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">Rp 3,5 jt</b></div></div>
+            </div>
+            <div class="card-f"><span class="tw-mini">Setara NT$ 200.950 · kurs 1 NTD = Rp 505</span><span class="r btn link">Buka semua<i data-i="arrowR" class="sm"></i></span></div>
+          </div>
+        </div>
+        <div class="g g2" style="margin-top:14px">
+          <div class="card">
+            <div class="ch"><h4>Biaya gaji per departemen · Okt 2026</h4><span class="r tw-mini">Total Rp 1.284.650.000</span></div>
+            <div class="hbar"><span>Produksi (72)</span><div class="prog b"><i style="width:100%"></i></div><b class="num">398,4 jt</b></div>
+            <div class="hbar"><span>Engineering (16)</span><div class="prog b"><i style="width:36%"></i></div><b class="num">142,5 jt</b></div>
+            <div class="hbar"><span>Gudang (24)</span><div class="prog b"><i style="width:31%"></i></div><b class="num">121,8 jt</b></div>
+            <div class="hbar"><span>Maintenance (18)</span><div class="prog b"><i style="width:28%"></i></div><b class="num">112,3 jt</b></div>
+            <div class="hbar"><span>Sales (14)</span><div class="prog b"><i style="width:27%"></i></div><b class="num">108,9 jt</b></div>
+            <div class="hbar"><span>Quality Control (18)</span><div class="prog b"><i style="width:25%"></i></div><b class="num">98,6 jt</b></div>
+            <div class="hbar"><span>R&amp;D (9)</span><div class="prog b"><i style="width:24%"></i></div><b class="num">96,2 jt</b></div>
+            <div class="hbar"><span>Lainnya (25)</span><div class="prog"><i style="width:52%;background:var(--text-3)"></i></div><b class="num">205,9 jt</b></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Sorotan risiko</h4><span class="r tw-mini">Diperbarui 07.30 WIB</span></div>
+            <div class="list">
+              <div class="li"><span class="ai dg"><i data-i="moonClock" class="sm"></i></span><div><b>3 karyawan mendekati batas lembur 40 jam</b><small>Bagus Hartono 38,5 j · Ahmad Fauzi 36 j · Rudi Setiawan 34 j</small></div><div class="r"><span class="st dg dot">Tinggi</span></div></div>
+              <div class="li"><span class="ai warn"><i data-i="clock" class="sm"></i></span><div><b>Andi Pratama terlambat 6 kali bulan ini</b><small>Rata-rata 22 menit · Produksi, shift Pagi</small></div><div class="r"><span class="st warn dot">Sedang</span></div></div>
+              <div class="li"><span class="ai dg"><i data-i="userX" class="sm"></i></span><div><b>Yoga Kurniawan 2 hari alpa</b><small>5 dan 12 Nov · HRD sudah memanggil</small></div><div class="r"><span class="st warn dot">Sedang</span></div></div>
+              <div class="li"><span class="ai info"><i data-i="face" class="sm"></i></span><div><b>8 absen perlu ditinjau HRD</b><small>Wajah tidak cocok 5, di luar radius 3</small></div><div class="r"><span class="st info dot">Dipantau</span></div></div>
+              <div class="li"><span class="ai vi"><i data-i="trend" class="sm"></i></span><div><b>Lembur Produksi naik 18% vs Okt</b><small>Target kirim akhir tahun · 612 jam s.d. 16 Nov</small></div><div class="r"><span class="st n dot">Info</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kantor pusat butuh angka besar dulu (headcount, kehadiran, biaya), lalu antrean keputusan. Payroll disajikan dalam miliar Rp dengan pembanding bulan lalu; detail per departemen di bawah. Sorotan risiko memakai teks + label tingkat, bukan warna saja.</div><div><b>State</b>Payroll Nov berlabel "estimasi" sampai finalisasi 25 Nov. Bila tidak ada pengajuan menunggu: kartu menampilkan "Tidak ada pengajuan yang menunggu Anda" dan tautan riwayat. Data gagal dimuat: kartu menampilkan pesan + Coba lagi.</div><div><b>Beda role</b>Banner "Mode baca saja" selalu tampil. Tidak ada tombol Buat di topbar dan tidak ada antrean cuti/lembur (itu milik GM / Management). Beranda Management menampilkan aksi persetujuan harian; Taiwan hanya pengajuan ke pusat.</div></div>
+  </section>
+
+  <!-- ============ 2 BERANDA EN ============ -->
+  <section class="scr-sec" id="s2">
+    <h2><span class="no">W-TW-02</span>Beranda pusat · English <span class="rt">/dashboard?lang=en</span></h2>
+    <p class="d">Layar yang sama setelah bahasa dialihkan ke English lewat tombol ID · EN · 中文 di topbar. Angka, format mata uang IDR, dan susunan tetap sama; hanya label yang berganti.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="beranda" data-crumb="Home" data-nobanner data-lang="en">
+        <div class="ro-banner"><i data-i="eye" class="sm"></i>Read-only mode. This data is monitored by headquarters; changes are made by PT Perseverance HR.</div>
+        <div class="ph"><div><h3>Good morning, Lin Wei-Ting</h3><p>Tuesday, 17 Nov 2026 · 08:52 Taipei (07:52 WIB) · PTI data as of 16 Nov 2026</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Download PDF summary</span><span class="btn"><i data-i="package" class="sm"></i>4 requests waiting</span></div></div>
+        <div class="kpis k5">
+          <div class="kpi t4"><div class="h">Headcount<span class="ic"><i data-i="users" class="sm"></i></span></div><div class="v num">196</div><div class="f"><span class="trend up">+3</span>vs Oct 193</div></div>
+          <div class="kpi t2"><div class="h">Attendance Nov<span class="ic"><i data-i="calCheck" class="sm"></i></span></div><div class="v num">94.2<small>%</small></div><div class="f"><span class="trend up">+0.6 pt</span>Oct 93.6%</div></div>
+          <div class="kpi t1"><div class="h">Payroll Nov (est.)<span class="ic"><i data-i="wallet" class="sm"></i></span></div><div class="v num" style="font-size:22px">IDR 1.30 B</div><div class="f"><span class="trend dn">+1.3%</span>≈ NT$ 2.58 M</div></div>
+          <div class="kpi t3"><div class="h">Overtime Nov<span class="ic"><i data-i="moonClock" class="sm"></i></span></div><div class="v num">1,284<small> hrs</small></div><div class="f">IDR 68.4 M · to 16 Nov</div></div>
+          <div class="kpi"><div class="h">Turnover 12 mo<span class="ic"><i data-i="userX" class="sm"></i></span></div><div class="v num">8.4<small>%</small></div><div class="f"><span class="trend up">-0.9 pt</span>Nov: 1 left, 4 joined</div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Payroll cost by department · Oct 2026</h4><span class="r tw-mini">Total IDR 1,284,650,000 ≈ NT$ 2,543,861</span></div>
+            <div class="hbar"><span>Production (72)</span><div class="prog b"><i style="width:100%"></i></div><b class="num">398.4 M</b></div>
+            <div class="hbar"><span>Engineering (16)</span><div class="prog b"><i style="width:36%"></i></div><b class="num">142.5 M</b></div>
+            <div class="hbar"><span>Warehouse (24)</span><div class="prog b"><i style="width:31%"></i></div><b class="num">121.8 M</b></div>
+            <div class="hbar"><span>Maintenance (18)</span><div class="prog b"><i style="width:28%"></i></div><b class="num">112.3 M</b></div>
+            <div class="hbar"><span>Sales (14)</span><div class="prog b"><i style="width:27%"></i></div><b class="num">108.9 M</b></div>
+            <div class="hbar"><span>Quality Control (18)</span><div class="prog b"><i style="width:25%"></i></div><b class="num">98.6 M</b></div>
+            <div class="hbar"><span>R&amp;D (9)</span><div class="prog b"><i style="width:24%"></i></div><b class="num">96.2 M</b></div>
+            <div class="hbar"><span>Others (25)</span><div class="prog"><i style="width:52%;background:var(--text-3)"></i></div><b class="num">205.9 M</b></div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Requests to HQ waiting</h4><span class="r"><span class="st br dot">4 · IDR 101.48 M</span></span></div>
+            <div class="list">
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>4-channel digital oscilloscope</b><small>REQ-2026-118 · Haryanto · 2 days</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">NT$ 96,238</b></div></div>
+              <div class="li pad"><span class="ai warn"><i data-i="money" class="sm"></i></span><div style="min-width:0"><b>Injection machine #3 repair fund</b><small>REQ-2026-115 · Rudi Setiawan · 4 days</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">NT$ 54,455</b></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>Selective pallet racks, 6 units</b><small>REQ-2026-109 · Maya Fitri · 12 days</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">NT$ 43,366</b></div></div>
+              <div class="li pad"><span class="ai info"><i data-i="box" class="sm"></i></span><div style="min-width:0"><b>JetBrains licence, 2 seats</b><small>REQ-2026-112 · Andi Saputra · 10 days</small></div><div class="r"><b class="num" style="font-size:13px;white-space:nowrap">NT$ 6,891</b></div></div>
+            </div>
+            <div class="card-f"><span class="tw-mini">Rate 1 NTD = IDR 505</span><span class="r btn link">View all<i data-i="arrowR" class="sm"></i></span></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="ch"><h4>Risk highlights</h4><span class="r tw-mini">Updated 07:30 WIB</span></div>
+          <div class="g g3">
+            <div class="li"><span class="ai dg"><i data-i="moonClock" class="sm"></i></span><div><b>3 staff near 40-hr overtime cap</b><small>Bagus Hartono 38.5 h · Ahmad Fauzi 36 h</small></div></div>
+            <div class="li"><span class="ai warn"><i data-i="clock" class="sm"></i></span><div><b>Andi Pratama late 6 times</b><small>Avg 22 min · Production, morning shift</small></div></div>
+            <div class="li"><span class="ai info"><i data-i="face" class="sm"></i></span><div><b>8 check-ins pending HR review</b><small>Face mismatch 5, outside radius 3</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Staf pusat membaca dalam English atau 中文. Pengalihan bahasa disimpan per akun (lihat W-TW-17), bukan per sesi. Format angka mengikuti locale: 1,284 / 94.2 di EN; 1.284 / 94,2 di ID. Nilai NTD ditampilkan berdampingan agar tidak perlu menghitung kurs sendiri.</div><div><b>中文</b>Label 繁體中文 (Traditional Chinese, Taiwan) juga disiapkan dengan kunci terjemahan yang sama, contoh: 首頁, 待審核申請, 出勤率, 薪資成本, 加班, 離職率, 唯讀模式. Nama orang, nomor dokumen, dan nama departemen tidak diterjemahkan otomatis.</div><div><b>State</b>Label yang belum diterjemahkan jatuh ke English (bukan Indonesia) dan dicatat untuk tim. Data dari pengguna (judul pengajuan, catatan) tetap bahasa aslinya; tersedia tautan "Terjemahkan" opsional.</div></div>
+  </section>
+
+  <!-- ============ 3 PENGAJUAN DAFTAR ============ -->
+  <section class="scr-sec" id="s3">
+    <h2><span class="no">W-TW-03</span>Pengajuan ke pusat · daftar <span class="rt">/reimbursements?type=central_request</span></h2>
+    <p class="d">Semua permintaan barang atau dana dari PTI ke kantor pusat. Tab status memisahkan yang menunggu Taiwan dari yang masih di tahap PTI. Alur: Karyawan, R&amp;D Software Engineering Leader, General Manager, CEO, lalu Kantor Pusat Taiwan (tahap 4). <span class="tag">Alur khusus · aktif untuk perusahaan tertentu (PTI)</span></p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="pusat" data-crumb="Pengajuan ke pusat">
+        <div class="ph"><div><h3>Pengajuan ke pusat</h3><p>Permintaan barang/dana dari PTI · kurs acuan 1 NTD = Rp 505 (diperbarui 17 Nov 2026)</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor Excel</span></div></div>
+        <div class="kpis">
+          <div class="kpi t1"><div class="h">Menunggu Anda<span class="ic"><i data-i="hand" class="sm"></i></span></div><div class="v num">4</div><div class="f">Rp 101.480.000 · NT$ 200.950</div></div>
+          <div class="kpi t3"><div class="h">Masih di tahap PTI<span class="ic"><i data-i="history" class="sm"></i></span></div><div class="v num">3</div><div class="f">GM 2 · CEO 1</div></div>
+          <div class="kpi t2"><div class="h">Disetujui Nov<span class="ic"><i data-i="check" class="sm"></i></span></div><div class="v num">6</div><div class="f">Rp 84.200.000 · 2 sudah dibayar</div></div>
+          <div class="kpi"><div class="h">Rata-rata waktu putus<span class="ic"><i data-i="clock" class="sm"></i></span></div><div class="v num">3,2<small> hari</small></div><div class="f">Target maksimal 5 hari</div></div>
+        </div>
+        <div class="card p0">
+          <div style="padding:6px 18px 0"><div class="tabs" style="margin-bottom:0"><a class="on" href="#">Menunggu pusat <span class="st br cnt">4</span></a><a href="#">Di tahap PTI <span class="st n cnt">3</span></a><a href="#">Disetujui <span class="st n cnt">6</span></a><a href="#">Dibayar <span class="st n cnt">11</span></a><a href="#">Ditolak <span class="st n cnt">2</span></a><a href="#">Semua</a></div></div>
+          <div class="toolbar" style="padding:12px 18px"><div class="search sm"><i data-i="search" class="sm"></i>Cari nomor, judul, pengaju</div><span class="fbtn on">Semua jenis</span><span class="fbtn">Barang</span><span class="fbtn">Dana</span><span class="fbtn"><i data-i="flag" class="sm"></i>Prioritas<i data-i="chevD" class="sm"></i></span><span class="fbtn"><i data-i="building" class="sm"></i>Departemen<i data-i="chevD" class="sm"></i></span><span class="mla tw-mini">Urut: umur terlama</span></div>
+          <table class="tbl">
+            <tr><th>Nomor · pengaju</th><th>Jenis</th><th>Judul</th><th class="r">Nilai</th><th>Prioritas</th><th>Status</th><th class="r">Umur</th></tr>
+            <tr><td><span class="mono">REQ-2026-109</span><div class="who" style="margin-top:4px"><span class="av sm a4">MF</span><div><b>Maya Fitri</b><small>Gudang &amp; Logistik</small></div></div></td><td><span class="tag"><i data-i="box" class="sm"></i>Barang</span></td><td>Rak pallet selektif 6 unit<span class="tw-cur">3 item · 1 lampiran</span></td><td class="r num"><b>Rp 21.900.000</b><span class="tw-cur">NT$ 43.366</span></td><td><span class="st n dot">Normal</span></td><td><span class="st vi dot">Menunggu pusat</span></td><td class="r"><span class="st warn">12 hari</span></td></tr>
+            <tr><td><span class="mono">REQ-2026-112</span><div class="who" style="margin-top:4px"><span class="av sm a2">AS</span><div><b>Andi Saputra</b><small>Engineering</small></div></div></td><td><span class="tag"><i data-i="box" class="sm"></i>Barang</span></td><td>Lisensi JetBrains 2 seat<span class="tw-cur">1 item · 1 lampiran</span></td><td class="r num"><b>Rp 3.480.000</b><span class="tw-cur">NT$ 6.891</span></td><td><span class="st n dot">Normal</span></td><td><span class="st vi dot">Menunggu pusat</span></td><td class="r"><span class="st warn">10 hari</span></td></tr>
+            <tr><td><span class="mono">REQ-2026-115</span><div class="who" style="margin-top:4px"><span class="av sm a3">RS</span><div><b>Rudi Setiawan</b><small>Produksi</small></div></div></td><td><span class="tag"><i data-i="money" class="sm"></i>Dana</span></td><td>Dana perbaikan mesin injeksi #3<span class="tw-cur">4 item · 3 lampiran</span></td><td class="r num"><b>Rp 27.500.000</b><span class="tw-cur">NT$ 54.455</span></td><td><span class="st dg dot">Tinggi</span></td><td><span class="st vi dot">Menunggu pusat</span></td><td class="r"><span class="st n">4 hari</span></td></tr>
+            <tr class="sel"><td><span class="mono">REQ-2026-118</span><div class="who" style="margin-top:4px"><span class="av sm"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span><div><b>Haryanto</b><small>Engineering</small></div></div></td><td><span class="tag"><i data-i="box" class="sm"></i>Barang</span></td><td>Osiloskop digital 4 kanal + probe<span class="tw-cur">3 item · 3 lampiran · 2 komentar</span></td><td class="r num"><b>Rp 48.600.000</b><span class="tw-cur">NT$ 96.238</span></td><td><span class="st dg dot">Tinggi</span></td><td><span class="st info dot">Info dijawab</span></td><td class="r"><span class="st n">2 hari</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini">4 dari 4 pengajuan menunggu · total Rp 101.480.000</span><span class="r tw-mini">Baris "Info dijawab": pengaju sudah membalas pertanyaan Anda</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kolom nilai selalu dua mata uang (IDR tebal, NTD kecil) karena anggaran pusat dalam NTD. Umur dihitung sejak CEO menyetujui (masuk tahap 4), diberi warna peringatan setelah 7 hari. Jenis memakai label + ikon (Barang/Dana).</div><div><b>State</b>Tab "Di tahap PTI" bisa dibuka (baca saja) untuk melihat yang akan datang; baris tidak punya aksi. Kosong: "Tidak ada pengajuan menunggu" + tautan Riwayat. Filter tanpa hasil: tombol Hapus filter.</div><div><b>Beda role</b>Di kode, status Taiwan = <code>pending_taiwan</code> / <code>sent_to_central</code>; badge sidebar menghitung keduanya. GM melihat menu yang sama sebagai "Reimburse &amp; Pengajuan Taiwan" dengan aksi tahap 2; CEO tahap 3. Taiwan tidak melihat tombol Buat (pengajuan dibuat dari aplikasi mobile karyawan).</div></div>
+  </section>
+
+  <!-- ============ 4 PENGAJUAN DETAIL ============ -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-TW-04</span>Pengajuan ke pusat · detail <span class="rt">/reimbursements/118</span></h2>
+    <p class="d">Satu-satunya layar dengan aksi tulis untuk Taiwan. Semua bahan keputusan di satu halaman: rincian item, lampiran, alasan, jejak persetujuan PTI, dan diskusi dengan pengaju.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="pusat" data-crumb="Pengajuan ke pusat / REQ-2026-118" data-nobanner>
+        <div class="ph"><div><h3>Osiloskop digital 4 kanal + probe</h3><p><span class="mono">REQ-2026-118</span> · Barang · Haryanto, Engineering · diajukan 10 Nov 2026 dari aplikasi mobile</p></div><div class="acts"><span class="st dg dot">Prioritas tinggi</span><span class="st vi dot">Menunggu pusat · 2 hari</span><span class="btn ghost sm"><i data-i="print" class="sm"></i>Cetak A4</span></div></div>
+        <div class="card" style="margin-bottom:14px;padding:16px 18px">
+          <div class="hsteps">
+            <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Diajukan</b><small>10 Nov · Haryanto</small></div>
+            <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Tahap 1 · R&amp;D Software Engineering Leader</b><small>11 Nov · Hendra Gunawan</small></div>
+            <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Tahap 2 · General Manager</b><small>12 Nov · Rina Wulandari</small></div>
+            <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Tahap 3 · CEO</b><small>15 Nov · Budi Santoso</small></div>
+            <div class="hstep now"><span class="sd">4</span><b>Tahap 4 · Kantor Pusat Taiwan</b><small>Menunggu Anda</small></div>
+          </div>
+        </div>
+        <div class="g" style="grid-template-columns:1fr 320px">
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="card p0">
+              <div class="card-h"><h4>Rincian item</h4><span class="r tw-mini">3 item</span></div>
+              <table class="tbl dense">
+                <tr><th>Kode</th><th>Barang / spesifikasi</th><th class="r">Qty</th><th class="r">Harga</th><th class="r">Subtotal</th></tr>
+                <tr><td class="mono">OSC-DHO924</td><td><b>Osiloskop digital 4 kanal</b><span class="tw-cur">250 MHz, 1,25 GSa/s, layar 7"</span></td><td class="r num">2</td><td class="r num">Rp 18.900.000</td><td class="r num"><b>Rp 37.800.000</b></td></tr>
+                <tr><td class="mono">PRB-P2200</td><td><b>Probe pasif</b><span class="tw-cur">200 MHz, 10:1</span></td><td class="r num">8</td><td class="r num">Rp 650.000</td><td class="r num"><b>Rp 5.200.000</b></td></tr>
+                <tr><td class="mono">PRB-CP4020</td><td><b>Probe arus</b><span class="tw-cur">20 A, 100 kHz</span></td><td class="r num">2</td><td class="r num">Rp 2.800.000</td><td class="r num"><b>Rp 5.600.000</b></td></tr>
+              </table>
+              <div class="card-f"><span class="tw-mini">Vendor: PT Sinar Elektronika · franco Cikarang</span><span class="r"><b class="num">Rp 48.600.000</b><span class="tw-cur" style="text-align:right">NT$ 96.238</span></span></div>
+            </div>
+            <div class="g g2">
+              <div class="card"><div class="ch"><h4>Alasan</h4></div><p style="font-size:13px;color:var(--text-2);line-height:1.55">Dua osiloskop lama (2016) rusak di kanal 3-4 dan tidak lagi didukung servis. Dipakai untuk uji PCB driver motor di jalur QC elektronik baru yang mulai 1 Des 2026. Tanpa alat ini uji dilakukan manual, 40% lebih lama.</p></div>
+              <div class="card"><div class="ch"><h4>Lampiran</h4><span class="r tw-mini">3 file</span></div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div class="tw-file"><i data-i="fileText" class="sm"></i><div style="min-width:0"><b>Penawaran Sinar Elektronika.pdf</b><span class="muted">412 KB</span></div><i data-i="download" class="sm mla"></i></div>
+                  <div class="tw-file"><i data-i="grid" class="sm"></i><div style="min-width:0"><b>Perbandingan 3 vendor.xlsx</b><span class="muted">38 KB</span></div><i data-i="download" class="sm mla"></i></div>
+                  <div class="tw-file"><i data-i="image" class="sm"></i><div style="min-width:0"><b>Foto alat lama rusak.jpg</b><span class="muted">1,2 MB</span></div><i data-i="eye" class="sm mla"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Diskusi</h4><span class="r tw-mini">Terlihat oleh pengaju, Tahap 1–3, dan pusat</span></div>
+              <div class="tw-cmt"><span class="av sm a6">LW</span><div style="flex:1"><div class="row"><b style="font-size:13px">Lin Wei-Ting</b><span class="st vi">Minta info</span><span class="mla">16 Nov 10.14 Taipei</span></div><p>Apakah cukup 1 unit dulu untuk Q4, unit kedua di anggaran Q1 2027?</p></div></div>
+              <div class="tw-cmt"><span class="av sm"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span><div style="flex:1"><div class="row"><b style="font-size:13px">Haryanto</b><span class="mla">16 Nov 13.40 WIB</span></div><p>Jalur QC elektronik berjalan 2 shift paralel mulai 1 Des, masing-masing butuh 1 unit. Vendor memberi potongan 6% bila beli 2 unit sekaligus (sudah termasuk di harga).</p></div></div>
+              <div class="tw-cmt"><span class="av sm a1">RW</span><div style="flex:1"><div class="row"><b style="font-size:13px">Rina Wulandari</b><span class="tag">Tahap 2</span><span class="mla">16 Nov 14.05 WIB</span></div><p>Konfirmasi: jadwal 2 shift QC elektronik sudah disetujui manajemen.</p></div></div>
+              <div class="inp ph" style="margin-top:8px">Tulis komentar atau pertanyaan… (pengaju mendapat notifikasi)</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="card" style="border:2px solid var(--brand)">
+              <div class="ch"><h4>Keputusan pusat</h4></div>
+              <div class="form" style="grid-template-columns:1fr;gap:12px">
+                <div class="fld"><label>Nomor voucher pusat <em class="tw-req">*</em></label><div class="inp">TW-PR-2026-031</div></div>
+                <div class="fld"><label>Nominal disetujui (NTD) <em class="tw-req">*</em></label><div class="inp">96.238<span class="suf">NTD</span></div><span class="hint">Otomatis dari kurs Rp 505; boleh diubah</span></div>
+                <div class="fld"><label>Catatan</label><div class="inp area ph">Opsional, terlihat oleh pengaju</div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+                <span class="btn ok block"><i data-i="check" class="sm"></i>Setujui &amp; terbitkan voucher</span>
+                <span class="btn ghost block"><i data-i="help" class="sm"></i>Minta info</span>
+                <span class="btn danger block"><i data-i="x" class="sm"></i>Tolak</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Pembayaran</h4></div>
+              <dl class="dl" style="grid-template-columns:96px 1fr"><dt>Metode</dt><dd>Transfer bank</dd><dt>Penerima</dt><dd>PT Sinar Elektronika</dd><dt>Bank</dt><dd>BCA · <span class="mono">•••• 4417</span></dd><dt>Diperlukan</dt><dd>25 Nov 2026</dd></dl>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Catatan tahap PTI</h4></div>
+              <div class="steps">
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>CEO · Budi Santoso</b><small>"Disetujui, prioritas Q4."</small></div></div>
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>GM · Rina Wulandari</b><small>"Anggaran Engineering tersedia."</small></div></div>
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>R&amp;D Leader · Hendra Gunawan</b><small>"Spesifikasi sesuai kebutuhan uji."</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Panel keputusan menempel di kanan agar terlihat sambil membaca rincian. Setujui mengisi nomor voucher + nominal NTD (sesuai form <code>disburse-tier-4</code> di kode: <code>amount_twd</code> wajib). Minta info menulis komentar bertanda dan mengubah status ke "Info diminta" tanpa memutus alur.</div><div><b>State</b>Setelah disetujui: panel diganti kartu "Disetujui 17 Nov · voucher TW-PR-2026-031", lalu "Dibayar" setelah pusat mentransfer. Bila pengajuan bukan lagi di tahap 4 (dibatalkan/ditolak CEO), panel berubah menjadi info baca saja. Lampiran gagal dimuat: baris dengan Coba lagi.</div><div><b>Beda role</b>Pengaju dan Tahap 1–3 melihat halaman sama tanpa panel keputusan pusat. Taiwan tidak bisa mengubah item atau nilai rupiah; hanya nominal NTD yang disetujui. Diskusi berlaku untuk semua pihak.</div></div>
+  </section>
+
+  <!-- ============ 5 MODAL TOLAK ============ -->
+  <section class="scr-sec" id="s5">
+    <h2><span class="no">W-TW-05</span>Tolak pengajuan · modal <span class="rt">/reimbursements/115 · tolak</span></h2>
+    <p class="d">Menolak wajib disertai alasan yang dikirim ke pengaju dan semua tahap PTI. Tombol konfirmasi baru aktif setelah alasan diisi minimal 20 karakter.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="pusat" data-crumb="Pengajuan ke pusat / REQ-2026-115" data-nobanner>
+        <div class="ph"><div><h3>Dana perbaikan mesin injeksi #3</h3><p><span class="mono">REQ-2026-115</span> · Dana · Rudi Setiawan, Produksi · Rp 27.500.000 · NT$ 54.455</p></div><div class="acts"><span class="st dg dot">Prioritas tinggi</span><span class="st vi dot">Menunggu pusat · 4 hari</span></div></div>
+        <div class="g" style="grid-template-columns:1fr 320px">
+          <div class="card p0">
+            <div class="card-h"><h4>Rincian item</h4><span class="r tw-mini">4 item</span></div>
+            <table class="tbl dense">
+              <tr><th>Kode</th><th>Uraian</th><th class="r">Qty</th><th class="r">Harga</th><th class="r">Subtotal</th></tr>
+              <tr><td class="mono">SP-HYD-0912</td><td>Pompa hidrolik</td><td class="r">1</td><td class="r num">Rp 16.800.000</td><td class="r num">Rp 16.800.000</td></tr>
+              <tr><td class="mono">SP-SEAL-KIT</td><td>Seal kit silinder</td><td class="r">2</td><td class="r num">Rp 1.950.000</td><td class="r num">Rp 3.900.000</td></tr>
+              <tr><td class="mono">SV-TECH-3D</td><td>Jasa teknisi vendor 3 hari</td><td class="r">3</td><td class="r num">Rp 1.800.000</td><td class="r num">Rp 5.400.000</td></tr>
+              <tr><td class="mono">SP-OIL-46</td><td>Oli hidrolik ISO 46, 20 L</td><td class="r">2</td><td class="r num">Rp 700.000</td><td class="r num">Rp 1.400.000</td></tr>
+            </table>
+          </div>
+          <div class="card"><div class="ch"><h4>Keputusan pusat</h4></div><div style="display:flex;flex-direction:column;gap:8px"><span class="btn ok block">Setujui</span><span class="btn ghost block">Minta info</span><span class="btn danger block">Tolak</span></div></div>
+        </div>
+        <div class="overlay">
+          <div class="modal">
+            <div class="mh"><span class="ai dg" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none"><i data-i="x"></i></span><div><h4>Tolak REQ-2026-115?</h4><p>Pengaju (Rudi Setiawan) dan tahap PTI menerima notifikasi beserta alasan. Keputusan tidak bisa dibatalkan; pengaju dapat membuat pengajuan baru.</p></div></div>
+            <div class="mb">
+              <div class="form" style="grid-template-columns:1fr;gap:12px">
+                <div class="fld"><label>Alasan penolakan <em class="tw-req">*</em></label><div class="inp area focus" style="min-height:96px">Pompa hidrolik sejenis tersedia di gudang suku cadang pusat (Taichung). Kami kirim via kontainer 24 Nov; ajukan ulang hanya jasa teknisi dan seal kit.</div><span class="hint">142 / 500 karakter · minimal 20</span></div>
+                <div class="fld"><label>Kategori</label><div class="row w"><span class="opt on">Barang tersedia di pusat</span><span class="opt">Anggaran tidak cukup</span><span class="opt">Data kurang</span><span class="opt">Lainnya</span></div></div>
+              </div>
+            </div>
+            <div class="mf"><span class="btn ghost">Batal</span><span class="btn" style="background:var(--danger)"><i data-i="x" class="sm"></i>Tolak pengajuan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Alasan wajib (kode: <code>data-confirm-input-required="true"</code>, field <code>decision_note</code>). Kategori membantu laporan alasan penolakan di pusat. Tombol merah hanya di modal, bukan di halaman, agar tidak tertekan tak sengaja.</div><div><b>State</b>Alasan kosong / kurang dari 20 karakter: tombol nonaktif dan petunjuk merah. Gagal kirim: modal tetap terbuka, teks tidak hilang, pesan "Gagal menyimpan, coba lagi". Sukses: toast "REQ-2026-115 ditolak" dan baris pindah ke tab Ditolak.</div><div><b>Beda role</b>Modal yang sama dipakai tahap 1–3 di PTI dengan judul tahap masing-masing. Hanya Taiwan yang melihat kategori "Barang tersedia di pusat".</div></div>
+  </section>
+
+  <!-- ============ 6 KARYAWAN ============ -->
+  <section class="scr-sec" id="s6">
+    <h2><span class="no">W-TW-06</span>Karyawan · baca saja <span class="rt">/employees</span></h2>
+    <p class="d">Direktori karyawan PTI untuk pusat. Filter dan ekspor tersedia; tidak ada tombol tambah, ubah, nonaktifkan, atau aksi massal.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="karyawan" data-crumb="Karyawan">
+        <div class="ph"><div><h3>Karyawan</h3><p>196 aktif · 11 departemen · 3 bergabung bulan ini</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor Excel</span></div></div>
+        <div class="card p0">
+          <div class="toolbar" style="padding:14px 18px"><div class="search sm"><i data-i="search" class="sm"></i>Cari nama, NIK, jabatan</div><span class="fbtn on">Aktif · 196</span><span class="fbtn">Resign · 23</span><span class="fbtn"><i data-i="building" class="sm"></i>Departemen: Semua<i data-i="chevD" class="sm"></i></span><span class="fbtn"><i data-i="briefcase" class="sm"></i>Status kerja<i data-i="chevD" class="sm"></i></span><span class="fbtn"><i data-i="pin" class="sm"></i>Lokasi<i data-i="chevD" class="sm"></i></span></div>
+          <table class="tbl">
+            <tr><th>Karyawan</th><th>Departemen · jabatan</th><th>Status kerja</th><th>Lokasi</th><th>Bergabung</th><th>Status</th></tr>
+            <tr><td><div class="who"><span class="av a2">AS</span><div><b>Andi Saputra</b><small class="mono">PTI-0241</small></div></div></td><td>Engineering<span class="tw-cur">Software Engineer</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>3 Mar 2023</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></span><div><b>Haryanto</b><small class="mono">PTI-0087</small></div></div></td><td>Engineering<span class="tw-cur">Supervisor Engineering</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>14 Jan 2019</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av a5">DL</span><div><b>Dewi Lestari</b><small class="mono">PTI-0312</small></div></div></td><td>Produksi<span class="tw-cur">Operator Produksi</span></td><td><span class="tag">Kontrak · s.d. Jun 2027</span></td><td>Cikarang</td><td>1 Jul 2024</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av a3">AF</span><div><b>Ahmad Fauzi</b><small class="mono">PTI-0156</small></div></div></td><td>Maintenance<span class="tw-cur">Teknisi Maintenance</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>8 Mei 2021</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av a4">SN</span><div><b>Siti Nurhaliza</b><small class="mono">PTI-0198</small></div></div></td><td>Quality Control<span class="tw-cur">QC Inspector</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>2 Feb 2022</td><td><span class="st info dot">Cuti s.d. 19 Nov</span></td></tr>
+            <tr><td><div class="who"><span class="av a1">YK</span><div><b>Yoga Kurniawan</b><small class="mono">PTI-0334</small></div></div></td><td>Gudang &amp; Logistik<span class="tw-cur">Staf Gudang</span></td><td><span class="tag">Kontrak · s.d. Feb 2027</span></td><td>Karawang</td><td>12 Agu 2024</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av"><img src="../../mobile/mockup/assets/photos/04.webp" alt=""></span><div><b>Sari Oktavia</b><small class="mono">PTI-0276</small></div></div></td><td>HRD &amp; GA<span class="tw-cur">HR Staff</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>5 Sep 2023</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><div class="who"><span class="av a6">BH</span><div><b>Bagus Hartono</b><small class="mono">PTI-0209</small></div></div></td><td>Produksi<span class="tw-cur">Operator CNC</span></td><td><span class="tag">Tetap</span></td><td>Cikarang</td><td>17 Apr 2022</td><td><span class="st ok dot">Aktif</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini">Menampilkan 1–8 dari 196</span><div class="r pager"><a class="on">1</a><a>2</a><a>3</a><span>…</span><a>25</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Tanpa kotak centang dan menu baris karena tidak ada aksi. Kolom dikurangi ke yang dipakai pusat (departemen, status kontrak, lokasi). Klik baris membuka detail ringkas.</div><div><b>State</b>Pencarian kosong: "Tidak ada karyawan cocok dengan 'xyz'" + Hapus filter. Tab Resign tersedia untuk analisis turnover. NIK KTP, alamat rumah, dan rekening disamarkan.</div><div><b>Beda role</b>HRD/Admin melihat tombol Tambah karyawan, impor, aksi massal, dan menu Ubah. Taiwan yang membuka URL ubah langsung mendapat layar 403 khusus (W-TW-18).</div></div>
+  </section>
+
+  <!-- ============ 7 DETAIL KARYAWAN ============ -->
+  <section class="scr-sec" id="s7">
+    <h2><span class="no">W-TW-07</span>Detail karyawan · ringkas <span class="rt">/employees/241</span></h2>
+    <p class="d">Profil kerja satu karyawan dalam satu layar: identitas kerja, kehadiran, cuti, lembur, dan biaya. Data pribadi sensitif disamarkan untuk akun pusat.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="karyawan" data-crumb="Karyawan / Andi Saputra">
+        <div class="card" style="margin-bottom:14px"><div class="row"><span class="av a2" style="width:64px;height:64px;font-size:20px">AS</span><div><div class="tw-big">Andi Saputra</div><div class="tw-mini"><span class="mono">PTI-0241</span> · Software Engineer · Engineering · atasan Haryanto</div></div><div class="mla row"><span class="st ok dot">Aktif</span><span class="tag">Tetap</span><span class="tw-lock"><i data-i="lock" class="sm"></i>Baca saja</span></div></div></div>
+        <div class="kpis">
+          <div class="kpi t2"><div class="h">Kehadiran Nov<span class="ic"><i data-i="calCheck" class="sm"></i></span></div><div class="v num">11<small> / 11 hari</small></div><div class="f">Terlambat 1 kali (8 menit)</div></div>
+          <div class="kpi t4"><div class="h">Sisa cuti 2026<span class="ic"><i data-i="plane" class="sm"></i></span></div><div class="v num">8<small> / 12</small></div><div class="f"><div class="prog i"><i style="width:33%"></i></div>4 terpakai</div></div>
+          <div class="kpi t3"><div class="h">Lembur Nov<span class="ic"><i data-i="moonClock" class="sm"></i></span></div><div class="v num">6,5<small> jam</small></div><div class="f">Okt 9 jam · batas 40</div></div>
+          <div class="kpi t1"><div class="h">Gaji bersih Okt<span class="ic"><i data-i="wallet" class="sm"></i></span></div><div class="v num" style="font-size:22px">Rp 8,6 jt</div><div class="f">NT$ 17.030</div></div>
+        </div>
+        <div class="g g2">
+          <div class="card"><div class="ch"><h4>Data kerja</h4></div>
+            <dl class="dl"><dt>Bergabung</dt><dd>3 Mar 2023 (3 th 8 bln)</dd><dt>Lokasi absen</dt><dd>Kantor Pusat PTI, Cikarang</dd><dt>Shift</dt><dd>Reguler 08.00–17.00</dd><dt>Email kantor</dt><dd>andi.saputra@pti.co.id</dd><dt>NIK KTP</dt><dd class="mono">3216 •••• •••• 0012</dd><dt>Rekening</dt><dd class="mono">BCA •••• 7731</dd><dt>Wajah terdaftar</dt><dd><span class="st ok dot">Disetujui HRD · 3 pose</span></dd></dl>
+          </div>
+          <div class="card"><div class="ch"><h4>Aktivitas terakhir</h4></div>
+            <div class="list">
+              <div class="li"><span class="ai ok"><i data-i="scan" class="sm"></i></span><div><b>Absen masuk 07.49</b><small>Hari ini · Cikarang · cocok 0,82</small></div></div>
+              <div class="li"><span class="ai info"><i data-i="plane" class="sm"></i></span><div><b>Cuti tahunan 2 hari disetujui</b><small>24–25 Nov · Haryanto → Rina Wulandari</small></div></div>
+              <div class="li"><span class="ai warn"><i data-i="moonClock" class="sm"></i></span><div><b>Lembur 2,5 jam</b><small>12 Nov · rilis aplikasi gudang</small></div></div>
+              <div class="li"><span class="ai br"><i data-i="package" class="sm"></i></span><div><b>Pengajuan ke pusat REQ-2026-112</b><small>Lisensi JetBrains · menunggu pusat</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Pusat butuh ringkasan, bukan formulir. Empat tile menjawab kehadiran, cuti, lembur, biaya. NIK KTP dan rekening disamarkan karena di luar kebutuhan pemantauan.</div><div><b>State</b>Karyawan resign: banner abu "Resign 30 Sep 2026 · alasan: pindah kota" dan tile berhenti di bulan terakhir. Tanpa wajah: status "Belum registrasi".</div><div><b>Beda role</b>HRD melihat tab lengkap (dokumen, kontrak, komponen gaji) dan tombol Ubah/Nonaktifkan. Taiwan hanya ringkasan + tautan "Lihat absensi" dan "Lihat slip".</div></div>
+  </section>
+
+  <!-- ============ 8 ABSENSI ============ -->
+  <section class="scr-sec" id="s8">
+    <h2><span class="no">W-TW-08</span>Absensi · rekap bulanan &amp; matriks <span class="rt">/attendances/recap · /attendances/matrix</span></h2>
+    <p class="d">Rekap kehadiran November per departemen dan matriks harian ringkas. Taiwan bisa memfilter dan mengekspor, tidak bisa mengoreksi atau meninjau absen.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="absensi" data-crumb="Absensi / Rekap bulanan">
+        <div class="ph"><div><h3>Rekap kehadiran · November 2026</h3><p>1–16 Nov · 11 hari kerja · 196 karyawan</p></div><div class="acts"><span class="fbtn"><i data-i="cal" class="sm"></i>Nov 2026<i data-i="chevD" class="sm"></i></span><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="g g-12">
+          <div class="card p0">
+            <div class="card-h"><h4>Per departemen</h4></div>
+            <table class="tbl dense">
+              <tr><th>Departemen</th><th class="r">Hadir</th><th class="r">Telat</th><th class="r">Alpa</th></tr>
+              <tr><td>Produksi</td><td class="r num">93,1%</td><td class="r num">21</td><td class="r num">1</td></tr>
+              <tr><td>Gudang &amp; Logistik</td><td class="r num">92,4%</td><td class="r num">9</td><td class="r num">2</td></tr>
+              <tr><td>Maintenance</td><td class="r num">94,0%</td><td class="r num">5</td><td class="r num">0</td></tr>
+              <tr><td>Quality Control</td><td class="r num">95,5%</td><td class="r num">3</td><td class="r num">0</td></tr>
+              <tr><td>Engineering</td><td class="r num">96,6%</td><td class="r num">2</td><td class="r num">0</td></tr>
+              <tr><td>Sales</td><td class="r num">95,1%</td><td class="r num">2</td><td class="r num">0</td></tr>
+              <tr><td>Lainnya (5 dept)</td><td class="r num">97,2%</td><td class="r num">3</td><td class="r num">0</td></tr>
+            </table>
+            <div class="card-f"><b>Total PTI</b><span class="r num"><b>94,2%</b> · telat 45 · alpa 3</span></div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Matriks harian · Produksi</h4><span class="r legend"><span><span class="mx h">H</span>Hadir</span><span><span class="mx t">T</span>Telat</span><span><span class="mx c">C</span>Cuti</span><span><span class="mx s">S</span>Sakit</span><span><span class="mx a">A</span>Alpa</span></span></div>
+            <div style="overflow:hidden">
+            <table class="tbl matrix">
+              <tr><th>Karyawan</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>16</th></tr>
+              <tr><td><b>Dewi Lestari</b></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td></tr>
+              <tr><td><b>Andi Pratama</b></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td></tr>
+              <tr><td><b>Bagus Hartono</b></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td></tr>
+              <tr><td><b>Rudi Setiawan</b></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx c">C</span></td><td><span class="mx c">C</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td></tr>
+              <tr><td><b>Eko Saputra</b></td><td><span class="mx h">H</span></td><td><span class="mx s">S</span></td><td><span class="mx s">S</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx a">A</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td></tr>
+              <tr><td><b>Ahmad Fauzi</b></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx t">T</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td><td><span class="mx h">H</span></td></tr>
+            </table></div>
+            <div class="card-f"><span class="tw-mini">6 dari 72 karyawan Produksi · hari kerja saja (Sabtu/Minggu disembunyikan)</span><span class="r btn link">Matriks penuh<i data-i="arrowR" class="sm"></i></span></div>
+          </div>
+        </div>
+        <div class="alert n" style="margin-top:14px"><i data-i="info" class="sm"></i><div><b>Koreksi dan tinjauan absen dilakukan HRD PTI</b><span class="alert-txt">8 absen menunggu tinjauan (wajah tidak cocok 5, di luar radius 3). Anda melihat statusnya setelah GM / Management memutuskan.</span></div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Pusat membandingkan departemen, jadi rekap per departemen di kiri; matriks ringkas di kanan untuk melihat pola (contoh: Andi Pratama sering telat). Kode huruf + warna di setiap sel.</div><div><b>State</b>Bulan depan/belum ada data: kosong "Belum ada absensi untuk Des 2026". Hari libur nasional ditandai abu dengan nama libur di tooltip.</div><div><b>Beda role</b>HRD melihat tombol Koreksi, Tinjau, dan Evaluasi absen. Taiwan tidak melihat menu Evaluasi absen; detail satu absen (foto + peta) bisa dibuka baca saja.</div></div>
+  </section>
+
+  <!-- ============ 9 CUTI ============ -->
+  <section class="scr-sec" id="s9">
+    <h2><span class="no">W-TW-09</span>Cuti &amp; izin · baca saja <span class="rt">/leave-requests</span></h2>
+    <p class="d">Daftar pengajuan cuti dan izin PTI dengan siapa yang memutuskan di setiap tahap. Taiwan tidak ikut menyetujui cuti.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="cuti" data-crumb="Cuti &amp; izin">
+        <div class="ph"><div><h3>Cuti &amp; izin</h3><p>November 2026 · 31 pengajuan · 4 menunggu di PTI</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="alert info" style="margin-bottom:14px"><i data-i="info" class="sm"></i><div><b>Siapa yang memutuskan</b><span class="alert-txt">Satu keputusan oleh General Manager / Asisten GM / Management (Rina Wulandari). Kantor pusat hanya memantau; tidak ada tombol setujui/tolak di akun ini.</span></div></div>
+        <div class="card p0">
+          <div style="padding:6px 18px 0"><div class="tabs" style="margin-bottom:0"><a class="on" href="#">Semua <span class="st n cnt">31</span></a><a href="#">Menunggu <span class="st n cnt">4</span></a><a href="#">Disetujui <span class="st n cnt">25</span></a><a href="#">Ditolak <span class="st n cnt">2</span></a></div></div>
+          <table class="tbl">
+            <tr><th>Karyawan</th><th>Jenis</th><th>Tanggal</th><th class="r">Hari</th><th>Diputuskan oleh</th><th>Status</th></tr>
+            <tr><td><div class="who"><span class="av sm a4">SN</span><div><b>Siti Nurhaliza</b><small>Quality Control</small></div></div></td><td>Cuti tahunan</td><td>17–19 Nov</td><td class="r">3</td><td>Rina W. <i data-i="check" class="sm"></i></td><td><span class="st ok dot">Disetujui</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a3">EK</span><div><b>Eko Saputra</b><small>Produksi</small></div></div></td><td>Sakit<span class="tw-cur">Surat dokter terlampir</span></td><td>3–4 Nov</td><td class="r">2</td><td>Rina W. <i data-i="check" class="sm"></i></td><td><span class="st ok dot">Disetujui</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a2">AS</span><div><b>Andi Saputra</b><small>Engineering</small></div></div></td><td>Cuti tahunan</td><td>24–25 Nov</td><td class="r">2</td><td>Rina W. <i data-i="check" class="sm"></i></td><td><span class="st ok dot">Disetujui</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a5">DL</span><div><b>Dewi Lestari</b><small>Produksi</small></div></div></td><td>Izin<span class="tw-cur">Urusan keluarga</span></td><td>20 Nov</td><td class="r">1</td><td>GM / Management <i data-i="clock" class="sm"></i> menunggu</td><td><span class="st warn dot">Menunggu GM</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a1">MF</span><div><b>Maya Fitri</b><small>Gudang &amp; Logistik</small></div></div></td><td>Cuti tahunan</td><td>1–5 Des</td><td class="r">5</td><td>Rina W. <i data-i="clock" class="sm"></i></td><td><span class="st warn dot">Menunggu GM</span></td></tr>
+            <tr><td><div class="who"><span class="av sm a6">YK</span><div><b>Yoga Kurniawan</b><small>Gudang &amp; Logistik</small></div></div></td><td>Izin</td><td>12 Nov</td><td class="r">1</td><td>Rina W. <i data-i="x" class="sm"></i> "diajukan setelah alpa"</td><td><span class="st dg dot">Ditolak</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini">Kuota cuti tahunan 12 hari/tahun · terpakai rata-rata 6,8 hari per karyawan</span><span class="r btn link">Lihat kuota<i data-i="arrowR" class="sm"></i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kolom "Diputuskan oleh" menjawab pertanyaan pusat yang paling sering: siapa yang menyetujui. Ikon centang/jam/silang + teks untuk setiap keputusan. Kode: <code>canViewLeaveRequests()</code> mengizinkan taiwan_account membaca.</div><div><b>State</b>Kosong per filter: "Tidak ada pengajuan cuti pada periode ini". Detail pengajuan dibuka di drawer baca saja (lampiran surat dokter bisa dilihat).</div><div><b>Beda role</b>GM / Management melihat kolom aksi Setujui/Tolak dan tombol massal. Taiwan: tanpa kotak centang, tanpa aksi, tanpa tombol Ajukan cuti.</div></div>
+  </section>
+
+  <!-- ============ 10 LEMBUR ============ -->
+  <section class="scr-sec" id="s10">
+    <h2><span class="no">W-TW-10</span>Lembur · baca saja <span class="rt">/overtimes</span></h2>
+    <p class="d">Jam dan biaya lembur per karyawan dengan peringatan batas 40 jam/bulan. Persetujuan lembur ada di GM / Asisten GM / Management.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="lembur" data-crumb="Lembur">
+        <div class="ph"><div><h3>Lembur · November 2026</h3><p>s.d. 16 Nov · 1.284 jam · Rp 68.400.000 · 3 menunggu di PTI</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="alert info" style="margin-bottom:14px"><i data-i="info" class="sm"></i><div><b>Siapa yang memutuskan</b><span class="alert-txt">Lembur diajukan karyawan dari aplikasi, diputuskan satu kali oleh GM / Asisten GM / Management. Biaya lembur masuk payroll setelah disetujui. Pusat hanya memantau.</span></div></div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Pengajuan lembur terbaru</h4></div>
+            <table class="tbl dense">
+              <tr><th>Karyawan</th><th>Tanggal</th><th class="r">Jam</th><th class="r">Biaya</th><th>Status</th></tr>
+              <tr><td><div class="who"><span class="av sm a6">BH</span><div><b>Bagus Hartono</b><small>Operator CNC</small></div></div></td><td>16 Nov · 17.00–21.00</td><td class="r num">4</td><td class="r num">Rp 236.000</td><td><span class="st warn dot">Menunggu GM</span></td></tr>
+              <tr><td><div class="who"><span class="av sm a3">AF</span><div><b>Ahmad Fauzi</b><small>Teknisi Maintenance</small></div></div></td><td>15 Nov · 08.00–14.00</td><td class="r num">6</td><td class="r num">Rp 402.000</td><td><span class="st ok dot">Disetujui</span></td></tr>
+              <tr><td><div class="who"><span class="av sm a3">RS</span><div><b>Rudi Setiawan</b><small>Supervisor Produksi</small></div></div></td><td>14 Nov · 08.00–12.00</td><td class="r num">4</td><td class="r num">Rp 310.000</td><td><span class="st ok dot">Disetujui</span></td></tr>
+              <tr><td><div class="who"><span class="av sm a2">AS</span><div><b>Andi Saputra</b><small>Engineering</small></div></div></td><td>12 Nov · 17.00–19.30</td><td class="r num">2,5</td><td class="r num">Rp 187.500</td><td><span class="st ok dot">Disetujui</span></td></tr>
+              <tr><td><div class="who"><span class="av sm a1">YK</span><div><b>Yoga Kurniawan</b><small>Staf Gudang</small></div></div></td><td>11 Nov · 17.00–20.00</td><td class="r num">3</td><td class="r num">Rp 168.000</td><td><span class="st dg dot">Ditolak</span></td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Jam tertinggi bulan ini</h4><span class="r tw-mini">Batas 40 jam</span></div>
+            <div class="hbar"><span>Bagus Hartono</span><div class="prog" style="background:var(--surface-3)"><i style="width:96%;background:var(--danger)"></i></div><b class="num">38,5</b></div>
+            <div class="hbar"><span>Ahmad Fauzi</span><div class="prog w"><i style="width:90%"></i></div><b class="num">36</b></div>
+            <div class="hbar"><span>Rudi Setiawan</span><div class="prog w"><i style="width:85%"></i></div><b class="num">34</b></div>
+            <div class="hbar"><span>Andi Pratama</span><div class="prog"><i style="width:62%"></i></div><b class="num">24,5</b></div>
+            <div class="hbar"><span>Dewi Lestari</span><div class="prog"><i style="width:50%"></i></div><b class="num">20</b></div>
+            <div class="alert warn" style="margin-top:10px"><i data-i="alert" class="sm"></i><div><b>Bagus Hartono akan melewati 40 jam</b><span class="alert-txt">Pengajuan 16 Nov (4 jam) membuat total 42,5 jam. GM / Management diberi peringatan saat memutuskan.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Pusat peduli biaya dan risiko kelelahan, jadi biaya per baris dan grafik jam vs batas berdampingan. Batang di atas 90% berwarna bahaya dan disertai teks peringatan. Kode: <code>canViewOvertimes()</code> mengizinkan taiwan_account.</div><div><b>State</b>Tidak ada lembur: kosong "Belum ada lembur bulan ini". Lembur yang belum disetujui tidak dihitung dalam biaya payroll (diberi tanda "belum final").</div><div><b>Beda role</b>GM / Management punya Setujui/Tolak, ubah jam, dan pengaturan batas. Taiwan tidak melihat kolom aksi atau pengaturan.</div></div>
+  </section>
+
+  <!-- ============ 11 PAYROLL ============ -->
+  <section class="scr-sec" id="s11">
+    <h2><span class="no">W-TW-11</span>Payroll · periode, departemen, evaluasi <span class="rt">/payrolls · /payrolls/evaluation</span></h2>
+    <p class="d">Status periode November, ringkasan biaya per departemen, dan daftar evaluasi pra-finalisasi. Taiwan bisa melihat temuan evaluasi tetapi tidak bisa menandai selesai.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="payroll" data-crumb="Payroll / November 2026">
+        <div class="ph"><div><h3>Payroll · November 2026</h3><p>Tutup 25 Nov · bayar 28 Nov · 196 karyawan</p></div><div class="acts"><span class="fbtn"><i data-i="cal" class="sm"></i>Nov 2026<i data-i="chevD" class="sm"></i></span><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor ringkasan</span></div></div>
+        <div class="card" style="margin-bottom:14px;padding:16px 18px">
+          <div class="hsteps">
+            <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Tarik absensi &amp; lembur</b><small>Selesai 15 Nov</small></div>
+            <div class="hstep now"><span class="sd">2</span><b>Evaluasi pra-finalisasi</b><small>Sekarang · 3 perlu dicek</small></div>
+            <div class="hstep"><span class="sd">3</span><b>Finalisasi &amp; slip</b><small>25 Nov</small></div>
+            <div class="hstep"><span class="sd">4</span><b>Pembayaran</b><small>28 Nov · terkunci setelah dibayar</small></div>
+          </div>
+        </div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Ringkasan per departemen</h4><span class="r tw-mini">Estimasi Nov vs final Okt</span></div>
+            <table class="tbl dense">
+              <tr><th>Departemen</th><th class="r">Orang</th><th class="r">Nov (est.)</th><th class="r">Okt</th><th class="r">Selisih</th></tr>
+              <tr><td>Produksi</td><td class="r">72</td><td class="r num">Rp 409.800.000</td><td class="r num">Rp 398.400.000</td><td class="r"><span class="trend dn">+2,9%</span></td></tr>
+              <tr><td>Engineering</td><td class="r">16</td><td class="r num">Rp 143.100.000</td><td class="r num">Rp 142.500.000</td><td class="r"><span class="trend up">+0,4%</span></td></tr>
+              <tr><td>Gudang &amp; Logistik</td><td class="r">24</td><td class="r num">Rp 124.300.000</td><td class="r num">Rp 121.800.000</td><td class="r"><span class="trend dn">+2,1%</span></td></tr>
+              <tr><td>Maintenance</td><td class="r">18</td><td class="r num">Rp 113.900.000</td><td class="r num">Rp 112.300.000</td><td class="r"><span class="trend up">+1,4%</span></td></tr>
+              <tr><td>Sales</td><td class="r">14</td><td class="r num">Rp 108.200.000</td><td class="r num">Rp 108.900.000</td><td class="r"><span class="trend up">-0,6%</span></td></tr>
+              <tr><td>QC · R&amp;D · lainnya</td><td class="r">52</td><td class="r num">Rp 401.900.000</td><td class="r num">Rp 400.750.000</td><td class="r"><span class="trend up">+0,3%</span></td></tr>
+            </table>
+            <div class="card-f"><b>Total</b><span class="r num"><b>Rp 1.301.200.000</b> · Okt Rp 1.284.650.000</span></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Evaluasi pra-finalisasi</h4><span class="r"><span class="st warn dot">3 perlu dicek</span></span></div>
+            <div class="list">
+              <div class="li"><span class="ai warn"><i data-i="moonClock" class="sm"></i></span><div style="min-width:0"><b>Bagus Hartono</b><small>Lembur 42,5 jam melewati batas 40</small></div></div>
+              <div class="li"><span class="ai dg"><i data-i="userX" class="sm"></i></span><div style="min-width:0"><b>Yoga Kurniawan</b><small>2 hari alpa, potongan belum dikonfirmasi</small></div></div>
+              <div class="li"><span class="ai info"><i data-i="userPlus" class="sm"></i></span><div style="min-width:0"><b>Nur Aini</b><small>Bergabung 9 Nov, gaji prorata 16/21 hari</small></div></div>
+            </div>
+            <span class="btn ghost block dis" style="margin-top:10px"><i data-i="lock" class="sm"></i>Tandai sudah dicek</span>
+            <p class="tw-mini" style="margin-top:6px;text-align:center">Hanya HRD PTI yang menandai evaluasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Langkah periode di atas memberi konteks "angka ini belum final". Selisih per departemen membantu pusat melihat kenaikan biaya Produksi (lembur akhir tahun). Tombol "Tandai" tetap terlihat tetapi nonaktif dengan ikon kunci + alasan, agar jelas fungsi itu ada tetapi bukan wewenang pusat.</div><div><b>State</b>Setelah finalisasi: label "Final" dan angka Okt diganti Nov. Setelah dibayar: badge "Dibayar 28 Nov · terkunci". Periode tanpa data: kosong dengan pesan "Periode Des belum dibuka".</div><div><b>Beda role</b>HRD/Finance melihat tombol Tarik ulang, Tandai, Finalisasi, dan Tandai dibayar. Taiwan tidak bisa membuka komponen gaji untuk diubah.</div></div>
+  </section>
+
+  <!-- ============ 12 SLIP ============ -->
+  <section class="scr-sec" id="s12">
+    <h2><span class="no">W-TW-12</span>Slip gaji contoh · baca saja <span class="rt">/payrolls/2041/slip</span></h2>
+    <p class="d">Slip satu karyawan (Andi Saputra, Oktober 2026) sebagaimana dilihat pusat, dengan nilai NTD sebagai referensi.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="payroll" data-crumb="Payroll / Oktober 2026 / Andi Saputra">
+        <div class="ph"><div><h3>Slip gaji · Oktober 2026</h3><p>Andi Saputra · <span class="mono">PTI-0241</span> · Software Engineer · Engineering</p></div><div class="acts"><span class="st ok dot">Dibayar 28 Okt 2026</span><span class="btn ghost"><i data-i="print" class="sm"></i>Cetak PDF</span></div></div>
+        <div class="tw-slip">
+          <div class="card">
+            <div class="row" style="margin-bottom:12px"><div><div class="tw-mini">Gaji bersih diterima</div><div class="tw-big num">Rp 8.600.000</div><div class="tw-mini">≈ NT$ 17.030 · kurs 505</div></div><div class="mla" style="text-align:right"><div class="tw-mini">Transfer ke</div><b class="mono">BCA •••• 7731</b></div></div>
+            <div class="tw-split">
+              <div><div class="tw-mini" style="font-weight:700;margin-bottom:4px">PENDAPATAN</div>
+                <div class="tw-sliprow"><span>Gaji pokok</span><b class="num">Rp 7.500.000</b></div>
+                <div class="tw-sliprow"><span>Tunjangan transport</span><b class="num">Rp 600.000</b></div>
+                <div class="tw-sliprow"><span>Tunjangan makan</span><b class="num">Rp 550.000</b></div>
+                <div class="tw-sliprow"><span>Lembur 9 jam</span><b class="num">Rp 562.500</b></div>
+                <div class="tw-sliprow tot"><span>Total pendapatan</span><span class="num">Rp 9.212.500</span></div>
+              </div>
+              <div><div class="tw-mini" style="font-weight:700;margin-bottom:4px">POTONGAN</div>
+                <div class="tw-sliprow"><span>BPJS Kesehatan</span><b class="num">Rp 75.000</b></div>
+                <div class="tw-sliprow"><span>BPJS Ketenagakerjaan</span><b class="num">Rp 150.000</b></div>
+                <div class="tw-sliprow"><span>PPh 21</span><b class="num">Rp 387.500</b></div>
+                <div class="tw-sliprow"><span>&nbsp;</span><span></span></div>
+                <div class="tw-sliprow tot"><span>Total potongan</span><span class="num">Rp 612.500</span></div>
+              </div>
+            </div>
+            <div class="alert n" style="margin-top:14px"><i data-i="calCheck" class="sm"></i><div><b>Dasar perhitungan</b><span class="alert-txt">22 hari kerja · hadir 21 · cuti 1 · terlambat 1 (8 menit, tanpa potongan) · lembur 9 jam disetujui Haryanto &amp; Rina Wulandari.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Slip memakai format yang sama dengan yang diterima karyawan di aplikasi, ditambah konversi NTD untuk pusat. Dasar perhitungan (hari kerja, lembur) menghubungkan slip ke data absensi.</div><div><b>State</b>Slip periode berjalan (Nov) diberi watermark "Draf · belum final". Slip terkunci setelah dibayar.</div><div><b>Beda role</b>Karyawan hanya melihat slip sendiri di mobile. HRD bisa membuat ulang slip sebelum dibayar. Taiwan bisa melihat dan mencetak, tidak bisa mengirim ulang slip ke karyawan.</div></div>
+  </section>
+
+  <!-- ============ 13 REIMBURSE ============ -->
+  <section class="scr-sec" id="s13">
+    <h2><span class="no">W-TW-13</span>Reimburse · baca saja <span class="rt">/reimbursements?type=reimburse</span></h2>
+    <p class="d">Penggantian uang pribadi karyawan (bukan pengajuan ke pusat). Disetujui di PTI; pusat memantau nilai dan kategori.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="reimburse" data-crumb="Reimburse">
+        <div class="ph"><div><h3>Reimburse</h3><p>November 2026 · 18 pengajuan · Rp 14.860.000</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="kpis">
+          <div class="kpi t3"><div class="h">Menunggu di PTI<span class="ic"><i data-i="clock" class="sm"></i></span></div><div class="v num">5</div><div class="f">Rp 9.240.000 · semua 1 keputusan</div></div>
+          <div class="kpi t2"><div class="h">Disetujui<span class="ic"><i data-i="check" class="sm"></i></span></div><div class="v num">10</div><div class="f">Rp 4.980.000</div></div>
+          <div class="kpi t4"><div class="h">Dibayar<span class="ic"><i data-i="wallet" class="sm"></i></span></div><div class="v num">8</div><div class="f">Rp 3.910.000</div></div>
+          <div class="kpi"><div class="h">Ditolak<span class="ic"><i data-i="x" class="sm"></i></span></div><div class="v num">3</div><div class="f">Rp 640.000</div></div>
+        </div>
+        <div class="card p0">
+          <table class="tbl">
+            <tr><th>Nomor · karyawan</th><th>Keperluan</th><th>Tanggal</th><th class="r">Nilai</th><th>Persetujuan</th><th>Status</th></tr>
+            <tr><td><span class="mono">RMB-2026-341</span><span class="tw-cur">Eko Saputra · Operational</span></td><td>Sewa forklift darurat 1 hari<span class="tw-cur">2 struk</span></td><td>14 Nov</td><td class="r num"><b>Rp 5.600.000</b></td><td>GM / Management <i data-i="clock" class="sm"></i></td><td><span class="st warn dot">Menunggu GM</span></td></tr>
+            <tr><td><span class="mono">RMB-2026-338</span><span class="tw-cur">Haryanto · Engineering</span></td><td>Transport survei vendor Bekasi<span class="tw-cur">3 struk</span></td><td>13 Nov</td><td class="r num"><b>Rp 485.000</b></td><td>GM / Management <i data-i="clock" class="sm"></i></td><td><span class="st warn dot">Menunggu GM</span></td></tr>
+            <tr><td><span class="mono">RMB-2026-335</span><span class="tw-cur">Nur Aini · Finance</span></td><td>Materai &amp; kurir dokumen pajak<span class="tw-cur">1 struk</span></td><td>11 Nov</td><td class="r num"><b>Rp 215.000</b></td><td>GM / Management <i data-i="check" class="sm"></i></td><td><span class="st info dot">Disetujui</span></td></tr>
+            <tr><td><span class="mono">RMB-2026-329</span><span class="tw-cur">Siti Nurhaliza · QC</span></td><td>Kalibrasi jangka sorong<span class="tw-cur">1 struk</span></td><td>6 Nov</td><td class="r num"><b>Rp 750.000</b></td><td>GM / Management <i data-i="check" class="sm"></i></td><td><span class="st ok dot">Dibayar 10 Nov</span></td></tr>
+            <tr><td><span class="mono">RMB-2026-326</span><span class="tw-cur">Yoga Kurniawan · Gudang</span></td><td>Makan lembur tim<span class="tw-cur">1 struk</span></td><td>5 Nov</td><td class="r num"><b>Rp 320.000</b></td><td>GM / Management <i data-i="x" class="sm"></i></td><td><span class="st dg dot">Ditolak</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini">Reimburse lokal: satu keputusan GM / Asisten GM / Management</span><span class="r tw-mini">5 dari 18</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Reimburse dipisah dari Pengajuan ke pusat agar pusat tidak bingung mana yang menunggu keputusannya. Kolom persetujuan menunjukkan tahap dengan ikon + teks.</div><div><b>State</b>Klik baris membuka drawer dengan foto struk (baca saja). Kosong: "Belum ada reimburse bulan ini".</div><div><b>Beda role</b>Di kode, Taiwan memakai halaman <code>reimbursements.index</code> yang sama tetapi badge hanya menghitung <code>central_request</code>. GM / Management melihat tombol Setujui/Tolak; Tandai dibayar oleh tim payroll.</div></div>
+  </section>
+
+  <!-- ============ 14 LAPORAN TURNOVER ============ -->
+  <section class="scr-sec" id="s14">
+    <h2><span class="no">W-TW-14</span>Laporan · indeks &amp; turnover <span class="rt">/reports · /reports/turnover</span></h2>
+    <p class="d">Indeks laporan pusat di kiri, laporan turnover 12 bulan di kanan. Ekspor Excel/PDF diizinkan untuk Taiwan.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="laporan" data-crumb="Laporan / Turnover">
+        <div class="g" style="grid-template-columns:230px 1fr">
+          <div class="card" style="padding:12px">
+            <div class="tw-mini" style="font-weight:700;padding:4px 6px 8px">LAPORAN PUSAT</div>
+            <div class="tw-rep">
+              <a href="#"><i data-i="pie" class="sm"></i><span>Ringkasan<small>KPI bulanan</small></span></a>
+              <a href="#"><i data-i="calCheck" class="sm"></i><span>Kehadiran<small>Rekap per dept</small></span></a>
+              <a href="#"><i data-i="plane" class="sm"></i><span>Cuti &amp; izin<small>Pemakaian kuota</small></span></a>
+              <a href="#"><i data-i="moonClock" class="sm"></i><span>Lembur<small>Jam &amp; biaya</small></span></a>
+              <a href="#"><i data-i="wallet" class="sm"></i><span>Payroll<small>Biaya per periode</small></span></a>
+              <a href="#"><i data-i="receipt" class="sm"></i><span>Pengeluaran reimburse<small>Per kategori</small></span></a>
+              <a class="on" href="#"><i data-i="userX" class="sm"></i><span>Turnover<small>Masuk &amp; keluar</small></span></a>
+              <a href="#"><i data-i="history" class="sm"></i><span>Audit trail<small>Jejak perubahan</small></span></a>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="ph" style="margin:0"><div><h3>Turnover · Des 2025 – Nov 2026</h3><p>12 bulan · semua departemen</p></div><div class="acts"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Excel</span><span class="btn ghost sm"><i data-i="fileText" class="sm"></i>PDF</span></div></div>
+            <div class="kpis" style="margin:0">
+              <div class="kpi t1"><div class="h">Turnover</div><div class="v num">8,4<small>%</small></div><div class="f">17 keluar / rata-rata 192</div></div>
+              <div class="kpi t2"><div class="h">Masuk</div><div class="v num">24</div><div class="f">Produksi 13</div></div>
+              <div class="kpi t3"><div class="h">Keluar sukarela</div><div class="v num">13</div><div class="f">76% dari keluar</div></div>
+              <div class="kpi"><div class="h">Masa kerja keluar</div><div class="v num">1,6<small> th</small></div><div class="f">Median</div></div>
+            </div>
+            <div class="g g-21" style="margin:0">
+              <div class="card">
+                <div class="ch"><h4>Masuk vs keluar per bulan</h4><span class="r legend"><span><i style="background:var(--ok)"></i>Masuk</span><span><i style="background:var(--brand)"></i>Keluar</span></span></div>
+                <svg class="tw-chart" viewBox="0 0 440 150" height="150">
+                  <line x1="10" y1="120" x2="430" y2="120" stroke="var(--border)"/>
+                  <g fill="var(--ok)"><rect x="16" y="96" width="12" height="24" rx="3"/><rect x="51" y="72" width="12" height="48" rx="3"/><rect x="86" y="108" width="12" height="12" rx="3"/><rect x="121" y="84" width="12" height="36" rx="3"/><rect x="156" y="108" width="12" height="12" rx="3"/><rect x="191" y="96" width="12" height="24" rx="3"/><rect x="226" y="84" width="12" height="36" rx="3"/><rect x="261" y="108" width="12" height="12" rx="3"/><rect x="296" y="96" width="12" height="24" rx="3"/><rect x="331" y="96" width="12" height="24" rx="3"/><rect x="366" y="96" width="12" height="24" rx="3"/><rect x="401" y="72" width="12" height="48" rx="3"/></g>
+                  <g fill="var(--brand)"><rect x="30" y="108" width="12" height="12" rx="3"/><rect x="65" y="96" width="12" height="24" rx="3"/><rect x="100" y="96" width="12" height="24" rx="3"/><rect x="135" y="108" width="12" height="12" rx="3"/><rect x="170" y="84" width="12" height="36" rx="3"/><rect x="205" y="108" width="12" height="12" rx="3"/><rect x="240" y="108" width="12" height="12" rx="3"/><rect x="275" y="96" width="12" height="24" rx="3"/><rect x="310" y="108" width="12" height="12" rx="3"/><rect x="345" y="96" width="12" height="24" rx="3"/><rect x="380" y="96" width="12" height="24" rx="3"/><rect x="415" y="108" width="12" height="12" rx="3"/></g>
+                  <g fill="var(--text-3)" font-size="10" text-anchor="middle"><text x="29" y="136">Des</text><text x="64" y="136">Jan</text><text x="99" y="136">Feb</text><text x="134" y="136">Mar</text><text x="169" y="136">Apr</text><text x="204" y="136">Mei</text><text x="239" y="136">Jun</text><text x="274" y="136">Jul</text><text x="309" y="136">Agu</text><text x="344" y="136">Sep</text><text x="379" y="136">Okt</text><text x="414" y="136">Nov</text></g>
+                </svg>
+              </div>
+              <div class="card">
+                <div class="ch"><h4>Alasan keluar</h4></div>
+                <div class="hbar"><span>Gaji lebih baik</span><div class="prog b"><i style="width:100%"></i></div><b class="num">6</b></div>
+                <div class="hbar"><span>Kontrak selesai</span><div class="prog b"><i style="width:67%"></i></div><b class="num">4</b></div>
+                <div class="hbar"><span>Pindah kota</span><div class="prog b"><i style="width:50%"></i></div><b class="num">3</b></div>
+                <div class="hbar"><span>Kesehatan/keluarga</span><div class="prog b"><i style="width:33%"></i></div><b class="num">2</b></div>
+                <div class="hbar"><span>PHK disiplin</span><div class="prog b"><i style="width:33%"></i></div><b class="num">2</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Laporan adalah kebutuhan utama pusat; menu laporan dikelompokkan di satu panel (sesuai submenu "Laporan Pusat" di sidebar kode: Ringkasan, Rekap Kehadiran, Rekap Payroll, Pengeluaran Reimbursement, Audit trail). Ekspor adalah aksi yang diizinkan karena tidak mengubah data.</div><div><b>State</b>Ekspor besar diproses di latar dan dikirim ke email; toast "Laporan sedang disiapkan". Rentang tanpa data: grafik kosong dengan pesan.</div><div><b>Beda role</b>HRD melihat laporan yang sama + jadwal laporan otomatis. Audit trail untuk Taiwan hanya baca dan tanpa alamat IP pengguna.</div></div>
+  </section>
+
+  <!-- ============ 15 LAPORAN PAYROLL ============ -->
+  <section class="scr-sec" id="s15">
+    <h2><span class="no">W-TW-15</span>Laporan payroll <span class="rt">/reports/payrolls</span></h2>
+    <p class="d">Biaya tenaga kerja per periode dalam IDR dan NTD untuk pelaporan ke kantor pusat. Bisa diekspor.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="laporan" data-crumb="Laporan / Payroll">
+        <div class="ph"><div><h3>Laporan payroll · Jun – Nov 2026</h3><p>Gaji bersih + BPJS perusahaan · kurs bulanan Bank Indonesia</p></div><div class="acts"><span class="fbtn"><i data-i="cal" class="sm"></i>6 bulan<i data-i="chevD" class="sm"></i></span><span class="fbtn"><i data-i="dollar" class="sm"></i>IDR + NTD</span><span class="btn ghost"><i data-i="download" class="sm"></i>Excel</span><span class="btn ghost"><i data-i="fileText" class="sm"></i>PDF</span></div></div>
+        <div class="card p0">
+          <table class="tbl">
+            <tr><th>Periode</th><th class="r">Karyawan</th><th class="r">Gaji bersih</th><th class="r">Lembur</th><th class="r">BPJS perusahaan</th><th class="r">Total biaya</th><th class="r">NTD</th><th>Status</th></tr>
+            <tr><td><b>Nov 2026</b></td><td class="r">196</td><td class="r num">Rp 1.301.200.000</td><td class="r num">Rp 131.500.000</td><td class="r num">Rp 96.800.000</td><td class="r num"><b>Rp 1.398.000.000</b></td><td class="r num">2.768.317</td><td><span class="st warn dot">Estimasi</span></td></tr>
+            <tr><td><b>Okt 2026</b></td><td class="r">193</td><td class="r num">Rp 1.284.650.000</td><td class="r num">Rp 127.900.000</td><td class="r num">Rp 95.300.000</td><td class="r num"><b>Rp 1.379.950.000</b></td><td class="r num">2.732.574</td><td><span class="st ok dot">Dibayar</span></td></tr>
+            <tr><td><b>Sep 2026</b></td><td class="r">192</td><td class="r num">Rp 1.271.400.000</td><td class="r num">Rp 118.200.000</td><td class="r num">Rp 94.700.000</td><td class="r num"><b>Rp 1.366.100.000</b></td><td class="r num">2.705.149</td><td><span class="st ok dot">Dibayar</span></td></tr>
+            <tr><td><b>Agu 2026</b></td><td class="r">191</td><td class="r num">Rp 1.262.300.000</td><td class="r num">Rp 109.600.000</td><td class="r num">Rp 94.100.000</td><td class="r num"><b>Rp 1.356.400.000</b></td><td class="r num">2.685.941</td><td><span class="st ok dot">Dibayar</span></td></tr>
+            <tr><td><b>Jul 2026</b></td><td class="r">190</td><td class="r num">Rp 1.256.100.000</td><td class="r num">Rp 104.300.000</td><td class="r num">Rp 93.600.000</td><td class="r num"><b>Rp 1.349.700.000</b></td><td class="r num">2.672.673</td><td><span class="st ok dot">Dibayar</span></td></tr>
+            <tr><td><b>Jun 2026</b></td><td class="r">188</td><td class="r num">Rp 1.248.000.000</td><td class="r num">Rp 98.700.000</td><td class="r num">Rp 92.800.000</td><td class="r num"><b>Rp 1.340.800.000</b></td><td class="r num">2.655.050</td><td><span class="st ok dot">Dibayar</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini">Gaji bersih sudah termasuk lembur; kolom lembur ditampilkan terpisah sebagai rincian. Total biaya = gaji bersih + BPJS perusahaan.</span></div>
+        </div>
+        <div class="g g3" style="margin-top:14px">
+          <div class="card"><div class="tw-mini">Kenaikan biaya 6 bulan</div><div class="tw-big num">+4,3%</div><div class="tw-mini">Headcount +4,3% (188 → 196)</div></div>
+          <div class="card"><div class="tw-mini">Biaya per karyawan Nov</div><div class="tw-big num">Rp 7,13 jt</div><div class="tw-mini">NT$ 14.124 · Okt Rp 7,15 jt</div></div>
+          <div class="card"><div class="tw-mini">Porsi lembur terhadap gaji</div><div class="tw-big num">10,1%</div><div class="tw-mini">Jun 7,9% · naik karena target akhir tahun</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Format tabel per periode mudah ditempel ke laporan pusat; kolom NTD dihitung dengan kurs bulanan masing-masing periode (Okt Rp 505). Tiga kartu bawah menjawab pertanyaan lanjutan yang biasa ditanya pusat.</div><div><b>State</b>Periode berjalan berlabel Estimasi. Ekspor PDF memakai kop PTI dan label bahasa sesuai pilihan akun (ID/EN/中文).</div><div><b>Beda role</b>HRD/Finance bisa membuka rincian per karyawan dan komponen; Taiwan melihat per karyawan hanya lewat slip baca saja.</div></div>
+  </section>
+
+  <!-- ============ 16 DOKUMEN ============ -->
+  <section class="scr-sec" id="s16">
+    <h2><span class="no">W-TW-16</span>Dokumen · baca saja <span class="rt">/shared-files</span></h2>
+    <p class="d">Dokumen yang dibagikan HRD PTI secara khusus ke akun pusat. Taiwan bisa melihat dan mengunduh, tidak bisa mengunggah, menghapus, atau membagikan ulang.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="dokumen" data-crumb="Dokumen">
+        <div class="ph"><div><h3>Dokumen dibagikan ke Anda</h3><p>12 file · 48,6 MB · terakhir dibagikan 15 Nov 2026</p></div></div>
+        <div class="card p0">
+          <div class="toolbar" style="padding:14px 18px"><div class="search sm"><i data-i="search" class="sm"></i>Cari nama file</div><span class="fbtn on">Semua</span><span class="fbtn">Laporan</span><span class="fbtn">Kebijakan</span><span class="fbtn">Kontrak</span><span class="fbtn">Audit</span></div>
+          <table class="tbl">
+            <tr><th>Nama file</th><th>Kategori</th><th>Dibagikan oleh</th><th>Tanggal</th><th class="r">Ukuran</th><th class="r"></th></tr>
+            <tr><td><div class="who"><span class="ai dg" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="fileText" class="sm"></i></span><div><b>Laporan bulanan PTI Okt 2026.pdf</b><small>Ringkasan HR &amp; biaya</small></div></div></td><td><span class="tag">Laporan</span></td><td>Rina Wulandari</td><td>15 Nov 2026</td><td class="r">2,4 MB</td><td class="r"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh</span></td></tr>
+            <tr><td><div class="who"><span class="ai ok" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="grid" class="sm"></i></span><div><b>Rencana headcount 2027.xlsx</b><small>Draf untuk persetujuan pusat</small></div></div></td><td><span class="tag">Laporan</span></td><td>Budi Santoso</td><td>12 Nov 2026</td><td class="r">186 KB</td><td class="r"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh</span></td></tr>
+            <tr><td><div class="who"><span class="ai dg" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="fileText" class="sm"></i></span><div><b>Peraturan Perusahaan 2026-2028.pdf</b><small>Disahkan Disnaker Bekasi</small></div></div></td><td><span class="tag">Kebijakan</span></td><td>Rina Wulandari</td><td>3 Nov 2026</td><td class="r">5,8 MB</td><td class="r"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh</span></td></tr>
+            <tr><td><div class="who"><span class="ai info" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="file" class="sm"></i></span><div><b>Kontrak vendor katering 2026.docx</b><small>Masa berlaku s.d. Des 2026</small></div></div></td><td><span class="tag">Kontrak</span></td><td>Dimas Aditya</td><td>28 Okt 2026</td><td class="r">412 KB</td><td class="r"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh</span></td></tr>
+            <tr><td><div class="who"><span class="ai dg" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="fileText" class="sm"></i></span><div><b>Hasil audit BPJS Q3 2026.pdf</b><small>Tanpa temuan material</small></div></div></td><td><span class="tag">Audit</span></td><td>Nur Aini</td><td>20 Okt 2026</td><td class="r">1,1 MB</td><td class="r"><span class="btn ghost sm"><i data-i="download" class="sm"></i>Unduh</span></td></tr>
+          </table>
+          <div class="card-f"><span class="tw-mini"><i data-i="lock" class="sm"></i> Hanya file yang dibagikan langsung ke akun Lin Wei-Ting yang tampil di sini.</span><span class="r tw-mini">5 dari 12</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Sesuai kode <code>SharedFileController</code>: Taiwan hanya melihat file yang penerimanya termasuk akun tersebut, dan filter status sinkron disembunyikan. Tombol Unduh adalah satu-satunya aksi per baris.</div><div><b>State</b>Belum ada file: kosong "HRD belum membagikan dokumen ke Anda". File dicabut aksesnya: baris hilang, unduhan lama tetap tercatat di audit.</div><div><b>Beda role</b>HRD/Admin melihat semua dokumen, tombol Unggah, Bagikan ke penerima, Hapus, dan status sinkron. Taiwan tidak melihat dokumen pribadi karyawan.</div></div>
+  </section>
+
+  <!-- ============ 17 AKUN & BAHASA ============ -->
+  <section class="scr-sec" id="s17">
+    <h2><span class="no">W-TW-17</span>Akun &amp; bahasa <span class="rt">/settings/account</span></h2>
+    <p class="d">Pengaturan pribadi akun pusat: profil, bahasa antarmuka, zona waktu, keamanan 2FA, dan email ringkasan mingguan. Ini satu-satunya formulir yang bisa diubah Taiwan selain keputusan pengajuan.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="pengaturan" data-crumb="Akun &amp; bahasa" data-nobanner>
+        <div class="ph"><div><h3>Akun &amp; bahasa</h3><p>Pengaturan ini hanya berlaku untuk akun Anda.</p></div><div class="acts"><span class="btn"><i data-i="check" class="sm"></i>Simpan perubahan</span></div></div>
+        <div class="g g2">
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="card"><div class="ch"><h4>Profil</h4></div>
+              <div class="row" style="margin-bottom:12px"><span class="av a6" style="width:52px;height:52px;font-size:17px">LW</span><div><b>Lin Wei-Ting</b><div class="tw-mini">Taiwan Account · Perseverance Technology Co., Ltd. (Taichung)</div></div></div>
+              <div class="form" style="grid-template-columns:1fr 1fr;gap:12px">
+                <div class="fld"><label>Nama tampilan</label><div class="inp">Lin Wei-Ting 林維婷</div></div>
+                <div class="fld"><label>Email</label><div class="inp">weiting.lin@perseverance.com.tw</div></div>
+              </div>
+            </div>
+            <div class="card"><div class="ch"><h4>Bahasa antarmuka</h4></div>
+              <div class="g g3" style="gap:10px">
+                <span class="opt"><b>Indonesia</b></span>
+                <span class="opt on"><b>English</b></span>
+                <span class="opt"><b>繁體中文</b></span>
+              </div>
+              <p class="tw-mini" style="margin-top:8px">Juga dipakai untuk email dan ekspor PDF. Bisa diubah cepat lewat tombol ID · EN · 中文 di topbar.</p>
+            </div>
+            <div class="card"><div class="ch"><h4>Keamanan</h4></div>
+              <div class="li" style="padding-top:0"><span class="ai ok"><i data-i="shieldCheck" class="sm"></i></span><div><b>Verifikasi dua langkah (2FA)</b><small>Aplikasi authenticator · aktif sejak 2 Mar 2026</small></div><div class="r"><span class="tog on"></span></div></div>
+              <div class="li"><span class="ai info"><i data-i="key" class="sm"></i></span><div><b>Kata sandi</b><small>Diubah 41 hari lalu</small></div><div class="r"><span class="btn ghost sm">Ubah</span></div></div>
+              <div class="li"><span class="ai n" style="background:var(--surface-2)"><i data-i="globe" class="sm"></i></span><div><b>Sesi aktif</b><small>Chrome · Taichung · sekarang</small></div><div class="r"><span class="btn link">Keluar dari sesi lain</span></div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+            <div class="card"><div class="ch"><h4>Zona waktu</h4></div>
+              <div class="tw-tz">
+                <div style="border-color:var(--brand)"><small>Zona Anda · Asia/Taipei (UTC+8)</small><b class="num">08.52</b><small>Selasa, 17 Nov 2026</small></div>
+                <div><small>PTI · Asia/Jakarta, WIB (UTC+7)</small><b class="num">07.52</b><small>Selasa, 17 Nov 2026</small></div>
+              </div>
+              <div class="fld" style="margin-top:12px"><label>Tampilkan waktu dalam</label><div class="row w"><span class="radio on">Asia/Taipei, WIB di keterangan</span><span class="radio">WIB saja</span></div></div>
+              <p class="tw-mini" style="margin-top:8px">Jam absensi karyawan selalu disimpan dan ditampilkan dalam WIB agar sesuai shift.</p>
+            </div>
+            <div class="card"><div class="ch"><h4>Notifikasi email</h4></div>
+              <div class="li" style="padding-top:0"><span class="ai br"><i data-i="mail" class="sm"></i></span><div><b>Ringkasan mingguan PTI</b><small>Setiap Senin 09.00 Taipei · KPI, biaya, risiko</small></div><div class="r"><span class="tog on"></span></div></div>
+              <div class="li"><span class="ai vi"><i data-i="package" class="sm"></i></span><div><b>Pengajuan ke pusat baru</b><small>Saat CEO meneruskan pengajuan ke Anda</small></div><div class="r"><span class="tog on"></span></div></div>
+              <div class="li"><span class="ai warn"><i data-i="alert" class="sm"></i></span><div><b>Peringatan risiko</b><small>Lembur &gt; 40 jam, alpa berturut-turut</small></div><div class="r"><span class="tog"></span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="wallet" class="sm"></i></span><div><b>Payroll difinalisasi</b><small>25 tiap bulan</small></div><div class="r"><span class="tog on"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Dua jam berdampingan mencegah salah baca tenggat (selisih 1 jam). Bahasa dipilih dengan opsi besar berlabel aslinya (繁體中文, bukan "Chinese"). Ringkasan mingguan membuat pusat tidak perlu login setiap hari.</div><div><b>State</b>Simpan berhasil: toast "Pengaturan disimpan". 2FA dimatikan: peringatan dan konfirmasi kata sandi, karena akun pusat membaca data gaji. Email gagal terkirim: banner di halaman ini.</div><div><b>Beda role</b>HRD punya pengaturan perusahaan (shift, lokasi, kebijakan). Taiwan hanya akun pribadi; menu Pengaturan perusahaan tidak tampil.</div></div>
+  </section>
+
+  <!-- ============ 18 403 ============ -->
+  <section class="scr-sec" id="s18">
+    <h2><span class="no">W-TW-18</span>Akses ditolak · 403 khas Taiwan <span class="rt">/employees/241/edit</span></h2>
+    <p class="d">Muncul saat akun pusat membuka aksi ubah lewat tautan langsung (contoh: tautan "edit" dari email HRD). Bahasa ramah, menjelaskan alasan, dan memberi jalan keluar.</p>
+    <div class="stage">
+      <div class="web" data-role="taiwan" data-active="karyawan" data-crumb="Karyawan / Andi Saputra / Ubah" data-nobanner>
+        <div class="tw-403">
+          <div class="card" style="padding:32px 28px">
+            <div class="empty" style="padding:0 0 10px"><div class="em" style="background:var(--info-soft);color:var(--info)"><i data-i="eye" class="xl"></i></div><b>Halaman ini untuk mengubah data, akun pusat hanya membaca</b><p style="max-width:460px">Anda membuka <span class="mono">Ubah karyawan · Andi Saputra</span>. Perubahan data karyawan dilakukan oleh HRD PTI agar tercatat di satu tempat. Anda tetap bisa melihat semua informasinya.</p></div>
+            <div class="row" style="justify-content:center;gap:8px"><span class="btn"><i data-i="arrowL" class="sm"></i>Lihat detail karyawan</span><span class="btn ghost"><i data-i="mail" class="sm"></i>Minta HRD mengubah</span></div>
+            <div class="tw-bil" style="margin-top:16px">This page is for editing; headquarters accounts are read-only. · 此頁面用於編輯資料，總部帳號僅可檢視。</div>
+          </div>
+          <div class="alert n" style="margin-top:14px;text-align:left"><i data-i="info" class="sm"></i><div><b>Yang bisa Anda lakukan sebagai Taiwan Account</b><span class="alert-txt">Membaca semua data PTI, mengekspor laporan, dan memutuskan Pengajuan ke pusat. Kontak HRD: Rina Wulandari · rina.wulandari@pti.co.id</span></div></div>
+          <p class="tw-mini" style="margin-top:10px">Kode 403 · dicatat di audit sebagai percobaan akses, bukan pelanggaran</p>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>403 umum ("Forbidden") terasa seperti kesalahan. Layar ini menyebut halaman yang dicoba, alasan, dan dua jalan keluar. Tombol "Minta HRD mengubah" membuka email berisi tautan karyawan. Kalimat EN dan 中文 di bawah membantu bila bahasa akun belum diatur.</div><div><b>State</b>Berlaku untuk semua aksi tulis: ubah/tambah karyawan, koreksi absen, setujui cuti/lembur, finalisasi payroll, unggah dokumen. Teks judul menyesuaikan objek ("Ubah absen", "Setujui cuti").</div><div><b>Beda role</b>Role lain mendapat 403 standar. Karyawan biasa yang membuka URL admin diarahkan ke Akun saya.</div></div>
+  </section>
+
+  <!-- ============ 19 MOBILE ============ -->
+  <section class="scr-sec" id="s19">
+    <h2><span class="no">W-TW-19</span>Tidak tersedia di mobile <span class="rt">aplikasi mobile · login</span></h2>
+    <p class="d">Akun Taiwan hanya untuk web. Bila Lin Wei-Ting mencoba masuk di aplikasi mobile karyawan, login ditolak dengan penjelasan dan tautan ke versi web.</p>
+    <div class="stage">
+      <div class="phones">
+        <div class="ph-wrap"><div class="phone" data-time="08.52"><div class="scr"><div class="mbody" style="padding-top:24px">
+          <div class="mh2"><h5>Masuk</h5></div>
+          <p class="tw-mini">Gunakan email kantor dan kata sandi Anda.</p>
+          <div class="mfld"><label>Email</label><div class="inp">weiting.lin@perseverance.com.tw</div></div>
+          <div class="mfld"><label>Kata sandi</label><div class="inp">••••••••••</div></div>
+          <div class="alert info"><i data-i="globe" class="sm"></i><div><b>Akun ini khusus web</b><span class="alert-txt">Taiwan Account dipakai di browser komputer. Aplikasi mobile hanya untuk karyawan PTI (absen wajah, cuti, slip).</span></div></div>
+          <div style="flex:1"></div>
+          <span class="mbtn"><i data-i="ext" class="sm"></i>Buka hrms.pti.co.id</span>
+          <span class="mbtn ghost"><i data-i="copy" class="sm"></i>Salin tautan web</span>
+        </div></div></div><div class="ph-cap"><b>Login ditolak</b><code>login</code> · server membalas 403 role_web_only</div></div>
+        <div class="ph-wrap"><div class="phone" data-time="08.53"><div class="scr"><div class="mbody" style="padding-top:24px;justify-content:center;text-align:center;align-items:center">
+          <div class="empty" style="padding:0"><div class="em" style="background:var(--info-soft);color:var(--info)"><i data-i="phone" class="xl"></i></div><b>Tersedia di web</b><p>Ringkasan PTI, pengajuan ke pusat, dan laporan bisa dibuka di komputer. Ringkasan mingguan juga dikirim ke email Anda setiap Senin.</p></div>
+          <div class="mcard p" style="width:100%;text-align:left"><div class="mrow" style="padding:0"><span class="ai" style="background:var(--surface-2)"><i data-i="mail" class="sm"></i></span><div><b>Email ringkasan aktif</b><small>Senin 09.00 Taipei</small></div></div></div>
+          <div class="tw-bil">Available on web only · 僅限網頁版使用</div>
+        </div></div></div><div class="ph-cap"><b>Info hanya web</b><code>web-only</code> · tanpa tab bar, tanpa akses data</div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Aplikasi mobile dirancang untuk absen wajah karyawan; akun pusat tidak punya data karyawan/wajah. Menolak di server (bukan hanya menyembunyikan) mencegah data gaji terbuka di perangkat pribadi. Pesan memberi jalan keluar: buka web atau andalkan email ringkasan.</div><div><b>State</b>Login dengan kata sandi salah tetap menampilkan error biasa dulu (tidak membocorkan jenis akun). Notifikasi push tidak dikirim ke akun Taiwan; diganti email.</div><div><b>Beda role</b>Karyawan, GM, Management bisa login di mobile. Catatan: <code>mobile/docs/screens.md</code> bagian 20 masih menulis "Taiwan tidak login ke sistem" (PDF dikirim manual), sedangkan kode web sudah punya aksi tahap 4 untuk taiwan_account; perlu diselaraskan.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+</body></html>

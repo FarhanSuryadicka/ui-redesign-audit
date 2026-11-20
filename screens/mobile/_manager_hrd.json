@@ -1,0 +1,751 @@
+{
+  "role": "manager_hrd",
+  "email": "manager_hrd@demo.local",
+  "loggedIn": true,
+  "index": [
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "01",
+      "screen": "beranda",
+      "file": "manager_hrd/light/01-beranda.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/01-beranda--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "02",
+      "screen": "kehadiran",
+      "file": "manager_hrd/light/02-kehadiran.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/02-kehadiran--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "03",
+      "screen": "kehadiran-day-detail-modal",
+      "file": "manager_hrd/light/03-kehadiran-day-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "04",
+      "screen": "pengajuan-cuti",
+      "file": "manager_hrd/light/04-pengajuan-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/04-pengajuan-cuti--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "05",
+      "screen": "pengajuan-cuti-detail-modal",
+      "file": "manager_hrd/light/05-pengajuan-cuti-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "06",
+      "screen": "pengajuan-lembur",
+      "file": "manager_hrd/light/06-pengajuan-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/06-pengajuan-lembur--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "07",
+      "screen": "pengajuan-izin",
+      "file": "manager_hrd/light/07-pengajuan-izin.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/07-pengajuan-izin--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "08",
+      "screen": "pengajuan-izin-detail-modal",
+      "file": "manager_hrd/light/08-pengajuan-izin-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "09",
+      "screen": "penggajian",
+      "file": "manager_hrd/light/09-penggajian.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/09-penggajian--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "10",
+      "screen": "slip-gaji-detail",
+      "file": "manager_hrd/light/10-slip-gaji-detail.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "11",
+      "screen": "form-cuti",
+      "file": "manager_hrd/light/11-form-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/11-form-cuti--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "12",
+      "screen": "form-cuti-validation",
+      "file": "manager_hrd/light/12-form-cuti-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/12-form-cuti-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "13",
+      "screen": "form-izin",
+      "file": "manager_hrd/light/13-form-izin.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/13-form-izin--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "14",
+      "screen": "form-cuti-sakit",
+      "file": "manager_hrd/light/14-form-cuti-sakit.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/14-form-cuti-sakit--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "15",
+      "screen": "form-cuti-sakit-validation",
+      "file": "manager_hrd/light/15-form-cuti-sakit-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/15-form-cuti-sakit-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "16",
+      "screen": "form-lembur",
+      "file": "manager_hrd/light/16-form-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/16-form-lembur--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "17",
+      "screen": "form-lembur-validation",
+      "file": "manager_hrd/light/17-form-lembur-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/17-form-lembur-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "18",
+      "screen": "reimburse",
+      "file": "manager_hrd/light/18-reimburse.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "19",
+      "screen": "reimburse-pilih-jenis-sheet",
+      "file": "manager_hrd/light/19-reimburse-pilih-jenis-sheet.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "20",
+      "screen": "form-reimburse",
+      "file": "manager_hrd/light/20-form-reimburse.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/20-form-reimburse--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "21",
+      "screen": "form-reimburse-validation",
+      "file": "manager_hrd/light/21-form-reimburse-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/21-form-reimburse-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "22",
+      "screen": "form-pengajuan-pusat",
+      "file": "manager_hrd/light/22-form-pengajuan-pusat.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/22-form-pengajuan-pusat--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "23",
+      "screen": "form-pengajuan-pusat-validation",
+      "file": "manager_hrd/light/23-form-pengajuan-pusat-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/23-form-pengajuan-pusat-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "24",
+      "screen": "klarifikasi",
+      "file": "manager_hrd/light/24-klarifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "25",
+      "screen": "notifikasi",
+      "file": "manager_hrd/light/25-notifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "26",
+      "screen": "dokumen",
+      "file": "manager_hrd/light/26-dokumen.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "27",
+      "screen": "antrean-kirim",
+      "file": "manager_hrd/light/27-antrean-kirim.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "28",
+      "screen": "tim-hari-ini",
+      "file": "manager_hrd/light/28-tim-hari-ini.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/28-tim-hari-ini--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "29",
+      "screen": "persetujuan",
+      "file": "manager_hrd/light/29-persetujuan.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/29-persetujuan--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "30",
+      "screen": "detail-persetujuan-leave",
+      "file": "manager_hrd/light/30-detail-persetujuan-leave.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "31",
+      "screen": "detail-persetujuan-tolak-dialog",
+      "file": "manager_hrd/light/31-detail-persetujuan-tolak-dialog.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "32",
+      "screen": "detail-persetujuan-overtime",
+      "file": "manager_hrd/light/32-detail-persetujuan-overtime.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "33",
+      "screen": "detail-persetujuan-reimbursement-t1",
+      "file": "manager_hrd/light/33-detail-persetujuan-reimbursement-t1.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "34",
+      "screen": "detail-persetujuan-central_request-t2",
+      "file": "manager_hrd/light/34-detail-persetujuan-central_request-t2.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/34-detail-persetujuan-central_request-t2--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "35",
+      "screen": "profil",
+      "file": "manager_hrd/light/35-profil.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/light/35-profil--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "36",
+      "screen": "profil-ganti-password-modal",
+      "file": "manager_hrd/light/36-profil-ganti-password-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "37",
+      "screen": "profil-ganti-password-validation",
+      "file": "manager_hrd/light/37-profil-ganti-password-validation.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "38",
+      "screen": "profil-edit-modal",
+      "file": "manager_hrd/light/38-profil-edit-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "39",
+      "screen": "layar-kunci-preview",
+      "file": "manager_hrd/light/39-layar-kunci-preview.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "40",
+      "screen": "absen-sukses",
+      "file": "manager_hrd/light/40-absen-sukses.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "41",
+      "screen": "absen-gagal",
+      "file": "manager_hrd/light/41-absen-gagal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "42",
+      "screen": "absen-luar-area",
+      "file": "manager_hrd/light/42-absen-luar-area.png",
+      "note": "map tiles blocked offline; real map needs device",
+      "needsDevice": true
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "43",
+      "screen": "klarifikasi-dari-luar-area",
+      "file": "manager_hrd/light/43-klarifikasi-dari-luar-area.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "44",
+      "screen": "absen-scan",
+      "file": "manager_hrd/light/44-absen-scan.png",
+      "note": "camera/liveness/GPS need device",
+      "needsDevice": true
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "n": "45",
+      "screen": "daftar-wajah",
+      "file": "manager_hrd/light/45-daftar-wajah.png",
+      "note": "face enroll camera needs device",
+      "needsDevice": true
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "01",
+      "screen": "beranda",
+      "file": "manager_hrd/dark/01-beranda.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/01-beranda--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "02",
+      "screen": "kehadiran",
+      "file": "manager_hrd/dark/02-kehadiran.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/02-kehadiran--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "03",
+      "screen": "pengajuan-cuti",
+      "file": "manager_hrd/dark/03-pengajuan-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/03-pengajuan-cuti--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "04",
+      "screen": "pengajuan-cuti-detail-modal",
+      "file": "manager_hrd/dark/04-pengajuan-cuti-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "05",
+      "screen": "penggajian",
+      "file": "manager_hrd/dark/05-penggajian.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/05-penggajian--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "06",
+      "screen": "slip-gaji-detail",
+      "file": "manager_hrd/dark/06-slip-gaji-detail.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "07",
+      "screen": "form-cuti",
+      "file": "manager_hrd/dark/07-form-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/07-form-cuti--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "08",
+      "screen": "form-cuti-validation",
+      "file": "manager_hrd/dark/08-form-cuti-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/08-form-cuti-validation--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "09",
+      "screen": "form-lembur",
+      "file": "manager_hrd/dark/09-form-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/09-form-lembur--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "10",
+      "screen": "reimburse",
+      "file": "manager_hrd/dark/10-reimburse.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "11",
+      "screen": "form-reimburse",
+      "file": "manager_hrd/dark/11-form-reimburse.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/11-form-reimburse--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "12",
+      "screen": "form-pengajuan-pusat",
+      "file": "manager_hrd/dark/12-form-pengajuan-pusat.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/12-form-pengajuan-pusat--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "13",
+      "screen": "notifikasi",
+      "file": "manager_hrd/dark/13-notifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "14",
+      "screen": "dokumen",
+      "file": "manager_hrd/dark/14-dokumen.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "15",
+      "screen": "tim-hari-ini",
+      "file": "manager_hrd/dark/15-tim-hari-ini.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/15-tim-hari-ini--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "16",
+      "screen": "persetujuan",
+      "file": "manager_hrd/dark/16-persetujuan.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/16-persetujuan--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "17",
+      "screen": "detail-persetujuan-central_request",
+      "file": "manager_hrd/dark/17-detail-persetujuan-central_request.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/17-detail-persetujuan-central_request--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "18",
+      "screen": "profil",
+      "file": "manager_hrd/dark/18-profil.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "manager_hrd/dark/18-profil--full.png"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "n": "19",
+      "screen": "absen-sukses",
+      "file": "manager_hrd/dark/19-absen-sukses.png",
+      "note": "",
+      "needsDevice": false
+    }
+  ],
+  "errors": [
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "The action 'RESET' with payload {\"index\":0,\"routes\":[{\"name\":\"tabs\"}]} was not handled by any navigator.\n\nThis is a development-only warning and won't be shown in production."
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 1"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 2"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 10"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "The action 'RESET' with payload {\"index\":0,\"routes\":[{\"name\":\"tabs\"}]} was not handled by any navigator.\n\nThis is a development-only warning and won't be shown in production."
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 1"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 2"
+    },
+    {
+      "role": "manager_hrd",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 10"
+    }
+  ],
+  "notes": [
+    "reimburse detail reimburse: none clickable",
+    "reimburse detail central_request: none clickable"
+  ],
+  "approvals": [
+    {
+      "key": "leave",
+      "type": "leave",
+      "status": "pending"
+    },
+    {
+      "key": "overtime",
+      "type": "overtime",
+      "status": "pending"
+    },
+    {
+      "key": "reimbursement-t1",
+      "type": "reimbursement",
+      "tier": 1,
+      "tier_label": "Menunggu Persetujuan",
+      "status": "pending"
+    },
+    {
+      "key": "central_request-t2",
+      "type": "central_request",
+      "tier": 2,
+      "tier_label": "Tier 2: Verifikasi HRD & GM",
+      "status": "pending_gm"
+    }
+  ]
+}

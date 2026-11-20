@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh Motif Rafflesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b500:#BE1E2D;--b600:#A3192A;--b700:#8E1622;--b800:#5B0F17;--ink:#1A1412;--mut:#6B635E;--ln:#E8E0D7}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#F4F1EE;color:var(--ink);padding:32px}
+h1{font-size:22px;margin-bottom:4px}p.d{color:var(--mut);font-size:13px;margin-bottom:24px;max-width:900px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.cap{font-size:12.5px;color:var(--mut);margin-top:10px;max-width:640px}.cap b{display:block;color:var(--ink);font-size:13.5px}
+.web{width:980px;height:600px;display:flex;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -24px rgba(0,0,0,.3)}
+.art{position:relative;width:470px;background:var(--b600);color:#fff;overflow:hidden;padding:36px}
+.art svg.fl{position:absolute;pointer-events:none}
+.mark{display:flex;gap:10px;align-items:center;position:relative}.mark i{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--b600);display:grid;place-items:center}
+.mark b{font-size:15px;display:block}.mark small{font-size:11px;opacity:.8}
+.tag{position:absolute;left:36px;bottom:40px}.tag h3{font-size:34px;letter-spacing:-.03em;line-height:1.1}.tag p{font-size:13px;opacity:.85;margin-top:8px}
+.form{flex:1;display:grid;place-items:center}
+.f{width:330px}.f h4{font-size:24px;letter-spacing:-.02em}.f small{color:var(--mut);font-size:12.5px}
+.in{height:42px;border:1px solid var(--ln);border-radius:12px;margin-top:14px}.btn{height:44px;border-radius:999px;background:var(--b500);margin-top:18px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.ph{width:300px;height:600px;border-radius:40px;background:#111;padding:9px;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+.ps{width:100%;height:100%;border-radius:32px;background:#F6F3F1;overflow:hidden;position:relative}
+.ph .art{width:100%;height:280px;border-radius:0 0 30px 30px;padding:56px 22px 0}
+.ph .art h3{font-size:24px;margin-top:16px;letter-spacing:-.03em;position:relative}
+.ph .card{position:absolute;left:14px;right:14px;top:220px;height:300px;background:#fff;border-radius:24px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3);padding:16px}
+.ph .card .in{margin-top:12px}.ph .card .btn{margin-top:16px}
+.ph .art .mark i{width:34px;height:34px}
+</style></head><body>
+<h1>Contoh motif rafflesia (Bengkulu)</h1>
+<p class="d">Hanya contoh arah, belum dipasang ke mockup final. Satu bunga rafflesia garis tipis, merah di atas merah, terpotong di sudut. Tanpa pola berulang, tanpa kaligrafi, tanpa data. Gambar akhir sebaiknya dibuat ilustrator.</p>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- satu kelopak rafflesia, menghadap atas, pusat bunga di (0,0) -->
+    <g id="petal">
+      <path d="M-34,-74 C-74,-92 -88,-150 -72,-196 C-56,-240 56,-240 72,-196 C88,-150 74,-92 34,-74 C20,-80 -20,-80 -34,-74 Z"/>
+      <g class="sp">
+        <circle cx="0" cy="-206" r="8"/><circle cx="-34" cy="-196" r="6.5"/><circle cx="34" cy="-196" r="6.5"/>
+        <circle cx="-52" cy="-164" r="7"/><circle cx="52" cy="-164" r="7"/><circle cx="-16" cy="-170" r="5.5"/><circle cx="16" cy="-170" r="5.5"/>
+        <circle cx="-32" cy="-134" r="5"/><circle cx="32" cy="-134" r="5"/><circle cx="0" cy="-140" r="6"/>
+        <circle cx="-14" cy="-106" r="4"/><circle cx="14" cy="-106" r="4"/><circle cx="-46" cy="-110" r="3.5"/><circle cx="46" cy="-110" r="3.5"/>
+      </g>
+    </g>
+    <g id="raff">
+      <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+      <circle r="70"/><circle r="50"/><circle r="44"/>
+      <g class="sp"><circle cx="0" cy="-30" r="4"/><circle cx="26" cy="-15" r="4"/><circle cx="26" cy="15" r="4"/><circle cx="0" cy="30" r="4"/><circle cx="-26" cy="15" r="4"/><circle cx="-26" cy="-15" r="4"/><circle r="5"/></g>
+    </g>
+    <!-- relung: sulur dengan daun -->
+    <g id="relung">
+      <path d="M0,0 C80,-30 120,-120 220,-130 C300,-138 330,-210 420,-220"/>
+      <path d="M110,-82 C120,-120 160,-130 170,-110 C150,-96 130,-86 110,-82 Z"/>
+      <path d="M250,-140 C250,-178 290,-196 300,-176 C286,-160 268,-148 250,-140 Z"/>
+      <path d="M60,-30 C50,-62 74,-84 90,-70 C82,-52 72,-40 60,-30 Z"/>
+      <path d="M340,-196 C360,-226 398,-226 400,-206 C380,-200 360,-196 340,-196 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="row">
+  <div>
+    <div class="web">
+      <div class="art">
+        <svg class="fl" viewBox="-300 -300 600 600" width="640" height="640" style="right:-250px;top:-230px;transform:rotate(14deg)">
+          <g fill="none" stroke="#8E1622" stroke-width="2.4"><use href="#raff"/></g>
+          <g fill="#8E1622"><use href="#raff" style="fill:#8E1622;stroke:none;opacity:0"/></g>
+        </svg>
+        <div class="mark"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></i><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+        <div class="tag"><h3>Urusan HR,<br>lebih rapi.</h3><p>Absen, cuti, dan gaji untuk seluruh tim.</p></div>
+      </div>
+      <div class="form"><div class="f"><h4>Masuk ke akun</h4><small>Masukkan email kantor dan kata sandi Anda.</small><div class="in"></div><div class="in"></div><div class="btn">Masuk</div></div></div>
+    </div>
+    <div class="cap"><b>A · Garis saja, sudut kanan atas</b>Paling halus. Garis merah tua di atas merah, bunga terpotong. Kelopak dan bintik khas rafflesia terbaca tanpa mencolok.</div>
+  </div>
+
+  <div>
+    <div class="web">
+      <div class="art" style="background:#A3192A">
+        <svg class="fl" viewBox="-300 -300 600 600" width="560" height="560" style="right:-200px;top:-190px;transform:rotate(-10deg)">
+          <g fill="#951726" stroke="#8E1622" stroke-width="2"><use href="#raff"/></g>
+        </svg>
+        <svg class="fl" viewBox="0 -240 440 260" width="520" height="300" style="left:-30px;bottom:150px">
+          <g fill="none" stroke="#8E1622" stroke-width="2.2"><use href="#relung"/></g>
+        </svg>
+        <div class="mark"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></i><div><b>HRMS</b><small>nama &amp; logo produk menyusul</small></div></div>
+        <div class="tag"><h3>Urusan HR,<br>lebih rapi.</h3><p>Absen, cuti, dan gaji untuk seluruh tim.</p></div>
+      </div>
+      <div class="form"><div class="f"><h4>Masuk ke akun</h4><small>Masukkan email kantor dan kata sandi Anda.</small><div class="in"></div><div class="in"></div><div class="btn">Masuk</div></div></div>
+    </div>
+    <div class="cap"><b>B · Bunga isi tipis + relung besurek</b>Bunga sedikit terisi (nada merah sangat dekat) di kanan atas, ditambah satu sulur relung khas besurek yang mengalir di tengah panel.</div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="ps">
+      <div class="art">
+        <svg class="fl" viewBox="-300 -300 600 600" width="360" height="360" style="right:-150px;top:-120px;transform:rotate(12deg)">
+          <g fill="none" stroke="#8E1622" stroke-width="3"><use href="#raff"/></g>
+        </svg>
+        <div class="mark"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></i></div>
+        <h3>Masuk ke<br>HRMS</h3>
+      </div>
+      <div class="card"><div class="in"></div><div class="in"></div><div class="in"></div><div class="btn">Masuk</div></div>
+    </div></div>
+    <div class="cap"><b>C · Mobile</b>Versi A diperkecil di kanan atas kartu login.</div>
+  </div>
+</div>
+</body></html>

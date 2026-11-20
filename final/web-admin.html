@@ -1,0 +1,514 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Perusahaan</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+/* khusus halaman admin, token saja */
+.rq{color:var(--brand)}
+.setc b.num{font-size:20px;line-height:1.1}
+.fs-n .form-sec{grid-template-columns:170px 1fr;gap:20px}
+.tbl td.nw{white-space:nowrap}
+.ai{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.chk .li{padding:10px 0}
+.chk .li .r{min-width:150px;justify-content:flex-end}
+.rng{position:relative;height:6px;border-radius:99px;background:var(--surface-3);margin:14px 0 6px}
+.rng i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
+.rng b{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--brand);transform:translate(-50%,-50%);box-shadow:var(--shadow)}
+.rng-l{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3)}
+.loc{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.loc.on{border-color:var(--brand);background:var(--brand-soft)}
+.loc b{display:block;font-size:13.5px}.loc small{display:block;font-size:12px;color:var(--text-3)}
+.map .geo.g2{width:150px;height:150px;left:68%;top:56%;background:var(--info-soft);border-color:var(--info)}
+.map .pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--brand);border:3px solid var(--surface);transform:translate(-50%,-50%);box-shadow:var(--shadow)}
+.map .lbl.r2{left:auto;right:10px}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .nd{flex:1;min-width:0;border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface);position:relative}
+.flow .nd.s{background:var(--surface-2);border-style:dashed}
+.flow .nd.c{border-color:var(--warn);background:var(--warn-soft)}
+.flow .nd small{display:block;font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.flow .nd b{display:block;font-size:13.5px;margin:4px 0 2px}
+.flow .nd p{font-size:12px;color:var(--text-2)}
+.flow .ar{width:26px;flex:none;display:grid;place-items:center;color:var(--text-3)}
+.tl{position:relative;height:26px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border)}
+.tl i{position:absolute;top:3px;bottom:3px;border-radius:6px}
+.tl-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-3);margin-top:4px}
+.setc{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);min-width:0}
+.setc b{display:block;font-size:13.5px}.setc p{font-size:12px;color:var(--text-3);margin-top:2px}
+.setc .meta{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.sgrp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin:16px 0 8px}
+.perm{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.perm div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2)}
+.perm div.off{color:var(--text-3)}
+.perm .ok{color:var(--ok)}.perm .off svg{color:var(--text-3)}
+.lnk{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);background:var(--surface)}
+.lnk b{display:block;font-size:13.5px}.lnk small{display:block;font-size:12px;color:var(--text-3)}
+.lnk:hover{border-color:var(--brand)}
+.cyes{color:var(--ok);font-weight:700}.cno{color:var(--danger);font-weight:700}.cpart{color:var(--warn);font-weight:700}
+.logo-up{display:flex;gap:14px;align-items:center}
+.logo-big{width:64px;height:64px;border-radius:18px;background:var(--brand);color:var(--surface);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Admin Perusahaan</h1>
+    <p>Role <code>company_admin</code> · Dimas Aditya, PT Perseverance Technology Indonesia. Admin memegang konfigurasi tenant (profil, kantor & geofence, shift, kebijakan cuti, alur persetujuan, komponen gaji) dan akses pengguna. Modul operasional memakai layar yang sama dengan Management; perbedaannya hanya izin, dirangkum di W-ADM-13.</p>
+    <div class="doc-toc"><a href="#s1">1 · Beranda admin</a><a href="#s2">2 · Pengguna</a><a href="#s3">3 · Buat pengguna</a><a href="#s4">4 · Detail pengguna</a><a href="#s5">5 · Pengaturan</a><a href="#s6">6 · Profil perusahaan</a><a href="#s7">7 · Kantor & geofence</a><a href="#s8">8 · Alur persetujuan</a><a href="#s9">9 · Kebijakan cuti</a><a href="#s10">10 · Jadwal & shift</a><a href="#s11">11 · Libur</a><a href="#s12">12 · Gaji & pajak</a><a href="#s13">13 · Modul bersama</a></div></div>
+
+  <!-- ============ W-ADM-01 BERANDA ============ -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-ADM-01</span>Beranda admin <span class="rt">/dashboard</span></h2>
+    <p class="d">Admin tidak memantau absensi harian sedetail HRD. Yang dia perlu tahu: konfigurasi mana yang belum beres, siapa yang belum punya akses, dan perubahan apa yang terjadi di tenant.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="beranda" data-crumb="Beranda" data-create="Undang pengguna">
+        <div class="ph"><div><h3>Selamat pagi, Dimas</h3><p>Selasa, 17 November 2026 · PT Perseverance Technology Indonesia · 196 karyawan aktif</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="history" class="sm"></i>Audit trail</span><span class="btn ghost"><i data-i="gear" class="sm"></i>Pengaturan</span></div></div>
+
+        <div class="kpis">
+          <div class="kpi t2"><div class="h">Pengguna aktif<span class="ic"><i data-i="users" class="sm"></i></span></div><div class="v num">188<small> akun</small></div><div class="f"><span class="trend up">+4</span>minggu ini</div></div>
+          <div class="kpi t3"><div class="h">Undangan tertunda<span class="ic"><i data-i="mail" class="sm"></i></span></div><div class="v num">6</div><div class="f">2 kedaluwarsa dalam 24 jam</div></div>
+          <div class="kpi t4"><div class="h">2FA aktif (akun web)<span class="ic"><i data-i="shieldCheck" class="sm"></i></span></div><div class="v num">11<small> / 16</small></div><div class="f"><div class="prog i"><i style="width:69%"></i></div>69%</div></div>
+          <div class="kpi t1"><div class="h">Login gagal 24 jam<span class="ic"><i data-i="lock" class="sm"></i></span></div><div class="v num">3</div><div class="f">1 akun terkunci sementara</div></div>
+        </div>
+
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Kesehatan konfigurasi</h4><span class="st warn dot">5 dari 7 beres</span><div class="r">Dicek otomatis 07.30</div></div>
+            <div class="row" style="gap:18px;align-items:center;margin-bottom:6px">
+              <div class="ring" style="width:84px;height:84px"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--surface-3)" stroke-width="10"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--ok)" stroke-width="10" stroke-dasharray="152 214" stroke-linecap="round" transform="rotate(-90 42 42)"/></svg><span><div>71%<small>siap</small></div></span></div>
+              <div class="small t2" style="max-width:420px">Dua hal masih menghambat karyawan memakai aplikasi: <b>8 karyawan</b> belum punya akun dan <b>11 karyawan</b> belum mendaftarkan wajah, sehingga belum bisa absen.</div>
+            </div>
+            <div class="list chk">
+              <div class="li"><span class="ai ok"><i data-i="pin" class="sm"></i></span><div><b>Kantor & geofence</b><small>Kantor Pusat PTI 100 m · Gudang Karawang 150 m</small></div><div class="r"><span class="st ok"><i data-i="check"></i>Beres</span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="clock" class="sm"></i></span><div><b>Shift & jam kerja</b><small>4 shift · 196 karyawan terjadwal sampai 30 Nov</small></div><div class="r"><span class="st ok"><i data-i="check"></i>Beres</span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="cal" class="sm"></i></span><div><b>Kebijakan cuti</b><small>6 jenis cuti · jatah tahunan 12 hari</small></div><div class="r"><span class="st ok"><i data-i="check"></i>Beres</span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="layers" class="sm"></i></span><div><b>Alur persetujuan</b><small>Cuti, lembur, reimburse, koreksi absen · eskalasi aktif</small></div><div class="r"><span class="st ok"><i data-i="check"></i>Beres</span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="calc" class="sm"></i></span><div><b>Komponen gaji & BPJS</b><small>11 komponen · PPh 21 metode TER</small></div><div class="r"><span class="st ok"><i data-i="check"></i>Beres</span></div></div>
+              <div class="li"><span class="ai warn"><i data-i="userX" class="sm"></i></span><div><b>Karyawan tanpa akun aplikasi</b><small>8 karyawan · 5 di Produksi, 3 di Gudang & Logistik</small></div><div class="r"><span class="btn sm soft">Buat 8 akun</span></div></div>
+              <div class="li"><span class="ai warn"><i data-i="face" class="sm"></i></span><div><b>Wajah belum terdaftar</b><small>11 belum foto · 3 menunggu persetujuan HRD</small></div><div class="r"><span class="btn sm ghost">Kirim pengingat</span></div></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Operasional hari ini</h4><div class="r">07.52</div></div>
+              <div class="hbar"><span>Hadir</span><div class="prog"><i style="width:93%"></i></div><b class="num">182</b></div>
+              <div class="hbar"><span>Terlambat</span><div class="prog w"><i style="width:4%"></i></div><b class="num">7</b></div>
+              <div class="hbar"><span>Cuti / izin</span><div class="prog i"><i style="width:3%"></i></div><b class="num">5</b></div>
+              <div class="hbar"><span>Belum absen</span><div class="prog b"><i style="width:1%"></i></div><b class="num">2</b></div>
+              <div class="hr"></div>
+              <div class="li" style="padding:4px 0"><span class="ai br"><i data-i="inbox" class="sm"></i></span><div><b>22 persetujuan menunggu</b><small>Ditangani Management & atasan</small></div></div>
+              <div class="li" style="padding:8px 0 0"><span class="ai info"><i data-i="wallet" class="sm"></i></span><div><b>Payroll November · tahap 2</b><small>Evaluasi pra-finalisasi · tutup 25 Nov</small></div></div>
+            </div>
+            <div class="accent"><small>Keamanan akun</small><b>5 akun web belum mengaktifkan 2FA, termasuk 1 akun Management.</b><span class="btn sm">Wajibkan 2FA untuk akun web</span></div>
+          </div>
+        </div>
+
+        <div class="card p0 mt16">
+          <div class="card-h"><h4>Aktivitas audit terbaru</h4><span class="cnt n">tenant PTI</span><div class="r"><span class="btn sm ghost">Lihat semua</span></div></div>
+          <table class="tbl dense">
+            <tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Objek</th><th>Perubahan</th></tr>
+            <tr><td class="num">07.41</td><td><div class="who"><span class="av sm a4">DA</span><b>Dimas Aditya</b></div></td><td><span class="st info">Ubah</span></td><td>Kantor · Gudang Karawang</td><td class="small">Radius <span class="diff-old">120 m</span> <span class="diff-new">150 m</span></td></tr>
+            <tr><td class="num">Kemarin 16.20</td><td><div class="who"><span class="av sm a4">DA</span><b>Dimas Aditya</b></div></td><td><span class="st ok">Buat</span></td><td>Pengguna · Sari Oktavia</td><td class="small">Role Management · terhubung PTI-0187</td></tr>
+            <tr><td class="num">Kemarin 14.05</td><td><div class="who"><span class="av sm a1">RW</span><b>Rina Wulandari</b></div></td><td><span class="st info">Ubah</span></td><td>Kebijakan cuti · Cuti tahunan</td><td class="small">Carry over <span class="diff-old">0</span> <span class="diff-new">maks 5 hari</span></td></tr>
+            <tr><td class="num">13 Nov 09.12</td><td><div class="who"><span class="av sm a4">DA</span><b>Dimas Aditya</b></div></td><td><span class="st warn">Nonaktifkan</span></td><td>Pengguna · Joko Prasetyo</td><td class="small">Karyawan resign 31 Okt 2026</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Semua pengajuan umum (cuti, izin/sakit, lembur, reimburse lokal, koreksi absen, klarifikasi) diputuskan satu kali oleh General Manager / Asisten GM / Management.</div>
+      <div><b>Alur khusus</b>Alur pengajuan ke pusat (4 tahap: Karyawan, R&amp;D Software Engineering Leader, General Manager, CEO, Kantor Pusat Taiwan) adalah fitur khusus per perusahaan, saat ini aktif untuk PTI.</div>
+      <div><b>Catatan kode</b>Tiap jenis punya <code>approver_roles</code>, <code>sla_hours</code>, catatan; keputusan pertama mengunci. Alur pusat mengikuti <code>central_request</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-04 DETAIL PENGGUNA ============ -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-ADM-04</span>Detail pengguna <span class="rt">/users/{id}</span></h2>
+    <p class="d">Dipakai saat ada masalah akses: ganti role, cek izin yang benar-benar berlaku, keluarkan perangkat yang hilang, reset kata sandi, atau nonaktifkan saat karyawan keluar.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="pengguna" data-crumb="Pengguna & akses / Rina Wulandari">
+        <div class="ph"><div class="who" style="gap:14px"><span class="av xl a1">RW</span><div><h3 style="font-size:22px;font-weight:800">Rina Wulandari</h3><div class="row w mt8"><span class="st vi">Management</span><span class="st ok dot">Aktif</span><span class="st ok"><i data-i="shieldCheck"></i>2FA aktif</span><span class="small muted">rina.wulandari@pti.co.id · PTI-0021 Manager HRD</span></div></div></div>
+          <div class="acts"><span class="btn ghost"><i data-i="key" class="sm"></i>Reset kata sandi</span><span class="btn ghost"><i data-i="edit" class="sm"></i>Ubah role</span><span class="btn danger"><i data-i="userX" class="sm"></i>Nonaktifkan</span></div></div>
+        <div class="g g-21">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Izin efektif</h4><span class="cnt n">15 izin</span><div class="r">Diwarisi dari role Management · diatur Super Admin</div></div>
+              <div class="perm">
+                <div><i data-i="check" class="sm ok"></i>Lihat dashboard</div><div><i data-i="check" class="sm ok"></i>Kelola karyawan</div>
+                <div><i data-i="check" class="sm ok"></i>Lihat absensi</div><div><i data-i="check" class="sm ok"></i>Kelola & setujui cuti</div>
+                <div><i data-i="check" class="sm ok"></i>Kelola & setujui lembur</div><div><i data-i="check" class="sm ok"></i>Kelola payroll</div>
+                <div><i data-i="check" class="sm ok"></i>Kelola & setujui reimburse</div><div><i data-i="check" class="sm ok"></i>Lihat & ekspor laporan</div>
+                <div><i data-i="check" class="sm ok"></i>Dokumen bersama</div><div><i data-i="check" class="sm ok"></i>Lihat audit trail</div>
+                <div class="off"><i data-i="x" class="sm"></i>Kelola pengguna</div><div class="off"><i data-i="x" class="sm"></i>Kelola peran & izin</div>
+              </div>
+            </div>
+            <div class="card p0">
+              <div class="card-h"><h4>Sesi & perangkat</h4><span class="cnt n">3 aktif</span><div class="r"><span class="btn sm ghost"><i data-i="logout" class="sm"></i>Keluarkan semua</span></div></div>
+              <table class="tbl dense">
+                <tr><th>Perangkat</th><th>Lokasi / IP</th><th>Terakhir aktif</th><th></th></tr>
+                <tr><td><div class="who"><span class="ai info" style="width:32px;height:32px"><i data-i="globe" class="sm"></i></span><div><b>Chrome · Windows 11</b><small>Web</small></div></div></td><td class="small">Cikarang · 10.20.4.17</td><td class="small"><span class="st ok dot">Sekarang</span></td><td class="r"><span class="btn sm link">Keluarkan</span></td></tr>
+                <tr><td><div class="who"><span class="ai br" style="width:32px;height:32px"><i data-i="phone" class="sm"></i></span><div><b>Aplikasi PTI · Samsung A54</b><small>Android 14 · v2.3.1</small></div></div></td><td class="small">Cikarang · seluler</td><td class="small">07.12</td><td class="r"><span class="btn sm link">Keluarkan</span></td></tr>
+                <tr><td><div class="who"><span class="ai n" style="width:32px;height:32px"><i data-i="globe" class="sm"></i></span><div><b>Safari · macOS</b><small>Web</small></div></div></td><td class="small">Bekasi · 182.253.x.x</td><td class="small">12 Nov 21.40</td><td class="r"><span class="btn sm link">Keluarkan</span></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Akun</h4></div>
+              <dl class="dl" style="grid-template-columns:120px 1fr">
+                <dt>Karyawan</dt><dd>PTI-0021 · HRD & GA</dd>
+                <dt>Dibuat</dt><dd>4 Jan 2024 oleh Dimas</dd>
+                <dt>Login terakhir</dt><dd>Hari ini 07.31 · Web</dd>
+                <dt>Kata sandi</dt><dd>Diubah 42 hari lalu</dd>
+                <dt>2FA</dt><dd>Aktif sejak 9 Feb 2024</dd>
+                <dt>Login gagal</dt><dd>0 dalam 30 hari</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Aktivitas terakhir</h4></div>
+              <div class="steps">
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Menyetujui 4 cuti</b><small>Hari ini 07.35</small></div></div>
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Mengubah kebijakan Cuti tahunan</b><small>Kemarin 14.05</small></div></div>
+                <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Tarik data payroll November</b><small>15 Nov 10.02</small></div></div>
+              </div>
+            </div>
+            <div class="alert warn"><i data-i="alert" class="sm"></i><div><b>Menonaktifkan akun</b><span class="alert-txt small">Semua sesi langsung keluar. Persetujuan yang menunggu Rina dialihkan ke pemutus lain (GM / Asisten GM / Management). Anda tidak bisa menonaktifkan akun sendiri.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Semua pengajuan umum (cuti, izin/sakit, lembur, reimburse lokal, koreksi absen, klarifikasi) diputuskan satu kali oleh General Manager / Asisten GM / Management.</div>
+      <div><b>Alur khusus</b>Alur pengajuan ke pusat (4 tahap: Karyawan, R&amp;D Software Engineering Leader, General Manager, CEO, Kantor Pusat Taiwan) adalah fitur khusus per perusahaan, saat ini aktif untuk PTI.</div>
+      <div><b>Catatan kode</b>Tiap jenis punya <code>approver_roles</code>, <code>sla_hours</code>, catatan; keputusan pertama mengunci. Alur pusat mengikuti <code>central_request</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-05 PENGATURAN INDEKS ============ -->
+  <section class="scr-sec" id="s5">
+    <h2><span class="no">W-ADM-05</span>Pengaturan · indeks <span class="rt">/settings</span></h2>
+    <p class="d">Pengganti deretan tab lama. Kategori dikelompokkan sesuai cara admin berpikir dan menunjukkan kapan terakhir diubah.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan">
+        <div class="ph"><div><h3>Pengaturan</h3><p>Konfigurasi PT Perseverance Technology Indonesia. Perubahan tercatat di audit trail.</p></div><div class="acts"><div class="search sm"><i data-i="search" class="sm"></i>Cari pengaturan, misal "radius"</div></div></div>
+
+        <div class="sgrp">Perusahaan</div>
+        <div class="g g3">
+          <div class="setc"><span class="ai br"><i data-i="building" class="sm"></i></span><div><b>Profil perusahaan</b><p>Nama legal, NPWP, alamat, logo, zona waktu, bahasa</p><div class="meta"><span class="st ok dot">Lengkap</span><span class="xs muted">diubah 2 Nov</span></div></div></div>
+          <div class="setc"><span class="ai ok"><i data-i="pin" class="sm"></i></span><div><b>Kantor & geofence</b><p>2 lokasi, radius absen, validasi wajah & GPS</p><div class="meta"><span class="st ok dot">2 lokasi</span><span class="xs muted">diubah hari ini</span></div></div></div>
+          <div class="setc"><span class="ai n"><i data-i="users" class="sm"></i></span><div><b>Pengguna & akses</b><p>Akun, role, undangan, 2FA</p><div class="meta"><span class="st warn dot">6 undangan</span></div></div></div>
+        </div>
+        <div class="sgrp">Kehadiran & waktu</div>
+        <div class="g g3">
+          <div class="setc"><span class="ai info"><i data-i="clock" class="sm"></i></span><div><b>Jadwal & shift</b><p>4 shift, toleransi telat, aturan lembur</p><div class="meta"><span class="st ok dot">4 shift</span><span class="xs muted">diubah 28 Okt</span></div></div></div>
+          <div class="setc"><span class="ai warn"><i data-i="flag" class="sm"></i></span><div><b>Libur & kalender kerja</b><p>Libur nasional, cuti bersama, hari kerja</p><div class="meta"><span class="st ok dot">2026 lengkap</span><span class="st warn dot">2027 belum</span></div></div></div>
+          <div class="setc"><span class="ai vi"><i data-i="cal" class="sm"></i></span><div><b>Kebijakan cuti</b><p>Jenis cuti, jatah, carry over, lampiran</p><div class="meta"><span class="st ok dot">6 jenis</span><span class="xs muted">diubah kemarin</span></div></div></div>
+          <div class="setc"><span class="ai br"><i data-i="layers" class="sm"></i></span><div><b>Alur persetujuan</b><p>Pemutus per jenis pengajuan, eskalasi, alur ke pusat</p><div class="meta"><span class="st ok dot">4 alur</span></div></div></div>
+          <div class="setc"><span class="ai info"><i data-i="face" class="sm"></i></span><div><b>Absensi wajah</b><p>Ambang kecocokan 0,45 · anti-spoof 0,60</p><div class="meta"><span class="st n">Diatur Super Admin</span></div></div></div>
+          <div class="setc"><span class="ai n"><i data-i="bell" class="sm"></i></span><div><b>Notifikasi & pengingat</b><p>Pengingat absen, email persetujuan, push</p><div class="meta"><span class="st ok dot">Aktif</span></div></div></div>
+        </div>
+        <div class="sgrp">Keuangan & sistem</div>
+        <div class="g g3">
+          <div class="setc"><span class="ai ok"><i data-i="calc" class="sm"></i></span><div><b>Komponen gaji & BPJS/pajak</b><p>Tunjangan, potongan, BPJS, PPh 21 TER, jadwal payroll</p><div class="meta"><span class="st ok dot">11 komponen</span></div></div></div>
+          <div class="setc"><span class="ai n"><i data-i="plug" class="sm"></i></span><div><b>Integrasi</b><p>Status face-service, FCM, email, peta</p><div class="meta"><span class="st n">Baca saja</span></div></div></div>
+          <div class="setc"><span class="ai n"><i data-i="shieldCheck" class="sm"></i></span><div><b>Akun saya & 2FA</b><p>Profil, kata sandi, autentikator, bahasa</p><div class="meta"><span class="st ok dot">2FA aktif</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Semua pengajuan umum (cuti, izin/sakit, lembur, reimburse lokal, koreksi absen, klarifikasi) diputuskan satu kali oleh General Manager / Asisten GM / Management.</div>
+      <div><b>Alur khusus</b>Alur pengajuan ke pusat (4 tahap: Karyawan, R&amp;D Software Engineering Leader, General Manager, CEO, Kantor Pusat Taiwan) adalah fitur khusus per perusahaan, saat ini aktif untuk PTI.</div>
+      <div><b>Catatan kode</b>Tiap jenis punya <code>approver_roles</code>, <code>sla_hours</code>, catatan; keputusan pertama mengunci. Alur pusat mengikuti <code>central_request</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-08 ALUR PERSETUJUAN ============ -->
+  <section class="scr-sec" id="s8">
+    <h2><span class="no">W-ADM-08</span>Alur persetujuan <span class="rt">/settings/approval-flow</span></h2>
+    <p class="d">Pemutus per jenis pengajuan, eskalasi bila pemutus tidak merespons, dan saklar alur pengajuan ke pusat per perusahaan.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan / Alur persetujuan">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengaturan</a><h3>Alur persetujuan</h3><p>22 pengajuan sedang berjalan memakai alur ini. Perubahan hanya berlaku untuk pengajuan baru.</p></div><div class="acts"><span class="btn ghost"><i data-i="inbox" class="sm"></i>Buka inbox</span></div></div>
+        <div class="tabs"><a href="#">Cuti <span class="cnt n">4</span></a><a href="#">Lembur <span class="cnt n">3</span></a><a class="on" href="#">Reimburse <span class="cnt n">5</span></a><a href="#">Koreksi absen <span class="cnt n">2</span></a></div>
+
+        <div class="card">
+          <div class="ch"><h4>Reimburse lokal · 1 keputusan</h4><span class="st ok dot">Aktif</span><div class="r">Diubah 30 Okt oleh Rina Wulandari</div></div>
+          <div class="flow">
+            <div class="nd s"><small>Mulai</small><b>Karyawan mengajukan</b><p>Aplikasi mobile atau web</p></div>
+            <div class="ar"><i data-i="chevR"></i></div>
+            <div class="nd"><small>Keputusan</small><b>General Manager / Asisten GM / Management</b><p>Siapa pun dari tiga peran ini yang pertama memutuskan; keputusan pertama mengunci.</p><div class="row mt8"><span class="tag"><i data-i="clock" class="sm"></i>SLA 2 hari</span></div></div>
+            <div class="ar"><i data-i="chevR"></i></div>
+            <div class="nd s"><small>Selesai</small><b>Disetujui</b><p>Masuk payroll bulan berjalan</p></div>
+          </div>
+          <div class="row mt12"><span class="small muted">Satu keputusan untuk semua jenis pengajuan umum. Tidak ada tingkat bertahap dan tidak ada syarat nominal.</span></div>
+        </div>
+
+        <div class="g g2 mt16">
+          <div class="card">
+            <div class="ch"><h4>Alur pengajuan ke pusat</h4><span class="tag"><i data-i="flag" class="sm"></i>Alur khusus · aktif untuk perusahaan tertentu (PTI)</span></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Alur pengajuan ke pusat (4 tahap)</b><small>Aktifkan per perusahaan. Bila mati, pengajuan ke pusat tidak tersedia di aplikasi.</small></div><div class="r"><span class="tog on"></span></div></div>
+            <div class="row mt12" style="flex-wrap:wrap;gap:6px"><span class="tag">Karyawan</span><i data-i="chevR" class="sm"></i><span class="tag">R&amp;D Software Engineering Leader</span><i data-i="chevR" class="sm"></i><span class="tag">General Manager</span><i data-i="chevR" class="sm"></i><span class="tag">CEO</span><i data-i="chevR" class="sm"></i><span class="tag">Kantor Pusat Taiwan</span></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Eskalasi & notifikasi</h4></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Eskalasi otomatis</b><small>Bila belum diputuskan dalam</small></div><div class="r"><div class="inp" style="min-height:34px;width:120px">2<span class="suf">hari kerja</span></div></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Eskalasi ke</b><small>Pemutus lain dari GM / Asisten GM / Management</small></div><div class="r"><span class="tag">Rina Wulandari</span></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Notifikasi pemutus</b><small>Push aplikasi + email saat masuk</small></div><div class="r"><span class="tog on"></span></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Kirim hasil ke pengaju</b><small>Termasuk alasan bila ditolak</small></div><div class="r"><span class="tog on"></span></div></div>
+          </div>
+        </div>
+
+        <div class="card p0 mt16">
+          <div class="card-h"><h4>Ringkasan semua alur</h4></div>
+          <table class="tbl dense">
+            <tr><th>Jenis</th><th>Pemutus</th><th>Catatan</th><th>Eskalasi</th><th class="r">Menunggu</th></tr>
+            <tr><td><b>Cuti</b></td><td>GM / Asisten GM / Management</td><td class="muted">Satu keputusan</td><td>2 hari kerja</td><td class="r num">4</td></tr>
+            <tr><td><b>Lembur</b></td><td>GM / Asisten GM / Management</td><td>Cek batas 40 jam/bulan</td><td>1 hari kerja</td><td class="r num">3</td></tr>
+            <tr><td><b>Reimburse lokal</b></td><td>GM / Asisten GM / Management</td><td class="muted">Satu keputusan</td><td>2 hari kerja</td><td class="r num">5</td></tr>
+            <tr><td><b>Koreksi absen</b></td><td>GM / Asisten GM / Management</td><td class="muted">Satu keputusan</td><td>1 hari kerja</td><td class="r num">2</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Semua pengajuan umum (cuti, izin/sakit, lembur, reimburse lokal, koreksi absen, klarifikasi) diputuskan satu kali oleh General Manager / Asisten GM / Management.</div>
+      <div><b>Alur khusus</b>Alur pengajuan ke pusat (4 tahap: Karyawan, R&amp;D Software Engineering Leader, General Manager, CEO, Kantor Pusat Taiwan) adalah fitur khusus per perusahaan, saat ini aktif untuk PTI.</div>
+      <div><b>Catatan kode</b>Tiap jenis punya <code>approver_roles</code>, <code>sla_hours</code>, catatan; keputusan pertama mengunci. Alur pusat mengikuti <code>central_request</code>.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-09 KEBIJAKAN CUTI ============ -->
+  <section class="scr-sec" id="s9">
+    <h2><span class="no">W-ADM-09</span>Kebijakan cuti <span class="rt">/settings/leave-policy</span></h2>
+    <p class="d">Semua jenis cuti dalam satu tabel padat; klik baris membuka editor di bawah tanpa pindah halaman.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan / Kebijakan cuti">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengaturan</a><h3>Kebijakan cuti</h3><p>6 jenis aktif · 14 pengajuan bulan ini</p></div><div class="acts"><span class="btn ghost"><i data-i="users" class="sm"></i>Saldo per karyawan</span><span class="btn"><i data-i="plus" class="sm"></i>Tambah jenis cuti</span></div></div>
+        <div class="card p0">
+          <table class="tbl">
+            <tr><th>Jenis cuti</th><th>Jatah</th><th>Carry over</th><th>Lampiran</th><th>Min. pengajuan</th><th>Berlaku untuk</th><th>Status</th></tr>
+            <tr class="sel"><td><b>Cuti tahunan</b><div class="xs muted mono">annual</div></td><td class="num"><b>12 hari/tahun</b></td><td>Maks 5 hari, hangus 31 Mar</td><td><span class="st n">Tidak</span></td><td>H-3</td><td>Karyawan tetap, masa kerja ≥ 12 bln</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><b>Sakit</b><div class="xs muted mono">sick</div></td><td>Sesuai surat dokter</td><td class="muted">Tidak</td><td><span class="st warn">Wajib bila &gt; 1 hari</span></td><td>Susulan maks H+2</td><td>Semua karyawan</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><b>Izin</b><div class="xs muted mono">important</div></td><td class="num">3 hari/tahun</td><td class="muted">Tidak</td><td><span class="st n">Opsional</span></td><td>H-1</td><td>Semua karyawan</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><b>Cuti melahirkan</b><div class="xs muted mono">maternity</div></td><td class="num">3 bulan</td><td class="muted">Tidak</td><td><span class="st warn">Wajib</span></td><td>H-30</td><td>Karyawan perempuan</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><b>Cuti besar</b><div class="xs muted mono">long_service</div></td><td class="num">30 hari / 6 tahun</td><td class="muted">Tidak</td><td><span class="st n">Tidak</span></td><td>H-30</td><td>Masa kerja ≥ 6 tahun</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><b>Dinas luar</b><div class="xs muted mono">business_trip</div></td><td>Tanpa batas</td><td class="muted">Tidak</td><td><span class="st warn">Surat tugas</span></td><td>H-2</td><td>Semua karyawan</td><td><span class="st ok dot">Aktif</span></td></tr>
+          </table>
+        </div>
+        <div class="g g-21 mt16">
+          <div class="card">
+            <div class="ch"><h4>Ubah · Cuti tahunan</h4><div class="r">Dipakai 7 pengajuan bulan ini</div></div>
+            <div class="form">
+              <div class="fld"><label>Jatah per tahun</label><div class="inp">12<span class="suf">hari</span></div></div>
+              <div class="fld"><label>Dasar reset saldo</label><div class="inp sel">Ulang tahun tanggal bergabung</div></div>
+              <div class="fld"><label>Carry over maksimal</label><div class="inp">5<span class="suf">hari</span></div></div>
+              <div class="fld"><label>Sisa carry over hangus</label><div class="inp">31 Maret tahun berikutnya</div></div>
+              <div class="fld"><label>Minimal diajukan</label><div class="inp">3<span class="suf">hari sebelum</span></div></div>
+              <div class="fld"><label>Maksimal sekali ajuan</label><div class="inp">6<span class="suf">hari berturut</span></div></div>
+              <div class="fld full"><label>Berlaku untuk</label><div class="row w" style="gap:6px"><span class="fbtn on">Karyawan tetap</span><span class="fbtn">Kontrak</span><span class="fbtn">Magang</span><span class="fbtn on">Masa kerja ≥ 12 bulan</span></div></div>
+            </div>
+            <div class="row mt16"><span class="tog on"></span><span class="small">Potong saldo tahunan</span><span class="tog"></span><span class="small">Perlu lampiran</span><span class="btn mla">Simpan</span></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Pratinjau dampak</h4></div>
+            <div class="small t2 mb12">Contoh: Andi Saputra, bergabung 3 Mar 2023.</div>
+            <div class="lr"><span>Jatah periode Mar 2026–Mar 2027</span><b>12 hari</b></div>
+            <div class="lr"><span>Carry over dari periode lalu</span><b>0 hari</b></div>
+            <div class="lr"><span>Terpakai</span><b>4 hari</b></div>
+            <div class="lr tot"><span>Sisa</span><b>8 hari</b></div>
+            <div class="alert info mt12"><i data-i="info" class="sm"></i><span class="small">Mengubah carry over memperbarui saldo 141 karyawan pada reset berikutnya, bukan sekarang.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Tabel lama tidak menampilkan minimal pengajuan dan siapa yang berhak. Pratinjau dampak dengan karyawan nyata mengurangi salah atur saldo.</div>
+      <div><b>State</b>Jenis cuti yang sudah dipakai tidak bisa dihapus, hanya dinonaktifkan. Jatah 0: peringatan "jenis ini tidak bisa diajukan".</div>
+      <div><b>Beda role</b>Management dan Admin sama-sama boleh mengubah (<code>authorizeCompanyPolicy</code>: super_admin, company_admin, manager_hrd). Kode saat ini punya 3 jenis (tahunan, sakit, izin penting); 3 jenis lain sesuai data contoh.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-10 JADWAL & SHIFT ============ -->
+  <section class="scr-sec" id="s10">
+    <h2><span class="no">W-ADM-10</span>Jadwal & shift default <span class="rt">/settings/schedule</span></h2>
+    <p class="d">Shift yang bisa dipilih HRD saat menyusun jadwal, ditampilkan sebagai garis waktu 24 jam agar tumpang tindih terlihat. Di bawahnya aturan lembur perusahaan.</p>
+    <div class="stage">
+      <div class="web" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan / Jadwal & shift">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengaturan</a><h3>Jadwal & shift default</h3><p>4 shift · penempatan jadwal per karyawan dilakukan HRD di menu Jadwal</p></div><div class="acts"><span class="btn"><i data-i="plus" class="sm"></i>Tambah shift</span></div></div>
+        <div class="card p0">
+          <table class="tbl">
+            <tr><th>Shift</th><th style="width:240px">Jam (00–24)</th><th>Istirahat</th><th>Toleransi telat</th><th>Hari kerja</th><th class="r">Karyawan</th><th></th></tr>
+            <tr><td><b>Reguler</b><div class="xs muted">08.00–17.00 · 8 jam kerja</div></td><td><div class="tl"><i style="left:33.3%;width:37.5%;background:var(--info)"></i></div></td><td class="nw">12.00–13.00</td><td>10 menit</td><td>Sen–Jum</td><td class="r num">88</td><td><span class="tag">Default</span></td></tr>
+            <tr><td><b>Pagi</b><div class="xs muted">07.00–15.00 · 7 jam kerja</div></td><td><div class="tl"><i style="left:29.2%;width:33.3%;background:var(--ok)"></i></div></td><td class="nw">11.30–12.30</td><td>5 menit</td><td>Sen–Sab</td><td class="r num">46</td><td></td></tr>
+            <tr><td><b>Siang</b><div class="xs muted">15.00–23.00 · 7 jam kerja</div></td><td><div class="tl"><i style="left:62.5%;width:33.3%;background:var(--warn)"></i></div></td><td class="nw">18.30–19.30</td><td>5 menit</td><td>Sen–Sab</td><td class="r num">38</td><td></td></tr>
+            <tr><td><b>Malam</b><div class="xs muted">23.00–07.00 · lintas hari</div></td><td><div class="tl"><i style="left:95.8%;width:4.2%;background:var(--violet)"></i><i style="left:0;width:29.2%;background:var(--violet)"></i></div></td><td class="nw">02.30–03.30</td><td>5 menit</td><td>Sen–Sab</td><td class="r num">24</td><td></td></tr>
+          </table>
+          <div style="padding:0 14px 10px 0;margin-left:calc(14px + 0px)"></div>
+          <div class="card-f"><span>Garis waktu: 00.00 · 06.00 · 12.00 · 18.00 · 24.00</span><div class="r legend"><span><i style="background:var(--info)"></i>Reguler</span><span><i style="background:var(--ok)"></i>Pagi</span><span><i style="background:var(--warn)"></i>Siang</span><span><i style="background:var(--violet)"></i>Malam</span></div></div>
+        </div>
+        <div class="g g2 mt16">
+          <div class="card">
+            <div class="ch"><h4>Aturan absen shift</h4></div>
+            <div class="form">
+              <div class="fld"><label>Absen masuk dibuka</label><div class="inp">60<span class="suf">menit sebelum</span></div></div>
+              <div class="fld"><label>Pulang lebih awal ditandai</label><div class="inp">15<span class="suf">menit</span></div></div>
+              <div class="fld"><label>Lupa absen pulang</label><div class="inp sel">Tandai, minta koreksi</div></div>
+              <div class="fld"><label>Telat dihitung potongan</label><div class="inp sel">Lebih dari toleransi</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Aturan lembur</h4><span class="st info">PP 35/2021</span></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Batas per karyawan</b><small>Peringatan di inbox bila terlewati</small></div><div class="r"><b class="num">40 jam/bulan</b></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Hari kerja</b><small>Jam ke-1 · jam berikutnya</small></div><div class="r"><span class="tag">1,5×</span><span class="tag">2×</span></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Hari libur</b><small>Jam 1–8 · ke-9 · ke-10 dst.</small></div><div class="r"><span class="tag">2×</span><span class="tag">3×</span><span class="tag">4×</span></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Dasar upah per jam</b><small>1/173 × gaji pokok + tunjangan tetap</small></div><div class="r"><span class="tog on"></span></div></div>
+            <div class="li" style="padding:8px 0"><div><b class="small">Minimal durasi diakui</b><small>Wajib disetujui sebelum dikerjakan</small></div><div class="r"><b class="num">30 menit</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Halaman lama hanya punya satu jam masuk, jam pulang, dan toleransi. Daftar shift + garis waktu menunjukkan shift Malam melintasi tengah malam tanpa harus membaca angka.</div>
+      <div><b>State</b>Shift yang masih dipakai jadwal aktif tidak bisa dihapus. Jam tumpang tindih dengan shift lain diizinkan tetapi diberi label. Istirahat di luar jam shift: field merah.</div>
+      <div><b>Beda role</b>Admin dan Management boleh mengubah. Penempatan jadwal per orang ada di menu Jadwal (lihat <a href="web-management-waktu.html">HR · Waktu</a>).</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-11 LIBUR ============ -->
+  <section class="scr-sec" id="s11">
+    <h2><span class="no">W-ADM-11</span>Libur & kalender kerja <span class="rt">/settings/holidays</span></h2>
+    <p class="d">Ringkas: kalender bulan berjalan dan daftar libur mendatang. Libur menentukan hari kerja efektif untuk absensi, cuti, dan pengali lembur.</p>
+    <div class="stage">
+      <div class="web auto" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan / Libur & kalender kerja">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengaturan</a><h3>Libur & kalender kerja</h3><p>2026: 17 libur nasional · 7 cuti bersama</p></div><div class="acts"><span class="pills"><a href="#">2026</a><a class="on" href="#">Desember</a></span><span class="btn ghost"><i data-i="download" class="sm"></i>Impor libur 2027</span><span class="btn"><i data-i="plus" class="sm"></i>Tambah libur</span></div></div>
+        <div class="g g-12">
+          <div class="card">
+            <div class="ch"><h4>Desember 2026</h4><div class="r">21 hari kerja efektif</div></div>
+            <div class="cal">
+              <div class="dh">Sen</div><div class="dh">Sel</div><div class="dh">Rab</div><div class="dh">Kam</div><div class="dh">Jum</div><div class="dh">Sab</div><div class="dh">Min</div>
+              <div class="d o"></div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d l">5</div><div class="d l">6</div>
+              <div class="d">7</div><div class="d">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div><div class="d l">12</div><div class="d l">13</div>
+              <div class="d">14</div><div class="d">15</div><div class="d">16</div><div class="d">17</div><div class="d">18</div><div class="d l">19</div><div class="d l">20</div>
+              <div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d c">24</div><div class="d x">25</div><div class="d l">26</div><div class="d l">27</div>
+              <div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div><div class="d o"></div><div class="d o"></div><div class="d o"></div>
+            </div>
+            <div class="legend mt12"><span><i style="background:var(--brand)"></i>Libur nasional</span><span><i style="background:var(--info)"></i>Cuti bersama</span><span><i style="background:var(--surface-3)"></i>Akhir pekan</span></div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Libur mendatang</h4><div class="r"><span class="tog on"></span><span class="small">Cuti bersama memotong cuti tahunan</span></div></div>
+            <div class="list">
+              <div class="li pad"><span class="ai info"><i data-i="cal" class="sm"></i></span><div><b>Cuti bersama Natal</b><small>Kamis, 24 Des 2026 · memotong saldo cuti tahunan</small></div><div class="r"><span class="st info">Cuti bersama</span><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></div></div>
+              <div class="li pad"><span class="ai br"><i data-i="flag" class="sm"></i></span><div><b>Hari Raya Natal</b><small>Jumat, 25 Des 2026</small></div><div class="r"><span class="st br">Nasional</span><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></div></div>
+              <div class="li pad"><span class="ai br"><i data-i="flag" class="sm"></i></span><div><b>Tahun Baru 2027</b><small>Jumat, 1 Jan 2027</small></div><div class="r"><span class="st br">Nasional</span><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></div></div>
+              <div class="li pad"><span class="ai warn"><i data-i="alert" class="sm"></i></span><div><b>Libur 2027 belum lengkap</b><small>Baru 1 tanggal. Impor dari SKB 3 Menteri saat terbit.</small></div><div class="r"><span class="btn sm soft">Impor</span></div></div>
+            </div>
+            <div class="card-f">Shift Pagi/Siang/Malam di Produksi tetap bisa dijadwalkan pada hari libur; jam kerja dihitung lembur hari libur.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Kalender lebih cepat dibaca daripada tabel tanggal. Toggle "memotong cuti tahunan" sesuai field <code>is_joint_leave</code> di kode.</div>
+      <div><b>State</b>Tahun tanpa data: empty state dengan tombol impor. Tanggal bentrok dengan cuti yang sudah disetujui: dialog "3 pengajuan cuti terdampak, sesuaikan saldo?".</div>
+      <div><b>Beda role</b>Admin dan Management sama. Karyawan melihat libur di kalender aplikasi mobile.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-12 KOMPONEN GAJI ============ -->
+  <section class="scr-sec" id="s12">
+    <h2><span class="no">W-ADM-12</span>Komponen gaji & BPJS/pajak <span class="rt">/payrolls/components</span></h2>
+    <p class="d">Pengaturan tingkat perusahaan saja: komponen yang tersedia, tarif BPJS, metode PPh 21, dan jadwal payroll. Nilai per karyawan dan proses bulanan ada di modul Keuangan.</p>
+    <div class="stage">
+      <div class="web auto" data-role="company_admin" data-active="pengaturan" data-crumb="Pengaturan / Komponen gaji & pajak">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengaturan</a><h3>Komponen gaji & BPJS/pajak</h3><p>Dipakai payroll November 2026 · tutup 25 Nov, bayar 28 Nov</p></div><div class="acts"><a class="btn ghost" href="web-management-keuangan.html"><i data-i="ext" class="sm"></i>Buka modul Keuangan</a></div></div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Komponen</h4><span class="cnt n">11</span><div class="r"><span class="btn sm ghost"><i data-i="plus" class="sm"></i>Komponen</span></div></div>
+            <table class="tbl dense">
+              <tr><th>Komponen</th><th>Jenis</th><th>Dasar</th><th>Kena pajak</th><th>Contoh (Andi, Okt)</th></tr>
+              <tr><td><b>Gaji pokok</b></td><td><span class="st ok">Pendapatan</span></td><td>Tetap per karyawan</td><td>Ya</td><td class="num">Rp 7.500.000</td></tr>
+              <tr><td><b>Tunjangan transport</b></td><td><span class="st ok">Pendapatan</span></td><td>Rp 30.000 × hari hadir</td><td>Ya</td><td class="num">Rp 600.000</td></tr>
+              <tr><td><b>Tunjangan makan</b></td><td><span class="st ok">Pendapatan</span></td><td>Rp 27.500 × hari hadir</td><td>Ya</td><td class="num">Rp 550.000</td></tr>
+              <tr><td><b>Lembur</b></td><td><span class="st ok">Pendapatan</span></td><td>Dari lembur disetujui</td><td>Ya</td><td class="num">Rp 562.500</td></tr>
+              <tr><td><b>Tunjangan jabatan</b></td><td><span class="st ok">Pendapatan</span></td><td>Per posisi</td><td>Ya</td><td class="num muted">Rp 0</td></tr>
+              <tr><td><b>BPJS Kesehatan</b></td><td><span class="st dg">Potongan</span></td><td>1% karyawan · 4% perusahaan</td><td>Pengurang</td><td class="num">Rp 75.000</td></tr>
+              <tr><td><b>BPJS TK · JHT</b></td><td><span class="st dg">Potongan</span></td><td>2% karyawan · 3,7% perusahaan</td><td>Pengurang</td><td class="num">Rp 150.000</td></tr>
+              <tr><td><b>PPh 21</b></td><td><span class="st dg">Potongan</span></td><td>TER bulanan, kategori PTKP</td><td>n/a</td><td class="num">Rp 387.500</td></tr>
+              <tr><td><b>Potongan telat</b></td><td><span class="st dg">Potongan</span></td><td>Nonaktif</td><td>n/a</td><td class="num muted">Rp 0</td></tr>
+            </table>
+            <div class="card-f">+2 komponen perusahaan: JKK 0,24% dan JKM 0,3% (tidak dipotong dari karyawan)<div class="r"><b class="num" style="color:var(--text)">Bersih Rp 8.600.000</b></div></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Jadwal payroll</h4></div>
+              <dl class="dl" style="grid-template-columns:120px 1fr">
+                <dt>Periode absen</dt><dd>26 – 25 bulan berikut</dd>
+                <dt>Tutup data</dt><dd>Tanggal 25</dd>
+                <dt>Tanggal bayar</dt><dd>Tanggal 28</dd>
+                <dt>Bila libur</dt><dd>Maju ke hari kerja sebelumnya</dd>
+              </dl>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Pajak & BPJS</h4></div>
+              <dl class="dl" style="grid-template-columns:120px 1fr">
+                <dt>Metode PPh 21</dt><dd>TER (PP 58/2023)</dd>
+                <dt>Batas upah BPJS Kes</dt><dd>Rp 12.000.000</dd>
+                <dt>No. BPJS TK</dt><dd class="mono">1801 2345 6789</dd>
+              </dl>
+            </div>
+            <div class="alert n"><i data-i="info" class="sm"></i><span class="small">Mengubah tarif saat payroll berjalan (tahap 2) hanya berlaku untuk periode Desember. Payroll November terkunci setelah dibayar.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Kenapa begini</b>Contoh nilai dari slip Andi Okt membuat setiap tarif langsung bisa dicek kebenarannya (1% × 7.500.000 = 75.000).</div>
+      <div><b>State</b>Komponen yang dipakai payroll terkunci tidak bisa dihapus. Tarif BPJS berubah dari pemerintah: banner "Tarif baru berlaku 1 Jan, terapkan?".</div>
+      <div><b>Beda role</b>Admin dan Management sama-sama memiliki <code>manage_payroll</code>. Proses bulanan, evaluasi, dan slip ada di <a href="web-management-keuangan.html">HR · Keuangan</a>.</div>
+    </div>
+  </section>
+
+  <!-- ============ W-ADM-13 MODUL BERSAMA ============ -->
+  <section class="scr-sec" id="s13">
+    <h2><span class="no">W-ADM-13</span>Modul bersama <span class="rt">/employees, /attendances, /leave-requests, …</span></h2>
+    <p class="d">Karyawan, absensi, cuti, lembur, payroll, reimburse, dan laporan memakai layar yang sama dengan Management. Halaman ini hanya mencatat perbedaan izin yang ditemukan di kode, dan bagaimana UI harus menanganinya.</p>
+    <div class="stage">
+      <div class="web auto" data-role="company_admin" data-active="karyawan" data-crumb="Karyawan / Daftar karyawan">
+        <div class="ph"><div><h3>Daftar karyawan</h3><p>196 aktif · tampilan sama dengan Management</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span><span class="btn ghost dis"><i data-i="upload" class="sm"></i>Impor</span><span class="btn dis"><i data-i="plus" class="sm"></i>Tambah karyawan</span></div></div>
+        <div class="alert warn mb16"><i data-i="lock" class="sm"></i><div><b>Tambah, ubah, dan impor karyawan hanya untuk Management / HRD</b><span class="alert-txt small">Saat ini Admin Perusahaan yang membuka /employees/create, /employees/{id}/edit, atau /employees/import mendapat 403. UI baru menonaktifkan tombolnya dengan penjelasan, bukan menampilkan halaman error.</span></div></div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Perbedaan izin: Admin vs Management</h4></div>
+            <table class="tbl dense">
+              <tr><th>Aksi</th><th class="c">Admin</th><th class="c">Mgmt</th><th>Sumber</th></tr>
+              <tr><td>Lihat daftar & profil karyawan</td><td class="c cyes">Ya</td><td class="c cyes">Ya</td><td class="mono">EmployeePolicy::viewAny/view</td></tr>
+              <tr><td>Tambah / ubah karyawan</td><td class="c cno">403</td><td class="c cyes">Ya</td><td class="mono">can_manage_employees, ::create/update</td></tr>
+              <tr><td>Impor batch karyawan</td><td class="c cno">403</td><td class="c cyes">Ya</td><td class="mono">EnsureUserCanManageEmployees</td></tr>
+              <tr><td>Aksi massal / status karyawan</td><td class="c cno">403</td><td class="c cyes">Ya</td><td class="mono">EmployeePolicy::manage</td></tr>
+              <tr><td>Hapus karyawan</td><td class="c cno">Tidak</td><td class="c cno">Tidak</td><td class="mono">::delete (Super Admin)</td></tr>
+              <tr><td>Departemen & posisi</td><td class="c cyes">Ya</td><td class="c cyes">Ya</td><td class="mono">role:company_admin + manage_employees</td></tr>
+              <tr><td>Setujui cuti & lembur</td><td class="c cyes">Ya</td><td class="c cyes">Ya</td><td class="mono">approve_leave / approve_overtime</td></tr>
+              <tr><td>Setujui reimburse</td><td class="c cpart">Izin ada</td><td class="c cyes">Ya</td><td class="mono">alur bawaan tanpa company_admin</td></tr>
+              <tr><td>Payroll & laporan</td><td class="c cyes">Ya</td><td class="c cyes">Ya</td><td class="mono">manage_payroll, export_reports</td></tr>
+              <tr><td>Pengguna & akses</td><td class="c cyes">Ya</td><td class="c cno">Tidak</td><td class="mono">manage_users</td></tr>
+              <tr><td>Profil perusahaan</td><td class="c cyes">Ya</td><td class="c cno">403</td><td class="mono">authorizeCompanySettings</td></tr>
+              <tr><td>Cuti, jadwal, alur, kantor</td><td class="c cyes">Ya</td><td class="c cyes">Ya</td><td class="mono">authorizeCompanyPolicy</td></tr>
+              <tr><td>Peran & izin</td><td class="c cno">Tidak</td><td class="c cno">Tidak</td><td class="mono">role:super_admin</td></tr>
+            </table>
+          </div>
+          <div class="stack" style="gap:10px">
+            <a class="lnk" href="web-management.html"><span class="ai br"><i data-i="users" class="sm"></i></span><div><b>HR · SDM</b><small>Beranda, inbox, karyawan, departemen, wajah</small></div><span class="go mla"><i data-i="arrowR" class="sm"></i></span></a>
+            <a class="lnk" href="web-management-waktu.html"><span class="ai info"><i data-i="clock" class="sm"></i></span><div><b>HR · Waktu</b><small>Absensi, matriks, jadwal, cuti, lembur</small></div><span class="go mla"><i data-i="arrowR" class="sm"></i></span></a>
+            <a class="lnk" href="web-management-keuangan.html"><span class="ai ok"><i data-i="wallet" class="sm"></i></span><div><b>HR · Keuangan</b><small>Payroll, slip, reimburse</small></div><span class="go mla"><i data-i="arrowR" class="sm"></i></span></a>
+            <a class="lnk" href="web-management-perusahaan.html"><span class="ai vi"><i data-i="building" class="sm"></i></span><div><b>HR · Perusahaan</b><small>Pengumuman, dokumen, laporan, audit</small></div><span class="go mla"><i data-i="arrowR" class="sm"></i></span></a>
+            <div class="alert dg"><i data-i="alertC" class="sm"></i><div><b>Data tidak konsisten</b><span class="alert-txt small">Seeder memberi <code>company_admin</code> izin <code>manage_employees</code> dan deskripsi role "mengelola operasional data karyawan", tetapi middleware & policy hanya mengizinkan Management. Perlu keputusan pemilik.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div><b>Temuan kode</b><code>routes/web.php</code> grup /employees/create|edit|import memakai <code>can_manage_employees</code> (<code>EnsureUserCanManageEmployees</code>: hanya super_admin atau <code>isManagementHRD()</code>). <code>EmployeePolicy::create/update/manage/import</code> sama. Akibatnya admin mendapat 403 meski punya izin <code>manage_employees</code>.</div>
+      <div><b>Usulan</b>Pilih salah satu: (a) tetapkan admin hanya konfigurasi: cabut <code>manage_employees</code> dari role admin lalu UI menyembunyikan tombol; atau (b) izinkan admin: tambah <code>isCompanyAdmin()</code> di middleware dan policy. Sampai diputuskan, mockup memakai tombol nonaktif + tooltip.</div>
+      <div><b>Beda lain</b>Profil perusahaan dan Pengguna hanya admin. Alur persetujuan reimburse bawaan tidak memuat company_admin sebagai pemutus walau izin <code>approve_reimbursements</code> ada.</div>
+    </div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+</body></html>

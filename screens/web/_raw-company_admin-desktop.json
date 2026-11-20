@@ -1,0 +1,1135 @@
+[
+ {
+  "route": "after-login",
+  "suffix": "",
+  "url": "/dashboard",
+  "status": 200,
+  "file": "company_admin/desktop/01-after-login.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "dashboard",
+  "suffix": "",
+  "url": "/dashboard",
+  "status": 200,
+  "finalUrl": "/dashboard",
+  "error": null,
+  "file": "company_admin/desktop/02-dashboard.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "announcements.index",
+  "suffix": "",
+  "url": "/announcements",
+  "status": 200,
+  "finalUrl": "/announcements",
+  "error": null,
+  "file": "company_admin/desktop/03-announcements.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "announcements.create",
+  "suffix": "",
+  "url": "/announcements/create",
+  "status": 200,
+  "finalUrl": "/announcements/create",
+  "error": null,
+  "file": "company_admin/desktop/04-announcements.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "announcements.edit",
+  "suffix": "",
+  "url": "/announcements/1/edit",
+  "status": 200,
+  "finalUrl": "/announcements/1/edit",
+  "error": null,
+  "file": "company_admin/desktop/05-announcements.edit.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "approvals.index",
+  "suffix": "",
+  "url": "/approvals",
+  "status": 200,
+  "finalUrl": "/approvals",
+  "error": null,
+  "file": "company_admin/desktop/06-approvals.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.index",
+  "suffix": "",
+  "url": "/attendances",
+  "status": 200,
+  "finalUrl": "/attendances",
+  "error": null,
+  "file": "company_admin/desktop/07-attendances.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.evaluation",
+  "suffix": "",
+  "url": "/attendances/evaluation",
+  "status": 200,
+  "finalUrl": "/attendances/evaluation",
+  "error": null,
+  "file": "company_admin/desktop/08-attendances.evaluation.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.matrix",
+  "suffix": "",
+  "url": "/attendances/matrix",
+  "status": 200,
+  "finalUrl": "/attendances/matrix",
+  "error": null,
+  "file": "company_admin/desktop/09-attendances.matrix.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.recap",
+  "suffix": "",
+  "url": "/attendances/recap",
+  "status": 200,
+  "finalUrl": "/attendances/recap",
+  "error": null,
+  "file": "company_admin/desktop/10-attendances.recap.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.show",
+  "suffix": "ontime",
+  "url": "/attendances/3",
+  "status": 200,
+  "finalUrl": "/attendances/3",
+  "error": null,
+  "file": "company_admin/desktop/11-attendances.show--ontime.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.show",
+  "suffix": "clarification",
+  "url": "/attendances/9",
+  "status": 200,
+  "finalUrl": "/attendances/9",
+  "error": null,
+  "file": "company_admin/desktop/12-attendances.show--clarification.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.show",
+  "suffix": "late",
+  "url": "/attendances/1",
+  "status": 200,
+  "finalUrl": "/attendances/1",
+  "error": null,
+  "file": "company_admin/desktop/13-attendances.show--late.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "audit-logs.index",
+  "suffix": "",
+  "url": "/audit-logs",
+  "status": 200,
+  "finalUrl": "/audit-logs",
+  "error": null,
+  "file": "company_admin/desktop/14-audit-logs.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "audit-logs.show",
+  "suffix": "",
+  "url": "/audit-logs/1",
+  "status": 200,
+  "finalUrl": "/audit-logs/1",
+  "error": null,
+  "file": "company_admin/desktop/15-audit-logs.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "companies.index",
+  "suffix": "",
+  "url": "/companies",
+  "status": 403,
+  "finalUrl": "/companies",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "companies.create",
+  "suffix": "",
+  "url": "/companies/create",
+  "status": 403,
+  "finalUrl": "/companies/create",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "companies.edit",
+  "suffix": "",
+  "url": "/companies/1/edit",
+  "status": 403,
+  "finalUrl": "/companies/1/edit",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "departments.index",
+  "suffix": "",
+  "url": "/departments",
+  "status": 200,
+  "finalUrl": "/departments",
+  "error": null,
+  "file": "company_admin/desktop/16-departments.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "departments.create",
+  "suffix": "",
+  "url": "/departments/create",
+  "status": 200,
+  "finalUrl": "/departments/create",
+  "error": null,
+  "file": "company_admin/desktop/17-departments.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "departments.show",
+  "suffix": "",
+  "url": "/departments/2",
+  "status": 200,
+  "finalUrl": "/departments/2",
+  "error": null,
+  "file": "company_admin/desktop/18-departments.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "departments.edit",
+  "suffix": "",
+  "url": "/departments/2/edit",
+  "status": 200,
+  "finalUrl": "/departments/2/edit",
+  "error": null,
+  "file": "company_admin/desktop/19-departments.edit.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.index",
+  "suffix": "",
+  "url": "/employees",
+  "status": 200,
+  "finalUrl": "/employees",
+  "error": null,
+  "file": "company_admin/desktop/20-employees.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.create",
+  "suffix": "",
+  "url": "/employees/create",
+  "status": 403,
+  "finalUrl": "/employees/create",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.import.index",
+  "suffix": "",
+  "url": "/employees/import",
+  "status": 403,
+  "finalUrl": "/employees/import",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.resigned",
+  "suffix": "",
+  "url": "/employees/resigned",
+  "status": 200,
+  "finalUrl": "/employees/resigned",
+  "error": null,
+  "file": "company_admin/desktop/21-employees.resigned.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.show",
+  "suffix": "",
+  "url": "/employees/4",
+  "status": 200,
+  "finalUrl": "/employees/4",
+  "error": null,
+  "file": "company_admin/desktop/22-employees.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.edit",
+  "suffix": "",
+  "url": "/employees/4/edit",
+  "status": 403,
+  "finalUrl": "/employees/4/edit",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "face-enrollments.index",
+  "suffix": "",
+  "url": "/face-enrollments",
+  "status": 200,
+  "finalUrl": "/face-enrollments",
+  "error": null,
+  "file": "company_admin/desktop/23-face-enrollments.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "face-enrollments.show",
+  "suffix": "pending",
+  "url": "/face-enrollments/1",
+  "status": 200,
+  "finalUrl": "/face-enrollments/1",
+  "error": null,
+  "file": "company_admin/desktop/24-face-enrollments.show--pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "face-enrollments.show",
+  "suffix": "approved",
+  "url": "/face-enrollments/4",
+  "status": 200,
+  "finalUrl": "/face-enrollments/4",
+  "error": null,
+  "file": "company_admin/desktop/25-face-enrollments.show--approved.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "face-enrollments.show",
+  "suffix": "rejected",
+  "url": "/face-enrollments/8",
+  "status": 200,
+  "finalUrl": "/face-enrollments/8",
+  "error": null,
+  "file": "company_admin/desktop/26-face-enrollments.show--rejected.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "help",
+  "suffix": "",
+  "url": "/help",
+  "status": 200,
+  "finalUrl": "/help",
+  "error": null,
+  "file": "company_admin/desktop/27-help.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.index",
+  "suffix": "",
+  "url": "/leave-requests",
+  "status": 200,
+  "finalUrl": "/leave-requests",
+  "error": null,
+  "file": "company_admin/desktop/28-leave-requests.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.create",
+  "suffix": "",
+  "url": "/leave-requests/create",
+  "status": 200,
+  "finalUrl": "/leave-requests/create",
+  "error": null,
+  "file": "company_admin/desktop/29-leave-requests.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.quotas",
+  "suffix": "",
+  "url": "/leave-requests/quotas",
+  "status": 200,
+  "finalUrl": "/leave-requests/quotas",
+  "error": null,
+  "file": "company_admin/desktop/30-leave-requests.quotas.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.quota-detail",
+  "suffix": "",
+  "url": "/leave-requests/quotas/4",
+  "status": 200,
+  "finalUrl": "/leave-requests/quotas/4",
+  "error": null,
+  "file": "company_admin/desktop/31-leave-requests.quota-detail.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.show",
+  "suffix": "pending",
+  "url": "/leave-requests/1",
+  "status": 200,
+  "finalUrl": "/leave-requests/1",
+  "error": null,
+  "file": "company_admin/desktop/32-leave-requests.show--pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.show",
+  "suffix": "approved",
+  "url": "/leave-requests/2",
+  "status": 200,
+  "finalUrl": "/leave-requests/2",
+  "error": null,
+  "file": "company_admin/desktop/33-leave-requests.show--approved.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.show",
+  "suffix": "rejected",
+  "url": "/leave-requests/6",
+  "status": 200,
+  "finalUrl": "/leave-requests/6",
+  "error": null,
+  "file": "company_admin/desktop/34-leave-requests.show--rejected.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "notifications.index",
+  "suffix": "",
+  "url": "/notifications",
+  "status": 200,
+  "finalUrl": "/notifications",
+  "error": null,
+  "file": "company_admin/desktop/35-notifications.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "notifications.archive",
+  "suffix": "",
+  "url": "/notifications/archive",
+  "status": 200,
+  "finalUrl": "/notifications/archive",
+  "error": null,
+  "file": "company_admin/desktop/36-notifications.archive.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "overtimes.index",
+  "suffix": "",
+  "url": "/overtimes",
+  "status": 200,
+  "finalUrl": "/overtimes",
+  "error": null,
+  "file": "company_admin/desktop/37-overtimes.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "overtimes.create",
+  "suffix": "",
+  "url": "/overtimes/create",
+  "status": 200,
+  "finalUrl": "/overtimes/create",
+  "error": null,
+  "file": "company_admin/desktop/38-overtimes.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "overtimes.show",
+  "suffix": "pending",
+  "url": "/overtimes/1",
+  "status": 200,
+  "finalUrl": "/overtimes/1",
+  "error": null,
+  "file": "company_admin/desktop/39-overtimes.show--pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "overtimes.show",
+  "suffix": "approved",
+  "url": "/overtimes/3",
+  "status": 200,
+  "finalUrl": "/overtimes/3",
+  "error": null,
+  "file": "company_admin/desktop/40-overtimes.show--approved.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "overtimes.show",
+  "suffix": "rejected",
+  "url": "/overtimes/7",
+  "status": 200,
+  "finalUrl": "/overtimes/7",
+  "error": null,
+  "file": "company_admin/desktop/41-overtimes.show--rejected.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.index",
+  "suffix": "",
+  "url": "/payrolls",
+  "status": 200,
+  "finalUrl": "/payrolls",
+  "error": null,
+  "file": "company_admin/desktop/42-payrolls.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.components",
+  "suffix": "",
+  "url": "/payrolls/components",
+  "status": 200,
+  "finalUrl": "/payrolls/components",
+  "error": null,
+  "file": "company_admin/desktop/43-payrolls.components.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.create",
+  "suffix": "",
+  "url": "/payrolls/create",
+  "status": 200,
+  "finalUrl": "/payrolls/create",
+  "error": null,
+  "file": "company_admin/desktop/44-payrolls.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.department-summary",
+  "suffix": "",
+  "url": "/payrolls/department-summary",
+  "status": 200,
+  "finalUrl": "/payrolls/department-summary",
+  "error": null,
+  "file": "company_admin/desktop/45-payrolls.department-summary.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.evaluation",
+  "suffix": "",
+  "url": "/payrolls/evaluation",
+  "status": 200,
+  "finalUrl": "/payrolls/evaluation",
+  "error": null,
+  "file": "company_admin/desktop/46-payrolls.evaluation.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.history",
+  "suffix": "",
+  "url": "/payrolls/history",
+  "status": 200,
+  "finalUrl": "/payrolls/history",
+  "error": null,
+  "file": "company_admin/desktop/47-payrolls.history.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.period",
+  "suffix": "",
+  "url": "/payrolls/period",
+  "status": 200,
+  "finalUrl": "/payrolls/period",
+  "error": null,
+  "file": "company_admin/desktop/48-payrolls.period.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.show",
+  "suffix": "paid",
+  "url": "/payrolls/1",
+  "status": 200,
+  "finalUrl": "/payrolls/1",
+  "error": null,
+  "file": "company_admin/desktop/49-payrolls.show--paid.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.show",
+  "suffix": "generated",
+  "url": "/payrolls/27",
+  "status": 200,
+  "finalUrl": "/payrolls/27",
+  "error": null,
+  "file": "company_admin/desktop/50-payrolls.show--generated.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.show",
+  "suffix": "draft",
+  "url": "/payrolls/26",
+  "status": 200,
+  "finalUrl": "/payrolls/26",
+  "error": null,
+  "file": "company_admin/desktop/51-payrolls.show--draft.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.correction",
+  "suffix": "",
+  "url": "/payrolls/27/correction",
+  "status": 200,
+  "finalUrl": "/payrolls/27/correction",
+  "error": null,
+  "file": "company_admin/desktop/52-payrolls.correction.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "payrolls.slip",
+  "suffix": "",
+  "url": "/payrolls/1/slip",
+  "status": 200,
+  "finalUrl": "/payrolls/1/slip",
+  "error": null,
+  "file": "company_admin/desktop/53-payrolls.slip.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "positions.index",
+  "suffix": "",
+  "url": "/positions",
+  "status": 200,
+  "finalUrl": "/positions",
+  "error": null,
+  "file": "company_admin/desktop/54-positions.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "positions.create",
+  "suffix": "",
+  "url": "/positions/create",
+  "status": 200,
+  "finalUrl": "/positions/create",
+  "error": null,
+  "file": "company_admin/desktop/55-positions.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "positions.show",
+  "suffix": "",
+  "url": "/positions/6",
+  "status": 200,
+  "finalUrl": "/positions/6",
+  "error": null,
+  "file": "company_admin/desktop/56-positions.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "positions.edit",
+  "suffix": "",
+  "url": "/positions/6/edit",
+  "status": 200,
+  "finalUrl": "/positions/6/edit",
+  "error": null,
+  "file": "company_admin/desktop/57-positions.edit.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.index",
+  "suffix": "",
+  "url": "/reimbursements",
+  "status": 200,
+  "finalUrl": "/reimbursements",
+  "error": null,
+  "file": "company_admin/desktop/58-reimbursements.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "rmb-pending",
+  "url": "/reimbursements/1",
+  "status": 200,
+  "finalUrl": "/reimbursements/1",
+  "error": null,
+  "file": "company_admin/desktop/59-reimbursements.show--rmb-pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "rmb-approved",
+  "url": "/reimbursements/3",
+  "status": 200,
+  "finalUrl": "/reimbursements/3",
+  "error": null,
+  "file": "company_admin/desktop/60-reimbursements.show--rmb-approved.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "rmb-paid",
+  "url": "/reimbursements/4",
+  "status": 200,
+  "finalUrl": "/reimbursements/4",
+  "error": null,
+  "file": "company_admin/desktop/61-reimbursements.show--rmb-paid.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "rmb-rejected",
+  "url": "/reimbursements/6",
+  "status": 200,
+  "finalUrl": "/reimbursements/6",
+  "error": null,
+  "file": "company_admin/desktop/62-reimbursements.show--rmb-rejected.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-pending_lead",
+  "url": "/reimbursements/8",
+  "status": 200,
+  "finalUrl": "/reimbursements/8",
+  "error": null,
+  "file": "company_admin/desktop/63-reimbursements.show--req-pending_lead.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-pending_gm",
+  "url": "/reimbursements/10",
+  "status": 200,
+  "finalUrl": "/reimbursements/10",
+  "error": null,
+  "file": "company_admin/desktop/64-reimbursements.show--req-pending_gm.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-pending_ceo",
+  "url": "/reimbursements/11",
+  "status": 200,
+  "finalUrl": "/reimbursements/11",
+  "error": null,
+  "file": "company_admin/desktop/65-reimbursements.show--req-pending_ceo.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-pending_taiwan",
+  "url": "/reimbursements/12",
+  "status": 200,
+  "finalUrl": "/reimbursements/12",
+  "error": null,
+  "file": "company_admin/desktop/66-reimbursements.show--req-pending_taiwan.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-approved",
+  "url": "/reimbursements/13",
+  "status": 200,
+  "finalUrl": "/reimbursements/13",
+  "error": null,
+  "file": "company_admin/desktop/67-reimbursements.show--req-approved.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-paid",
+  "url": "/reimbursements/14",
+  "status": 200,
+  "finalUrl": "/reimbursements/14",
+  "error": null,
+  "file": "company_admin/desktop/68-reimbursements.show--req-paid.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.show",
+  "suffix": "req-rejected",
+  "url": "/reimbursements/15",
+  "status": 200,
+  "finalUrl": "/reimbursements/15",
+  "error": null,
+  "file": "company_admin/desktop/69-reimbursements.show--req-rejected.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.print-requisition",
+  "suffix": "",
+  "url": "/reimbursements/13/print-requisition",
+  "status": 200,
+  "finalUrl": "/reimbursements/13/print-requisition",
+  "error": null,
+  "file": "company_admin/desktop/70-reimbursements.print-requisition.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.index",
+  "suffix": "",
+  "url": "/reports",
+  "status": 200,
+  "finalUrl": "/reports",
+  "error": null,
+  "file": "company_admin/desktop/71-reports.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.attendances",
+  "suffix": "",
+  "url": "/reports/attendances",
+  "status": 200,
+  "finalUrl": "/reports/attendances",
+  "error": null,
+  "file": "company_admin/desktop/72-reports.attendances.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.audit-logs",
+  "suffix": "",
+  "url": "/reports/audit-logs",
+  "status": 200,
+  "finalUrl": "/reports/audit-logs",
+  "error": null,
+  "file": "company_admin/desktop/73-reports.audit-logs.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.leaves",
+  "suffix": "",
+  "url": "/reports/leaves",
+  "status": 200,
+  "finalUrl": "/reports/leaves",
+  "error": null,
+  "file": "company_admin/desktop/74-reports.leaves.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.overtimes",
+  "suffix": "",
+  "url": "/reports/overtimes",
+  "status": 200,
+  "finalUrl": "/reports/overtimes",
+  "error": null,
+  "file": "company_admin/desktop/75-reports.overtimes.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.payrolls",
+  "suffix": "",
+  "url": "/reports/payrolls",
+  "status": 200,
+  "finalUrl": "/reports/payrolls",
+  "error": null,
+  "file": "company_admin/desktop/76-reports.payrolls.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.reimbursements",
+  "suffix": "",
+  "url": "/reports/reimbursements",
+  "status": 200,
+  "finalUrl": "/reports/reimbursements",
+  "error": null,
+  "file": "company_admin/desktop/77-reports.reimbursements.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reports.turnover",
+  "suffix": "",
+  "url": "/reports/turnover",
+  "status": 200,
+  "finalUrl": "/reports/turnover",
+  "error": null,
+  "file": "company_admin/desktop/78-reports.turnover.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "roles.index",
+  "suffix": "",
+  "url": "/roles",
+  "status": 403,
+  "finalUrl": "/roles",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "roles.show",
+  "suffix": "",
+  "url": "/roles/4",
+  "status": 403,
+  "finalUrl": "/roles/4",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "roles.edit",
+  "suffix": "",
+  "url": "/roles/4/edit",
+  "status": 403,
+  "finalUrl": "/roles/4/edit",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "schedules.index",
+  "suffix": "",
+  "url": "/schedules",
+  "status": 404,
+  "finalUrl": "/schedules",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.index",
+  "suffix": "",
+  "url": "/settings",
+  "status": 200,
+  "finalUrl": "/settings",
+  "error": null,
+  "file": "company_admin/desktop/79-settings.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.account",
+  "suffix": "",
+  "url": "/settings/account",
+  "status": 200,
+  "finalUrl": "/settings/account",
+  "error": null,
+  "file": "company_admin/desktop/80-settings.account.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.account.two-factor.setup",
+  "suffix": "",
+  "url": "/settings/account/two-factor/setup",
+  "status": 200,
+  "finalUrl": "/settings/account",
+  "error": null,
+  "file": "company_admin/desktop/81-settings.account.two-factor.setup.png",
+  "redirected": true,
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.approval-flow",
+  "suffix": "",
+  "url": "/settings/approval-flow",
+  "status": 200,
+  "finalUrl": "/settings/approval-flow",
+  "error": null,
+  "file": "company_admin/desktop/82-settings.approval-flow.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.company",
+  "suffix": "",
+  "url": "/settings/company",
+  "status": 200,
+  "finalUrl": "/settings/company",
+  "error": null,
+  "file": "company_admin/desktop/83-settings.company.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "holidays.index",
+  "suffix": "",
+  "url": "/settings/holidays",
+  "status": 200,
+  "finalUrl": "/settings/holidays",
+  "error": null,
+  "file": "company_admin/desktop/84-holidays.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.integrations",
+  "suffix": "",
+  "url": "/settings/integrations",
+  "status": 403,
+  "finalUrl": "/settings/integrations",
+  "error": null,
+  "file": null,
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.leave-policy",
+  "suffix": "",
+  "url": "/settings/leave-policy",
+  "status": 200,
+  "finalUrl": "/settings/leave-policy",
+  "error": null,
+  "file": "company_admin/desktop/85-settings.leave-policy.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.office",
+  "suffix": "",
+  "url": "/settings/office",
+  "status": 200,
+  "finalUrl": "/settings/office",
+  "error": null,
+  "file": "company_admin/desktop/86-settings.office.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "settings.schedule",
+  "suffix": "",
+  "url": "/settings/schedule",
+  "status": 200,
+  "finalUrl": "/settings/schedule",
+  "error": null,
+  "file": "company_admin/desktop/87-settings.schedule.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "shared-files.index",
+  "suffix": "",
+  "url": "/shared-files",
+  "status": 200,
+  "finalUrl": "/shared-files",
+  "error": null,
+  "file": "company_admin/desktop/88-shared-files.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "shared-files.create",
+  "suffix": "",
+  "url": "/shared-files/create",
+  "status": 200,
+  "finalUrl": "/shared-files/create",
+  "error": null,
+  "file": "company_admin/desktop/89-shared-files.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "shared-files.show",
+  "suffix": "",
+  "url": "/shared-files/1",
+  "status": 200,
+  "finalUrl": "/shared-files/1",
+  "error": null,
+  "file": "company_admin/desktop/90-shared-files.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "shared-files.edit",
+  "suffix": "",
+  "url": "/shared-files/1/edit",
+  "status": 200,
+  "finalUrl": "/shared-files/1/edit",
+  "error": null,
+  "file": "company_admin/desktop/91-shared-files.edit.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "users.index",
+  "suffix": "",
+  "url": "/users",
+  "status": 200,
+  "finalUrl": "/users",
+  "error": null,
+  "file": "company_admin/desktop/92-users.index.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "users.create",
+  "suffix": "",
+  "url": "/users/create",
+  "status": 200,
+  "finalUrl": "/users/create",
+  "error": null,
+  "file": "company_admin/desktop/93-users.create.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "users.show",
+  "suffix": "",
+  "url": "/users/3",
+  "status": 200,
+  "finalUrl": "/users/3",
+  "error": null,
+  "file": "company_admin/desktop/94-users.show.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "users.edit",
+  "suffix": "",
+  "url": "/users/3/edit",
+  "status": 200,
+  "finalUrl": "/users/3/edit",
+  "error": null,
+  "file": "company_admin/desktop/95-users.edit.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "employees.index",
+  "suffix": "empty-search",
+  "url": "/employees?search=zzzzzz",
+  "status": 200,
+  "finalUrl": "/employees?search=zzzzzz",
+  "error": null,
+  "file": "company_admin/desktop/96-employees.index--empty-search.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.index",
+  "suffix": "filter-pending",
+  "url": "/reimbursements?status=pending",
+  "status": 200,
+  "finalUrl": "/reimbursements?status=pending",
+  "error": null,
+  "file": "company_admin/desktop/97-reimbursements.index--filter-pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "reimbursements.index",
+  "suffix": "empty-cancelled",
+  "url": "/reimbursements?status=cancelled",
+  "status": 200,
+  "finalUrl": "/reimbursements?status=cancelled",
+  "error": null,
+  "file": "company_admin/desktop/98-reimbursements.index--empty-cancelled.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "leave-requests.index",
+  "suffix": "filter-pending",
+  "url": "/leave-requests?status=pending",
+  "status": 200,
+  "finalUrl": "/leave-requests?status=pending",
+  "error": null,
+  "file": "company_admin/desktop/99-leave-requests.index--filter-pending.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "attendances.index",
+  "suffix": "empty-future",
+  "url": "/attendances?date=2030-01-01",
+  "status": 200,
+  "finalUrl": "/attendances?date=2030-01-01",
+  "error": null,
+  "file": "company_admin/desktop/100-attendances.index--empty-future.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "state",
+  "suffix": "command-palette",
+  "url": "/dashboard",
+  "status": 200,
+  "file": "company_admin/desktop/101-state--command-palette.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "state",
+  "suffix": "swal-confirm-reimbursement",
+  "url": "/reimbursements/1",
+  "status": 200,
+  "file": "company_admin/desktop/102-state--swal-confirm-reimbursement.png",
+  "viewport": "desktop"
+ },
+ {
+  "route": "state",
+  "suffix": "swal-confirm-approvals",
+  "url": "/approvals",
+  "status": 200,
+  "file": "company_admin/desktop/103-state--swal-confirm-approvals.png",
+  "viewport": "desktop"
+ }
+]

@@ -1,0 +1,65 @@
+/* ===== umum ===== */
+.vx .scr{background:var(--bg)}
+.pimg{position:absolute;pointer-events:none}
+.pimg img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.nav4{position:absolute;left:14px;right:14px;bottom:14px;height:64px;border-radius:24px;display:flex;align-items:center;justify-content:space-around;z-index:8}
+.nav4 div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;width:56px;position:relative}
+.nav4 .bdg{position:absolute;top:-3px;right:10px;background:#E5484D;color:#fff;font-size:9.5px;font-weight:800;padding:0 5px;border-radius:999px}
+/* ===== sukses per arah ===== */
+.S-A{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 25%,#16A34A 0%,#15803D 40%,#052E16 100%);color:#fff}
+.S-A .pimg{left:50%;transform:translateX(-50%);top:90px;width:280px;height:380px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 97%);mask-image:linear-gradient(180deg,#000 70%,transparent 97%)}
+.S-A .ok{position:absolute;left:50%;top:420px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:#fff;color:#15803D;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.18)}
+.S-A .tx{position:absolute;left:0;right:0;top:500px;text-align:center}
+.S-A .tx h5{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.S-A .tx .t{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.S-A .tx p{font-size:13px;opacity:.85}
+.S-A .btm{position:absolute;left:18px;right:18px;bottom:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.S-A .btm div{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}
+.S-A .btm small{display:block;font-size:10.5px;opacity:.8;font-weight:600}.S-A .btm b{font-size:13px}
+/* ===== D · Gabungan ===== */
+.vD .scr{background:#F6F3F1}
+.vD.dark .scr{background:#0E0E10}
+.D-hd{display:flex;align-items:center;gap:10px;padding:2px 18px 0}
+.D-hd small{display:block;font-size:12px;color:var(--text-3)}
+.D-hd b{font-size:16px;letter-spacing:-.01em}
+.D-hd .mla{margin-left:auto;display:flex;gap:8px}
+.D-wrap{padding:0 16px;display:flex;flex-direction:column;gap:12px}
+.vD .heroP{margin-top:44px;padding:18px 18px 14px;background:radial-gradient(120% 90% at 85% 10%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%)}
+.vD .heroP::before{content:"";position:absolute;inset:0;border-radius:28px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px);pointer-events:none}
+.vD .heroP .clk{font-size:50px}
+.D-slide{position:relative;z-index:2;margin-top:14px;height:58px;padding-left:56px;border-radius:20px;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-weight:700;font-size:14px;backdrop-filter:blur(6px)}
+.D-slide .kn{position:absolute;left:5px;top:5px;width:48px;height:48px;border-radius:16px;background:#fff;color:var(--brand-600);display:grid;place-items:center;box-shadow:0 6px 14px -4px rgba(0,0,0,.4)}
+.D-slide .ar{opacity:.55;letter-spacing:-2px}
+.D-prog{position:relative;z-index:2;margin-top:14px}
+.D-prog .dbar{height:8px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden}
+.D-prog .dbar i{display:block;height:100%;width:24%;border-radius:9px;background:linear-gradient(90deg,#FDE68A,#fff)}
+.D-prog .lb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.85;margin-top:6px}
+.D-tiles{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:10px}
+.D-t{border-radius:22px;padding:13px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.D-t .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.75)}
+.vD.dark .D-t .ic{background:rgba(255,255,255,.08)}
+.D-t b{font-size:13.5px;display:block}.D-t small{display:block;font-size:11.5px;opacity:.75;font-weight:600}.D-t .big small{display:inline}
+.D-t .big{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.D-t.r2{grid-row:span 2;justify-content:space-between}
+.D-t .mini{display:flex;gap:3px;align-items:flex-end;height:30px}
+.D-t .mini i{flex:1;border-radius:4px;background:currentColor;opacity:.3}
+.D-t .mini i.on{opacity:1}
+.D-wk{display:flex;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:10px 8px}
+.D-wk div{width:38px;text-align:center;font-size:10.5px;color:var(--text-3);font-weight:700;padding:5px 0;border-radius:12px}
+.D-wk div b{display:block;font-size:14px;color:var(--text);margin-top:1px}
+.D-wk div i{display:block;width:5px;height:5px;border-radius:50%;margin:4px auto 0;background:var(--ok)}
+.D-wk div i.l{background:var(--warn)}.D-wk div i.c{background:var(--info)}.D-wk div i.x{background:transparent}
+.D-wk div.on{background:var(--brand-500);color:rgba(255,255,255,.8)}.D-wk div.on b{color:#fff}
+.D-ann{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px}
+.D-ann .th{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--brand-800),var(--brand-500));color:#fff;display:grid;place-items:center;flex:none}
+.D-ann b{display:block;font-size:13px}.D-ann small{font-size:11.5px;color:var(--text-3)}
+.vD .nav4{background:#fff;box-shadow:0 12px 30px -10px rgba(0,0,0,.25);color:#A1A1AA}
+.vD.dark .nav4{background:#1C1C20;color:#71717A}
+.vD .nav4 div.on{color:var(--brand-500)}
+.vD.dark .nav4 div.on{color:#F87171}
+.vD .nav4 .scan{width:54px;height:54px;border-radius:19px;background:var(--brand-500);color:#fff;display:grid;place-items:center;margin-top:-30px;box-shadow:0 0 0 5px #F6F3F1,0 10px 20px -6px color-mix(in srgb,var(--brand-500) 60%,transparent)}
+.vD.dark .nav4 .scan{box-shadow:0 0 0 5px #0E0E10}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px;max-width:1180px}
+.cmp div{background:#fff;border:1px solid var(--page-line);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--page-muted)}
+.cmp b{display:block;color:var(--page-ink);font-size:13.5px;margin-bottom:4px}
+</style>

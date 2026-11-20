@@ -1,0 +1,675 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Admin</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.tl{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none}
+.tl.lg{width:56px;height:56px;border-radius:16px;font-size:18px}
+.upt{display:flex;gap:2px;height:24px;flex:1;min-width:0}
+.upt i{flex:1;border-radius:3px;background:var(--ok)}
+.upt i.w{background:var(--warn)}.upt i.d{background:var(--brand)}
+.svc{display:grid;grid-template-columns:200px 1fr 92px;gap:16px;align-items:center;padding:12px 18px}
+.svc+.svc{border-top:1px solid var(--border)}
+.svc b{display:block;font-size:13.5px}.svc small{display:block;font-size:11.5px;color:var(--text-3)}
+.plan{display:flex;flex-direction:column;gap:12px}
+.plan .pr{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.plan .pr small{font-size:12px;font-weight:600;color:var(--text-3)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--text-2)}
+.plan li{display:flex;gap:8px;align-items:flex-start}
+.plan li svg{color:var(--ok);margin-top:2px}
+.plan li.x{color:var(--text-3)}.plan li.x svg{color:var(--text-3)}
+.plan.hl{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.mod{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.mod b{display:block;font-size:13px}.mod small{display:block;font-size:11.5px;color:var(--text-3)}
+.mod .tog{margin-left:auto}
+.rolec{display:flex;flex-direction:column;gap:10px}
+.rolec .top{display:flex;align-items:center;gap:10px}
+.rolec .top .mla{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.rolec .tags{display:flex;gap:4px;flex-wrap:wrap}
+.pm td.c{width:84px}
+.pm .na{color:var(--text-3);font-size:12px}
+.sens td{background:var(--warn-soft)}
+.sens:hover td{background:var(--warn-soft)}
+.keyrow{display:grid;grid-template-columns:1.3fr 1.6fr 1fr 1fr 110px;gap:12px;align-items:center;padding:12px 18px;font-size:13px}
+.keyrow+.keyrow{border-top:1px solid var(--border)}
+.keyrow.h{background:var(--surface-2);font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;padding:9px 18px}
+.intg{display:flex;flex-direction:column;gap:12px}
+.intg .top{display:flex;align-items:center;gap:10px}
+.intg .top .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.intg .mt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.intg .mt div{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.intg .mt small{display:block;font-size:11px;color:var(--text-3);font-weight:600}
+.intg .mt b{font-size:13.5px}
+.dashc{border-style:dashed;box-shadow:none;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:var(--text-3);font-size:12.5px}
+.dashc b{color:var(--text);font-size:13.5px}
+.mini{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2)}
+.mini .prog{max-width:110px}
+.rq{color:var(--brand)}
+.mini{white-space:nowrap}.tbl .trend,.tbl td.nw{white-space:nowrap}
+.ax{font-size:10.5px;fill:var(--text-3)}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Super Admin</h1>
+    <p>Role <code class="mono">super_admin</code>: Farhan Suryadicka, Aranus Tech (penyedia platform SaaS). Mengelola platform, bukan HR harian: tenant, paket &amp; kuota, pengguna global, peran &amp; izin, audit lintas tenant, integrasi, status layanan, dan pengaturan platform. Data karyawan, absensi, dan payroll tenant tidak ditampilkan di sini; Super Admin hanya melihat angka agregat dan metadata.</p>
+    <div class="doc-toc"><a href="#s1">1 · Dashboard</a><a href="#s2">2 · Tenant</a><a href="#s3">3 · Tambah tenant</a><a href="#s4">4 · Detail tenant</a><a href="#s5">5 · Paket</a><a href="#s6">6 · Pengguna</a><a href="#s7">7 · Detail pengguna</a><a href="#s8">8 · Buat pengguna</a><a href="#s9">9 · Peran</a><a href="#s10">10 · Edit peran</a><a href="#s11">11 · Audit</a><a href="#s12">12 · Integrasi</a><a href="#s13">13 · Status</a><a href="#s14">14 · Pengaturan</a></div></div>
+
+  <!-- ============ 1 DASHBOARD ============ -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-SA-01</span>Dashboard platform <span class="rt">/dashboard</span></h2>
+    <p class="d">Satu layar untuk menjawab: apakah platform sehat, tenant mana yang tumbuh, dan siapa yang perlu dihubungi soal kuota atau tagihan.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="dash" data-crumb="Dashboard Platform" data-create="Tambah tenant">
+        <div class="ph"><div><h3>Selamat pagi, Farhan</h3><p>Selasa, 17 Nov 2026 · 07.52 WIB · 8 tenant, semua layanan berjalan kecuali 1 peringatan.</p></div>
+          <div class="acts"><span class="pills"><a href="#">7 hari</a><a href="#" class="on">30 hari</a><a href="#">12 bulan</a></span><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="kpis">
+          <div class="kpi t1"><div class="h">Tenant aktif<span class="ic"><i data-i="building" class="sm"></i></span></div><div class="v num">6<small> / 8</small></div><div class="f"><span class="st info">1 uji coba</span><span class="st dg">1 ditangguhkan</span></div></div>
+          <div class="kpi t2"><div class="h">Total pengguna<span class="ic"><i data-i="users" class="sm"></i></span></div><div class="v num">671</div><div class="f"><span class="trend up">+123</span>vs Okt · 652 karyawan</div></div>
+          <div class="kpi t4"><div class="h">Absen hari ini<span class="ic"><i data-i="scan" class="sm"></i></span></div><div class="v num">568<small> / 630</small></div><div class="f"><div class="prog"><i style="width:90%"></i></div>90%</div></div>
+          <div class="kpi t3"><div class="h">Error 24 jam<span class="ic"><i data-i="alertC" class="sm"></i></span></div><div class="v num">14</div><div class="f"><span class="trend bad">+9</span>11 dari face-service</div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Pertumbuhan pengguna</h4><div class="r"><span class="legend"><span><i style="background:var(--brand)"></i>Pengguna</span><span><i style="background:var(--info)"></i>Tenant</span></span></div><p>Des 2025 – Nov 2026 · lonjakan Nov dari uji coba PT Delta Kemas (132)</p></div>
+            <svg class="chart" viewBox="0 0 600 200" height="210">
+              <g stroke="var(--border)" stroke-width="1"><line x1="30" y1="175" x2="590" y2="175"/><line x1="30" y1="133" x2="590" y2="133" stroke-dasharray="3 4"/><line x1="30" y1="91" x2="590" y2="91" stroke-dasharray="3 4"/><line x1="30" y1="49" x2="590" y2="49" stroke-dasharray="3 4"/></g>
+              <g class="ax"><text x="0" y="178">0</text><text x="0" y="136">200</text><text x="0" y="94">400</text><text x="0" y="52">600</text></g>
+              <path d="M30 119 L80 114 L130 110 L180 101 L230 97 L280 91 L330 80 L380 73 L430 68 L480 64 L530 60 L580 34 L580 175 L30 175 Z" fill="var(--brand-soft)"/>
+              <path d="M30 119 L80 114 L130 110 L180 101 L230 97 L280 91 L330 80 L380 73 L430 68 L480 64 L530 60 L580 34" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M30 167 L130 167 L180 165 L280 165 L330 163 L530 163 L580 161" fill="none" stroke="var(--info)" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="580" cy="34" r="5" fill="var(--brand)" stroke="var(--surface)" stroke-width="2"/>
+              <g fill="var(--surface)" stroke="var(--border)"><rect x="474" y="8" width="96" height="24" rx="7"/></g>
+              <text x="522" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Nov · 671</text>
+              <g class="ax" text-anchor="middle"><text x="30" y="193">Des</text><text x="80" y="193">Jan</text><text x="130" y="193">Feb</text><text x="180" y="193">Mar</text><text x="230" y="193">Apr</text><text x="280" y="193">Mei</text><text x="330" y="193">Jun</text><text x="380" y="193">Jul</text><text x="430" y="193">Agu</text><text x="480" y="193">Sep</text><text x="530" y="193">Okt</text><text x="580" y="193">Nov</text></g>
+            </svg>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Status layanan</h4><div class="r"><a class="btn link sm" href="#s13">Detail</a></div></div>
+            <div class="list">
+              <div class="li"><span class="ai ok"><i data-i="server" class="sm"></i></span><div><b>API Laravel</b><small>p95 182 ms · 99,98%</small></div><div class="r"><span class="st ok dot">Normal</span></div></div>
+              <div class="li"><span class="ai warn"><i data-i="face" class="sm"></i></span><div><b>Face-service</b><small>p95 1.240 ms · 11 timeout</small></div><div class="r"><span class="st warn dot">Lambat</span></div></div>
+              <div class="li"><span class="ai ok"><i data-i="bell" class="sm"></i></span><div><b>Firebase FCM</b><small>3.412 kirim · 99,4% terkirim</small></div><div class="r"><span class="st ok dot">Normal</span></div></div>
+              <div class="li"><span class="ai info"><i data-i="layers" class="sm"></i></span><div><b>Antrean job</b><small>24 menunggu · 3 gagal</small></div><div class="r"><span class="st info dot">Diproses</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="g g3 mt16">
+          <div class="card">
+            <div class="ch"><h4>Aktivitas tertinggi</h4><div class="r">absen + pengajuan, 7 hari</div></div>
+            <div class="hbar"><span>PTI</span><div class="prog b"><i style="width:100%"></i></div><b class="num">1.284</b></div>
+            <div class="hbar"><span>Delta Kemas</span><div class="prog b"><i style="width:68%"></i></div><b class="num">871</b></div>
+            <div class="hbar"><span>Arta Niaga</span><div class="prog b"><i style="width:59%"></i></div><b class="num">756</b></div>
+            <div class="hbar"><span>Sinar Logam</span><div class="prog b"><i style="width:43%"></i></div><b class="num">548</b></div>
+            <div class="hbar"><span>Bumi Cahaya</span><div class="prog b"><i style="width:24%"></i></div><b class="num">302</b></div>
+            <div class="hbar"><span>Mitra Pangan</span><div class="prog b"><i style="width:21%"></i></div><b class="num">266</b></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Mendekati batas kuota</h4><div class="r"><span class="cnt">4</span></div></div>
+            <div class="list">
+              <div class="li"><span class="tl ai br">PTI</span><div style="flex:1;min-width:0"><b>PT Perseverance</b><div class="mini"><div class="prog w"><i style="width:98%"></i></div>196 / 200</div></div><div class="r"><span class="st warn">98%</span></div></div>
+              <div class="li"><span class="tl ai warn">BC</span><div style="flex:1;min-width:0"><b>PT Bumi Cahaya Plastik</b><div class="mini"><div class="prog w"><i style="width:94%"></i></div>47 / 50</div></div><div class="r"><span class="st warn">94%</span></div></div>
+              <div class="li"><span class="tl ai info">DK</span><div style="flex:1;min-width:0"><b>PT Delta Kemas</b><div class="mini"><div class="prog w"><i style="width:88%"></i></div>132 / 150</div></div><div class="r"><span class="st warn">88%</span></div></div>
+              <div class="li"><span class="tl ai ok">MP</span><div style="flex:1;min-width:0"><b>CV Mitra Pangan</b><div class="mini"><div class="prog"><i style="width:82%"></i></div>41 / 50</div></div><div class="r"><span class="st n">82%</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Audit terbaru</h4><div class="r"><a class="btn link sm" href="#s11">Semua</a></div></div>
+            <div class="list">
+              <div class="li"><span class="ai vi"><i data-i="key" class="sm"></i></span><div style="min-width:0"><b>Izin peran diubah</b><small>Farhan · Management · 07.41</small></div></div>
+              <div class="li"><span class="ai dg"><i data-i="lock" class="sm"></i></span><div style="min-width:0"><b>Tenant ditangguhkan</b><small>Farhan · CV Karya Baja · 16 Nov</small></div></div>
+              <div class="li"><span class="ai info"><i data-i="userPlus" class="sm"></i></span><div style="min-width:0"><b>Admin dibuat</b><small>Sistem · PT Delta Kemas · 2 Nov</small></div></div>
+              <div class="li"><span class="ai warn"><i data-i="refresh" class="sm"></i></span><div style="min-width:0"><b>Kunci API dirotasi</b><small>Farhan · face-service · 1 Nov</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Dashboard lama Super Admin menampilkan data HR satu tenant (kehadiran, lembur, payroll). Diganti metrik platform: tenant, pengguna, kesehatan layanan, kuota.</div><div><b>State</b>Layanan turun: kartu Status menjadi merah dan pindah ke baris pertama. Belum ada tenant: KPI 0 + tombol Tambah tenant.</div><div><b>Beda role</b>Hanya <code class="mono">super_admin</code>. Admin Perusahaan memakai Beranda tenant (W-AD-01).</div></div>
+  </section>
+
+  <!-- ============ 2 TENANT LIST ============ -->
+  <section class="scr-sec" id="s2">
+    <h2><span class="no">W-SA-02</span>Perusahaan &amp; klien <span class="rt">/companies</span></h2>
+    <p class="d">Daftar semua tenant dengan paket, pemakaian kuota, dan status langganan. Baris dengan kuota di atas 90% diberi peringatan agar bisa ditawari naik paket.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="perusahaan" data-crumb="Tenant / Perusahaan &amp; Klien" data-create="Tambah tenant">
+        <div class="ph"><div><h3>Perusahaan &amp; klien</h3><p>8 tenant · 652 karyawan · pendapatan berulang Rp 38.400.000/bulan</p></div>
+          <div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor CSV</span></div></div>
+        <div class="card p0">
+          <div class="toolbar">
+            <div class="search sm"><i data-i="search" class="sm"></i>Cari nama, kode, atau email admin</div>
+            <span class="pills"><a href="#" class="on">Semua 8</a><a href="#">Aktif 6</a><a href="#">Uji coba 1</a><a href="#">Ditangguhkan 1</a></span>
+            <span class="fbtn"><i data-i="layers" class="sm"></i>Paket: semua<i data-i="chevD" class="sm"></i></span>
+          </div>
+          <table class="tbl">
+            <tr><th>Tenant</th><th>Paket</th><th>Karyawan / kuota</th><th>Status</th><th>Dibuat</th><th></th></tr>
+            <tr><td><div class="who"><span class="tl ai br">PTI</span><div><b>PT Perseverance Technology Indonesia</b><small>PTI · Cikarang</small></div></div></td><td><span class="tag">Professional</span></td><td><div class="mini"><div class="prog w"><i style="width:98%"></i></div><span class="num">196 / 200</span><i data-i="alert" class="sm" style="color:var(--warn)"></i></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">12 Jan 2025</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai info">DK</span><div><b>PT Delta Kemas</b><small>DKM · Bekasi</small></div></div></td><td><span class="tag">Uji coba</span></td><td><div class="mini"><div class="prog w"><i style="width:88%"></i></div><span class="num">132 / 150</span></div></td><td><span class="st info dot">Uji coba · 13 hari</span></td><td class="small muted nw">2 Nov 2026</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai vi">AN</span><div><b>PT Arta Niaga Elektrik</b><small>ANE · Tangerang</small></div></div></td><td><span class="tag">Professional</span></td><td><div class="mini"><div class="prog"><i style="width:59%"></i></div><span class="num">118 / 200</span></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">9 Jun 2026</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai n">SL</span><div><b>PT Sinar Logam Presisi</b><small>SLP · Karawang</small></div></div></td><td><span class="tag">Professional</span></td><td><div class="mini"><div class="prog"><i style="width:42%"></i></div><span class="num">84 / 200</span></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">8 Mar 2025</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai warn">BC</span><div><b>PT Bumi Cahaya Plastik</b><small>BCP · Purwakarta</small></div></div></td><td><span class="tag">Starter</span></td><td><div class="mini"><div class="prog w"><i style="width:94%"></i></div><span class="num">47 / 50</span><i data-i="alert" class="sm" style="color:var(--warn)"></i></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">14 Feb 2026</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai ok">MP</span><div><b>CV Mitra Pangan Nusantara</b><small>MPN · Bogor</small></div></div></td><td><span class="tag">Starter</span></td><td><div class="mini"><div class="prog"><i style="width:82%"></i></div><span class="num">41 / 50</span></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">21 Jul 2025</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai dg">KB</span><div><b>CV Karya Baja Mandiri</b><small>KBM · Cileungsi</small></div></div></td><td><span class="tag">Starter</span></td><td><div class="mini"><div class="prog"><i style="width:44%"></i></div><span class="num">22 / 50</span></div></td><td><span class="st dg dot">Ditangguhkan</span></td><td class="small muted nw">4 Apr 2025</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+            <tr><td><div class="who"><span class="tl ai a3" style="background:var(--surface-3);color:var(--text)">AT</span><div><b>Aranus Tech</b><small>Internal · Jakarta</small></div></div></td><td><span class="tag">Enterprise</span></td><td><div class="mini"><div class="prog i"><i style="width:4%"></i></div><span class="num">12 / tak terbatas</span></div></td><td><span class="st ok dot">Aktif</span></td><td class="small muted nw">3 Jan 2025</td><td><span class="icon-btn"><i data-i="moreV" class="sm"></i></span></td></tr>
+          </table>
+          <div class="card-f">Menampilkan 8 dari 8 tenant<div class="r pager"><a href="#"><i data-i="chevL" class="sm"></i></a><a href="#" class="on">1</a><a href="#"><i data-i="chevR" class="sm"></i></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kolom kuota memakai progres + angka agar tenant yang hampir penuh langsung terlihat tanpa membuka detail. Status selalu titik + teks.</div><div><b>State</b>Pencarian kosong: "Tidak ada tenant cocok" + tombol hapus filter. Tenant ditangguhkan tetap tampil, login penggunanya diblokir.</div><div><b>Beda role</b>Hanya Super Admin. Kode: <code class="mono">subscription_status</code> = active / trial / suspended; <code class="mono">is_free_tier</code> ditandai paket "Uji coba".</div></div>
+  </section>
+
+  <!-- ============ 3 TAMBAH TENANT ============ -->
+  <section class="scr-sec" id="s3">
+    <h2><span class="no">W-SA-03</span>Tambah tenant · langkah 3 <span class="rt">/companies/create</span></h2>
+    <p class="d">Wizard lima langkah menggantikan satu form panjang. Langkah 3 menentukan paket, kuota, dan masa berlaku; ringkasan biaya di kanan selalu terlihat.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="perusahaan" data-crumb="Perusahaan &amp; Klien / Tambah tenant">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Perusahaan &amp; klien</a><h3>Tambah tenant baru</h3><p>PT Garuda Sparepart Indonesia · draf tersimpan otomatis 07.49</p></div></div>
+        <div class="card mb16"><div class="hsteps">
+          <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Profil perusahaan</b><small>Nama, kode, alamat</small></div>
+          <div class="hstep done"><span class="sd"><i data-i="check" class="sm"></i></span><b>Admin pertama</b><small>Akun Admin Perusahaan</small></div>
+          <div class="hstep now"><span class="sd">3</span><b>Paket &amp; kuota</b><small>Batas karyawan</small></div>
+          <div class="hstep"><span class="sd">4</span><b>Konfigurasi awal</b><small>Zona waktu, kantor, modul</small></div>
+          <div class="hstep"><span class="sd">5</span><b>Tinjau</b><small>Kirim undangan</small></div>
+        </div></div>
+        <div class="g g-21">
+          <div class="card p0">
+            <div class="card-h"><h4>Pilih paket</h4><span class="r muted small">Harga per bulan, belum PPN</span></div>
+            <div style="padding:18px" class="stack">
+              <div class="g g2">
+                <div class="opt"><span class="radio"></span><div><b>Starter</b><div class="small muted">Maks 50 karyawan · Rp 2.500.000</div></div></div>
+                <div class="opt on"><span class="radio on"></span><div><b>Professional</b><div class="small muted">Maks 200 · Rp 6.500.000</div></div><span class="st br mla">Disarankan</span></div>
+                <div class="opt"><span class="radio"></span><div><b>Enterprise</b><div class="small muted">Tak terbatas · harga kontrak</div></div></div>
+                <div class="opt"><span class="radio"></span><div><b>Uji coba</b><div class="small muted">Gratis 30 hari · maks 150</div></div></div>
+              </div>
+              <div class="form">
+                <div class="fld"><label>Batas karyawan <b class="rq">*</b></label><div class="inp focus num">200<span class="suf">karyawan</span></div><div class="hint">Perkiraan karyawan saat ini 164. Sisa ruang 36.</div></div>
+                <div class="fld"><label>Status langganan <b class="rq">*</b></label><div class="inp sel">Aktif</div></div>
+                <div class="fld"><label>Mulai berlaku</label><div class="inp"><i data-i="cal" class="sm"></i>1 Des 2026</div></div>
+                <div class="fld"><label>Berakhir</label><div class="inp"><i data-i="cal" class="sm"></i>30 Nov 2027</div><div class="hint">Pengingat perpanjangan dikirim H-30 ke admin tenant.</div></div>
+                <div class="fld"><label>Penyimpanan berkas</label><div class="inp num">50<span class="suf">GB</span></div></div>
+                <div class="fld"><label>Siklus tagihan</label><div class="pills" style="align-self:flex-start"><a href="#">Bulanan</a><a href="#" class="on">Tahunan · hemat 10%</a></div></div>
+              </div>
+              <div class="alert info"><i data-i="info" class="sm"></i><div><b>Kuota dicek saat menambah karyawan</b><span class="alert-txt">Jika tenant mencapai 200, Admin Perusahaan tidak bisa menambah karyawan baru dan menerima ajakan naik paket.</span></div></div>
+            </div>
+            <div class="sticky-act"><span class="btn ghost mla" style="margin-right:auto;margin-left:0"><i data-i="arrowL" class="sm"></i>Kembali</span><span class="btn ghost">Simpan draf</span><span class="btn">Lanjut: Konfigurasi awal<i data-i="arrowR" class="sm"></i></span></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Ringkasan</h4></div>
+              <div class="who mb12"><span class="tl ai br">GS</span><div><b>PT Garuda Sparepart Indonesia</b><small>Kode GSI · Cikarang Barat</small></div></div>
+              <dl class="dl" style="grid-template-columns:110px 1fr">
+                <dt>Admin</dt><dd>Yudi Hermawan</dd>
+                <dt>Email</dt><dd>yudi.h@garudasp.co.id</dd>
+                <dt>Paket</dt><dd>Professional</dd>
+                <dt>Kuota</dt><dd>200 karyawan</dd>
+                <dt>Berlaku</dt><dd>1 Des 2026 – 30 Nov 2027</dd>
+              </dl>
+              <div class="hr"></div>
+              <div class="lr"><span>Professional × 12 bulan</span><b class="num">Rp 78.000.000</b></div>
+              <div class="lr"><span>Diskon tahunan 10%</span><b class="num" style="color:var(--ok)">− Rp 7.800.000</b></div>
+              <div class="lr tot"><span>Total per tahun</span><span class="num">Rp 70.200.000</span></div>
+            </div>
+            <div class="accent"><small>Setelah selesai</small><b>Undangan dikirim ke admin pertama. Tenant aktif saat admin login dan mengatur kantor.</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Form lama satu halaman (profil + admin + paket) rawan salah isi. Wizard memecah keputusan; ringkasan biaya mencegah salah paket.</div><div><b>State</b>Batas kurang dari perkiraan karyawan: field merah "Kuota lebih kecil dari jumlah karyawan". Email admin sudah dipakai: error di langkah 2.</div><div><b>Data kode</b>Paket di kode: Starter (50), Professional (200), Enterprise (tak terbatas), Free Tier. Field: <code class="mono">max_employees, expires_at, subscription_plan, subscription_status</code>.</div></div>
+  </section>
+
+  <!-- ============ 4 DETAIL TENANT ============ -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-SA-04</span>Detail tenant + konfirmasi tangguhkan <span class="rt">/companies/{id}</span></h2>
+    <p class="d">Profil satu tenant: pemakaian, modul aktif, dan tindakan berisiko. Menangguhkan tenant memblokir login 196 karyawan, jadi wajib mengetik nama perusahaan.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="perusahaan" data-crumb="Perusahaan &amp; Klien / PT Perseverance Technology Indonesia">
+        <div class="ph"><div class="who"><span class="tl lg ai br">PTI</span><div><h3>PT Perseverance Technology Indonesia</h3><p class="row" style="gap:8px"><span class="st ok dot">Aktif</span><span class="tag">Professional</span><span class="muted small">Tenant sejak 12 Jan 2025 · berakhir 11 Jan 2027</span></p></div></div>
+          <div class="acts"><span class="btn ghost"><i data-i="edit" class="sm"></i>Ubah</span><span class="btn danger"><i data-i="lock" class="sm"></i>Tangguhkan</span></div></div>
+        <div class="tabs"><a href="#" class="on">Ringkasan</a><a href="#">Pengguna <span class="cnt n">214</span></a><a href="#">Modul</a><a href="#">Tagihan</a><a href="#">Log</a></div>
+        <div class="kpis">
+          <div class="kpi"><div class="h">Karyawan</div><div class="v num">196<small> / 200</small></div><div class="f"><div class="prog w"><i style="width:98%"></i></div>98%</div></div>
+          <div class="kpi"><div class="h">Akun web</div><div class="v num">18</div><div class="f">1 admin · 2 CEO/manajemen · 1 Taiwan</div></div>
+          <div class="kpi"><div class="h">Penyimpanan</div><div class="v num">18,4<small> GB / 50</small></div><div class="f"><div class="prog i"><i style="width:37%"></i></div>37%</div></div>
+          <div class="kpi"><div class="h">Aktif 7 hari</div><div class="v num">93%</div><div class="f"><span class="trend up">+2%</span>182 login mobile</div></div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Modul aktif</h4><div class="r">9 dari 11</div></div>
+            <div class="mods">
+              <div class="mod"><span class="ai ok" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="scan" class="sm"></i></span><div><b>Absensi wajah</b><small>Geofence 2 kantor</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai info" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="plane" class="sm"></i></span><div><b>Cuti &amp; izin</b><small>1 keputusan GM / Management</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai vi" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="moonClock" class="sm"></i></span><div><b>Lembur</b><small>Maks 40 jam/bulan</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai br" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="wallet" class="sm"></i></span><div><b>Payroll</b><small>Slip &amp; PPh 21</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai warn" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="receipt" class="sm"></i></span><div><b>Reimburse</b><small>1 keputusan GM / Management</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai n" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="package" class="sm"></i></span><div><b>Alur pengajuan ke pusat (4 tahap)</b><small>Alur khusus · aktif untuk perusahaan tertentu (PTI)</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai info" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="mega" class="sm"></i></span><div><b>Pengumuman</b><small>Push FCM</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai ok" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="folder" class="sm"></i></span><div><b>Dokumen bersama</b><small>18,4 GB</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai n" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="chart" class="sm"></i></span><div><b>Laporan lanjutan</b><small>Turnover, departemen</small></div><span class="tog on"></span></div>
+              <div class="mod"><span class="ai n" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center"><i data-i="briefcase" class="sm"></i></span><div><b>Rekrutmen</b><small>Hanya Enterprise</small></div><span class="tog"></span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Profil</h4></div>
+            <dl class="dl" style="grid-template-columns:100px 1fr">
+              <dt>Kode</dt><dd class="mono">PTI</dd><dt>Admin</dt><dd>Dimas Aditya</dd><dt>Email</dt><dd>hr@pti.co.id</dd><dt>Telepon</dt><dd>021 8990 1234</dd><dt>Alamat</dt><dd>Kawasan Jababeka II, Cikarang</dd><dt>Zona waktu</dt><dd>WIB (UTC+7)</dd><dt>Kantor</dt><dd>2 lokasi</dd><dt>Induk</dt><dd>Taiwan</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="overlay"><div class="modal">
+          <div class="mh"><span class="ai dg" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none"><i data-i="alert"></i></span><div><h4>Tangguhkan PT Perseverance?</h4><p>Tindakan ini langsung berlaku untuk seluruh tenant.</p></div></div>
+          <div class="mb stack" style="gap:12px">
+            <div class="alert dg"><i data-i="alertC" class="sm"></i><div><b>Yang akan terjadi</b><span class="alert-txt">214 pengguna keluar paksa dan tidak bisa login. Absen mobile 196 karyawan berhenti. Data tetap tersimpan dan bisa dipulihkan.</span></div></div>
+            <div class="fld"><label>Alasan <b class="rq">*</b></label><div class="inp sel">Tagihan lewat jatuh tempo</div></div>
+            <div class="fld"><label>Ketik <b class="mono">PT Perseverance Technology Indonesia</b> untuk konfirmasi</label><div class="inp focus">PT Perseverance Technology Indo<span style="width:1px;height:16px;background:var(--brand)"></span></div><div class="hint">Belum cocok. Tombol aktif setelah nama sama persis.</div></div>
+            <div class="row small t2"><span class="cbx on"></span>Kirim email pemberitahuan ke admin tenant</div>
+          </div>
+          <div class="mf"><span class="btn ghost">Batal</span><span class="btn dis" style="background:var(--danger)"><i data-i="lock" class="sm"></i>Tangguhkan tenant</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Aksi berbahaya memakai konfirmasi ketik nama (bukan sekadar "Ya/Tidak") dan menyebut dampak dalam angka.</div><div><b>State</b>Tenant ditangguhkan: header merah, tombol berubah "Pulihkan". Mematikan modul yang punya data berjalan (payroll Nov) memunculkan peringatan.</div><div><b>Beda role</b>Admin Perusahaan tidak bisa menangguhkan atau mengubah modul; hanya melihat paket di Pengaturan.</div></div>
+  </section>
+
+  <!-- ============ 5 PAKET ============ -->
+  <section class="scr-sec" id="s5">
+    <h2><span class="no">W-SA-05</span>Paket &amp; kuota <span class="rt">/subscriptions</span></h2>
+    <p class="d">Katalog paket dan tenant yang hampir mencapai batas. Dipakai untuk penawaran naik paket dan mengubah batas default.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="langganan" data-crumb="Tenant / Paket &amp; Kuota" data-create="Paket baru">
+        <div class="ph"><div><h3>Paket &amp; kuota</h3><p>4 paket · perubahan harga hanya berlaku untuk tenant baru atau saat perpanjangan</p></div></div>
+        <div class="g g4">
+          <div class="card plan"><div class="row"><span class="ai info" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="sparkle" class="sm"></i></span><div><b>Uji coba</b><div class="xs muted">Free Tier</div></div></div><div class="pr">Gratis<small> · 30 hari</small></div>
+            <ul><li><i data-i="check" class="sm"></i>Maks 150 karyawan</li><li><i data-i="check" class="sm"></i>Absensi, cuti, lembur</li><li class="x"><i data-i="x" class="sm"></i>Payroll &amp; reimburse</li><li class="x"><i data-i="x" class="sm"></i>Dukungan prioritas</li></ul>
+            <div class="hr" style="margin:0"></div><div class="row small"><span class="muted">Dipakai</span><b class="mla">1 tenant</b></div><span class="btn ghost sm">Ubah</span></div>
+          <div class="card plan"><div class="row"><span class="ai ok" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="box" class="sm"></i></span><div><b>Starter</b><div class="xs muted">Basic</div></div></div><div class="pr">Rp 2,5 jt<small> /bulan</small></div>
+            <ul><li><i data-i="check" class="sm"></i>Maks 50 karyawan</li><li><i data-i="check" class="sm"></i>Semua modul inti</li><li><i data-i="check" class="sm"></i>10 GB dokumen</li><li class="x"><i data-i="x" class="sm"></i>Laporan lanjutan</li></ul>
+            <div class="hr" style="margin:0"></div><div class="row small"><span class="muted">Dipakai</span><b class="mla">3 tenant</b></div><span class="btn ghost sm">Ubah</span></div>
+          <div class="card plan hl"><div class="row"><span class="ai br" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="layers" class="sm"></i></span><div><b>Professional</b><div class="xs muted">Pro · terlaris</div></div></div><div class="pr">Rp 6,5 jt<small> /bulan</small></div>
+            <ul><li><i data-i="check" class="sm"></i>Maks 200 karyawan</li><li><i data-i="check" class="sm"></i>Payroll + PPh 21</li><li><i data-i="check" class="sm"></i>50 GB dokumen</li><li><i data-i="check" class="sm"></i>Laporan lanjutan</li></ul>
+            <div class="hr" style="margin:0"></div><div class="row small"><span class="muted">Dipakai</span><b class="mla">3 tenant</b></div><span class="btn ghost sm">Ubah</span></div>
+          <div class="card plan"><div class="row"><span class="ai vi" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="star" class="sm"></i></span><div><b>Enterprise</b><div class="xs muted">Kontrak</div></div></div><div class="pr">Kontrak<small> /tahun</small></div>
+            <ul><li><i data-i="check" class="sm"></i>Karyawan tak terbatas</li><li><i data-i="check" class="sm"></i>Rekrutmen &amp; API</li><li><i data-i="check" class="sm"></i>Penyimpanan 500 GB</li><li><i data-i="check" class="sm"></i>SLA 99,9%</li></ul>
+            <div class="hr" style="margin:0"></div><div class="row small"><span class="muted">Dipakai</span><b class="mla">1 tenant</b></div><span class="btn ghost sm">Ubah</span></div>
+        </div>
+        <div class="card p0 mt16">
+          <div class="card-h"><h4>Tenant mendekati batas</h4><span class="cnt">4</span><span class="r small muted">Ambang peringatan 80%</span></div>
+          <table class="tbl">
+            <tr><th>Tenant</th><th>Paket</th><th>Pemakaian</th><th class="r">Sisa</th><th>Tren 30 hari</th><th>Saran</th><th></th></tr>
+            <tr><td><div class="who"><span class="tl ai br">PTI</span><b>PT Perseverance</b></div></td><td>Professional</td><td><div class="mini"><div class="prog w"><i style="width:98%"></i></div>196 / 200</div></td><td class="r num b">4</td><td><span class="trend dn">+6 karyawan</span></td><td class="small">Naik ke Enterprise</td><td><span class="btn soft sm">Kirim penawaran</span></td></tr>
+            <tr><td><div class="who"><span class="tl ai warn">BC</span><b>PT Bumi Cahaya Plastik</b></div></td><td>Starter</td><td><div class="mini"><div class="prog w"><i style="width:94%"></i></div>47 / 50</div></td><td class="r num b">3</td><td><span class="trend dn">+4 karyawan</span></td><td class="small">Naik ke Professional</td><td><span class="btn soft sm">Kirim penawaran</span></td></tr>
+            <tr><td><div class="who"><span class="tl ai info">DK</span><b>PT Delta Kemas</b></div></td><td>Uji coba</td><td><div class="mini"><div class="prog w"><i style="width:88%"></i></div>132 / 150</div></td><td class="r num b">18</td><td><span class="trend dn">+132 (baru)</span></td><td class="small">Konversi ke Professional</td><td><span class="btn soft sm">Kirim penawaran</span></td></tr>
+            <tr><td><div class="who"><span class="tl ai ok">MP</span><b>CV Mitra Pangan Nusantara</b></div></td><td>Starter</td><td><div class="mini"><div class="prog"><i style="width:82%"></i></div>41 / 50</div></td><td class="r num b">9</td><td><span class="trend up">stabil</span></td><td class="small muted">Pantau</td><td><span class="btn ghost sm">Detail</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kartu paket menampilkan batas, fitur, dan jumlah pemakai sekaligus, sehingga dampak mengubah paket jelas sebelum disimpan.</div><div><b>State</b>Tenant mencapai 100%: baris merah "Penuh", admin tenant tidak bisa menambah karyawan. Tidak ada yang mendekati batas: tabel kosong "Semua tenant di bawah 80%".</div><div><b>Data kode</b>Kode memakai nama Starter / Professional / Enterprise / Free Tier (bukan Basic/Pro); label Basic &amp; Pro ditampilkan sebagai sebutan sekunder.</div></div>
+  </section>
+
+  <!-- ============ 6 PENGGUNA ============ -->
+  <section class="scr-sec" id="s6">
+    <h2><span class="no">W-SA-06</span>Pengguna global <span class="rt">/users</span></h2>
+    <p class="d">Semua akun lintas tenant. Email disamarkan secara default; Super Admin membuka email lengkap per akun dan tindakannya tercatat di audit.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="pengguna" data-crumb="Akses &amp; keamanan / Pengguna" data-create="Buat pengguna">
+        <div class="ph"><div><h3>Pengguna</h3><p>671 akun · 46 akun web · 625 hanya mobile · 2FA aktif 39 dari 46 akun web</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="card p0">
+          <div class="toolbar">
+            <div class="search sm"><i data-i="search" class="sm"></i>Cari nama atau email</div>
+            <span class="fbtn on"><i data-i="building" class="sm"></i>Tenant: semua<i data-i="chevD" class="sm"></i></span>
+            <span class="fbtn on">Role: akun web<span class="x"><i data-i="x" class="sm"></i></span></span>
+            <span class="fbtn">2FA<i data-i="chevD" class="sm"></i></span>
+            <span class="fbtn">Status<i data-i="chevD" class="sm"></i></span>
+            <span class="small muted mla">46 hasil</span>
+          </div>
+          <table class="tbl">
+            <tr><th class="cb"><span class="cbx"></span></th><th>Pengguna</th><th>Tenant</th><th>Role</th><th>2FA</th><th>Login terakhir</th><th>Status</th></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a3">FS</span><div><b>Farhan Suryadicka</b><small class="mono">farhan.s•••@aranus.id</small></div></div></td><td class="small">Aranus Tech</td><td><span class="st br">Super Admin</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">Hari ini 07.41</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr class="sel"><td><span class="cbx on"></span></td><td><div class="who"><span class="av a4">DA</span><div><b>Dimas Aditya</b><small class="mono">dimas.a•••@pti.co.id</small></div></div></td><td class="small">PT Perseverance</td><td><span class="st vi">Admin Perusahaan</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">Hari ini 07.30</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a1">RW</span><div><b>Rina Wulandari</b><small class="mono">rina.w•••@pti.co.id</small></div></div></td><td class="small">PT Perseverance</td><td><span class="st info">Management</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">Hari ini 07.12</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a2">BS</span><div><b>Budi Santoso</b><small class="mono">budi.s•••@pti.co.id</small></div></div></td><td class="small">PT Perseverance</td><td><span class="st n">CEO</span></td><td><span class="st warn"><i data-i="alert" class="sm"></i>Belum</span></td><td class="small">16 Nov 19.04</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a6">LW</span><div><b>Lin Wei-Ting</b><small class="mono">weiting.l•••@pti-tw.com</small></div></div></td><td class="small">PT Perseverance</td><td><span class="st info">Taiwan Account</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">16 Nov 15.22</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a5">HG</span><div><b>Hendra Gunawan</b><small class="mono">hendra.g•••@pti.co.id</small></div></div></td><td class="small">PT Perseverance</td><td><span class="st n">R&amp;D Leader</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">15 Nov 10.48</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a2">WH</span><div><b>Wahyu Hidayat</b><small class="mono">wahyu.h•••@deltakemas.co.id</small></div></div></td><td class="small">PT Delta Kemas</td><td><span class="st vi">Admin Perusahaan</span></td><td><span class="st warn"><i data-i="alert" class="sm"></i>Belum</span></td><td class="small">Hari ini 06.58</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a1">AP</span><div><b>Agus Prasetyo</b><small class="mono">agus.p•••@sinarlogam.co.id</small></div></div></td><td class="small">PT Sinar Logam</td><td><span class="st vi">Admin Perusahaan</span></td><td><span class="st ok"><i data-i="shieldCheck" class="sm"></i>Aktif</span></td><td class="small">14 Nov 08.15</td><td><span class="st ok dot">Aktif</span></td></tr>
+            <tr><td><span class="cbx"></span></td><td><div class="who"><span class="av a4">JS</span><div><b>Joko Susilo</b><small class="mono">joko.s•••@karyabaja.id</small></div></div></td><td class="small">CV Karya Baja</td><td><span class="st vi">Admin Perusahaan</span></td><td><span class="st n">Mati</span></td><td class="small">2 Okt 13.40</td><td><span class="st dg dot">Diblokir</span></td></tr>
+          </table>
+          <div class="card-f"><b style="color:var(--text)">1 dipilih</b><span class="btn ghost sm"><i data-i="logout" class="sm"></i>Paksa logout</span><span class="btn ghost sm"><i data-i="key" class="sm"></i>Reset sandi</span><div class="r pager"><span>1–9 dari 46</span><a href="#"><i data-i="chevL" class="sm"></i></a><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#"><i data-i="chevR" class="sm"></i></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Default menyaring akun web (46) agar 625 akun karyawan mobile tidak menenggelamkan admin. Kolom 2FA menonjolkan akun berisiko.</div><div><b>State</b>Tanpa hasil: "Tidak ada pengguna" + hapus filter. Akun tenant ditangguhkan otomatis berstatus Diblokir.</div><div><b>Beda role</b>Admin Perusahaan melihat versi tersaring ke tenantnya sendiri tanpa kolom Tenant dan tanpa role Super Admin.</div></div>
+  </section>
+
+  <!-- ============ 7 DETAIL PENGGUNA ============ -->
+  <section class="scr-sec" id="s7">
+    <h2><span class="no">W-SA-07</span>Detail &amp; edit pengguna <span class="rt">/users/{id}</span></h2>
+    <p class="d">Satu akun: identitas, role, tenant, dan tindakan keamanan. Tindakan berdampak (reset, paksa logout, matikan 2FA) dikelompokkan dan dicatat.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="pengguna" data-crumb="Pengguna / Dimas Aditya">
+        <div class="ph"><div class="who"><span class="av xl a4">DA</span><div><h3>Dimas Aditya</h3><p class="row" style="gap:8px"><span class="st vi">Admin Perusahaan</span><span class="st ok dot">Aktif</span><span class="muted small">PT Perseverance · dibuat 12 Jan 2025</span></p></div></div>
+          <div class="acts"><span class="btn ghost">Batal</span><span class="btn"><i data-i="check" class="sm"></i>Simpan perubahan</span></div></div>
+        <div class="g g2">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Informasi akun</h4></div>
+              <div class="form">
+                <div class="fld"><label>Nama lengkap</label><div class="inp">Dimas Aditya</div></div>
+                <div class="fld"><label>Email</label><div class="inp">dimas.aditya@pti.co.id<span class="suf"><i data-i="eye" class="sm"></i></span></div></div>
+                <div class="fld"><label>Tenant</label><div class="inp sel"><span class="tl ai br" style="width:22px;height:22px;border-radius:6px;font-size:9px">PTI</span>PT Perseverance</div></div>
+                <div class="fld"><label>Role</label><div class="inp sel focus">Admin Perusahaan</div></div>
+                <div class="fld full"><div class="alert n"><i data-i="info" class="sm"></i><span>Admin Perusahaan: semua izin operasional tenant + kelola pengguna tenantnya. Tidak bisa mengubah paket atau peran.</span></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Riwayat login</h4><div class="r">30 hari · 41 login</div></div>
+              <table class="tbl dense">
+                <tr><th>Waktu</th><th>Perangkat · lokasi</th><th>Hasil</th></tr>
+                <tr><td class="small nw">17 Nov 07.30</td><td><div class="small">Chrome · Windows</div><div class="xs muted mono">103.28.x.x · Cikarang</div></td><td><span class="st ok dot">Berhasil</span></td></tr>
+                <tr><td class="small nw">16 Nov 21.14</td><td><div class="small">Safari · iPhone</div><div class="xs muted mono">114.10.x.x · Bekasi</div></td><td><span class="st ok dot">Berhasil</span></td></tr>
+                <tr><td class="small nw">16 Nov 21.13</td><td><div class="small">Safari · iPhone</div><div class="xs muted mono">114.10.x.x · Bekasi</div></td><td><span class="st warn dot">2FA salah</span></td></tr>
+                <tr><td class="small nw">15 Nov 08.02</td><td><div class="small">Chrome · Windows</div><div class="xs muted mono">103.28.x.x · Cikarang</div></td><td><span class="st ok dot">Berhasil</span></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Keamanan</h4></div>
+              <div class="list">
+                <div class="li"><span class="ai ok"><i data-i="shieldCheck" class="sm"></i></span><div><b>Autentikasi dua faktor</b><small>Aplikasi authenticator · sejak 3 Feb 2025</small></div><div class="r"><span class="tog on"></span></div></div>
+                <div class="li"><span class="ai info"><i data-i="key" class="sm"></i></span><div><b>Kata sandi</b><small>Diubah 41 hari lalu · berlaku sampai 4 Jan 2027</small></div><div class="r"><span class="btn ghost sm">Kirim tautan reset</span></div></div>
+                <div class="li"><span class="ai warn"><i data-i="logout" class="sm"></i></span><div><b>Sesi aktif</b><small>3 sesi: 2 web, 1 token mobile</small></div><div class="r"><span class="btn danger sm">Paksa logout semua</span></div></div>
+                <div class="li"><span class="ai dg"><i data-i="userX" class="sm"></i></span><div><b>Nonaktifkan akun</b><small>Login diblokir, data tetap</small></div><div class="r"><span class="btn danger sm">Nonaktifkan</span></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Sesi aktif</h4></div>
+              <div class="list">
+                <div class="li"><span class="ai n"><i data-i="globe" class="sm"></i></span><div><b>Chrome · Windows 11</b><small>Cikarang · aktif sekarang</small></div><div class="r"><span class="st ok dot">Sesi ini</span></div></div>
+                <div class="li"><span class="ai n"><i data-i="phone" class="sm"></i></span><div><b>Safari · iPhone 13</b><small>Bekasi · 16 Nov 21.14</small></div><div class="r"><span class="btn link sm">Cabut</span></div></div>
+                <div class="li"><span class="ai n"><i data-i="phone" class="sm"></i></span><div><b>Token mobile · Android</b><small>Berakhir 12 Des 2026 (30 hari)</small></div><div class="r"><span class="btn link sm">Cabut</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Show dan edit lama terpisah dua halaman. Digabung: field bisa diubah langsung, tindakan keamanan di kartu sendiri dengan warna bahaya.</div><div><b>State</b>Mematikan 2FA admin memunculkan modal konfirmasi + alasan. Pengguna tanpa sesi: "Tidak ada sesi aktif".</div><div><b>Beda role</b>Admin Perusahaan bisa reset sandi pengguna tenantnya, tapi tidak bisa mematikan 2FA orang lain atau memindah tenant.</div></div>
+  </section>
+
+  <!-- ============ 8 BUAT PENGGUNA ============ -->
+  <section class="scr-sec" id="s8">
+    <h2><span class="no">W-SA-08</span>Buat pengguna <span class="rt">/users/create</span></h2>
+    <p class="d">Form berbagian dengan penjelasan setiap role, supaya Super Admin tidak salah memberi akses (misal memberi Admin Perusahaan ke staf Taiwan).</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="pengguna" data-crumb="Pengguna / Buat pengguna">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Pengguna</a><h3>Buat pengguna</h3><p>Akun web untuk admin, manajemen, atau Taiwan. Karyawan dibuat dari modul Karyawan tenant.</p></div></div>
+        <div class="card p0"><div style="padding:0 22px">
+          <div class="form-sec"><div><h5>Identitas</h5><p>Email dipakai untuk login dan undangan.</p></div>
+            <div class="form"><div class="fld"><label>Nama lengkap <b class="rq">*</b></label><div class="inp">Sari Oktavia</div></div><div class="fld"><label>Email <b class="rq">*</b></label><div class="inp focus">sari.oktavia@pti.co.id</div></div></div></div>
+          <div class="form-sec"><div><h5>Tenant &amp; peran</h5><p>Peran menentukan menu dan izin. Bisa diubah nanti.</p></div>
+            <div class="stack" style="gap:12px">
+              <div class="fld"><label>Tenant <b class="rq">*</b></label><div class="inp sel"><span class="tl ai br" style="width:22px;height:22px;border-radius:6px;font-size:9px">PTI</span>PT Perseverance Technology Indonesia</div></div>
+              <div class="g g3" style="gap:10px">
+                <div class="opt"><span class="radio"></span><div><b class="small">Admin Perusahaan</b><div class="xs muted">Semua operasional + kelola pengguna tenant</div></div></div>
+                <div class="opt on"><span class="radio on"></span><div><b class="small">Management</b><div class="xs muted">HRD: karyawan, absensi, cuti, payroll, persetujuan</div></div></div>
+                <div class="opt"><span class="radio"></span><div><b class="small">CEO</b><div class="xs muted">Dashboard, laporan, persetujuan akhir, audit</div></div></div>
+                <div class="opt"><span class="radio"></span><div><b class="small">R&amp;D Leader</b><div class="xs muted">Absensi tim + persetujuan reimburse tim</div></div></div>
+                <div class="opt"><span class="radio"></span><div><b class="small">Taiwan Account</b><div class="xs muted">Baca semua data, setujui pengajuan ke pusat</div></div></div>
+                <div class="opt" style="opacity:.6"><span class="radio"></span><div><b class="small">Super Admin</b><div class="xs muted">Hanya tenant Aranus Tech</div></div></div>
+              </div>
+            </div></div>
+          <div class="form-sec"><div><h5>Akses awal</h5><p>Kata sandi tidak pernah dikirim dalam teks biasa.</p></div>
+            <div class="stack" style="gap:10px">
+              <div class="opt on"><span class="radio on"></span><div><b class="small">Kirim undangan email</b><div class="xs muted">Tautan atur sandi berlaku 48 jam</div></div></div>
+              <div class="opt"><span class="radio"></span><div><b class="small">Atur sandi sementara</b><div class="xs muted">Wajib diganti saat login pertama</div></div></div>
+              <div class="row small t2"><span class="tog on"></span>Wajibkan 2FA saat login pertama</div>
+            </div></div>
+        </div>
+        <div class="sticky-act"><span class="btn ghost">Batal</span><span class="btn"><i data-i="send" class="sm"></i>Buat &amp; kirim undangan</span></div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Pilihan role sebagai kartu berpenjelasan, bukan dropdown nama teknis. Super Admin dinonaktifkan untuk tenant selain Aranus Tech.</div><div><b>State</b>Email sudah terdaftar: error di field + tautan ke akun tersebut. Kuota tidak berlaku untuk akun web.</div><div><b>Data kode</b>Kode juga punya role <code class="mono">manager_hrd</code> terpisah dari <code class="mono">management</code>; mockup menggabungkan sebagai "Management".</div></div>
+  </section>
+
+  <!-- ============ 9 PERAN ============ -->
+  <section class="scr-sec" id="s9">
+    <h2><span class="no">W-SA-09</span>Peran &amp; izin <span class="rt">/roles</span></h2>
+    <p class="d">Tujuh peran bawaan dengan jumlah pengguna dan ringkasan izin. Peran bawaan bisa disesuaikan, tidak bisa dihapus.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="peran" data-crumb="Akses &amp; keamanan / Peran &amp; Izin">
+        <div class="ph"><div><h3>Peran &amp; izin</h3><p>7 peran · 17 izin · berlaku untuk semua tenant</p></div><div class="acts"><span class="btn ghost"><i data-i="grid" class="sm"></i>Bandingkan peran</span></div></div>
+        <div class="g g4">
+          <div class="card rolec"><div class="top"><span class="ai br" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="shield" class="sm"></i></span><span class="mla num">2</span></div><div><b>Super Admin</b><div class="xs muted mono">super_admin</div></div><div class="mini"><div class="prog b"><i style="width:100%"></i></div>17/17</div><div class="tags"><span class="tag">Semua izin</span><span class="tag">Lintas tenant</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai vi" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="building" class="sm"></i></span><span class="mla num">9</span></div><div><b>Admin Perusahaan</b><div class="xs muted mono">company_admin</div></div><div class="mini"><div class="prog"><i style="width:94%"></i></div>16/17</div><div class="tags"><span class="tag">Operasional</span><span class="tag">Kelola pengguna</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai n" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="briefcase" class="sm"></i></span><span class="mla num">6</span></div><div><b>CEO</b><div class="xs muted mono">ceo</div></div><div class="mini"><div class="prog"><i style="width:47%"></i></div>8/17</div><div class="tags"><span class="tag">Laporan</span><span class="tag">Setujui reimburse</span><span class="tag">Audit</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai info" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="users" class="sm"></i></span><span class="mla num">21</span></div><div><b>Management</b><div class="xs muted mono">management</div></div><div class="mini"><div class="prog"><i style="width:88%"></i></div>15/17</div><div class="tags"><span class="tag">Payroll</span><span class="tag">Setujui cuti/lembur</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai ok" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="target" class="sm"></i></span><span class="mla num">5</span></div><div><b>R&amp;D Leader</b><div class="xs muted mono">rd_leader</div></div><div class="mini"><div class="prog"><i style="width:29%"></i></div>5/17</div><div class="tags"><span class="tag">Absensi tim</span><span class="tag">Reimburse tim</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai info" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="translate" class="sm"></i></span><span class="mla num">3</span></div><div><b>Taiwan Account</b><div class="xs muted mono">taiwan_account</div></div><div class="mini"><div class="prog"><i style="width:35%"></i></div>6/17</div><div class="tags"><span class="tag">Baca saja</span><span class="tag">Pengajuan pusat</span></div></div>
+          <div class="card rolec"><div class="top"><span class="ai warn" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="user" class="sm"></i></span><span class="mla num">625</span></div><div><b>Karyawan</b><div class="xs muted mono">employee</div></div><div class="mini"><div class="prog"><i style="width:0%"></i></div>0/17</div><div class="tags"><span class="tag">Aplikasi mobile</span><span class="tag">Akun sendiri</span></div></div>
+          <div class="card dashc"><span class="ai n" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="plus" class="sm"></i></span><b>Peran khusus</b>Salin dari peran bawaan lalu sesuaikan izin.</div>
+        </div>
+        <div class="alert n mt16"><i data-i="info" class="sm"></i><span>Izin Karyawan dihitung dari aplikasi mobile (absen, pengajuan, slip sendiri), bukan dari 17 izin web.</span></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Kartu memperlihatkan "seberapa luas" akses tiap peran lewat progres izin, lebih cepat dibaca daripada tabel nama izin.</div><div><b>State</b>Peran khusus tanpa pengguna bisa dihapus; peran bawaan hanya bisa diatur ulang ke default.</div><div><b>Data kode</b>Jumlah izin diambil dari seeder: <code class="mono">super_admin</code> semua, <code class="mono">company_admin</code> = operasional + <code class="mono">manage_users</code>, CEO 8, R&amp;D 5, Taiwan 6.</div></div>
+  </section>
+
+  <!-- ============ 10 EDIT PERAN ============ -->
+  <section class="scr-sec" id="s10">
+    <h2><span class="no">W-SA-10</span>Edit peran · Management <span class="rt">/roles/{id}/edit</span></h2>
+    <p class="d">Matriks modul × aksi. Baris berisi data sensitif (payroll, data pribadi) disorot, dan perubahan dirangkum sebelum disimpan.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="peran" data-crumb="Peran &amp; Izin / Management">
+        <div class="ph"><div><a class="back" href="#"><i data-i="arrowL" class="sm"></i>Peran &amp; izin</a><h3>Management</h3><p>21 pengguna di 5 tenant · peran bawaan</p></div><div class="acts"><span class="btn ghost"><i data-i="refresh" class="sm"></i>Atur ulang ke default</span><span class="btn"><i data-i="check" class="sm"></i>Simpan</span></div></div>
+        <div class="g g-31">
+          <div class="card p0">
+            <div class="alert warn" style="margin:14px 14px 0"><i data-i="alert" class="sm"></i><div><b>2 izin sensitif aktif</b><span class="alert-txt">Payroll dan Data pribadi karyawan berisi gaji, NIK, dan rekening. Berikan hanya bila peran memang memprosesnya.</span></div></div>
+            <table class="tbl dense pm" style="margin-top:10px">
+              <tr><th>Modul</th><th class="c">Lihat</th><th class="c">Buat</th><th class="c">Ubah</th><th class="c">Hapus</th><th class="c">Setujui</th></tr>
+              <tr><td><b>Dashboard</b></td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td><td class="c na">–</td><td class="c na">–</td><td class="c na">–</td></tr>
+              <tr class="sens"><td><b>Data pribadi karyawan</b> <span class="st warn">Sensitif</span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx"></span></td><td class="c na">–</td></tr>
+              <tr><td><b>Absensi</b></td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td><td class="c"><span class="cbx on"></span></td></tr>
+              <tr><td><b>Cuti &amp; izin</b></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx on"></span></td></tr>
+              <tr><td><b>Lembur</b></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx on"></span></td></tr>
+              <tr class="sens"><td><b>Payroll</b> <span class="st warn">Sensitif</span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx"></span></td></tr>
+              <tr><td><b>Reimburse</b></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx on"></span></td></tr>
+              <tr><td><b>Laporan</b> <span class="xs muted">setujui = ekspor</span></td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td><td class="c na">–</td><td class="c na">–</td><td class="c"><span class="cbx on"></span></td></tr>
+              <tr><td><b>Dokumen bersama</b></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td></tr>
+              <tr><td><b>Pengguna</b></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx"></span></td><td class="c"><span class="cbx"></span></td><td class="c na">–</td></tr>
+              <tr><td><b>Audit log</b></td><td class="c"><span class="cbx on"></span></td><td class="c na">–</td><td class="c na">–</td><td class="c na">–</td><td class="c na">–</td></tr>
+            </table>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Perubahan belum disimpan</h4><span class="cnt">2</span></div>
+              <div class="list">
+                <div class="li"><span class="ai ok"><i data-i="plus" class="sm"></i></span><div><b>Dokumen · Hapus</b><small>ditambahkan</small></div></div>
+                <div class="li"><span class="ai dg"><i data-i="minus" class="sm"></i></span><div><b>Data pribadi · Hapus</b><small>dicabut</small></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Dampak</h4></div>
+              <div class="small t2">Berlaku untuk 21 pengguna saat login berikutnya.</div>
+              <div class="avs mt12"><span class="av sm a1">RW</span><span class="av sm a2">AP</span><span class="av sm a3">LM</span><span class="av sm a4">YH</span><span class="av sm a5">+17</span></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Kode izin</h4></div>
+              <div class="xs muted">Dipetakan ke izin sistem:</div>
+              <div class="tags row w mt8" style="gap:4px"><span class="tag mono">manage_payroll</span><span class="tag mono">manage_employees</span><span class="tag mono">approve_leave</span><span class="tag mono">approve_overtime</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Matriks lebih mudah diaudit daripada daftar 17 izin datar. "–" berarti aksi tidak berlaku untuk modul itu.</div><div><b>State</b>Mengaktifkan izin sensitif memunculkan konfirmasi. Peran Super Admin terkunci (semua dicentang, tidak bisa diubah).</div><div><b>Data kode</b>Kode sekarang punya 17 izin datar (<code class="mono">manage_*, approve_*, view_*</code>). Matriks ini usulan; butuh pemetaan atau migrasi izin.</div></div>
+  </section>
+
+  <!-- ============ 11 AUDIT ============ -->
+  <section class="scr-sec" id="s11">
+    <h2><span class="no">W-SA-11</span>Audit trail sistem <span class="rt">/audit-logs</span></h2>
+    <p class="d">Jejak perubahan lintas tenant dengan filter. Klik baris membuka drawer berisi nilai lama dan baru.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="audit" data-crumb="Akses &amp; keamanan / Audit Trail">
+        <div class="ph"><div><h3>Audit trail</h3><p>2.418 kejadian 30 hari terakhir · disimpan 365 hari</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Ekspor</span></div></div>
+        <div class="card p0">
+          <div class="toolbar">
+            <div class="search sm"><i data-i="search" class="sm"></i>Cari pelaku atau objek</div>
+            <span class="fbtn on"><i data-i="cal" class="sm"></i>1–17 Nov 2026</span>
+            <span class="fbtn">Tenant<i data-i="chevD" class="sm"></i></span>
+            <span class="fbtn on">Aksi: ubah<span class="x"><i data-i="x" class="sm"></i></span></span>
+          </div>
+          <table class="tbl dense">
+            <tr><th>Waktu</th><th>Pelaku</th><th>Tenant</th><th>Aksi</th><th>Objek</th></tr>
+            <tr class="sel"><td class="small">17 Nov 07.41</td><td><div class="who"><span class="av sm a3">FS</span><b>Farhan S.</b></div></td><td class="small nw">Global</td><td><span class="st warn">Ubah</span></td><td class="small">Peran Management</td></tr>
+            <tr><td class="small">17 Nov 07.30</td><td><div class="who"><span class="av sm a4">DA</span><b>Dimas A.</b></div></td><td class="small nw">PTI</td><td><span class="st ok">Buat</span></td><td class="small">Karyawan PTI-0298</td></tr>
+            <tr><td class="small">16 Nov 22.05</td><td><div class="who"><span class="av sm a3">FS</span><b>Farhan S.</b></div></td><td class="small nw">Karya Baja</td><td><span class="st dg">Tangguhkan</span></td><td class="small">CV Karya Baja Mandiri</td></tr>
+            <tr><td class="small">16 Nov 16.40</td><td><div class="who"><span class="av sm a1">RW</span><b>Rina W.</b></div></td><td class="small nw">PTI</td><td><span class="st warn">Ubah</span></td><td class="small">Kantor Pusat PTI · radius</td></tr>
+            <tr><td class="small">16 Nov 14.12</td><td><div class="who"><span class="av sm a2">WH</span><b>Wahyu H.</b></div></td><td class="small nw">Delta Kemas</td><td><span class="st info">Impor</span></td><td class="small">132 karyawan Delta Kemas</td></tr>
+            <tr><td class="small">16 Nov 09.20</td><td><div class="who"><span class="av sm a6">LW</span><b>Lin W.</b></div></td><td class="small nw">PTI</td><td><span class="st ok">Setujui</span></td><td class="small">Pengajuan pusat #PP-0412</td></tr>
+            <tr><td class="small">15 Nov 23.01</td><td><span class="who"><span class="av sm">SY</span><b>Sistem</b></span></td><td class="small nw">PTI</td><td><span class="st n">Jadwal</span></td><td class="small">Tarik data payroll Nov</td></tr>
+            <tr><td class="small">15 Nov 10.33</td><td><div class="who"><span class="av sm a1">AP</span><b>Agus P.</b></div></td><td class="small nw">Sinar Logam</td><td><span class="st dg">Hapus</span></td><td class="small">Dokumen SOP-lama.pdf</td></tr>
+            <tr><td class="small">14 Nov 08.10</td><td><div class="who"><span class="av sm a3">FS</span><b>Farhan S.</b></div></td><td class="small nw">Arta Niaga</td><td><span class="st warn">Ubah</span></td><td class="small">Kuota PT Arta Niaga</td></tr>
+          </table>
+        </div>
+        <div class="overlay right"><div class="drawer">
+          <div class="dh"><span class="ai warn" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="key" class="sm"></i></span><div><b>Peran Management diubah</b><div class="xs muted">#AUD-24187 · 17 Nov 2026 07.41.08</div></div><span class="icon-btn mla"><i data-i="x" class="sm"></i></span></div>
+          <div class="db">
+            <dl class="dl" style="grid-template-columns:110px 1fr">
+              <dt>Pelaku</dt><dd>Farhan Suryadicka · Super Admin</dd><dt>Tenant</dt><dd>Semua tenant (global)</dd><dt>IP</dt><dd class="mono">103.147.x.x</dd><dt>Perangkat</dt><dd>Chrome 131 · macOS</dd><dt>Dampak</dt><dd>21 pengguna</dd>
+            </dl>
+            <div><div class="small b mb12" style="margin-bottom:6px">Perubahan</div>
+<div class="code">permissions.dokumen.delete
+  <span class="diff-old">false</span>  →  <span class="diff-new">true</span>
+
+permissions.data_pribadi.delete
+  <span class="diff-old">true</span>  →  <span class="diff-new">false</span>
+
+updated_at
+  <span class="diff-old">2026-10-02 09:14</span>
+  <span class="diff-new">2026-11-17 07:41</span></div></div>
+            <div class="alert n"><i data-i="info" class="sm"></i><span>Catatan audit tidak bisa diubah atau dihapus, termasuk oleh Super Admin.</span></div>
+          </div>
+          <div class="df"><span class="btn ghost"><i data-i="copy" class="sm"></i>Salin JSON</span><span class="btn ghost"><i data-i="history" class="sm"></i>Riwayat objek</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Halaman show lama diganti drawer agar konteks daftar tidak hilang. Diff berwarna + coret, bukan warna saja.</div><div><b>State</b>Kejadian tanpa diff (login, ekspor): drawer hanya metadata. Filter tanpa hasil: kosong + rentang tanggal disarankan.</div><div><b>Beda role</b>Admin Perusahaan, Management, dan CEO hanya melihat audit tenantnya, tanpa kejadian global.</div></div>
+  </section>
+
+  <!-- ============ 12 INTEGRASI ============ -->
+  <section class="scr-sec" id="s12">
+    <h2><span class="no">W-SA-12</span>Integrasi &amp; API + rotasi kunci <span class="rt">/settings/integrations</span></h2>
+    <p class="d">Status setiap layanan luar dan kunci API. Rotasi kunci memakai masa tenggang agar aplikasi mobile tidak putus.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="integrasi" data-crumb="Sistem / Integrasi &amp; API">
+        <div class="ph"><div><h3>Integrasi &amp; API</h3><p>5 integrasi · 1 perlu perhatian · dicek otomatis tiap 60 detik</p></div><div class="acts"><span class="btn ghost"><i data-i="refresh" class="sm"></i>Uji semua</span></div></div>
+        <div class="g g3">
+          <div class="card intg"><div class="top"><span class="ai warn"><i data-i="face"></i></span><div><b>Face service</b><div class="xs muted mono">face.aranus.id</div></div><span class="st warn dot mla">Lambat</span></div>
+            <div class="mt"><div><small>Latensi p95</small><b class="num">1.240 ms</b></div><div><small>Versi model</small><b>arcface-r100 v2.3</b></div><div><small>Ambang cocok</small><b class="num">0,45</b></div><div><small>Anti-spoof</small><b class="num">0,60</b></div></div></div>
+          <div class="card intg"><div class="top"><span class="ai ok"><i data-i="bell"></i></span><div><b>Firebase FCM</b><div class="xs muted mono">pti-hrms-prod</div></div><span class="st ok dot mla">Normal</span></div>
+            <div class="mt"><div><small>Token perangkat</small><b class="num">604</b></div><div><small>Terkirim 24 jam</small><b class="num">99,4%</b></div><div><small>Kanal</small><b>sapa-default</b></div><div><small>Gagal 24 jam</small><b class="num">21</b></div></div></div>
+          <div class="card intg"><div class="top"><span class="ai info"><i data-i="mail"></i></span><div><b>Email SMTP</b><div class="xs muted mono">smtp.mailgun.org:587</div></div><span class="st ok dot mla">Aktif</span></div>
+            <div class="mt"><div><small>Pengirim</small><b>noreply@aranus.id</b></div><div><small>Terkirim hari ini</small><b class="num">86</b></div><div><small>Bounce 7 hari</small><b class="num">0,8%</b></div><div><small>TLS</small><b>STARTTLS</b></div></div></div>
+          <div class="card intg"><div class="top"><span class="ai ok"><i data-i="pin"></i></span><div><b>Peta OSM tile</b><div class="xs muted mono">tile.openstreetmap.org</div></div><span class="st ok dot mla">Normal</span></div>
+            <div class="mt"><div><small>Permintaan 24 jam</small><b class="num">12.880</b></div><div><small>Cache kena</small><b class="num">91%</b></div><div><small>Dipakai di</small><b>Geofence</b></div><div><small>Batas wajar</small><b>Aman</b></div></div></div>
+          <div class="card intg"><div class="top"><span class="ai vi"><i data-i="zap"></i></span><div><b>Webhook</b><div class="xs muted">2 endpoint · Enterprise</div></div><span class="st n dot mla">1 dijeda</span></div>
+            <div class="mt"><div><small>Event</small><b>attendance.created</b></div><div><small>Sukses 7 hari</small><b class="num">98,1%</b></div><div><small>Percobaan ulang</small><b>5× bertahap</b></div><div><small>Terakhir</small><b>07.50</b></div></div></div>
+          <div class="card dashc"><span class="ai n" style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center"><i data-i="plus" class="sm"></i></span><b>Tambah integrasi</b>Webhook, SSO, atau penyedia SMS</div>
+        </div>
+        <div class="card p0 mt16">
+          <div class="card-h"><h4>Kunci API</h4><span class="r"><span class="btn ghost sm"><i data-i="plus" class="sm"></i>Kunci baru</span></span></div>
+          <div class="keyrow h"><span>Nama</span><span>Kunci</span><span>Dibuat</span><span>Terakhir dipakai</span><span></span></div>
+          <div class="keyrow"><b>Face service</b><span class="mono muted">fs_live_••••••••3f9a</span><span class="small">1 Nov 2026</span><span class="small">17 Nov 07.52</span><span class="btn soft sm"><i data-i="refresh" class="sm"></i>Rotasi</span></div>
+          <div class="keyrow"><b>Aplikasi mobile</b><span class="mono muted">mb_live_••••••••a71c</span><span class="small">12 Jan 2025</span><span class="small">17 Nov 07.52</span><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Rotasi</span></div>
+          <div class="keyrow"><b>Webhook Arta Niaga</b><span class="mono muted">wh_live_••••••••0d42</span><span class="small">9 Jun 2026</span><span class="small">17 Nov 07.50</span><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Rotasi</span></div>
+        </div>
+        <div class="overlay"><div class="modal">
+          <div class="mh"><span class="ai warn" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none"><i data-i="refresh"></i></span><div><h4>Rotasi kunci Face service</h4><p>Kunci baru dibuat; kunci lama tetap berlaku selama masa tenggang.</p></div></div>
+          <div class="mb stack" style="gap:12px">
+            <div class="fld"><label>Masa tenggang kunci lama</label><div class="pills" style="align-self:flex-start"><a href="#">Langsung</a><a href="#" class="on">24 jam</a><a href="#">7 hari</a></div><div class="hint">Kunci lama <span class="mono">••••3f9a</span> berhenti 18 Nov 2026 07.52.</div></div>
+            <div class="fld"><label>Kunci baru (tampil sekali)</label><div class="inp mono" style="font-size:12.5px">fs_live_9Kq2xT7mVb4Lw8Rz1Hc6<span class="suf"><i data-i="copy" class="sm"></i></span></div></div>
+            <div class="alert warn"><i data-i="alert" class="sm"></i><span>Perbarui <span class="mono">FACE_API_KEY</span> di server face-service sebelum masa tenggang habis, atau absensi wajah gagal di semua tenant.</span></div>
+          </div>
+          <div class="mf"><span class="btn ghost">Batal</span><span class="btn"><i data-i="check" class="sm"></i>Saya sudah menyalin kunci</span></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Satu kartu per integrasi dengan 4 angka penting; kunci selalu tersamar kecuali tepat setelah dibuat.</div><div><b>State</b>Layanan mati: kartu merah + tombol "Uji koneksi" dan pesan error terakhir. Kunci belum diisi: "Kosong" (seperti kode lama).</div><div><b>Data kode</b>Halaman lama memuat face health (URL, latensi, ambang, kunci API, timeout), statistik FCM (token pengguna/karyawan, kanal), dan status SMTP.</div></div>
+  </section>
+
+  <!-- ============ 13 STATUS ============ -->
+  <section class="scr-sec" id="s13">
+    <h2><span class="no">W-SA-13</span>Status layanan <span class="rt">/system/health</span></h2>
+    <p class="d">Uptime 30 hari per layanan, insiden terbaru, dan antrean job. Dipakai saat tenant melapor "absen tidak bisa".</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="kesehatan" data-crumb="Sistem / Status Layanan">
+        <div class="ph"><div><h3>Status layanan</h3><p>Diperbarui 07.52 · 1 layanan menurun</p></div><div class="acts"><span class="legend"><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--warn)"></i>Menurun</span><span><i style="background:var(--brand)"></i>Gangguan</span></span></div></div>
+        <div class="card p0">
+          <div class="card-h"><h4>Uptime 30 hari</h4><span class="r small muted">19 Okt – 17 Nov 2026</span></div>
+          <div class="svc"><div><b>API Laravel</b><small>api.hrms.aranus.id</small></div><div class="upt" data-p="oooooooooooooooooooooooooooooo"></div><div class="r"><b class="num">99,98%</b></div></div>
+          <div class="svc"><div><b>Web dashboard</b><small>hrms.aranus.id</small></div><div class="upt" data-p="oooooooooooooooooowoooooooooooo"></div><div class="r"><b class="num">99,95%</b></div></div>
+          <div class="svc"><div><b>Face-service</b><small>Verifikasi wajah</small></div><div class="upt" data-p="ooooooooodoooooooooooooooowoow"></div><div class="r"><b class="num" style="color:var(--warn)">99,12%</b></div></div>
+          <div class="svc"><div><b>Firebase FCM</b><small>Notifikasi push</small></div><div class="upt" data-p="oooooooooooooowoooooooooooooooo"></div><div class="r"><b class="num">99,90%</b></div></div>
+          <div class="svc"><div><b>Email SMTP</b><small>Mailgun</small></div><div class="upt" data-p="oooooooooooooooooooooooooooooo"></div><div class="r"><b class="num">100%</b></div></div>
+          <div class="svc"><div><b>Antrean job</b><small>Redis · 3 worker</small></div><div class="upt" data-p="oooooooooooooooooooooowooooooo"></div><div class="r"><b class="num">99,96%</b></div></div>
+        </div>
+        <div class="g g2 mt16">
+          <div class="card">
+            <div class="ch"><h4>Insiden terbaru</h4></div>
+            <div class="steps">
+              <div class="step now"><span class="sd"><i data-i="alert" class="sm"></i></span><div><b>Face-service lambat <span class="st warn">Dipantau</span></b><small>17 Nov 06.40 – sekarang · p95 1.240 ms, 11 timeout saat jam masuk shift</small></div></div>
+              <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Face-service tidak merespons <span class="st ok">Selesai</span></b><small>28 Okt 07.02 – 07.38 · 36 menit · GPU worker di-restart</small></div></div>
+              <div class="step done"><span class="sd"><i data-i="check" class="sm"></i></span><div><b>Pemeliharaan basis data <span class="st ok">Selesai</span></b><small>9 Nov 23.00 – 23.20 · terjadwal, diumumkan H-3</small></div></div>
+            </div>
+          </div>
+          <div class="card p0">
+            <div class="card-h"><h4>Antrean job</h4><span class="r"><span class="btn ghost sm"><i data-i="refresh" class="sm"></i>Ulangi gagal</span></span></div>
+            <table class="tbl dense">
+              <tr><th>Antrean</th><th class="r">Menunggu</th><th class="r">Diproses</th><th class="r">Gagal 24 j</th></tr>
+              <tr><td><b>notifications</b></td><td class="r num">18</td><td class="r num">2</td><td class="r"><span class="st dg">2</span></td></tr>
+              <tr><td><b>face-enroll</b></td><td class="r num">4</td><td class="r num">1</td><td class="r"><span class="st dg">1</span></td></tr>
+              <tr><td><b>payroll-export</b></td><td class="r num">0</td><td class="r num">0</td><td class="r"><span class="st ok">0</span></td></tr>
+              <tr><td><b>default</b></td><td class="r num">2</td><td class="r num">1</td><td class="r"><span class="st ok">0</span></td></tr>
+            </table>
+            <div class="card-f"><i data-i="alertC" class="sm" style="color:var(--danger)"></i><span><b style="color:var(--text)">SendPushNotification</b> · FCM token tidak valid · 07.31</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Bar harian memperlihatkan pola (gangguan tiap jam masuk shift) yang tidak terlihat dari satu angka uptime. Warna + legenda + persen.</div><div><b>State</b>Semua normal: banner hijau "Semua layanan berjalan". Gangguan aktif: banner merah di atas dan di Dashboard.</div><div><b>Beda role</b>Hanya Super Admin. Tenant hanya melihat banner pemeliharaan/gangguan, bukan detail infrastruktur.</div></div>
+  </section>
+
+  <!-- ============ 14 PENGATURAN ============ -->
+  <section class="scr-sec" id="s14">
+    <h2><span class="no">W-SA-14</span>Pengaturan platform <span class="rt">/settings</span></h2>
+    <p class="d">Aturan global yang berlaku untuk semua tenant: identitas platform, kebijakan kata sandi, masa token, mode pemeliharaan, dan retensi log.</p>
+    <div class="stage">
+      <div class="web" data-role="super_admin" data-active="pengaturan" data-crumb="Sistem / Pengaturan">
+        <div class="ph"><div><h3>Pengaturan platform</h3><p>Berlaku untuk 8 tenant · terakhir diubah Farhan, 2 Nov 2026</p></div></div>
+        <div class="card p0"><div style="padding:0 22px">
+          <div class="form-sec"><div><h5>Identitas platform</h5><p>Tampil di login, email, dan aplikasi mobile.</p></div>
+            <div class="form"><div class="fld"><label>Nama platform</label><div class="inp">HRMS</div></div><div class="fld"><label>Email dukungan</label><div class="inp">support@aranus.id</div></div>
+              <div class="fld full"><label>Logo</label><div class="row"><div class="logo" style="width:44px;height:44px">HR</div><span class="btn ghost sm"><i data-i="upload" class="sm"></i>Ganti logo</span><span class="xs muted">SVG/PNG, maks 512 KB</span></div></div></div></div>
+          <div class="form-sec"><div><h5>Kebijakan kata sandi</h5><p>Minimum global; tenant boleh lebih ketat.</p></div>
+            <div class="form"><div class="fld"><label>Panjang minimum</label><div class="inp num">10<span class="suf">karakter</span></div></div><div class="fld"><label>Ganti berkala</label><div class="inp num">90<span class="suf">hari</span></div></div>
+              <div class="fld full"><div class="row w" style="gap:18px"><span class="row small"><span class="cbx on"></span>Huruf besar &amp; kecil</span><span class="row small"><span class="cbx on"></span>Angka</span><span class="row small"><span class="cbx"></span>Simbol</span><span class="row small"><span class="cbx on"></span>Tolak 5 sandi terakhir</span><span class="row small"><span class="cbx on"></span>2FA wajib untuk akun admin</span></div></div></div></div>
+          <div class="form-sec"><div><h5>Sesi &amp; token</h5><p>Token mobile dipakai untuk absen tanpa login ulang.</p></div>
+            <div class="form"><div class="fld"><label>Masa berlaku token mobile</label><div class="inp num focus">30<span class="suf">hari</span></div><div class="hint">Karyawan login ulang setelah 30 hari tanpa aktivitas.</div></div><div class="fld"><label>Sesi web idle</label><div class="inp num">120<span class="suf">menit</span></div></div><div class="fld"><label>Kunci akun setelah gagal</label><div class="inp num">5<span class="suf">kali / 15 menit</span></div></div></div></div>
+          <div class="form-sec"><div><h5>Mode pemeliharaan</h5><p>Semua tenant melihat pesan ini; Super Admin tetap bisa masuk.</p></div>
+            <div class="stack" style="gap:12px"><div class="row"><span class="tog"></span><b class="small">Mode pemeliharaan nonaktif</b><span class="st n mla">Jadwal berikutnya 23 Nov 23.00</span></div>
+              <div class="fld"><label>Pesan untuk pengguna</label><div class="inp area">Sistem dalam pemeliharaan Minggu, 23 Nov 2026 pukul 23.00–23.30 WIB. Absen mobile tersimpan offline dan dikirim otomatis setelah selesai.</div></div></div></div>
+          <div class="form-sec"><div><h5>Retensi log</h5><p>Data lebih lama dihapus otomatis tiap malam.</p></div>
+            <div class="form"><div class="fld"><label>Audit trail</label><div class="inp sel">365 hari</div></div><div class="fld"><label>Riwayat login</label><div class="inp sel">180 hari</div></div><div class="fld"><label>Job gagal</label><div class="inp sel">30 hari</div></div><div class="fld"><label>Foto verifikasi absen</label><div class="inp sel">90 hari</div><div class="hint">Foto lebih lama dihapus, skor kecocokan disimpan.</div></div></div></div>
+        </div>
+        <div class="sticky-act"><span class="small muted" style="margin-right:auto;align-self:center">1 perubahan belum disimpan</span><span class="btn ghost">Batal</span><span class="btn"><i data-i="check" class="sm"></i>Simpan pengaturan</span></div></div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Pengaturan lama campur antara tenant (kantor, jadwal, cuti) dan platform. Halaman ini hanya global; pengaturan tenant tetap di role Admin Perusahaan.</div><div><b>State</b>Menyalakan pemeliharaan: modal konfirmasi + pilihan langsung/terjadwal. Nilai di bawah batas aman (sandi &lt; 8): error field.</div><div><b>Beda role</b>Admin Perusahaan tidak melihat halaman ini; masa token 30 hari tampil read-only di pengaturan tenant.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+<script>
+document.querySelectorAll('.upt[data-p]').forEach(function(u){u.innerHTML=u.dataset.p.slice(0,30).split('').map(function(c){return '<i class="'+(c==='w'?'w':c==='d'?'d':'')+'"></i>';}).join('');});
+</script>
+</body></html>

@@ -1,0 +1,625 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Absen</title>
+<link rel="stylesheet" href="assets/hr.css"><link rel="stylesheet" href="assets/mobile-d.css"><script src="assets/hr.js"></script>
+<style>
+/* ===== halaman: karyawan mobile · arah D (hanya token + gradasi merek D) ===== */
+.vD .scr.dk{background:#121317}
+.vD.dark .scr.dk{background:#0A0A0C}
+.dm-top{display:flex;align-items:center;gap:10px;padding:2px 16px 0;flex:none;min-height:44px}
+.dm-top h5{font-size:17px;font-weight:800;letter-spacing:-.02em;flex:1}
+.dm-top .mla{display:flex;gap:8px;margin-left:auto}
+.dm-top .mback{width:40px;height:40px}
+.dm-sc{padding:0 16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:hidden}
+.dm-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:14px;flex:none}
+.dm-card.p0{padding:2px 14px}
+.dm-row{display:flex;align-items:center;gap:12px;padding:11px 0}
+.dm-row+.dm-row{border-top:1px solid var(--border)}
+.dm-row .ic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none}
+.dm-row b{display:block;font-size:13.5px}.dm-row small{display:block;font-size:12px;color:var(--text-3)}
+.dm-row .r{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.ic.rs{background:#FDEBEC;color:var(--brand-600)}.ic.ig{background:#ECEEFC;color:#3730A3}.ic.gr{background:#E9F5EE;color:#166534}.ic.am{background:#FEF3E2;color:#92400E}.ic.nt{background:var(--surface-3);color:var(--text-2)}
+.vD.dark .ic.rs,.vD.dark .ic.ig,.vD.dark .ic.gr,.vD.dark .ic.am{background:#26262B}
+.vD.dark .ic.rs{color:#FDA4AF}.vD.dark .ic.ig{color:#A5B4FC}.vD.dark .ic.gr{color:#86EFAC}.vD.dark .ic.am{color:#FCD34D}
+.tk-r{background:#FDEBEC;color:var(--brand-600)}.tk-i{background:#ECEEFC;color:#3730A3}.tk-g{background:#E9F5EE;color:#166534}.tk-a{background:#FEF3E2;color:#92400E}
+.vD.dark .tk-r,.vD.dark .tk-i,.vD.dark .tk-g,.vD.dark .tk-a{background:#1F1F23}
+.vD.dark .tk-r{color:#FDA4AF}.vD.dark .tk-i{color:#A5B4FC}.vD.dark .tk-g{color:#86EFAC}.vD.dark .tk-a{color:#FCD34D}
+.dm-act{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;z-index:8}
+.dm-btn{flex:1;height:52px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;background:var(--brand-500);color:#fff;box-shadow:0 10px 20px -8px color-mix(in srgb,var(--brand-500) 55%,transparent);white-space:nowrap;min-width:0}
+.dm-btn.gh{background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.dm-btn.dk{background:#18181B;color:#fff;box-shadow:none}
+.vD.dark .dm-btn.dk{background:#fff;color:#18181B}
+.dm-btn.w{background:#fff;color:var(--brand-700);box-shadow:none}
+.dm-btn.wg{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.dm-btn.dis{opacity:.45;box-shadow:none}
+.dm-btn.sm{flex:none;padding:0 22px}
+.go2.wn{background:#FDE68A;color:#7C2D12}
+.D-prog.full .dbar i{width:100%;background:linear-gradient(90deg,#86EFAC,#fff)}
+.dm-mini{position:relative;margin-top:6px;border-radius:26px;padding:14px 14px 14px 18px;display:flex;align-items:center;gap:12px;color:#fff;background:radial-gradient(120% 120% at 85% 0%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);overflow:hidden;flex:none}
+.dm-mini::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-mini>*{position:relative}
+.dm-mini .t{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}.dm-mini .t small{font-size:11px;opacity:.7;margin-left:3px;letter-spacing:0}
+.dm-mini .l{font-size:11.5px;opacity:.85;margin-top:4px;white-space:nowrap}
+.dm-mini .go{margin-left:auto;height:44px;padding:0 16px;border-radius:999px;background:#fff;color:var(--brand-700);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dm-sum4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:none}
+.dm-sum4 div{border-radius:18px;padding:10px 6px;text-align:center}
+.dm-sum4 b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.dm-sum4 small{font-size:11px;font-weight:700}
+.dm-h{display:flex;align-items:center;justify-content:space-between;flex:none;margin-top:2px}.dm-h b{font-size:14.5px}.dm-h a{font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none}
+.dm-note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:12px;flex:none}
+.dm-note .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none}
+.dm-note b{display:block;color:var(--text);font-size:13.5px;margin-bottom:1px}
+.dm-note.w{background:#FEF3E2;border-color:transparent;color:#7C2D12}.dm-note.w b{color:#7C2D12}.vD.dark .dm-note.w{background:rgba(251,191,36,.12);color:#FCD34D}.vD.dark .dm-note.w b{color:#FCD34D}
+.dm-note.i{background:#ECEEFC;border-color:transparent;color:#312E81}.dm-note.i b{color:#312E81}.vD.dark .dm-note.i{background:rgba(147,180,255,.12);color:#A5B4FC}.vD.dark .dm-note.i b{color:#A5B4FC}
+.dm-note.k{background:var(--brand-soft);border-color:transparent}
+.offb{display:flex;gap:8px;align-items:center;background:#18181B;color:#fff;border-radius:16px;padding:10px 14px;font-size:12.5px;font-weight:700;flex:none;margin:6px 16px 0}
+.vD.dark .offb{background:#fff;color:#18181B}
+.offb small{margin-left:auto;opacity:.7;font-weight:600}
+.dm-ob{flex:1;display:flex;flex-direction:column;padding:0 18px 20px;gap:14px;min-height:0}
+.dm-lgo{width:38px;height:38px;border-radius:13px;background:var(--brand-500);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.dm-obtop{display:flex;align-items:center;justify-content:space-between}.dm-obtop .sk{font-size:13.5px;font-weight:700;color:var(--text-2)}
+.dm-art{position:relative;margin-top:50px;height:318px;border-radius:30px;background:radial-gradient(120% 90% at 85% 10%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);flex:none;box-shadow:0 22px 40px -22px rgba(91,15,23,.7)}
+.dm-art::before{content:"";position:absolute;inset:0;border-radius:30px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-art .rings{position:absolute;inset:0;border-radius:30px;overflow:hidden}
+.dm-art .rings i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.dm-art .rings i.f{border:0;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.dm-art .pp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:240px;height:370px;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 84%,transparent 100%)}
+.dm-art .pp img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25))}
+.fchip{position:absolute;z-index:2;display:flex;gap:7px;align-items:center;background:var(--surface);color:var(--text);font-size:12px;font-weight:700;padding:6px 12px 6px 6px;border-radius:999px;box-shadow:0 12px 24px -10px rgba(0,0,0,.35);white-space:nowrap}
+.fchip .d{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.fchip small{display:block;font-size:10.5px;color:var(--text-3);font-weight:600;line-height:1.1}
+.eyb{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+.dm-ob h4{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.dm-ob p.s{font-size:13.5px;color:var(--text-2);margin-top:6px}
+.dm-obnav{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.dm-lg{position:absolute;left:0;right:0;top:0;height:330px;border-radius:0 0 38px 38px;background:radial-gradient(120% 90% at 85% 10%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);overflow:hidden;color:#fff;padding:62px 22px 0}
+.dm-lg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-lg .rg{position:absolute;right:-80px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.dm-lg.dm-lgs .rg{width:150px;height:150px;right:-50px;top:-50px}
+.dm-lg .dm-lgo{background:#fff;color:var(--brand-700);position:relative}
+.dm-lg>*:not(.rg){position:relative;z-index:1}
+.dm-lg h4{font-size:25px;font-weight:800;letter-spacing:-.03em;margin-top:16px;line-height:1.15;position:relative}
+.dm-lg p{font-size:12.5px;opacity:.82;margin-top:6px;max-width:190px;position:relative}
+.dm-lgb{position:absolute;left:16px;right:16px;top:244px;z-index:2}
+.dm-lgb .dm-card{display:flex;flex-direction:column;gap:11px;padding:16px;box-shadow:0 24px 40px -22px rgba(0,0,0,.35);border-radius:26px}
+.mfld{display:flex;flex-direction:column;gap:6px}.mfld label{font-size:12.5px;font-weight:700}
+.mfld .inp{min-height:48px;border-radius:16px}
+.or{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-3)}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+.chk{width:18px;height:18px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.rowx{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}.rowx a{margin-left:auto;color:var(--brand);text-decoration:none}
+.foot{text-align:center;font-size:11.5px;color:var(--text-3);padding-top:6px}
+.ferr{font-size:11.5px;color:var(--danger);font-weight:600;display:flex;gap:4px;align-items:center}
+.dm-al{display:flex;gap:10px;align-items:flex-start;background:var(--danger-soft);color:var(--danger);border-radius:16px;padding:10px 12px;font-size:12.5px}.dm-al b{display:block;font-size:13px}
+.sysb{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.sysb .fp{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);margin:4px 0}
+.sysb b{font-size:16px}.sysb small{font-size:12.5px;color:var(--text-3)}
+.sysb .ob{display:block;align-self:stretch;padding:13px;border-radius:18px;background:var(--surface-2);font-weight:700;font-size:13.5px;margin-top:6px;color:var(--info)}
+.dm-ilus{height:176px;border-radius:28px;background:radial-gradient(120% 120% at 85% 0%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);position:relative;overflow:hidden;flex:none;display:flex;align-items:flex-end;justify-content:center;color:#fff}
+.dm-ilus::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-ilus .rg{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.dm-ilus .pp{position:relative;width:132px;height:176px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.dm-ilus .pp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dm-ilus .cb{position:absolute;width:26px;height:26px;border:3px solid #fff;border-radius:8px;opacity:.9}
+.dm-ilus .cb.a{left:100px;top:22px;border-right:0;border-bottom:0}.dm-ilus .cb.b{right:100px;top:22px;border-left:0;border-bottom:0}.dm-ilus .cb.c{left:100px;bottom:18px;border-right:0;border-top:0}.dm-ilus .cb.d{right:100px;bottom:18px;border-left:0;border-top:0}
+.olist{display:flex;flex-direction:column;gap:8px}
+.olist div{display:flex;gap:12px;align-items:center;font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:10px 12px}
+.olist em{font-style:normal;width:28px;height:28px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.olist b{display:block;font-size:13.5px}.olist small{font-size:12px;color:var(--text-3)}
+.sysd{position:absolute;left:22px;right:22px;top:230px;background:var(--surface);border-radius:28px;padding:22px 18px 14px;z-index:10;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.sysd .ic{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--info-soft);color:var(--info)}
+.sysd p{font-size:15px;font-weight:700;line-height:1.35}
+.sysd .ob{display:block;padding:12px;border-radius:999px;background:var(--surface-2);font-weight:700;font-size:13.5px;margin-top:8px;color:var(--info)}
+.cam.fs{position:absolute;inset:0;height:auto;border-radius:0}
+.cam.fs img{bottom:auto;top:176px;width:300px;height:400px}
+.cam.fs img.tl{transform:translateX(-50%) perspective(500px) rotateY(20deg)}
+.cam.fs img.tr{transform:translateX(-50%) perspective(500px) rotateY(-20deg)}
+.cam.fs img.dim{filter:brightness(.45)}
+.cam.fs .frame{top:281px}
+.carc{position:absolute;left:50%;top:281px;transform:translate(-50%,-50%);z-index:2}
+.ctop{position:absolute;left:0;right:0;top:44px;z-index:3;display:flex;align-items:center;gap:10px;padding:0 16px}
+.ctop h5{flex:1;text-align:center;color:#fff;font-size:16px;font-weight:800}
+.cbtn{width:42px;height:42px;border-radius:15px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;flex:none}
+.cpill{position:absolute;left:50%;top:100px;transform:translateX(-50%);z-index:3;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:#fff;background:rgba(21,128,61,.92);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.cpill.w{background:rgba(180,83,9,.94)}
+.pose{position:absolute;left:0;right:0;top:100px;display:flex;justify-content:center;gap:6px;z-index:3}
+.pose span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72);background:rgba(255,255,255,.12);padding:5px 10px;border-radius:999px;display:inline-flex;gap:4px;align-items:center}
+.pose span.on{background:#fff;color:var(--brand-700)}.pose span.ok{background:rgba(74,222,128,.22);color:#86EFAC}
+.lmk{position:absolute;width:6px;height:6px;border-radius:50%;background:#4ADE80;z-index:2;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.cdock{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;border-radius:28px;padding:14px;background:rgba(20,20,24,.88);backdrop-filter:blur(14px);color:#fff;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,.08)}
+.cdock .ch small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#FCA5A5}
+.cdock .ch b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.cdock .ch span{font-size:12.5px;opacity:.75}
+.crow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.07)}
+.crow .ci{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);flex:none}
+.crow.now{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.crow.done .ci{background:rgba(74,222,128,.2);color:#86EFAC}
+.crow b{font-size:13px;display:block}.crow small{font-size:11.5px;opacity:.7;display:block}
+.cp{margin-left:auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.cp.ok{background:rgba(74,222,128,.2);color:#86EFAC}.cp.w{background:rgba(251,191,36,.2);color:#FCD34D}.cp.x{background:rgba(251,146,60,.2);color:#FDBA74}
+.cloc{display:flex;align-items:center;gap:10px;font-size:12px}.cloc b{display:block;font-size:12.5px}.cloc small{opacity:.7;font-size:11.5px}
+.cloc .mm{width:62px;height:40px;border-radius:12px;position:relative;overflow:hidden;flex:none;background:#2c3a30}
+.cloc .mm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#2563EB;border:2px solid #fff}
+.seg3{display:flex;gap:6px}.seg3 i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}.seg3 i.ok{background:#4ADE80}.seg3 i.on{background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,.18) 55%)}
+.qc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qc span{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;background:rgba(255,255,255,.08);border-radius:12px;padding:7px 9px}
+.qc span svg{color:#4ADE80}.qc span.bad{background:rgba(251,191,36,.18);color:#FCD34D}.qc span.bad svg{color:#FCD34D}.qc span.no{background:rgba(251,146,60,.18);color:#FDBA74}.qc span.no svg{color:#FDBA74}
+.cnote{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;opacity:.8}.cnote svg{flex:none;margin-top:1px}
+.encl{display:flex;gap:8px}.encl span{flex:1;height:92px;border-radius:18px;overflow:hidden;background:var(--surface-3);position:relative}
+.encl img{position:absolute;left:50%;top:4px;width:100px;height:134px;object-fit:cover;object-position:top;transform:translateX(-50%)}
+.encl span.l img{transform:translateX(-50%) perspective(300px) rotateY(20deg)}.encl span.r img{transform:translateX(-50%) perspective(300px) rotateY(-20deg)}
+.encl em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:10.5px;font-weight:700;background:var(--surface);color:var(--text);padding:2px 7px;border-radius:999px}
+.dm-fin{position:relative;margin-top:56px;border-radius:30px;padding:72px 18px 18px;text-align:center;color:#fff;background:radial-gradient(120% 90% at 85% 10%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);flex:none}
+.dm-fin::before{content:"";position:absolute;inset:0;border-radius:30px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-fin .phc{position:absolute;left:50%;top:-52px;transform:translateX(-50%);width:112px;height:112px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--brand-450),var(--brand-750));box-shadow:0 0 0 6px #F6F3F1}
+.vD.dark .dm-fin .phc{box-shadow:0 0 0 6px #0E0E10}
+.dm-fin .phc img{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:96px;height:128px;object-fit:cover;object-position:top}
+.dm-fin .bdg{position:absolute;left:50%;top:34px;margin-left:22px;width:34px;height:34px;border-radius:50%;background:#F59E0B;color:#fff;display:grid;place-items:center;border:4px solid #F6F3F1;z-index:2}
+.vD.dark .dm-fin .bdg{border-color:#0E0E10}
+.dm-fin h5{font-size:20px;font-weight:800;letter-spacing:-.02em;position:relative}.dm-fin p{font-size:12.5px;opacity:.85;position:relative;margin-top:2px}
+.S-A.dm .pimg{top:30px;width:212px;height:280px}
+.S-A.dm .ok{top:268px;width:54px;height:54px}
+.S-A.dm .tx{top:338px}
+.S-A.dm .tx h5{font-size:21px}.S-A.dm .tx .t{font-size:42px}
+.S-A.dm .tx .pl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:700}
+.S-A.dm .ev{position:absolute;left:16px;right:16px;top:486px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.S-A.dm .ev div{background:rgba(255,255,255,.14);border-radius:18px;padding:9px 12px;backdrop-filter:blur(6px)}
+.S-A.dm .ev small{display:block;font-size:10.5px;opacity:.8;font-weight:600}.S-A.dm .ev b{display:block;font-size:13px}.S-A.dm .ev em{font-style:normal;font-size:11px;opacity:.8}
+.S-A.dm .ac{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:8px}
+.S-A.w{background:radial-gradient(120% 70% at 50% 25%,#F59E0B 0%,#B45309 40%,#3B1D05 100%)}
+.S-A.w .ok{color:#B45309}
+.S-A.i{background:radial-gradient(120% 70% at 50% 25%,#2563EB 0%,#1E3A8A 42%,#0B1437 100%)}
+.S-A.i .ok{color:#1D4ED8}
+.dm-bad{position:relative;margin-top:62px;border-radius:30px;padding:64px 18px 16px;text-align:center;color:#fff;flex:none;background:radial-gradient(120% 100% at 85% 0%,color-mix(in srgb,var(--danger) 70%,#000) 0%,color-mix(in srgb,var(--danger) 40%,#000) 50%,#1B0A0D 100%)}
+.dm-bad::before{content:"";position:absolute;inset:0;border-radius:30px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 18px)}
+.dm-bad .phc{position:absolute;left:50%;top:-56px;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#52525B,#27272A);box-shadow:0 0 0 6px #F6F3F1}
+.vD.dark .dm-bad .phc{box-shadow:0 0 0 6px #0E0E10}
+.dm-bad .phc img{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:104px;height:138px;object-fit:cover;object-position:top;filter:grayscale(1)}
+.dm-bad .bdg{position:absolute;left:50%;top:38px;margin-left:30px;width:36px;height:36px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;border:4px solid #F6F3F1;z-index:2}
+.vD.dark .dm-bad .bdg{border-color:#0E0E10}
+.dm-bad h5{font-size:20px;font-weight:800;letter-spacing:-.02em;position:relative}.dm-bad p{font-size:12.5px;opacity:.8;position:relative;margin-top:3px}
+.dm-bad .try{position:absolute;right:14px;top:14px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;z-index:2}
+.lay{display:flex;flex-direction:column}
+.lay .ly{display:flex;gap:12px;padding:11px 0;align-items:flex-start}
+.lay .ly+.ly{border-top:1px solid var(--border)}
+.lay .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none}
+.lay .ico.ok{background:var(--ok-soft);color:var(--ok)}.lay .ico.no{background:var(--danger-soft);color:var(--danger)}.lay .ico.na{background:var(--surface-3);color:var(--text-3)}
+.lay .bd{flex:1;min-width:0}
+.lay b{display:block;font-size:13.5px}.lay small{display:block;font-size:12px;color:var(--text-3)}
+.lay .sc{height:6px;border-radius:9px;background:var(--surface-3);position:relative;margin-top:8px}
+.lay .sc i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--ok)}.lay .sc i.no{background:var(--danger)}
+.lay .sc u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);border-radius:2px}
+.lay .st{flex:none}
+.att3{display:flex;flex-direction:column}.att3 .a{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px}.att3 .a+.a{border-top:1px solid var(--border)}
+.att3 em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--danger-soft);color:var(--danger);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.att3 b{display:block;font-size:13px}.att3 small{font-size:12px;color:var(--text-3)}
+.dm-vf{background:radial-gradient(120% 70% at 50% 28%,var(--brand-400) 0%,var(--brand-600) 38%,var(--brand-900) 100%)!important;color:#fff}
+.dm-vf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px);pointer-events:none}
+.dm-vf .cen{position:absolute;left:0;right:0;top:112px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+.dm-vf .ringo{position:relative;width:176px;height:176px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 0deg,#fff 0 62%,rgba(255,255,255,.18) 62% 100%)}
+.dm-vf .ringo.slow{background:conic-gradient(from 0deg,#FDE68A 0 38%,rgba(255,255,255,.18) 38% 100%)}
+.dm-vf .ringo .in{width:162px;height:162px;border-radius:50%;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 40%,var(--brand-450),var(--brand-800));box-shadow:0 0 0 4px #5a0f19}
+.dm-vf .ringo img{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:140px;height:186px;object-fit:cover;object-position:top}
+.dm-vf h5{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:18px}.dm-vf p{font-size:13px;opacity:.85;margin-top:4px;max-width:270px}
+.dm-vf .steps{position:absolute;left:14px;right:14px;bottom:14px;z-index:3;background:var(--surface);color:var(--text);border-radius:28px;padding:8px 16px 14px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
+.dm-vf .stp{display:flex;align-items:center;gap:12px;padding:10px 0}.dm-vf .stp+.stp{border-top:1px solid var(--border)}
+.dm-vf .stp .sn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--surface-3);color:var(--text-3)}
+.dm-vf .stp.done .sn{background:var(--ok);color:#fff}
+.vD.dark .dm-vf .stp.done .sn{color:#052E16}
+.dm-vf .stp.now .sn{border:3px solid var(--surface-3);border-top-color:var(--brand);background:transparent}
+.dm-vf .stp.now .sn.w{border-top-color:var(--warn)}
+.dm-vf .stp b{font-size:13.5px;display:block}.dm-vf .stp small{font-size:12px;color:var(--text-3)}
+.dm-vf .stp .st{margin-left:auto}
+.dm-vf .inf{display:flex;gap:8px;font-size:11.5px;color:var(--text-2);background:var(--surface-2);border-radius:14px;padding:9px 11px;margin-top:6px}
+.dm-vf .inf svg{flex:none;color:var(--info);margin-top:1px}
+.dm-fmap{position:absolute!important;inset:0;height:auto!important;border-radius:0!important}
+.dm-fmap .geo{width:190px!important;height:190px!important;top:34%!important}
+.dm-fmap .me{left:78%!important;top:16%!important}
+.dm-fmap .opin{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50% 50% 50% 6px;rotate:-45deg;background:var(--brand-500);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 8px 16px -4px rgba(0,0,0,.4)}
+.dm-fmap .opin svg{rotate:45deg}
+.mlbl{position:absolute;background:#18181B;color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;z-index:3;display:flex;gap:5px;align-items:center}
+.glass{height:40px;border-radius:15px;background:var(--surface);box-shadow:0 8px 18px -8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:12px;font-weight:700;color:var(--text);flex:none}
+.dm-sh{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:32px 32px 0 0;padding:10px 18px 18px;z-index:10;box-shadow:0 -10px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:12px}
+.dm-sh::before{content:"";width:40px;height:5px;border-radius:9px;background:var(--border-strong);align-self:center;margin-bottom:2px}
+.dm-sh h6{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:9}
+.dm-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dm-g2 div{border-radius:18px;padding:10px 12px}
+.dm-g2 small{display:block;font-size:11px;font-weight:700;opacity:.8}.dm-g2 b{font-size:22px;font-weight:800;letter-spacing:-.03em}.dm-g2 b small{display:inline;font-size:12px}
+.dm-lnk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:11px 14px;border-radius:18px;background:var(--surface-2)}
+.dm-lnk .r{margin-left:auto;color:var(--text-3)}
+.rad{display:flex;gap:12px;align-items:center;border:1.5px solid var(--border);border-radius:18px;padding:11px 12px}
+.rad.on{border-color:var(--brand);background:var(--brand-soft)}
+.rad .o{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-strong);flex:none;display:grid;place-items:center}
+.rad.on .o{border-color:var(--brand)}.rad.on .o::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brand)}
+.rad b{display:block;font-size:13.5px}.rad small{font-size:12px;color:var(--text-3)}
+.chipsw{display:flex;flex-wrap:wrap;gap:6px}
+.chipsw span{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);display:inline-flex;gap:5px;align-items:center}
+.chipsw span.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.thumbs{display:flex;gap:8px}
+.thumbs span{width:76px;height:70px;border-radius:16px;background:var(--surface-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text-3);font-size:10.5px;font-weight:600}
+.thumbs span.add{border:1.5px dashed var(--border-strong);background:transparent;color:var(--brand)}
+.dm-day{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:20px;flex:none}
+.dm-day .dd{width:44px;height:48px;border-radius:15px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.dm-day .dd b{font-size:17px;font-weight:800;line-height:1}.dm-day .dd small{font-size:10.5px;color:var(--text-3);font-weight:700}
+.dm-day .tx{flex:1;min-width:0}.dm-day .tx b{font-size:13.5px;display:block}.dm-day .tx small{font-size:11.5px;color:var(--text-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-day.today{border-color:var(--brand)}.dm-day.today .dd{background:var(--brand-500)}.dm-day.today .dd b,.dm-day.today .dd small{color:#fff}
+.snack{display:flex;align-items:center;gap:10px;background:#18181B;color:#fff;border-radius:18px;padding:12px 14px;font-size:12.5px;font-weight:700;flex:none}
+.vD.dark .snack{background:#fff;color:#18181B}
+.snack a{margin-left:auto;color:#FCA5A5;font-weight:800}.vD.dark .snack a{color:var(--brand-500)}
+.dm-tl{display:flex;flex-direction:column}
+.dm-tl .t{display:flex;gap:12px;padding-bottom:14px;position:relative}
+.dm-tl .t:last-child{padding-bottom:0}
+.dm-tl .t::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--border)}
+.dm-tl .t:last-child::before{display:none}
+.dm-tl .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;background:var(--surface-3);color:var(--text-3)}
+.dm-tl .t.ok .n{background:var(--ok);color:#fff}.vD.dark .dm-tl .t.ok .n{color:#052E16}
+.dm-tl .t.now .n{background:#F59E0B;color:#fff}
+.dm-tl b{display:block;font-size:13.5px}.dm-tl small{font-size:12px;color:var(--text-3)}
+.dm-stat{border-radius:26px;padding:16px;color:#fff;position:relative;overflow:hidden;flex:none;background:radial-gradient(120% 120% at 85% 0%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%)}
+.dm-stat::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
+.dm-stat>*{position:relative}.dm-stat .id{font:600 11.5px "JetBrains Mono",monospace;opacity:.8}.dm-stat h6{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}.dm-stat p{font-size:12.5px;opacity:.85}
+.dm-stat .pl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:#FDE68A;color:#7C2D12;margin-bottom:6px}
+.dm-q{font-size:13px;color:var(--text-2);font-style:italic;border-left:3px solid var(--brand);padding-left:10px}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hm .hd{font-size:10.5px;font-weight:700;color:var(--text-3);text-align:center;padding-bottom:2px}
+.hm .c{height:38px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:800;line-height:1}
+.hm .c em{font-style:normal;font-size:8.5px;font-weight:800}
+.hm .c.h{background:#16A34A;color:#fff}.hm .c.t{background:#F59E0B;color:#422006}.hm .c.cu{background:#3B82F6;color:#fff}
+.hm .c.o{background:var(--ok-soft);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+.hm .c.l{background:var(--surface-3);color:var(--text-3);font-weight:700}.hm .c.f{background:transparent;color:var(--text-3);box-shadow:inset 0 0 0 1px var(--border);font-weight:700}
+.hm .c.e{background:transparent}
+.hm .c.td{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--brand-500)}
+.vD.dark .hm .c.h{background:#4ADE80;color:#052E16}.vD.dark .hm .c.t{background:#FBBF24;color:#422006}.vD.dark .hm .c.cu{background:#93B4FF;color:#0B1437}
+.hlg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;font-weight:600;color:var(--text-2);margin-top:10px}
+.hlg span{display:inline-flex;align-items:center;gap:5px}.hlg i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mnav b{font-size:14.5px}
+.mnav span{width:32px;height:32px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+.dm-det .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dm-det .kv div{background:var(--surface-2);border-radius:16px;padding:9px 12px}
+.dm-det .kv small{display:block;font-size:11px;color:var(--text-3);font-weight:600}.dm-det .kv b{font-size:15px}.dm-det .kv em{display:block;font-style:normal;font-size:11px;color:var(--text-3)}
+.dm-em{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 6px}
+.dm-em .em{width:112px;height:112px;border-radius:38px;display:grid;place-items:center;position:relative;color:#fff;background:radial-gradient(120% 120% at 85% 0%,var(--brand-400) 0%,var(--brand-600) 45%,var(--brand-800) 100%);margin:34px 0 10px;box-shadow:0 22px 36px -18px rgba(91,15,23,.7)}
+.dm-em .em .x{position:absolute;right:-6px;bottom:-6px;width:36px;height:36px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;border:4px solid #F6F3F1}
+.vD.dark .dm-em .em .x{border-color:#0E0E10}
+.dm-em h5{font-size:21px;font-weight:800;letter-spacing:-.02em}.dm-em p{font-size:13px;color:var(--text-2)}
+.dm-em .olist{width:100%;text-align:left;margin-top:8px}
+.dm-card>.dm-btn,.dm-sh>.dm-btn{flex:none;width:100%}
+.vD .D-tiles .D-t{padding:10px 12px;gap:4px}
+.vD .D-tiles .D-t .ic{width:28px;height:28px;border-radius:10px}
+.vD .D-tiles .D-t.r2{gap:6px}
+.dm-lg .mono{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);font-weight:800;font-size:11px;margin-right:6px;vertical-align:middle}
+.inp.ph{justify-content:flex-start;text-align:left}
+.dm-lg.dm-lgs{height:100px;padding:50px 18px 0;display:flex;align-items:center;gap:10px;border-radius:0 0 24px 24px}.dm-lg.dm-lgs h4{margin:0;font-size:16px}.dm-lg.dm-lgs .dm-lgo{width:30px;height:30px;border-radius:10px;font-size:10px}
+.kbd{position:absolute;left:0;right:0;bottom:0;height:272px;background:#1C1C1F;padding:10px 4px;display:flex;flex-direction:column;gap:10px;z-index:5}.kbd .kr{display:flex;gap:5px;justify-content:center}.kbd .k2{padding:0 14px}.kbd span{flex:1;height:44px;border-radius:7px;background:#4A4A4F;color:#fff;display:grid;place-items:center;font-size:17px}.kbd span.w{flex:1.5;background:#333337}.kbd span.w2{flex:2;background:#333337;font-size:14px}.kbd span.sp{flex:6;font-size:13px;color:#cfcfd4}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Mobile karyawan · Absen (Gabungan)</h1><p>Aplikasi Expo untuk karyawan, bagian absensi, digambar ulang penuh dalam arah yang dipilih pemilik: kartu marun bertekstur dengan foto cutout yang keluar dari atas kartu, tile bento, kartu membulat 20–28 px di atas latar hangat, dan menu bawah putih mengambang dengan tombol scan merah di tengah. Kode layar M-02 … M-15 dan isi fungsional sama dengan versi lama. Aturan keras: tanpa geser atau tahan untuk absen dan tanpa layar konfirmasi terpisah. Alur: ketuk tombol absen → kamera liveness → mengirim & memverifikasi (M-09) → hasil.</p>
+    <div class="doc-toc"><a href="#m2">M-02 Masuk</a><a href="#m3">M-03 Daftar wajah</a><a href="#m4">M-04 Pose & selesai</a><a href="#m5">M-05 Beranda</a><a href="#m6">M-06 State beranda</a><a href="#m7">M-07 Tanpa foto</a><a href="#m8">M-08 Scan wajah</a><a href="#m9">M-09 Memverifikasi</a><a href="#m10">M-10 Berhasil</a><a href="#m11">M-11 Gagal</a><a href="#m12">M-12 Luar area</a><a href="#m13">M-13 Klarifikasi</a><a href="#m14">M-14 Riwayat</a><a href="#m15">M-15 Kondisi khusus</a></div></div>
+
+  <section class="scr-sec" id="m2">
+    <h2><span class="no">M-02</span>Masuk <span class="rt">masuk · POST /auth/login</span></h2>
+    <p class="d">Login dengan email kantor atau NIK. Karena NIK hanya unik di satu perusahaan, login NIK didahului <b>Kode perusahaan</b> (mis. <code>pti</code>, <code>aranus</code>); dengan email, perusahaan dikenali otomatis. Setelah login pertama kode diingat dan tampil sebagai chip &ldquo;Perusahaan: &hellip; &middot; Ganti&rdquo;. Layar sebelum login netral (aplikasi dijual ke banyak perusahaan): logo dan nama produk masih placeholder, nama &amp; logo produk menyusul; nama dan logo perusahaan baru muncul setelah login. Header memakai gradasi dan tekstur yang sama dengan kartu Beranda; tanpa foto, tanpa data. Biometrik hanya ada di layar &ldquo;Pengguna kembali&rdquo;. Pesan gagal bersifat generik dan hanya tampil di atas form.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.41" data-lt><div class="scr"><div class="dm-lg"><i class="rg"></i><span class="dm-lgo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><h4>Masuk ke<br>HRMS</h4><p>Absen dan pengajuan karyawan</p></div><div class="dm-lgb"><div class="dm-card"><div class="mfld"><label>Kode perusahaan</label><div class="inp"><i data-i="building" class="sm"></i>pti</div><small style="font-size:11px;color:var(--text-3)">Hanya untuk masuk dengan NIK. Email dikenali otomatis.</small></div><div class="mfld"><label>Email kantor atau NIK</label><div class="inp"><i data-i="hash" class="sm"></i>0187</div></div><div class="mfld"><label>Kata sandi</label><div class="inp"><i data-i="lock" class="sm"></i>••••••••••<span class="suf"><i data-i="eye" class="sm"></i></span></div></div><div class="rowx"><span class="chk"><i data-i="check" class="sm"></i></span>Ingat saya<a>Lupa kata sandi?</a></div><div class="dm-btn">Masuk</div></div><div class="foot">Versi 2.5.0 (412) · Bahasa Indonesia<br>Butuh akun? Hubungi HRD perusahaan.</div></div></div></div><div class="ph-cap"><b>Masuk pertama kali</b><code>masuk</code> · kode perusahaan + NIK/email, tanpa foto, tanpa biometrik</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.41" data-lt><div class="scr"><div class="dm-lg"><i class="rg"></i><span class="dm-lgo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><h4>Masuk ke<br>HRMS</h4><p>Absen dan pengajuan karyawan</p></div><div class="dm-lgb"><div class="dm-card"><div class="dm-al"><i data-i="alertC"></i><div><b>Gagal masuk</b>Email/NIK atau kata sandi tidak sesuai.</div></div><div class="mfld"><label>Kode perusahaan</label><div class="inp"><i data-i="building" class="sm"></i>pti</div></div><div class="mfld"><label>Email kantor atau NIK</label><div class="inp"><i data-i="hash" class="sm"></i>0187</div></div><div class="mfld"><label>Kata sandi</label><div class="inp"><i data-i="lock" class="sm"></i>••••••••••<span class="suf"><i data-i="eye" class="sm"></i></span></div></div><div class="rowx"><span class="chk"><i data-i="check" class="sm"></i></span>Ingat saya<a>Lupa kata sandi?</a></div><div class="dm-btn">Masuk</div></div><div class="foot">Versi 2.5.0 (412) · Bahasa Indonesia<br>Lupa kata sandi? Tautan reset dikirim ke email kantor.</div></div></div></div><div class="ph-cap"><b>Masuk gagal</b><code>401 · pesan generik</code> · form tetap terisi</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.41" data-lt><div class="scr"><div class="dm-lg"><i class="rg"></i><span class="dm-lgo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><h4>Halo,<br>Haryanto</h4><p><span class="mono">H</span>Selamat datang kembali</p></div><div class="dm-lgb"><div class="dm-card" style="align-items:stretch"><div class="rowx" style="background:var(--surface-3);border-radius:14px;padding:8px 10px;font-size:11.5px"><i data-i="building" class="sm"></i><span style="line-height:1.3">Perusahaan: <b>PT Perseverance Technology Indonesia</b></span><a>Ganti</a></div><div class="dm-btn" style="height:60px;font-size:15px"><i data-i="fingerprint"></i>Masuk dengan sidik jari</div><div class="dm-btn gh" style="height:46px;font-size:13px"><i data-i="lock" class="sm"></i>Pakai kata sandi</div><div class="rowx" style="justify-content:center"><a style="margin:0">Bukan Anda? Ganti akun</a></div></div><div class="foot">Versi 2.5.0 (412) · Bahasa Indonesia<br>Butuh akun? Hubungi HRD perusahaan.</div></div></div></div><div class="ph-cap"><b>Pengguna kembali</b><code>biometrik aktif</code> · perusahaan diingat, sidik jari utama</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx app dark" data-time="07.41" data-lt data-dark><div class="scr"><div class="dm-lg dm-lgs"><i class="rg"></i><span class="dm-lgo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></span><h4>Masuk ke HRMS</h4></div><div class="dm-lgb" style="top:104px"><div class="dm-card"><div class="rowx" style="background:var(--surface-3);border-radius:14px;padding:8px 10px;font-size:11.5px"><i data-i="building" class="sm"></i><span style="line-height:1.3">Perusahaan: <b>PT Perseverance Technology Indonesia</b></span><a>Ganti</a></div><div class="mfld"><label>Email kantor atau NIK</label><div class="inp"><i data-i="hash" class="sm"></i>0187</div></div><div class="mfld"><label>Kata sandi</label><div class="inp focus"><i data-i="lock" class="sm"></i>••••••<span class="suf"><i data-i="eye" class="sm"></i></span></div></div><div class="dm-btn">Masuk</div></div></div><div class="kbd"><div class="kr"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="kr k2"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="kr"><span class="w">&#8679;</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span class="w">&#9003;</span></div><div class="kr"><span class="w2">123</span><span class="sp">spasi</span><span class="w2">Masuk</span></div></div></div></div><div class="ph-cap"><b>Keyboard terbuka (gelap)</b><code>KeyboardAvoidingView</code> · header mengecil, tombol tetap terlihat</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Kartu atas memakai bahasa yang sama dengan kartu Beranda (gradasi merek, tekstur garis halus, cincin) tetapi tanpa foto dan tanpa data apa pun: aplikasi belum tahu siapa penggunanya. Merek produk netral (HRMS) karena layar ini dipakai semua perusahaan penyewa.</div><div><b>State</b>Gagal masuk: satu pesan generik di atas form, tanpa pesan di bawah field supaya tidak membocorkan apakah akun ada. Loading di tombol. Saat keyboard terbuka header mengecil jadi strip supaya tombol Masuk tetap terlihat.</div><div><b>Placeholder</b>Nama &amp; logo produk menyusul (glyph abstrak dan &ldquo;HRMS&rdquo; sementara). Navigasi: sukses → cek status wajah → Beranda (M-05) atau Daftar wajah (M-03).</div></div>
+  </section>
+
+  <section class="scr-sec" id="m3">
+    <h2><span class="no">M-03</span>Daftar wajah · persetujuan & pose depan <span class="rt">daftar-wajah</span></h2>
+    <p class="d">Wajib sebelum bisa absen. Persetujuan data biometrik dulu (versinya dikirim sebagai <code>consent_version</code>), lalu izin kamera dari sistem, lalu 3 pose yang diambil otomatis saat kualitas terpenuhi.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.45"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="chevL"></i></span><h5>Daftarkan wajah</h5></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px">
+  <div class="dm-ilus"><i class="rg" style="width:260px;height:260px;right:-70px;top:-50px"></i><i class="cb a"></i><i class="cb b"></i><i class="cb c"></i><i class="cb d"></i><div class="pp"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div></div>
+  <div style="text-align:center"><b style="font-size:19px;letter-spacing:-.02em">3 foto, sekitar 30 detik</b><p style="font-size:13px;color:var(--text-2);margin-top:3px">Wajah dipakai untuk memastikan absen benar-benar dilakukan oleh Anda.</p></div>
+  <div class="olist"><div><em>1</em><span><b>Lihat lurus</b><small>Wajah di tengah bingkai</small></span></div><div><em>2</em><span><b>Toleh sedikit ke kiri</b><small>Sekitar 15°, tahan sebentar</small></span></div><div><em>3</em><span><b>Toleh sedikit ke kanan</b><small>Foto diambil otomatis</small></span></div></div>
+  <div class="dm-note k" style="align-items:center"><span class="chk" style="width:22px;height:22px"><i data-i="check" class="sm"></i></span><span>Saya setuju data wajah diproses untuk verifikasi absensi PT Perseverance Technology Indonesia. <b style="color:var(--brand);display:inline;font-size:12.5px">Baca kebijakan v1.2</b></span></div></div>
+  <div class="dm-act"><div class="dm-btn"><i data-i="camera"></i>Mulai & izinkan kamera</div></div>
+      </div></div><div class="ph-cap"><b>Intro & persetujuan</b><code>consent_version = 1.2</code> · tombol aktif setelah dicentang</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.45"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="chevL"></i></span><h5>Daftarkan wajah</h5></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px">
+  <div class="dm-ilus"><i class="rg" style="width:260px;height:260px;right:-70px;top:-50px"></i><i class="cb a"></i><i class="cb b"></i><i class="cb c"></i><i class="cb d"></i><div class="pp"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div></div>
+  <div class="olist"><div><em>1</em><span><b>Lihat lurus</b><small>Wajah di tengah bingkai</small></span></div><div><em>2</em><span><b>Toleh sedikit ke kiri</b><small>Sekitar 15°</small></span></div></div></div>
+  <div class="dm-act"><div class="dm-btn"><i data-i="camera"></i>Mulai & izinkan kamera</div></div>
+  <div class="scrim"></div><div class="sysd"><div class="ic"><i data-i="camera" class="lg"></i></div><p>Izinkan <b>HRMS PTI</b> mengambil gambar dan merekam video?</p><span class="ob">Saat aplikasi digunakan</span><span class="ob">Hanya kali ini</span><span class="ob" style="color:var(--text-2)">Jangan izinkan</span></div>
+      </div></div><div class="ph-cap"><b>Izin kamera (sistem)</b><code>Camera.requestPermissions</code> · bila ditolak lihat M-15</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.46" data-lt><div class="scr dk"><div class="cam fs"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""><div class="frame ok"></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" pathLength="100" fill="none" stroke="rgb(74 222 128)" stroke-width="5" stroke-linecap="round" stroke-dasharray="30 100"/></svg><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Daftarkan wajah</h5><span class="cbtn"><i data-i="help"></i></span></div><div class="pose"><span class="on"><i data-i="face" class="sm"></i>Depan</span><span>Kiri</span><span>Kanan</span></div><div class="cdock"><div class="ch"><small>POSE 1 DARI 3</small><b>Lihat lurus ke kamera</b><span>Tahan posisi, foto diambil otomatis</span></div><div class="seg3"><i class="on"></i><i></i><i></i></div><div class="qc"><span><i data-i="check" class="sm"></i>Satu wajah</span><span><i data-i="check" class="sm"></i>Jarak pas</span><span><i data-i="check" class="sm"></i>Cahaya cukup</span><span><i data-i="check" class="sm"></i>Tidak buram</span></div><div class="cnote"><i data-i="shield" class="sm"></i>Data wajah disimpan sebagai kode angka terenkripsi di server perusahaan, bukan foto.</div></div>
+      </div></div><div class="ph-cap"><b>Pose depan</b><code>front</code> · cincin progres + 4 cek kualitas</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Persetujuan biometrik eksplisit sebelum kamera menyala. Pengambilan otomatis menghindari foto goyang karena menekan tombol.</div><div><b>Perilaku</b>Deteksi wajah di HP (ML Kit). <code>POST /attendance/challenge</code> lalu <code>POST /face/enroll</code> dengan 3 foto.</div><div><b>Catatan</b>Tombol utama nonaktif sampai kotak persetujuan dicentang.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m4">
+    <h2><span class="no">M-04</span>Daftar wajah · pose kiri, kanan, selesai <span class="rt">daftar-wajah</span></h2>
+    <p class="d">Pose berikutnya mengikuti pola sama. Bila kualitas belum terpenuhi, cek terkait berubah kuning (ikon peringatan + teks) dan foto tidak diambil. Setelah terkirim status menjadi <code>pending</code> sampai HRD menyetujui di web.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.46" data-lt><div class="scr dk"><div class="cam fs"><img class="tl" src="../../mobile/mockup/assets/photos/01.webp" alt=""><div class="frame "></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" pathLength="100" fill="none" stroke="rgb(252 165 165)" stroke-width="5" stroke-linecap="round" stroke-dasharray="55 100"/></svg><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Daftarkan wajah</h5><span class="cbtn"><i data-i="help"></i></span></div><div class="pose"><span class="ok"><i data-i="check" class="sm"></i>Depan</span><span class="on"><i data-i="face" class="sm"></i>Kiri</span><span>Kanan</span></div><div class="cdock"><div class="ch"><small>POSE 2 DARI 3</small><b>Toleh sedikit ke kiri</b><span>Tahan posisi, foto diambil otomatis</span></div><div class="seg3"><i class="ok"></i><i class="on"></i><i></i></div><div class="qc"><span><i data-i="check" class="sm"></i>Satu wajah</span><span><i data-i="check" class="sm"></i>Jarak pas</span><span><i data-i="check" class="sm"></i>Cahaya cukup</span><span><i data-i="check" class="sm"></i>Tidak buram</span></div><div class="cnote"><i data-i="shield" class="sm"></i>Data wajah disimpan sebagai kode angka terenkripsi di server perusahaan, bukan foto.</div></div>
+      </div></div><div class="ph-cap"><b>Pose kiri</b><code>left</code> · pose depan sudah tercentang</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.47" data-lt><div class="scr dk"><div class="cam fs"><img class="tr dim" src="../../mobile/mockup/assets/photos/01.webp" alt=""><div class="frame "></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/></svg><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Daftarkan wajah</h5><span class="cbtn"><i data-i="help"></i></span></div><div class="pose"><span class="ok"><i data-i="check" class="sm"></i>Depan</span><span class="ok"><i data-i="check" class="sm"></i>Kiri</span><span class="on"><i data-i="face" class="sm"></i>Kanan</span></div><div class="cdock"><div class="ch"><small>POSE 3 DARI 3</small><b>Cari tempat lebih terang</b><span>Wajah terlalu gelap, menghadap ke sumber cahaya</span></div><div class="seg3"><i class="ok"></i><i class="ok"></i><i></i></div><div class="qc"><span><i data-i="check" class="sm"></i>Satu wajah</span><span><i data-i="check" class="sm"></i>Jarak pas</span><span class="bad"><i data-i="alert" class="sm"></i>Cahaya kurang</span><span><i data-i="check" class="sm"></i>Tidak buram</span></div><div class="cnote"><i data-i="shield" class="sm"></i>Data wajah disimpan sebagai kode angka terenkripsi di server perusahaan, bukan foto.</div></div>
+      </div></div><div class="ph-cap"><b>Pose kanan · cahaya kurang</b><code>right</code> · foto belum diambil, petunjuk berubah</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.47"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span></div><div class="dm-sc" style="padding-bottom:84px">
+  <div class="dm-fin"><div class="phc"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><span class="bdg"><i data-i="clock" class="sm"></i></span><h5>Wajah terkirim</h5><p>Menunggu persetujuan HRD sebelum bisa dipakai absen.</p></div>
+  <div class="encl"><span><img src="../../mobile/mockup/assets/photos/01.webp" alt=""><em>Depan</em></span><span class="l"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""><em>Kiri</em></span><span class="r"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""><em>Kanan</em></span></div>
+  <div class="dm-card p0"><div class="dm-row"><span class="ic gr"><i data-i="check"></i></span><div><b>3 pose terkirim</b><small>Selasa, 17 Nov 2026 · 07.47</small></div></div><div class="dm-row"><span class="ic am"><i data-i="clock"></i></span><div><b>Ditinjau Management</b><small>Dimas Wirawan · biasanya &lt; 1 hari kerja</small></div></div><div class="dm-row"><span class="ic nt"><i data-i="shieldCheck"></i></span><div><b>Aktif untuk absen</b><small>Anda dapat notifikasi saat disetujui</small></div></div></div></div>
+  <div class="dm-act"><div class="dm-btn dk">Ke Beranda</div></div>
+      </div></div><div class="ph-cap"><b>Selesai · menunggu HRD</b><code>face status = pending</code> · Beranda menampilkan tombol nonaktif (M-07)</div></div>
+    </div></div>
+    <div class="notes"><div><b>State error</b>Kualitas, spoof, atau wajah berbeda → ulangi pose terkait dengan pesan server. Layanan wajah tidak tersedia → Coba lagi.</div><div><b>Ditolak HRD</b>Status <code>rejected</code> + alasan → saat login kembali ke layar ini.</div><div><b>Privasi</b>Thumbnail hanya untuk konfirmasi di HP; yang disimpan server hanya kode angka terenkripsi.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m5">
+    <h2><span class="no">M-05</span>Beranda · hari kerja <span class="rt">beranda · GET /dashboard</span></h2>
+    <p class="d">Kartu marun bertekstur dengan foto cutout karyawan yang keluar dari atas kartu, jam besar, shift, pill geofence, kotak Masuk/Pulang, dan satu tombol absen yang langsung membuka kamera liveness. Strip 7 hari menyatu di bawahnya, lalu tile bento berisi angka nyata. Setelah masuk, jam diganti durasi kerja dengan bilah progres sampai jam pulang.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.52"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i><span class="dot"></span></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">07.52<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class=""></i>Di area kantor · 42 m</span></div><div class="tm"><div><small>Masuk</small><b class="num">--.--</b></div><div><small>Pulang</small><b class="num">--.--</b></div></div><div class="go2 "><i data-i="face"></i>Absen Masuk Sekarang</div></div><div class="D-wk"><div>Rab<b>11</b><i class="c"></i></div><div>Kam<b>12</b><i></i></div><div>Jum<b>13</b><i class="l"></i></div><div>Sab<b>14</b><i class="x"></i></div><div>Min<b>15</b><i class="x"></i></div><div>Sen<b>16</b><i></i></div><div class="on">Sel<b>17</b><i class="x"></i></div></div><div class="D-tiles"><div class="D-t r2 tk-r"><span class="ic"><i data-i="plane"></i></span><div><div class="big">10<small style="font-size:12px"> hari</small></div><b>Sisa cuti</b><small>1 menunggu</small></div></div><div class="D-t tk-i"><b>Lembur</b><div class="big" style="font-size:19px">14,5<small style="font-size:11px">/40 j</small></div></div><div class="D-t tk-g"><b>Slip Okt</b><small>Siap dilihat</small></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Belum absen</b>tombol langsung ke kamera liveness, tanpa langkah konfirmasi</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.52"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i><span class="dot"></span></span></div></div><div class="D-wrap" style="gap:10px"><div class="dm-mini"><div><div class="t num">07.52<small>WIB</small></div><div class="l"><i data-i="pin" class="sm"></i> Area kantor · 42 m</div></div><span class="go"><i data-i="face"></i>Absen</span></div>
+  <div class="dm-h"><b>Ringkasan November</b><a>Lihat semua</a></div>
+  <div class="dm-sum4"><div class="tk-g"><i data-i="check" class="sm"></i><b class="num">10</b><small>Hadir</small></div><div class="tk-a"><i data-i="clock" class="sm"></i><b class="num">1</b><small>Terlambat</small></div><div class="tk-i"><i data-i="plane" class="sm"></i><b class="num">1</b><small>Cuti</small></div><div class="tk-r"><i data-i="minus" class="sm"></i><b class="num">0</b><small>Alpa</small></div></div>
+  <div class="dm-h"><b>Pengajuan saya</b><a>Semua</a></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#B45309,#F59E0B)"><i data-i="cal"></i></span><div><b>Cuti 24–26 Nov</b><small>3 hari · menunggu keputusan GM/Management</small></div><span style="margin-left:auto;flex:none"><span class="st warn"><i data-i="clock" class="sm"></i>Menunggu</span></span></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#3730A3,#6366F1)"><i data-i="moonClock"></i></span><div><b>Lembur 10 Nov</b><small>1 j 40 m · 17.00–18.40</small></div><span style="margin-left:auto;flex:none"><span class="st ok"><i data-i="check" class="sm"></i>Disetujui</span></span></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#166534,#22C55E)"><i data-i="receipt"></i></span><div><b>Bensin Karawang</b><small>Rp 350.000 · menunggu keputusan GM/Management</small></div><span style="margin-left:auto;flex:none"><span class="st info"><i data-i="refresh" class="sm"></i>Diproses</span></span></div>
+  <div class="dm-h"><b>Pengumuman</b><a>Semua</a></div>
+  <div class="D-ann"><span class="th"><i data-i="mega"></i></span><div><b>Pemadaman listrik Sabtu 21 Nov</b><small>08.00–12.00 · HRD & GA · 2 jam lalu</small></div></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#166534,#22C55E)"><i data-i="activity"></i></span><div><b>Medical check-up 25–27 Nov</b><small>Daftar slot di HRD · kemarin</small></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Beranda digulir</b>tombol absen tetap ada sebagai bar ringkas · pengajuan terbaru + pengumuman</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="09.41"><div class="scr"><div class="D-hd"><div><small>Selamat bekerja,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Masuk 07.53 · tepat waktu</div><div class="clk num">1j 48m</div><div class="sh">sudah bekerja hari ini</div><span class="lc"><i class=""></i>Sedang bekerja</span></div><div class="D-prog "><div class="dbar"><i></i></div><div class="lb"><span>07.53</span><span>Pulang 17.00</span></div></div><div class="go2 dis"><i data-i="logout"></i>Absen pulang mulai 17.00</div></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#166534,#22C55E)"><i data-i="check"></i></span><div><b>Masuk 07.53 · 7 menit lebih awal</b><small>Kantor Pusat PTI · 38 m · wajah 0,82</small></div></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#B45309,#F59E0B)"><i data-i="clock"></i></span><div><b>Pengingat pulang aktif</b><small>Notifikasi saat jam pulang 17.00</small></div></div>
+  <div class="D-ann"><span class="th"><i data-i="mega"></i></span><div><b>Pemadaman listrik Sabtu 21 Nov</b><small>Pengumuman HRD · 2 jam lalu</small></div><span style="margin-left:auto;flex:none"><span class="go"><i data-i="chevR" class="sm"></i></span></span></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Sudah masuk</b>durasi kerja + bilah progres · tombol pulang nonaktif dengan alasan</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx app dark" data-dark data-time="16.58" data-lt><div class="scr"><div class="D-hd"><div><small>Selamat sore,</small><b>Sari Oktavia</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/04.webp" alt="Foto Sari Oktavia"></div><div class="txt"><div class="dt">Masuk 07.49 · tepat waktu</div><div class="clk num">9j 09m</div><div class="sh">Selasa, 17 Nov · 16.58 WIB</div><span class="lc"><i class="w"></i>Menjelang pulang</span></div><div class="D-prog "><div class="dbar"><i style="width:97%"></i></div><div class="lb"><span>07.49</span><span>Pulang 17.00</span></div></div><div class="go2 "><i data-i="logout"></i>Absen Pulang Sekarang</div></div>
+  <div class="D-tiles"><div class="D-t r2 tk-a"><span class="ic"><i data-i="clock"></i></span><div><div class="big" style="font-size:22px">17.00</div><b>Jam pulang</b><small>2 menit lagi</small></div></div><div class="D-t tk-i"><b>Lembur</b><div class="big" style="font-size:19px">6<small style="font-size:11px">/40 j</small></div></div><div class="D-t tk-g"><b>Hadir</b><small>11 dari 12 hari</small></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan</div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Menjelang pulang (gelap)</b>progres hampir penuh · tombol Absen Pulang aktif · foto 04</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Satu tugas utama (absen) paling atas dan paling besar. Foto cutout membuat aplikasi personal; teks jam dan pill geofence tetap di kolom kiri agar tidak tertimpa foto.</div><div><b>Data</b><code>GET /dashboard</code> satu panggilan. Pill geofence hanya tampilan; keputusan tetap di server.</div><div><b>Aturan</b>Tidak ada geser atau tahan: ketuk tombol → kamera liveness → memverifikasi → hasil.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m6">
+    <h2><span class="no">M-06</span>Beranda · sudah pulang, libur, di luar area <span class="rt">beranda</span></h2>
+    <p class="d">Kartu yang sama, isi berubah sesuai keadaan hari ini. Tombol absen tidak pernah hilang tanpa alasan: selalu ada keterangan kenapa nonaktif atau peringatan bila di luar area.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="18.35"><div class="scr"><div class="D-hd"><div><small>Selamat malam,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">18.35<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class="g"></i>Selesai hari ini</span></div><div class="tm"><div><small>Masuk</small><b class="num">07.53</b></div><div><small>Pulang</small><b class="num">18.32</b></div></div><div class="go2 dis"><i data-i="check"></i>Absen hari ini selesai</div></div>
+  <div class="dm-card p0"><div class="dm-row"><span class="ic am"><i data-i="clock"></i></span><div><b>Durasi kerja 10 j 39 m</b><small>Bersih 9 j 39 m setelah istirahat 60 m</small></div></div><div class="dm-row"><span class="ic ig"><i data-i="moonClock"></i></span><div><b>Lembur 1 j 32 m</b><small>Ajukan agar dihitung di payroll</small></div><span class="r"><span class="st br"><i data-i="send" class="sm"></i>Ajukan</span></span></div><div class="dm-row"><span class="ic gr"><i data-i="shieldCheck"></i></span><div><b>Tepat waktu · 2x verifikasi</b><small>Wajah 0,82 / 0,85 · 38 m</small></div></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Sudah pulang</b>tombol nonaktif + progres penuh + ringkasan hari ini</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="09.12"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Sabtu, 21 Nov 2026</div><div class="clk num">09.12<small>WIB</small></div><div class="sh">Tidak ada shift hari ini</div><span class="lc"><i class="x"></i>Akhir pekan</span></div><div class="tm"><div><small>Shift berikutnya</small><b class="num">Sen 08.00</b></div><div><small>Sisa cuti 2026</small><b class="num">10 hari</b></div></div><div class="go2 dis"><i data-i="coffee"></i>Tidak ada jadwal absen</div></div>
+  <div class="D-wk"><div>Min<b>15</b><i class="x"></i></div><div>Sen<b>16</b><i></i></div><div>Sel<b>17</b><i></i></div><div>Rab<b>18</b><i></i></div><div>Kam<b>19</b><i></i></div><div>Jum<b>20</b><i class="l"></i></div><div class="on">Sab<b>21</b><i class="x"></i></div></div>
+  <div class="D-ann"><span class="th"><i data-i="mega"></i></span><div><b>Pemadaman listrik 08.00–12.00</b><small>Kantor Pusat PTI · hari ini</small></div></div>
+  <div class="D-ann"><span class="th" style="background:linear-gradient(140deg,#3730A3,#6366F1)"><i data-i="moonClock"></i></span><div><b>Lembur akhir pekan?</b><small>Minta HRD menjadwalkan shift dulu</small></div><span style="margin-left:auto;flex:none"><span class="go"><i data-i="chevR" class="sm"></i></span></span></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Libur / akhir pekan</b>tombol nonaktif dengan alasan, info shift berikutnya</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.55"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">07.55<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class="w"></i>Di luar area · 180 m</span></div><div class="tm"><div><small>Masuk</small><b class="num">--.--</b></div><div><small>Pulang</small><b class="num">--.--</b></div></div><div class="go2 wn"><i data-i="alert"></i>Absen Masuk (di luar area)</div></div>
+  <div class="dm-note w"><span class="ic" style="background:#fff;color:#B45309"><i data-i="pin"></i></span><div><b>180 m dari Kantor Pusat PTI</b>Radius absen 100 m. Anda tetap bisa absen, tetapi tercatat di luar kantor dan ditinjau Management.</div></div><div class="D-wk"><div>Rab<b>11</b><i class="c"></i></div><div>Kam<b>12</b><i></i></div><div>Jum<b>13</b><i class="l"></i></div><div>Sab<b>14</b><i class="x"></i></div><div>Min<b>15</b><i class="x"></i></div><div>Sen<b>16</b><i></i></div><div class="on">Sel<b>17</b><i class="x"></i></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Di luar area</b><code>beranda → absen-luar-area</code> · pill kuning, tombol tetap aktif dengan peringatan</div></div>
+    </div></div>
+    <div class="notes"><div><b>Sudah pulang</b>Lembur terdeteksi dari jam pulang lewat jam shift; tetap harus diajukan (<code>POST /overtime</code>).</div><div><b>Libur</b>Tidak ada jadwal → tombol nonaktif + jadwal berikutnya. Lembur akhir pekan butuh shift dari HRD.</div><div><b>Di luar area</b>Tombol mengarah ke layar peta (M-12), bukan langsung ke kamera.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m7">
+    <h2><span class="no">M-07</span>Beranda · tanpa foto profil <span class="rt">beranda (fallback)</span></h2>
+    <p class="d">Karyawan yang belum punya foto cutout memakai monogram dalam lingkaran di posisi foto, dengan ajakan "+ Foto profil", sehingga tata letak kartu tidak berubah. Contoh: Andi Saputra, Software Engineer. Varian kedua: wajah belum disetujui HRD, tombol nonaktif dengan keterangan.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.52"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Andi Saputra</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i><span class="dot"></span></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="monoP">AS</div><span class="addph">+ Foto profil</span><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">07.52<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class=""></i>Di area kantor · 38 m</span></div><div class="tm"><div><small>Masuk</small><b class="num">--.--</b></div><div><small>Pulang</small><b class="num">--.--</b></div></div><div class="go2 "><i data-i="face"></i>Absen Masuk Sekarang</div></div><div class="D-wk"><div>Rab<b>11</b><i></i></div><div>Kam<b>12</b><i></i></div><div>Jum<b>13</b><i></i></div><div>Sab<b>14</b><i class="x"></i></div><div>Min<b>15</b><i class="x"></i></div><div>Sen<b>16</b><i class="l"></i></div><div class="on">Sel<b>17</b><i class="x"></i></div></div>
+  <div class="D-tiles"><div class="D-t r2 tk-r"><span class="ic"><i data-i="plane"></i></span><div><div class="big">8<small style="font-size:12px"> hari</small></div><b>Sisa cuti</b><small>terpakai 4 dari 12</small></div></div><div class="D-t tk-g"><b>Hadir</b><div class="big" style="font-size:19px">11<small style="font-size:11px">/12 hari</small></div></div><div class="D-t tk-a"><b>Terlambat</b><small>1 kali bulan ini</small></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan</div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Monogram · belum absen</b><code>beranda</code> · Andi Saputra, tanpa foto</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.52"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Andi Saputra</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i><span class="dot"></span></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="monoP">AS</div><span class="addph">+ Foto profil</span><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">07.52<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class=""></i>Di area kantor · 38 m</span></div><div class="tm"><div><small>Masuk</small><b class="num">--.--</b></div><div><small>Pulang</small><b class="num">--.--</b></div></div><div class="go2 dis"><i data-i="clock"></i>Wajah menunggu persetujuan HRD</div></div>
+  <div class="dm-note i"><span class="ic" style="background:#fff;color:#1D4ED8"><i data-i="info"></i></span><div><b>Absen aktif setelah wajah disetujui</b>Dikirim hari ini 07.47. Hubungi HRD bila mendesak; HRD dapat mencatat absen manual.</div></div>
+  <div class="dm-card p0"><div class="dm-row"><span class="ic rs"><i data-i="user"></i></span><div><b>Unggah foto profil</b><small>Dipakai untuk hero beranda, terpisah dari data wajah</small></div><span class="r"><i data-i="chevR" class="sm"></i></span></div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan</div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Monogram · wajah pending</b><code>face status = pending</code> · tombol nonaktif + keterangan</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Kolom kiri tetap di tempat yang sama sehingga tata letak tidak bergeser antar karyawan.</div><div><b>Foto profil</b>Cutout dibuat server (<code>GET /employee/photo?variant=cutout</code>, masih gap di api-mapping). Foto profil bukan data biometrik.</div><div><b>State</b>Wajah ditolak → tombol "Daftar ulang wajah".</div></div>
+  </section>
+
+  <section class="scr-sec" id="m8">
+    <h2><span class="no">M-08</span>Absen · scan wajah + liveness <span class="rt">absen-scan · POST /attendance/challenge</span></h2>
+    <p class="d">Ketuk tombol absen di Beranda langsung membuka kamera penuh dengan bingkai oval dan cincin progres. Dua tantangan acak (kedip, toleh kiri/kanan, senyum) membuktikan orang asli dan sekaligus menjadi konfirmasi absen. Panel bawah menampilkan daftar tantangan dan peta mini dengan jarak ke kantor. Sesi berlaku 90 detik.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr dk"><div class="cam fs"><img class="tr" src="../../mobile/mockup/assets/photos/01.webp" alt=""><div class="frame ok"></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" pathLength="100" fill="none" stroke="rgb(74 222 128)" stroke-width="5" stroke-linecap="round" stroke-dasharray="25 100"/></svg><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Absen Masuk</h5><span class="cbtn"><i data-i="refresh"></i></span></div><span class="cpill"><i data-i="pin" class="sm"></i>Kantor Pusat PTI · 38 m</span>
+  <div class="cdock"><div class="ch"><small>TANTANGAN 1 DARI 2</small><b>Toleh ke kanan</b><span>Sisa waktu sesi 01.12</span></div><div class="crow now"><span class="ci"><i data-i="arrowR" class="sm"></i></span><div><b>Toleh ke kanan</b><small>Menunggu gerakan</small></div><span class="cp ">Aktif</span></div><div class="crow "><span class="ci"><i data-i="eye" class="sm"></i></span><div><b>Kedipkan mata</b><small>Tantangan 2</small></div><span class="cp ">Berikutnya</span></div><div class="cloc"><span class="mm"></span><div><b>Kantor Pusat PTI, Cikarang</b><small>38 m dari titik · radius 100 m · GPS ±6 m</small></div></div></div>
+      </div></div><div class="ph-cap"><b>Tantangan 1 · toleh</b><code>headEulerAngleY</code> · cincin 25%</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr dk"><div class="cam fs"><img class="" src="../../mobile/mockup/assets/photos/01.webp" alt=""><div class="frame ok"></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" pathLength="100" fill="none" stroke="rgb(74 222 128)" stroke-width="5" stroke-linecap="round" stroke-dasharray="75 100"/></svg><i class="lmk" style="left:146px;top:246px"></i><i class="lmk" style="left:192px;top:246px"></i><i class="lmk" style="left:169px;top:288px"></i><i class="lmk" style="left:151px;top:326px"></i><i class="lmk" style="left:187px;top:326px"></i><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Absen Masuk</h5><span class="cbtn"><i data-i="refresh"></i></span></div><span class="cpill"><i data-i="pin" class="sm"></i>Kantor Pusat PTI · 38 m</span>
+  <div class="cdock"><div class="ch"><small>TANTANGAN 2 DARI 2</small><b>Kedipkan mata</b><span>Sisa waktu sesi 01.04</span></div><div class="crow done"><span class="ci"><i data-i="check" class="sm"></i></span><div><b>Toleh ke kanan</b><small>Tantangan 1 · selesai</small></div><span class="cp ok"><i data-i="check" class="sm"></i>Lolos</span></div><div class="crow now"><span class="ci"><i data-i="eye" class="sm"></i></span><div><b>Kedipkan mata</b><small>Menunggu kedipan</small></div><span class="cp ">Aktif</span></div><div class="cloc"><span class="mm"></span><div><b>Kantor Pusat PTI, Cikarang</b><small>38 m dari titik · radius 100 m · GPS ±6 m</small></div></div></div>
+      </div></div><div class="ph-cap"><b>Tantangan 2 · kedip</b><code>eyeOpenProbability</code> · 5 titik landmark, cincin 75%</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr dk"><div class="cam fs"><div class="frame bad"></div></div><svg class="carc" width="206" height="256" viewBox="0 0 206 256"><path d="M103 4A99 124 0 1 1 103 252A99 124 0 1 1 103 4" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5"/></svg><div class="ctop"><span class="cbtn"><i data-i="x"></i></span><h5>Absen Masuk</h5><span class="cbtn"><i data-i="refresh"></i></span></div><span class="cpill"><i data-i="pin" class="sm"></i>Kantor Pusat PTI · 38 m</span>
+  <div class="cdock"><div class="ch"><small>TANTANGAN DIJEDA</small><b>Wajah tidak terdeteksi</b><span>Dekatkan wajah ke bingkai dan pastikan cahaya cukup</span></div><div class="crow now"><span class="ci"><i data-i="alert" class="sm"></i></span><div><b>Periksa posisi</b><small>Lanjut otomatis</small></div><span class="cp x"><i data-i="x" class="sm"></i>Tidak ada wajah</span></div><div class="qc"><span class="no"><i data-i="x" class="sm"></i>Satu wajah</span><span class="bad"><i data-i="alert" class="sm"></i>Jarak</span><span><i data-i="check" class="sm"></i>Cahaya cukup</span><span><i data-i="check" class="sm"></i>Kamera depan</span></div><div class="cnote"><i data-i="info" class="sm"></i>Lepas masker dan kacamata hitam.</div></div>
+      </div></div><div class="ph-cap"><b>Wajah tidak terdeteksi</b><code>absen-scan</code> · bingkai merah + ikon + teks, tantangan dijeda</div></div>
+    </div></div>
+    <div class="notes"><div><b>Perilaku</b>Sampel GPS (lat, lng, accuracy, <code>mocked</code>) dikumpulkan selama layar terbuka. Semua tantangan lolos → auto-capture → langsung kirim (M-09), tanpa layar konfirmasi.</div><div><b>Keamanan</b>HP hanya mendeteksi gerakan; keputusan cocok/asli di server. Aplikasi tidak memanggil face-service.</div><div><b>State</b>Sesi kedaluwarsa (400) → ambil tantangan baru. Izin kamera/GPS ditolak → M-15.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m9">
+    <h2><span class="no">M-09</span>Absen · memverifikasi <span class="rt">absen-kirim · POST /attendance</span></h2>
+    <p class="d">Pengganti layar konfirmasi lama. Tidak ada geser, tahan, atau konfirmasi terpisah: begitu liveness lolos, foto dan sampel GPS langsung dikirim. Layar ini hanya menunjukkan kemajuan empat langkah sampai respons server, lalu pindah ke hasil (M-10 / M-11 / M-12).</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr dm-vf"><div class="ctop"><span class="cbtn" style="opacity:.4"><i data-i="x"></i></span><h5>Absen Masuk</h5><span class="cbtn" style="opacity:0"></span></div>
+  <div class="cen"><div class="ringo"><div class="in"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div></div><h5>Memverifikasi wajah…</h5><p>Mencocokkan dengan data terdaftar dan cek lokasi</p></div>
+  <div class="steps"><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Liveness 2/2</b><small>Toleh kanan, kedip</small></div></div><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Lokasi terkirim</b><small>Kantor Pusat PTI · 38 m</small></div></div><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Foto terkirim</b><small>Selfie 1 berkas</small></div></div><div class="stp now"><span class="sn "></span><div><b>Hasil server</b><small>Cocok dan asli?</small></div><span class="st info"><i data-i="clock" class="sm"></i>Menunggu</span></div>
+  <div class="inf"><i data-i="info" class="sm"></i>Jangan tutup aplikasi. Bila koneksi putus, pengiriman diulang dengan kunci yang sama sehingga absen tidak tercatat ganda.</div></div>
+      </div></div><div class="ph-cap"><b>Mengirim · masuk</b><code>Idempotency-Key</code> · tombol tutup nonaktif sampai respons</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="18.32" data-lt><div class="scr dm-vf"><div class="ctop"><span class="cbtn" style="opacity:.4"><i data-i="x"></i></span><h5>Absen Pulang</h5><span class="cbtn" style="opacity:0"></span></div>
+  <div class="cen"><div class="ringo" style="background:conic-gradient(from 0deg,#fff 0 80%,rgba(255,255,255,.18) 80% 100%)"><div class="in"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div></div><h5>Mengirim absen pulang…</h5><p>Durasi kerja 10 j 39 m dihitung oleh server</p></div>
+  <div class="steps"><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Liveness 2/2</b><small>Kedip, senyum</small></div></div><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Lokasi terkirim</b><small>Kantor Pusat PTI · 24 m</small></div></div><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Foto terkirim</b><small>Selfie 1 berkas</small></div></div><div class="stp now"><span class="sn "></span><div><b>Hasil server</b><small>Mencocokkan wajah, hitung durasi</small></div><span class="st info"><i data-i="clock" class="sm"></i>Menunggu</span></div>
+  <div class="inf"><i data-i="info" class="sm"></i>Jangan tutup aplikasi. Kiriman memakai kunci yang sama bila diulang.</div></div>
+      </div></div><div class="ph-cap"><b>Mengirim · pulang</b>sama dengan masuk, teks menyesuaikan</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr dm-vf"><div class="ctop"><span class="cbtn" style="opacity:.4"><i data-i="x"></i></span><h5>Absen Masuk</h5><span class="cbtn" style="opacity:0"></span></div>
+  <div class="cen"><div class="ringo slow"><div class="in"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div></div><h5>Sinyal lemah, mencoba lagi</h5><p>Percobaan kirim ulang 2 dari 3 · kunci kiriman sama</p></div>
+  <div class="steps"><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Liveness 2/2</b><small>Toleh kanan, kedip</small></div></div><div class="stp done"><span class="sn "><i data-i="check" class="sm"></i></span><div><b>Lokasi terkirim</b><small>Kantor Pusat PTI · 38 m</small></div></div><div class="stp now"><span class="sn w"></span><div><b>Foto terkirim</b><small>Menunggu jaringan</small></div><span class="st warn"><i data-i="wifi" class="sm"></i>Lambat</span></div><div class="stp "><span class="sn "><i data-i="clock" class="sm"></i></span><div><b>Hasil server</b><small>Belum dimulai</small></div><span class="st n"><i data-i="minus" class="sm"></i>Antre</span></div>
+  <div class="inf"><i data-i="wifi" class="sm"></i>Jam absen tercatat saat tantangan lolos (07.53.12). Bila tetap gagal, absen masuk antrean (M-15).</div></div>
+      </div></div><div class="ph-cap"><b>Jaringan lambat</b>kirim ulang otomatis dengan kunci yang sama</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa tanpa geser</b>Liveness acak sudah menjadi konfirmasi bahwa orangnya nyata dan sengaja absen; langkah geser hanya menambah waktu.</div><div><b>Data</b><code>POST /attendance</code> + selfie + sampel GPS + <code>challenge_id</code>.</div><div><b>Hasil</b>Sukses → M-10; gagal wajah → M-11; 422 luar area → M-12; 400 kedaluwarsa → scan ulang.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m10">
+    <h2><span class="no">M-10</span>Absen berhasil <span class="rt">absen-sukses</span></h2>
+    <p class="d">Foto cutout besar layar penuh di latar gradasi (hijau untuk berhasil, kuning untuk menunggu review), jam sampai detik, status ketepatan, dan bukti per lapis: lokasi, verifikasi wajah, shift. Varian pulang menampilkan durasi kerja dan lembur terdeteksi; varian di luar kantor menunggu review Management.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.53" data-lt><div class="scr"><div class="S-A dm"><div class="pimg"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Haryanto"></div><div class="ok"><i data-i="check" class="xl"></i></div>
+  <div class="tx"><h5>Absen masuk berhasil</h5><div class="t num">07.53<span style="font-size:18px;opacity:.6">:12</span></div><span class="pl"><i data-i="check" class="sm"></i>Tepat waktu · 7 menit lebih awal</span></div>
+  <div class="ev"><div><small>Lokasi</small><b>Kantor Pusat PTI</b><em>38 m · radius 100 m</em></div><div><small>Verifikasi wajah</small><b>Cocok 0,82</b><em>Asli 0,99</em></div><div><small>Shift</small><b>Reguler</b><em>08.00–17.00</em></div><div><small>Akurasi GPS</small><b>±6 m</b><em>Lokasi asli</em></div></div>
+  <div class="ac"><span class="dm-btn w">Kembali ke Beranda</span><span class="dm-btn wg sm">Klarifikasi</span></div></div>
+      </div></div><div class="ph-cap"><b>Masuk berhasil</b><code>recorded_at, late_status, face_score</code></div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="18.32" data-lt><div class="scr"><div class="S-A dm"><div class="pimg"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Haryanto"></div><div class="ok"><i data-i="check" class="xl"></i></div>
+  <div class="tx"><h5>Absen pulang berhasil</h5><div class="t num">18.32<span style="font-size:18px;opacity:.6">:05</span></div><span class="pl"><i data-i="moonClock" class="sm"></i>Lembur terdeteksi 1 j 32 m</span></div>
+  <div class="ev"><div><small>Durasi kerja</small><b>10 j 39 m</b><em>Masuk 07.53</em></div><div><small>Lembur terdeteksi</small><b>1 j 32 m</b><em>Setelah 17.00</em></div><div><small>Lokasi</small><b>Kantor Pusat PTI</b><em>24 m · radius 100 m</em></div><div><small>Verifikasi wajah</small><b>Cocok 0,85</b><em>Asli 0,99</em></div></div>
+  <div class="ac"><span class="dm-btn w"><i data-i="moonClock"></i>Ajukan lembur 1 j 32 m</span></div></div>
+      </div></div><div class="ph-cap"><b>Pulang berhasil</b><code>absen-sukses</code> · durasi + ajakan ajukan lembur</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="08.04" data-lt><div class="scr"><div class="S-A dm w"><div class="pimg"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Haryanto"></div><div class="ok"><i data-i="clock" class="xl"></i></div>
+  <div class="tx"><h5>Absen tercatat</h5><div class="t num">08.04<span style="font-size:18px;opacity:.6">:41</span></div><span class="pl"><i data-i="clock" class="sm"></i>Di luar kantor · menunggu review Management</span></div>
+  <div class="ev"><div><small>Lokasi</small><b>Di luar area</b><em>180 m dari kantor</em></div><div><small>Alasan</small><b>Dinas luar</b><em>Kunjungan vendor</em></div><div><small>Verifikasi wajah</small><b>Cocok 0,82</b><em>Asli 0,99</em></div><div><small>Keterlambatan</small><b>Terlambat 4 m</b><em>Bisa dihapus HRD</em></div></div>
+  <div class="ac"><span class="dm-btn w">Kembali ke Beranda</span><span class="dm-btn wg sm">Keterangan</span></div></div>
+      </div></div><div class="ph-cap"><b>Tercatat di luar kantor</b><code>review_status = pending</code> · gradasi kuning + ikon jam + teks</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Foto yang baru diambil jadi bukti visual bahwa absen tercatat atas nama yang benar; detik ditampilkan agar karyawan yakin saat berselisih.</div><div><b>Data</b>Dari respons <code>POST /attendance</code>: <code>recorded_at</code>, <code>late_minutes</code>, <code>office_distance_meters</code>, <code>face_score</code>.</div><div><b>Aksi</b>Klarifikasi hanya bila ada masalah; ajukan lembur bila ada lembur terdeteksi.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m11">
+    <h2><span class="no">M-11</span>Absen gagal <span class="rt">absen-gagal</span></h2>
+    <p class="d">Penjelasan per lapis (lokasi, kemiripan, wajah asli) dengan skor dan penanda ambang pada bilah, supaya karyawan tahu apa yang harus diperbaiki. Setiap lapis berstatus ikon + teks. Setelah 3 kali gagal berturut-turut, tombol utama berganti ke Ajukan klarifikasi.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.54"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span><h5></h5><div class="mla"><span class="st n">Percobaan 1 dari 3</span></div></div><div class="dm-sc" style="padding-bottom:84px"><div class="dm-bad"><div class="phc"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div><span class="bdg"><i data-i="x" class="sm"></i></span><h5>Wajah belum terverifikasi</h5><p>Wajah tidak cocok dengan data yang terdaftar.</p></div><div class="dm-card p0"><div class="lay"><div class="ly"><span class="ico ok"><i data-i="check" class="sm"></i></span><div class="bd"><b>Lokasi sesuai</b><small>Kantor Pusat PTI · 38 m</small></div></div><div class="ly"><span class="ico no"><i data-i="x" class="sm"></i></span><div class="bd"><b>Kemiripan rendah</b><small>Skor 0,31 · ambang 0,45</small><div class="sc"><i class="no" style="width:31%"></i><u style="left:45%"></u></div></div><span class="st dg"><i data-i="x" class="sm"></i>Gagal</span></div><div class="ly"><span class="ico ok"><i data-i="check" class="sm"></i></span><div class="bd"><b>Wajah asli</b><small>Anti-spoof 0,97 · ambang 0,60</small><div class="sc"><i class="" style="width:97%"></i><u style="left:60%"></u></div></div></div></div></div><div class="dm-note k"><i data-i="sparkle" class="sm"></i><span>Lepas masker/topi, hadapkan wajah ke cahaya, pegang HP sejajar mata.</span></div></div><div class="dm-act"><span class="dm-btn gh sm">Klarifikasi</span><span class="dm-btn"><i data-i="refresh"></i>Coba lagi</span></div>
+      </div></div><div class="ph-cap"><b>Wajah tidak cocok</b><code>FACE_MISMATCH</code> · skor 0,31 vs ambang 0,45</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.55"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span><h5></h5><div class="mla"><span class="st n">Percobaan 2 dari 3</span></div></div><div class="dm-sc" style="padding-bottom:84px"><div class="dm-bad"><div class="phc"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div><span class="bdg"><i data-i="shield" class="sm"></i></span><h5>Terindikasi foto atau layar</h5><p>Sistem tidak yakin wajah di kamera adalah orang asli.</p></div><div class="dm-card p0"><div class="lay"><div class="ly"><span class="ico ok"><i data-i="check" class="sm"></i></span><div class="bd"><b>Lokasi sesuai</b><small>Kantor Pusat PTI · 38 m</small></div></div><div class="ly"><span class="ico na"><i data-i="minus" class="sm"></i></span><div class="bd"><b>Kemiripan tidak dinilai</b><small>Dihentikan di lapis anti-spoof</small></div></div><div class="ly"><span class="ico no"><i data-i="x" class="sm"></i></span><div class="bd"><b>Indikasi foto/layar</b><small>Anti-spoof 0,21 · ambang 0,60</small><div class="sc"><i class="no" style="width:21%"></i><u style="left:60%"></u></div></div><span class="st dg"><i data-i="x" class="sm"></i>Gagal</span></div></div></div><div class="dm-note k"><i data-i="info" class="sm"></i><span>Jangan arahkan kamera ke foto atau layar lain. Percobaan tercatat untuk HRD.</span></div></div><div class="dm-act"><span class="dm-btn gh sm">Klarifikasi</span><span class="dm-btn"><i data-i="refresh"></i>Coba lagi</span></div>
+      </div></div><div class="ph-cap"><b>Anti-spoof gagal</b><code>SPOOF_DETECTED</code> · 0,21 vs ambang 0,60</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.56"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span><h5></h5><div class="mla"><span class="st n">Percobaan 3 dari 3</span></div></div><div class="dm-sc" style="padding-bottom:84px"><div class="dm-bad"><div class="phc"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div><span class="bdg"><i data-i="alert" class="sm"></i></span><h5>Batas percobaan tercapai</h5><p>Ajukan klarifikasi agar GM / Management meninjau absen Anda hari ini.</p></div><div class="dm-card p0"><div class="att3"><div class="a"><em>1</em><div><b>07.54 · kemiripan rendah</b><small>0,31 / ambang 0,45</small></div></div><div class="a"><em>2</em><div><b>07.55 · indikasi foto/layar</b><small>Anti-spoof 0,21 / 0,60</small></div></div><div class="a"><em>3</em><div><b>07.56 · kemiripan rendah</b><small>0,38 / ambang 0,45</small></div></div></div></div><div class="dm-note i"><i data-i="users" class="sm"></i><span>Diputuskan GM / Management (satu keputusan).</span></div></div><div class="dm-act"><span class="dm-btn gh sm">Beranda</span><span class="dm-btn"><i data-i="send"></i>Ajukan klarifikasi</span></div>
+      </div></div><div class="ph-cap"><b>3 kali gagal</b><code>absen-gagal → klarifikasi</code> · tombol utama berganti</div></div>
+    </div></div>
+    <div class="notes"><div><b>Penyebab lain</b>Kualitas foto buruk, wajah tidak terdeteksi, wajah belum disetujui, tantangan kedaluwarsa, layanan wajah tidak tersedia; semua memakai pesan + <code>code</code> dari server.</div><div><b>Kenapa skor ditampilkan</b>Angka dan ambang memberi alasan jelas saat klarifikasi; HRD melihat angka yang sama di web.</div><div><b>Navigasi</b>Coba lagi → M-08. Klarifikasi → M-13.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m12">
+    <h2><span class="no">M-12</span>Di luar area <span class="rt">absen-luar-area · 422</span></h2>
+    <p class="d">Peta dengan radius kantor bergaris putus, pin kantor, titik posisi di luar lingkaran, dan garis jarak. Lembar bawah: jarak vs radius, Perbarui lokasi, dan opsi tetap absen (ditinjau Management) untuk dinas luar. Tombol absen tidak dihilangkan; hanya diberi syarat alasan.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.55"><div class="scr dk"><div class="map dm-fmap"><div class="geo"></div><span class="opin"><i data-i="building" class="sm"></i></span><span class="me out"></span>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 340 740" preserveAspectRatio="none"><line x1="170" y1="251" x2="265" y2="119" stroke="var(--brand-500)" stroke-width="2" stroke-dasharray="6 5"/></svg>
+  <span class="mlbl" style="left:150px;top:116px"><i data-i="pin" class="sm"></i>Anda · 180 m</span><span class="mlbl" style="left:20px;top:314px;background:#fff;color:#15803D">Radius 100 m</span></div>
+  <div class="ctop" style="top:44px"><span class="cbtn" style="background:var(--surface);color:var(--text);box-shadow:0 8px 18px -8px rgba(0,0,0,.35)"><i data-i="chevL"></i></span><span style="flex:1"></span><span class="glass"><i data-i="signal" class="sm"></i>Akurasi GPS ±8 m</span></div><div class="dm-sh"><div class="dm-note w" style="background:#FEF3E2"><span class="ic" style="background:#fff;color:#B45309"><i data-i="alert"></i></span><div><b>Anda di luar area kantor</b>Kantor Pusat PTI, Cikarang. Mendekat ke kantor lalu perbarui lokasi.</div></div>
+  <div class="dm-g2"><div class="tk-a"><small>Jarak ke kantor</small><b>180 m</b></div><div class="tk-g"><small>Radius absen</small><b>100 m</b></div></div>
+  <div class="dm-btn"><i data-i="refresh"></i>Perbarui lokasi</div><div class="dm-lnk"><i data-i="briefcase" class="sm"></i>Dinas luar? Tetap absen (ditinjau Management)<span class="r"><i data-i="chevR" class="sm"></i></span></div><div class="dm-lnk"><i data-i="send" class="sm"></i>Ajukan klarifikasi<span class="r"><i data-i="chevR" class="sm"></i></span></div></div>
+      </div></div><div class="ph-cap"><b>Di luar area</b><code>absen-luar-area</code> · titik 180 m di luar lingkaran 100 m</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.55"><div class="scr dk"><div class="map dm-fmap"><div class="geo"></div><span class="opin"><i data-i="building" class="sm"></i></span><span class="me out"></span>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 340 740" preserveAspectRatio="none"><line x1="170" y1="251" x2="265" y2="119" stroke="var(--brand-500)" stroke-width="2" stroke-dasharray="6 5"/></svg>
+  <span class="mlbl" style="left:150px;top:116px"><i data-i="pin" class="sm"></i>Anda · 180 m</span><span class="mlbl" style="left:20px;top:314px;background:#fff;color:#15803D">Radius 100 m</span></div>
+  <div class="ctop" style="top:44px"><span class="cbtn" style="background:var(--surface);color:var(--text);box-shadow:0 8px 18px -8px rgba(0,0,0,.35)"><i data-i="chevL"></i></span><span style="flex:1"></span><span class="glass"><i data-i="signal" class="sm"></i>Akurasi GPS ±8 m</span></div><div class="scrim"></div><div class="dm-sh"><h6>Tetap absen di luar area?</h6><p style="font-size:12.5px;color:var(--text-2)">Absen tercatat <b>Di luar kantor</b> dan menunggu review Management. Pilih alasan:</p>
+  <div class="rad on"><span class="o"></span><div><b>Dinas luar</b><small>Tugas di luar kantor dari atasan</small></div></div><div class="rad"><span class="o"></span><div><b>Kunjungan pelanggan / vendor</b></div></div><div class="rad"><span class="o"></span><div><b>Lainnya</b><small>Jelaskan di klarifikasi</small></div></div>
+  <div style="display:flex;gap:10px"><span class="dm-btn gh sm">Batal</span><span class="dm-btn"><i data-i="camera"></i>Lanjut ke kamera</span></div></div>
+      </div></div><div class="ph-cap"><b>Konfirmasi tetap absen</b><code>outside_office_confirmed: true</code> · lanjut ke scan</div></div>
+    </div></div>
+    <div class="notes"><div><b>Aturan</b>Server menolak absen luar area (422) kecuali dikirim konfirmasi; lalu tercatat <code>location_status = outside_office</code>, <code>review_status = pending</code>.</div><div><b>Lokasi palsu</b>Sampel GPS <code>mocked = true</code> dikirim apa adanya, tidak disaring di HP.</div><div><b>Perbarui lokasi</b>Bila sudah masuk radius → lanjut ke kamera (M-08).</div></div>
+  </section>
+
+  <section class="scr-sec" id="m13">
+    <h2><span class="no">M-13</span>Klarifikasi absen <span class="rt">absen-klarifikasi · POST /attendance/clarification</span></h2>
+    <p class="d">Form singkat: absen terkait, jenis masalah, penjelasan, foto pendukung. Setelah terkirim kembali ke Kehadiran dengan snackbar, dan status klarifikasi bisa dipantau per tahap (keputusan GM) dengan notifikasi saat berubah.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="08.01"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="chevL"></i></span><h5>Klarifikasi absen</h5></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px">
+  <div class="dm-card" style="display:flex;gap:12px;align-items:center;padding:12px"><span class="ic rs" style="width:42px;height:42px;border-radius:14px;display:grid;place-items:center"><i data-i="face"></i></span><div><b style="font-size:13.5px;display:block">Gagal verifikasi wajah · 3x</b><small style="font-size:12px;color:var(--text-3)">Sel, 17 Nov 2026 · 07.56 · Kantor Pusat PTI</small></div></div>
+  <div class="mfld"><label>Jenis masalah</label><div class="chipsw"><span>Terlambat</span><span>Lupa absen</span><span>Dinas luar</span><span class="on"><i data-i="check" class="sm"></i>Gagal verifikasi wajah</span></div></div>
+  <div class="mfld"><label>Penjelasan</label><div class="inp area" style="font-size:13px;line-height:1.45">Pencahayaan lobi redup pagi ini sehingga wajah tidak terbaca. Saya sudah di kantor sejak 07.50, bisa dicek di CCTV lobi.<span class="suf" style="align-self:flex-end;margin-left:6px">128/500</span></div></div>
+  <div class="mfld"><label>Foto pendukung (opsional, maks. 3)</label><div class="thumbs"><span><i data-i="image"></i>lobi.jpg</span><span><i data-i="image"></i>kartu-id.jpg</span><span class="add"><i data-i="plus"></i>Tambah</span></div></div>
+  <div class="dm-note i"><i data-i="users" class="sm"></i><span>Diputuskan GM / Management (satu keputusan).</span></div></div>
+  <div class="dm-act"><div class="dm-btn"><i data-i="send"></i>Kirim klarifikasi</div></div>
+      </div></div><div class="ph-cap"><b>Form klarifikasi</b><code>attendance_id + type + explanation + photos</code></div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="08.02"><div class="scr"><div class="dm-top"><h5>Kehadiran</h5><div class="mla"><span class="ibtn"><i data-i="download"></i></span></div></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px">
+  <div class="snack"><i data-i="check"></i>Keterangan berhasil dikirim<a>Tutup</a></div>
+  <div class="dm-h"><b>Riwayat November</b><small style="font-size:12px;color:var(--text-3)">Rata-rata masuk 07.54</small></div>
+  <div class="dm-day today"><div class="dd"><b>17</b><small>Sel</small></div><div class="tx"><b class="num">Belum tercatat</b><small>Klarifikasi gagal verifikasi wajah</small></div><span class="st warn"><i data-i="clock" class="sm"></i>Menunggu</span></div>
+  <div class="dm-day "><div class="dd"><b>16</b><small>Sen</small></div><div class="tx"><b class="num">07.49 → 17.06</b><small>9 j 17 m · Kantor Pusat PTI</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>13</b><small>Jum</small></div><div class="tx"><b class="num">08.12 → 17.30</b><small>Klarifikasi: ban bocor · disetujui</small></div><span class="st warn"><i data-i="clock" class="sm"></i>Telat 12 m</span></div>
+  <div class="dm-day "><div class="dd"><b>12</b><small>Kam</small></div><div class="tx"><b class="num">07.55 → 17.02</b><small>9 j 7 m · Kantor Pusat PTI</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>11</b><small>Rab</small></div><div class="tx"><b class="num">Cuti tahunan</b><small>Disetujui GM</small></div><span class="st info"><i data-i="plane" class="sm"></i>Cuti</span></div></div><div class="nav4"><div class=""><i data-i="home" class="lg"></i>Beranda</div><div class="on"><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Terkirim → Kehadiran</b><code>kehadiran</code> · snackbar + baris berstatus Menunggu</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="09.20"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="chevL"></i></span><h5>Detail klarifikasi</h5></div><div class="dm-sc" style="padding-bottom:20px;margin-top:6px">
+  <div class="dm-stat"><span class="pl"><i data-i="clock" class="sm"></i>Menunggu · keputusan GM/Management</span><div class="id">#KLR-1117-031</div><h6>Gagal verifikasi wajah</h6><p>Selasa, 17 Nov 2026 · absen masuk 07.56</p></div>
+  <div class="dm-q">"Pencahayaan lobi redup pagi ini sehingga wajah tidak terbaca. Saya sudah di kantor sejak 07.50…"</div>
+  <div class="thumbs"><span><i data-i="image"></i>lobi.jpg</span><span><i data-i="image"></i>kartu-id.jpg</span></div>
+  <div class="dm-card"><div class="dm-tl">
+   <div class="t ok"><span class="n"><i data-i="check" class="sm"></i></span><div><b>Dikirim</b><small>17 Nov · 07.59</small></div></div>
+   <div class="t now"><span class="n">2</span><div><b>Keputusan GM</b><small>Dimas Wirawan · menunggu sejak 08.00</small></div></div>
+   <div class="t"><span class="n">3</span><div><b>Absen diperbarui</b><small>Jam masuk dicatat sesuai keputusan GM</small></div></div></div></div></div>
+      </div></div><div class="ph-cap"><b>Status klarifikasi</b><code>notifikasi saat berubah</code> · satu keputusan GM</div></div>
+    </div></div>
+    <div class="notes"><div><b>Data</b>Jenis klarifikasi dan foto bukti sudah didukung <code>/attendance/clarification</code> (api-mapping: gap ditutup).</div><div><b>Pemicu lain</b>Notifikasi <code>clarification_requested</code> dari Management membuka form ini dengan absen terkait.</div><div><b>State</b>Ditolak → alasan GM tampil di detail; absen tetap bermasalah.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m14">
+    <h2><span class="no">M-14</span>Riwayat kehadiran <span class="rt">kehadiran · GET /attendance</span></h2>
+    <p class="d">Ringkasan bulan sebagai tile bento, kalender heatmap (Senin di kiri; warna selalu disertai huruf H/T/C/L dan legenda; hari ini diberi cincin merah), lalu daftar harian jam masuk → pulang dengan status ikon + teks. Ketuk baris membuka detail hari dalam lembar bawah.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx app dark" data-dark data-time="07.58" data-lt><div class="scr"><div class="dm-top"><h5>Kehadiran</h5><div class="mla"><span class="ibtn"><i data-i="download"></i></span></div></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px;gap:10px">
+  <div class="dm-sum4"><div class="tk-g"><i data-i="check" class="sm"></i><b class="num">10</b><small>Hadir</small></div><div class="tk-a"><i data-i="clock" class="sm"></i><b class="num">1</b><small>Terlambat</small></div><div class="tk-i"><i data-i="plane" class="sm"></i><b class="num">1</b><small>Cuti</small></div><div class="tk-r"><i data-i="minus" class="sm"></i><b class="num">0</b><small>Alpa</small></div></div>
+  <div class="dm-card"><div class="mnav"><span><i data-i="chevL" class="sm"></i></span><b>November 2026</b><span><i data-i="chevR" class="sm"></i></span></div><div class="hm"><div class="hd">Sen</div><div class="hd">Sel</div><div class="hd">Rab</div><div class="hd">Kam</div><div class="hd">Jum</div><div class="hd">Sab</div><div class="hd">Min</div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c l"><span>1</span></div><div class="c h"><span>2</span><em>H</em></div><div class="c h"><span>3</span><em>H</em></div><div class="c h"><span>4</span><em>H</em></div><div class="c o"><span>5</span><em>L</em></div><div class="c h"><span>6</span><em>H</em></div><div class="c l"><span>7</span></div><div class="c l"><span>8</span></div><div class="c h"><span>9</span><em>H</em></div><div class="c h"><span>10</span><em>H</em></div><div class="c cu"><span>11</span><em>C</em></div><div class="c h"><span>12</span><em>H</em></div><div class="c t"><span>13</span><em>T</em></div><div class="c l"><span>14</span></div><div class="c l"><span>15</span></div><div class="c h"><span>16</span><em>H</em></div><div class="c h td"><span>17</span><em>H</em></div><div class="c f"><span>18</span></div><div class="c f"><span>19</span></div><div class="c l"><span>20</span></div><div class="c l"><span>21</span></div><div class="c f"><span>22</span></div><div class="c f"><span>23</span></div><div class="c f"><span>24</span></div><div class="c f"><span>25</span></div><div class="c f"><span>26</span></div><div class="c l"><span>27</span></div><div class="c l"><span>28</span></div><div class="c f"><span>29</span></div><div class="c f"><span>30</span></div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c e"></div><div class="c e"></div></div><div class="hlg"><span><i style="background:#16A34A"></i>H Hadir</span><span><i style="background:#F59E0B"></i>T Telat</span><span><i style="background:#3B82F6"></i>C Cuti</span><span><i style="box-shadow:inset 0 0 0 2px var(--ok);background:var(--ok-soft)"></i>L Luar kantor</span><span><i style="background:var(--surface-3)"></i>Libur</span></div></div>
+  <div class="dm-h"><b>Riwayat</b><small style="font-size:12px;color:var(--text-3)">Rata-rata masuk 07.54</small></div>
+  <div class="dm-day today"><div class="dd"><b>17</b><small>Sel</small></div><div class="tx"><b class="num">07.53 → belum pulang</b><small>Kantor Pusat PTI</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div></div><div class="nav4"><div class=""><i data-i="home" class="lg"></i>Beranda</div><div class="on"><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Kalender bulan (gelap)</b><code>kehadiran</code> · heatmap, hari ini bercincin</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.58"><div class="scr"><div class="dm-top"><h5>Kehadiran</h5><div class="mla"><span class="ibtn"><i data-i="download"></i></span></div></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px;gap:10px">
+  <div class="dm-h"><b>Riwayat November</b><small style="font-size:12px;color:var(--text-3)">Rata-rata masuk 07.54</small></div>
+  <div class="mchips" style="display:flex;gap:6px"><span style="font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--text);color:var(--surface)">Semua</span><span style="font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)">Telat 1</span><span style="font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)">Luar kantor 1</span><span style="font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text-2)">Cuti 1</span></div>
+  <div class="dm-day today"><div class="dd"><b>17</b><small>Sel</small></div><div class="tx"><b class="num">07.53 → belum pulang</b><small>Kantor Pusat PTI · 38 m</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>16</b><small>Sen</small></div><div class="tx"><b class="num">07.49 → 17.06</b><small>9 j 17 m · Kantor Pusat PTI</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>13</b><small>Jum</small></div><div class="tx"><b class="num">08.12 → 17.30</b><small>Klarifikasi: ban bocor</small></div><span class="st warn"><i data-i="clock" class="sm"></i>Telat 12 m</span></div>
+  <div class="dm-day "><div class="dd"><b>12</b><small>Kam</small></div><div class="tx"><b class="num">07.55 → 17.02</b><small>9 j 7 m · Kantor Pusat PTI</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>11</b><small>Rab</small></div><div class="tx"><b class="num">Cuti tahunan</b><small>1 hari · disetujui GM</small></div><span class="st info"><i data-i="plane" class="sm"></i>Cuti</span></div>
+  <div class="dm-day "><div class="dd"><b>10</b><small>Sel</small></div><div class="tx"><b class="num">07.58 → 18.40</b><small>Lembur 1 j 40 m · disetujui</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>9</b><small>Sen</small></div><div class="tx"><b class="num">07.51 → 17.03</b><small>Gudang Karawang · 62 m</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div>
+  <div class="dm-day "><div class="dd"><b>5</b><small>Kam</small></div><div class="tx"><b class="num">08.01 → 16.58</b><small>Di luar area · 1,2 km</small></div><span class="st warn"><i data-i="pin" class="sm"></i>Luar kantor · review</span></div></div><div class="nav4"><div class=""><i data-i="home" class="lg"></i>Beranda</div><div class="on"><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan<span class="bdg">2</span></div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Daftar harian</b><code>kehadiran</code> · filter chip, status ikon + teks</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.58"><div class="scr"><div class="dm-top"><h5>Kehadiran</h5><div class="mla"><span class="ibtn"><i data-i="download"></i></span></div></div><div class="dm-sc" style="padding-bottom:84px;margin-top:6px;gap:10px">
+  <div class="dm-day "><div class="dd"><b>16</b><small>Sen</small></div><div class="tx"><b class="num">07.49 → 17.06</b><small>9 j 17 m</small></div><span class="st ok"><i data-i="check" class="sm"></i>Tepat</span></div><div class="dm-day "><div class="dd"><b>13</b><small>Jum</small></div><div class="tx"><b class="num">08.12 → 17.30</b><small>Klarifikasi: ban bocor</small></div><span class="st warn"><i data-i="clock" class="sm"></i>Telat 12 m</span></div></div>
+  <div class="scrim"></div><div class="dm-sh dm-det" style="gap:10px"><div style="display:flex;align-items:center;gap:8px"><div><h6>Jumat, 13 Nov 2026</h6><small style="font-size:12px;color:var(--text-3)">Shift Reguler 08.00–17.00</small></div><span style="margin-left:auto"><span class="st warn"><i data-i="clock" class="sm"></i>Telat 12 m</span></span></div>
+  <div class="dm-note" style="padding:9px 12px;align-items:center"><i data-i="pin" class="sm"></i>Kantor Pusat PTI · 24 m dari titik</div>
+  <div class="kv"><div><small>Masuk</small><b class="num">08.12</b><em>Wajah 0,84 · asli 0,99</em></div><div><small>Pulang</small><b class="num">17.30</b><em>Wajah 0,81 · asli 0,98</em></div><div><small>Durasi kerja</small><b>9 j 18 m</b></div><div><small>Lembur</small><b>Tidak ada</b></div></div>
+  <div class="dm-note i" style="align-items:center"><i data-i="check" class="sm"></i><span><b style="display:inline">Klarifikasi disetujui GM</b> · "Ban bocor di Jl. Industri Selatan". Dimas Wirawan, 13 Nov 10.20</span></div>
+  <div class="dm-btn dk">Tutup</div></div>
+      </div></div><div class="ph-cap"><b>Detail hari (lembar bawah)</b><code>kehadiran</code> · skor wajah, catatan review</div></div>
+    </div></div>
+    <div class="notes"><div><b>Kenapa begini</b>Kalender memberi pola sebulan sekilas; daftar memberi angka pasti. Warna selalu disertai teks/huruf status.</div><div><b>Data</b><code>GET /attendance</code> + cuti dari <code>GET /leave-requests</code>. Unduh rekap PDF: <code>/attendance/monthly-pdf</code>.</div><div><b>Detail</b>Tombol Ajukan klarifikasi muncul bila hari itu bermasalah.</div></div>
+  </section>
+
+  <section class="scr-sec" id="m15">
+    <h2><span class="no">M-15</span>Kondisi khusus <span class="rt">offline · GPS · kamera</span></h2>
+    <p class="d">Tanpa koneksi, lokasi mati, dan izin kamera ditolak. Setiap layar menjelaskan penyebab, dampaknya pada absen, dan satu tindakan utama; tombol absen tetap tampil (nonaktif) dengan alasan.</p>
+    <div class="stage"><div class="phones">
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.58"><div class="scr"><div class="D-hd"><div><small>Selamat pagi,</small><b>Haryanto</b></div><div class="mla"><span class="ibtn"><i data-i="bell"></i></span></div></div><div class="D-wrap"><div class="heroP"><div class="rings"><i></i><i></i></div><div class="photo"><img src="../../mobile/mockup/assets/photos/01.webp" alt="Foto Haryanto"></div><div class="txt"><div class="dt">Selasa, 17 Nov 2026</div><div class="clk num">07.58<small>WIB</small></div><div class="sh">Shift Reguler · 08.00–17.00</div><span class="lc"><i class="w"></i>Menunggu koneksi</span></div><div class="tm"><div><small>Masuk · antre</small><b class="num">07.53</b></div><div><small>Pulang</small><b class="num">--.--</b></div></div><div class="go2 dn"><i data-i="refresh"></i>Mengirim saat online…</div></div>
+  <div class="offb" style="margin:0"><i data-i="wifi" class="sm"></i>Tidak ada koneksi<small>Data 07.40</small></div>
+  <div class="dm-card p0"><div class="dm-row"><span class="ic am"><i data-i="upload"></i></span><div><b>1 absen dalam antrean</b><small>Masuk 07.53.12 · dikirim otomatis saat online</small></div><span class="r"><span class="st warn"><i data-i="clock" class="sm"></i>Antre</span></span></div></div>
+  <div class="dm-note i"><i data-i="info" class="sm"></i><div><b>Jam dicatat saat liveness lolos</b>Kunci kiriman sama, tidak tercatat ganda.</div></div></div><div class="nav4"><div class="on"><i data-i="home" class="lg"></i>Beranda</div><div class=""><i data-i="cal" class="lg"></i>Riwayat</div><span class="scan"><i data-i="face" class="lg"></i></span><div><i data-i="file" class="lg"></i>Ajukan</div><div><i data-i="wallet" class="lg"></i>Gaji</div></div>
+      </div></div><div class="ph-cap"><b>Tanpa koneksi · absen antre</b><code>Idempotency-Key (7 hari)</code> · lihat catatan</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx app dark" data-dark data-time="07.58"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span><h5></h5></div><div class="dm-sc" style="padding-bottom:84px"><div class="dm-em"><div class="em"><i data-i="pin" class="xl"></i><span class="x"><i data-i="x" class="sm"></i></span></div><h5>Lokasi perangkat mati</h5><p>Absen butuh lokasi untuk memastikan Anda di area Kantor Pusat PTI (radius 100 m).</p><div class="olist"><div><em>1</em><span>Nyalakan Lokasi dari panel cepat</span></div><div><em>2</em><span>Pilih mode Akurasi tinggi</span></div><div><em>3</em><span>Kembali ke aplikasi, lokasi dicek ulang</span></div></div></div></div><div class="dm-act"><span class="dm-btn gh sm">Coba lagi</span><span class="dm-btn"><i data-i="pin"></i>Nyalakan lokasi</span></div>
+      </div></div><div class="ph-cap"><b>GPS mati (gelap)</b><code>Location.hasServicesEnabledAsync</code> · sebelum scan</div></div>
+
+      <div class="ph-wrap"><div class="phone vD vx" data-time="07.58"><div class="scr"><div class="dm-top"><span class="mback"><i data-i="x"></i></span><h5></h5></div><div class="dm-sc" style="padding-bottom:84px"><div class="dm-em"><div class="em"><i data-i="camera" class="xl"></i><span class="x"><i data-i="x" class="sm"></i></span></div><h5>Izin kamera ditolak</h5><p>Absen dan daftar wajah memakai kamera depan. Foto tidak disimpan di galeri.</p><div class="olist"><div><em>1</em><span>Buka Pengaturan aplikasi HRMS PTI</span></div><div><em>2</em><span>Pilih Izin → Kamera</span></div><div><em>3</em><span>Pilih "Izinkan saat aplikasi digunakan"</span></div></div></div></div><div class="dm-act"><span class="dm-btn gh sm">Ke Beranda</span><span class="dm-btn"><i data-i="gear"></i>Buka Pengaturan</span></div>
+      </div></div><div class="ph-cap"><b>Izin kamera ditolak</b><code>Linking.openSettings()</code> · ditolak permanen</div></div>
+    </div></div>
+    <div class="notes"><div><b>Antrean offline</b>flows.md tidak mengatur absen offline. api-mapping menyebut antrean aman dikirim ulang dengan <code>Idempotency-Key</code> (7 hari), tetapi tantangan liveness berlaku 90 detik: antrean hanya layak untuk kiriman yang putus setelah liveness lolos. Perlu keputusan backend (terima <code>recorded_at</code> klien atau tolak).</div><div><b>GPS & kamera</b>Dicek sebelum layar scan dibuka; tindakan utama membuka pengaturan sistem.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+</body></html>

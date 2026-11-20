@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redesign HRMS PTI</title>
+<style>
+:root{--bg:#F6F5F3;--sf:#FFFFFF;--sf2:#FAF9F7;--mt:#F0EEEA;--ln:#E4E1DC;--ink:#1C1B1A;--ink2:#3D3A36;--mut:#66625C;--pr:#BE1E2D;--prd:#9A1522;--prs:#FBEBEC;--dg:#B3400C;--dgs:#FBEAE0;--ok:#1F7A4D;--oks:#E6F3EC;--wr:#8F5F00;--wrs:#FBF1D9;--in:#1D5FA8;--ins:#E6EEF8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121110;--sf:#1B1A18;--sf2:#22201E;--mt:#2A2825;--ln:#2F2C29;--ink:#F2F0ED;--ink2:#D6D2CC;--mut:#A8A29A;--pr:#D42A3A;--prd:#FF8E98;--prs:#3A1A1E;--dg:#FF8B5C;--dgs:#3A2116;--ok:#6CC896;--oks:#16301F;--wr:#E8B04B;--wrs:#33280F;--in:#8DB8F0;--ins:#172638}}
+:root[data-theme=dark]{--bg:#121110;--sf:#1B1A18;--sf2:#22201E;--mt:#2A2825;--ln:#2F2C29;--ink:#F2F0ED;--ink2:#D6D2CC;--mut:#A8A29A;--pr:#D42A3A;--prd:#FF8E98;--prs:#3A1A1E;--dg:#FF8B5C;--dgs:#3A2116;--ok:#6CC896;--oks:#16301F;--wr:#E8B04B;--wrs:#33280F;--in:#8DB8F0;--ins:#172638}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--prd)}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 96px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 12px;padding-top:16px;border-top:1px solid var(--ln)}
+h3{font-size:15px;margin:0 0 4px}
+p{margin:6px 0}
+.mut{color:var(--mut)}.small{font-size:13px}
+code{font:12.5px ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--mt);padding:1px 5px;border-radius:4px}
+.lead{font-size:16px;max-width:860px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.big{font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:16px;color:var(--mut);font-weight:500}
+.bar{height:8px;border-radius:8px;background:var(--mt);margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink2);border-radius:8px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.links a{display:block;text-decoration:none;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+.links a:hover{border-color:var(--ink2)}
+.links a b{display:block;font-size:15px}
+.links a span{font-size:13px;color:var(--mut)}
+.links a.main{border-color:var(--pr);box-shadow:inset 3px 0 0 var(--pr)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+ol.l{margin:0;padding-left:22px}
+ol.l li{margin:0 0 8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--ln);font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:12px;color:var(--mut);font-weight:600;background:var(--sf2)}
+td:first-child{white-space:nowrap}
+.ph{display:inline-block;font-weight:700;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--mt);color:var(--ink2)}
+.ph.p0{background:var(--dgs);color:var(--dg)}
+.eff{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--ins);color:var(--in);margin:1px 2px 1px 0}
+.tag.dg{background:var(--dgs);color:var(--dg)}
+.tag.ok{background:var(--oks);color:var(--ok)}
+.dec{display:grid;gap:12px}
+.dec .card{border-left:3px solid var(--wr)}
+.opt{font-size:13.5px;margin:6px 0 0;padding-left:18px}
+.rec{font-weight:700;color:var(--ok)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(127,127,127,.3)}
+.gantt{display:grid;grid-template-columns:150px repeat(20,1fr);gap:2px 0;font-size:11.5px;align-items:center;min-width:720px}
+.gantt .lb{font-weight:600;font-size:12.5px;padding-right:8px}
+.gantt .bk{height:18px;border-radius:4px;background:var(--ink2)}
+.gantt .bk.p0{background:var(--dg)}
+.gantt .hd{color:var(--mut);text-align:left;border-left:1px solid var(--ln);padding-left:3px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="small mut">17 November 2026 · PT Perseverance Technology Indonesia · HRMS web (Laravel) &amp; aplikasi Sapa (Android, Expo) · dokumen audit &amp; desain, tanpa perubahan kode</p>
+<h1>Redesign UI/UX HRMS — ringkasan eksekutif</h1>
+<p class="lead">Fondasi sudah modern (kartu putih, inbox lintas modul, stepper tier, hero absen), tetapi produk kehilangan nilai di <b>konsistensi dan kebenaran tampilan</b>: merah merek dipakai juga sebagai merah bahaya, tabel web meluber, satu beranda untuk semua role, approver di mobile nyaris tanpa konteks, dan beberapa angka salah (lembur menit→jam). Rekomendasi: arah visual <b>A — Tenang &amp; data</b>, satu merah merek <span class="sw" style="background:#BE1E2D"></span><code>#BE1E2D</code> untuk web &amp; mobile, bahaya merah-oranye terpisah <span class="sw" style="background:#B3400C"></span><code>#B3400C</code>, dikerjakan dalam 7 fase (±16–21 minggu dengan satu pengembang web + satu mobile).</p>
+
+<div class="scores">
+  <div class="card"><div class="small mut">Web (Laravel) · 20 modul</div><div class="big">6,0 <small>/ 10</small></div><div class="bar"><i style="width:60%"></i></div><p class="small">Terkuat: Auth 7,5 · Inbox 7,0 · Organisasi 7,0<br>Terlemah: Navigasi 5,0 · Lembur 5,0 · Laporan 5,0</p></div>
+  <div class="card"><div class="small mut">Mobile (Sapa) · 16 alur</div><div class="big">5,9 <small>/ 10</small></div><div class="bar"><i style="width:59%"></i></div><p class="small">Terkuat: Login 7,0 · Slip gaji 7,0 · Absen 6,5<br>Terlemah: Inbox &amp; detail approval 4,5 · Navigasi 5,0 · Notifikasi 5,0</p></div>
+  <div class="card"><div class="small mut">Bug teramati</div><div class="big">13 <small>web</small> · 15 <small>mobile</small></div><p class="small" style="margin-top:12px">Termasuk 3 (web) + 4 (mobile) tingkat tinggi yang menyesatkan keputusan approver atau angka payroll. Semua masuk Fase 0.</p></div>
+</div>
+
+<h2 id="dokumen">Dokumen</h2>
+<div class="links">
+  <a class="main" href="final/index.html"><b>Mockup final lengkap (terbaru)</b><span>Semua layar web untuk 5 akses + semua layar mobile, satu sistem desain, terang/gelap</span></a>
+  <a class="main" href="arah-desain.html"><b>Arah desain</b><span>3 arah visual (A/B/C) dengan mockup hidup, palet terang/gelap + rasio kontras, token final A, inventaris komponen</span></a>
+  <a href="audit-web.html"><b>Audit web</b><span>Skor 20 modul, temuan per modul &amp; role, 13 bug, quick wins, prioritas</span></a>
+  <a href="audit-mobile.html"><b>Audit mobile</b><span>Skor 16 alur, temuan lintas alur &amp; role, bug dengan lokasi kode, prioritas</span></a>
+  <a href="research/referensi-sistem-hr.html"><b>Riset referensi sistem HR</b><span>12 produk, pola P1–P22, anti-pola A1–A15, sumber per klaim</span></a>
+  <a href="screens/web/gallery.html"><b>Galeri layar web</b><span>Screenshot 7 role + guest, desktop 1440 &amp; mobile 390</span></a>
+  <a href="screens/mobile/gallery.html"><b>Galeri layar mobile</b><span>Screenshot per role, terang &amp; gelap</span></a>
+</div>
+
+<h2 id="masalah">10 masalah teratas</h2>
+<div class="two">
+<div class="card"><ol class="l">
+  <li><b>Merah merek = merah bahaya.</b> Web <code>#E0182D</code>/<code>#9F1239</code>, mobile <code>#8B0D1A</code>/<code>#9E1F2E</code>, gelap <code>#C01A30</code>: tiga merah merek, dan tak ada cara membaca "berbahaya" dari warna. Merah dipakai untuk tombol, tautan, toggle, gaji bersih, belum-dibaca, error. <span class="tag dg">A12</span><span class="tag dg">A13</span></li>
+  <li><b>Approval di mobile (4,5):</b> baris inbox tanpa jenis/nominal/umur, detail cuti memakai templat uang ("annual", Total Rp 0), Setujui hijau vs Tolak merah di ujung scroll, kunci React ganda. <span class="tag dg">A7</span></li>
+  <li><b>Lembur menit ditampilkan sebagai jam</b> ("180 Jam", "240.00 jam") dan estimasi upah ikut membengkak — web &amp; mobile, berdampak ke payroll.</li>
+  <li><b>Tabel web meluber di 1440 px</b> pada 10 modul; kolom Status/Aksi hilang, tinggi baris 44–123 px. <span class="tag">P21</span></li>
+  <li><b>Satu beranda untuk semua role</b>; "Perlu tindakan" tidak di atas; angka antrean tidak sinkron (Inbox 12 vs 13; notifikasi 8/10/11). <span class="tag">P1</span><span class="tag">P2</span></li>
+</ol></div>
+<div class="card"><ol class="l" start="6">
+  <li><b>Navigasi:</b> mobile tanpa tab Inbox/Profil (approver masuk lewat kartu di tengah beranda); web: nama menu ≠ judul halaman, navigasi ganda di Pengaturan, menu menuju 403. <span class="tag">P4</span><span class="tag">P22</span></li>
+  <li><b>Absensi:</b> matriks Rekap Kehadiran rusak; Alpa menghitung hari yang belum terjadi; dua halaman rekap tumpang tindih.</li>
+  <li><b>Validasi lewat modal</b> ("Gagal — Periksa kembali isian", dialog OK) menutupi pesan inline; di mobile tiga pola validasi berbeda. <span class="tag">P15</span><span class="tag">P20</span></li>
+  <li><b>Data mentah &amp; bahasa campur:</b> <code>annual</code>, <code>on_time</code>, "Reject", "Dibayar (PAID)", <code>users.status</code>, "device: bound". <span class="tag dg">A2</span></li>
+  <li><b>Error akses:</b> 403 tampil sebagai "Coba lagi"; CEO/R&amp;D Leader diberi tautan ke halaman 403; beranda super_admin gagal memuat; R&amp;D Leader tanpa jalan ke inbox. <span class="tag dg">A3</span></li>
+</ol></div>
+</div>
+
+<h2 id="rekomendasi">10 rekomendasi teratas</h2>
+<div class="two">
+<div class="card"><ol class="l">
+  <li><b>Token warna baru</b> lintas platform: merek <code>#BE1E2D</code>, bahaya <code>#B3400C</code>, status hijau/amber/biru; satu aksi merah per layar. Drop-in di <code>clean-ui.css</code> &amp; <code>theme.ts</code> (<a href="arah-desain.html#token">token</a>).</li>
+  <li><b>Perbaiki bug P0 dulu</b> (lembur, matriks, Alpa, kunci ganda, templat detail, enum, badge tier, akses per role) — murah dan menghilangkan keputusan yang salah.</li>
+  <li><b>Sistem status tunggal</b> (ikon + teks + warna) dan kamus istilah ID/EN untuk web &amp; mobile.</li>
+  <li><b>Inbox sebagai pusat kerja approver:</b> konteks keputusan (saldo, rekan cuti, struk, total lembur), aksi massal berpengaman, tab Selesai, bar aksi menempel. <span class="tag ok">P3 P5 P6</span></li>
+  <li><b>Stepper bertingkat vertikal</b> dengan nama, waktu, durasi, komentar, pengganti, dan zona waktu Taiwan. <span class="tag ok">P7</span></li>
+</ol></div>
+<div class="card"><ol class="l" start="6">
+  <li><b>Beranda per role</b> dengan blok "Perlu tindakan" di atas dan satu sumber angka. <span class="tag ok">P1 P2</span></li>
+  <li><b>Bottom nav mobile baru</b> Beranda · Pengajuan · Inbox · Slip Gaji · Profil + sheet "Ajukan"; absen jadi hero beranda. <span class="tag ok">P4 P9 P16</span></li>
+  <li><b>Satu komponen tabel web</b>: kolom pertama &amp; aksi menempel, kepadatan 44/36, chip filter, bar aksi massal, versi 2 baris di mobile web. <span class="tag ok">P21</span></li>
+  <li><b>Validasi inline + pemetaan pesan server</b>; tiga jenis error (jaringan / akses / server) dengan aksi yang berbeda.</li>
+  <li><b>Payroll &amp; slip:</b> wizard jalankan payroll dengan langkah review; slip gaji bersih dulu, warna tinta, arsip bulanan. <span class="tag ok">P19 P20</span></li>
+</ol></div>
+</div>
+
+<h2 id="roadmap">Roadmap bertahap</h2>
+<p class="small mut">Perkiraan kasar dari sisi UI untuk satu pengembang web + satu pengembang mobile yang bekerja paralel; belum divalidasi dengan tim. Fase 2–6 dapat tumpang tindih setelah Fase 1 selesai.</p>
+<div class="tw card" style="padding:12px;margin-bottom:12px">
+<div class="gantt" role="img" aria-label="Linimasa fase, minggu 1 sampai 20">
+  <span></span><span class="hd">M1</span><span></span><span></span><span></span><span class="hd">M5</span><span></span><span></span><span></span><span></span><span class="hd">M10</span><span></span><span></span><span></span><span></span><span class="hd">M15</span><span></span><span></span><span></span><span></span><span class="hd">M20</span>
+  <span class="lb">F0 Bug P0</span><span class="bk p0" style="grid-column:2/4"></span>
+  <span class="lb">F1 Fondasi</span><span class="bk" style="grid-column:3/6"></span>
+  <span class="lb">F2 Inbox &amp; approval</span><span class="bk" style="grid-column:6/10"></span>
+  <span class="lb">F3 Beranda &amp; navigasi</span><span class="bk" style="grid-column:8/11"></span>
+  <span class="lb">F4 Form pengajuan</span><span class="bk" style="grid-column:11/14"></span>
+  <span class="lb">F5 Payroll &amp; laporan</span><span class="bk" style="grid-column:13/18"></span>
+  <span class="lb">F6 Pengaturan &amp; sisa</span><span class="bk" style="grid-column:18/22"></span>
+</div></div>
+<div class="tw"><table>
+<tr><th>Fase</th><th>Isi</th><th>Upaya</th><th>Modul &amp; berkas yang disentuh</th></tr>
+<tr><td><span class="ph p0">Fase 0</span><br><b>Bug P0</b></td><td>Lembur menit→jam (tampilan + estimasi upah); matriks Rekap Kehadiran; Alpa tidak menghitung hari depan; kunci <code>${type}-${id}</code> di inbox mobile; detail cuti/lembur tanpa baris item/Total Rp 0; petakan <code>annual</code>/<code>on_time</code>/<code>PAID</code>; badge tier membungkus; 403 = "tidak punya akses" (tanpa Coba lagi); kartu approval R&amp;D Leader; sembunyikan menu/tautan 403 (CEO, R&amp;D); beranda super_admin; setup 2FA; "vv1"; teks "Kantor pusat Taiwan tidak login".</td><td class="eff">1–1,5 mgg</td><td class="small">web: <code>overtimes/*</code>, <code>attendances/matrix</code>, <code>recap</code>, <code>face-enrollments/index.blade.php:188</code>, <code>settings/two-factor-setup</code>, <code>reimbursements/show</code>, <code>sidebar.blade.php</code>, <code>dashboard.blade.php</code> · mobile: <code>ApprovalsScreen.tsx:230</code>, <code>ApprovalDetailScreen.tsx:221-245,:298,:510</code>, <code>AttendanceSuccessScreen.tsx</code>, <code>services/homeDashboard.ts</code>, <code>ManagementCard.tsx</code>, <code>LoadErrorCard.tsx</code>, penggabung pesan di <code>services/api</code></td></tr>
+<tr><td><span class="ph">Fase 1</span><br><b>Fondasi token + komponen</b></td><td>Pasang token A (warna, radius, kepadatan, font Plus Jakarta Sans di web); satu tombol primary per layar; komponen: Button, StatusPill, Card, FormField + error inline, EmptyState/ErrorState, Toast; kamus istilah + peta enum→label; hapus SweetAlert "Gagal".</td><td class="eff">2–3 mgg</td><td class="small">web: <code>resources/css/clean-ui.css</code> (:root, dark), <code>resources/js/app.js:71</code>, Blade baru di <code>resources/views/components/</code> (<code>x-status-pill</code>, <code>x-empty</code>, <code>x-field</code>), <code>lang/</code> · mobile: <code>src/theme.ts</code>, <code>docs/tokens.json</code>, <code>src/fontSetup.ts</code>, <code>components/ui/AppButton.tsx</code>, <code>StatusPill.tsx</code>, <code>Card.tsx</code>, <code>TextField.tsx</code>, <code>FieldError.tsx</code>, <code>LoadErrorCard.tsx</code></td></tr>
+<tr><td><span class="ph">Fase 2</span><br><b>Inbox &amp; approval</b></td><td>Inbox web: komponen tabel (kolom menempel, filter chip, bar aksi massal berpengaman, tab Selesai, urutan waktu); panel konteks keputusan; detail per jenis; stepper vertikal 4 tier di web &amp; mobile; mobile: daftar kaya konteks, bar aksi menempel, pilih-massal; delegasi approver (opsional, P8).</td><td class="eff">3–4 mgg</td><td class="small">web: <code>approvals/index.blade.php</code>, <code>reimbursements/show|index</code>, <code>leave_requests/show</code>, <code>overtimes/show</code>, <code>settings/approval-flow</code>, controller/API aksi massal · mobile: <code>ApprovalsScreen.tsx</code>, <code>ApprovalDetailScreen.tsx</code>, <code>components/ui/TierStepper.tsx</code>, <code>ListRow.tsx</code></td></tr>
+<tr><td><span class="ph">Fase 3</span><br><b>Beranda per role &amp; navigasi</b></td><td>Web: sidebar ≤2 level (Beranda · Inbox · Karyawan · Waktu · Keuangan · Perusahaan · Pengaturan), nama menu = judul, hapus chip-nav Pengaturan; beranda HRD / manajer / CEO / Taiwan / super admin. Mobile: bottom nav baru, tab bar menempel, hero absen netral, "Perlu tindakan" di bawah hero; Kehadiran pindah ke Beranda/Profil.</td><td class="eff">2–3 mgg</td><td class="small">web: <code>layouts/app.blade.php</code>, <code>components/sidebar.blade.php</code>, <code>components/command-palette.blade.php</code>, <code>dashboard.blade.php</code>, <code>settings/_nav.blade.php</code>, <code>components/sparkline.blade.php</code> (dihapus dari beranda) · mobile: <code>navigation/AppNavigator.tsx</code>, <code>CustomTabBar.tsx</code>, <code>HomeScreen.tsx</code>, <code>components/home/*</code>, <code>services/homeDashboard.ts</code></td></tr>
+<tr><td><span class="ph">Fase 4</span><br><b>Form &amp; pengajuan</b></td><td>Tab Pengajuan terpadu + sheet "Ajukan" (cuti, izin/sakit, lembur, reimburse, ke pusat, koreksi absen); saldo per jenis (tersedia · terpakai · menunggu); microcopy cuti/izin/sakit; time picker; reimburse mulai dari struk; Batalkan saat menunggu; rekening bisa diisi. Web: form satu halaman + validasi inline, input file berbahasa Indonesia.</td><td class="eff">2–3 mgg</td><td class="small">web: <code>leave_requests/create|quotas</code>, <code>overtimes/create</code>, <code>employees/create</code>, <code>announcements/create</code> · mobile: <code>LeaveScreen.tsx</code>, <code>LeaveFormScreen.tsx</code>, <code>components/leave/*</code>, <code>OvertimeScreen.tsx</code>, <code>ReimburseScreen.tsx</code>, <code>ReimburseFormScreen.tsx</code>, <code>CentralRequestFormScreen.tsx</code>, <code>ClarificationScreen.tsx</code>, <code>AttachmentPickerRow.tsx</code></td></tr>
+<tr><td><span class="ph">Fase 5</span><br><b>Payroll, slip, laporan</b></td><td>Wizard jalankan payroll (periode → tarik data → evaluasi → review → finalisasi → bayar) + widget siklus; slip gaji bersih dulu (web cetak &amp; mobile), warna tinta, arsip bulanan, tanpa grafik dekoratif; laporan dengan metrik yang bisa ditindak + empty state.</td><td class="eff">3–4 mgg</td><td class="small">web: <code>payrolls/index|period|evaluation|create|show|slip|pdf|components</code>, <code>reports/*</code> · mobile: <code>PayrollScreen.tsx</code>, <code>PayslipDetailScreen.tsx</code></td></tr>
+<tr><td><span class="ph">Fase 6</span><br><b>Pengaturan &amp; sisanya</b></td><td>Pengaturan tanpa info teknis; alur persetujuan sesuai 4 tier + delegasi; notifikasi terpisah dari pengumuman, belum-dibaca netral, deep link; dokumen (pratinjau, kategori); pengguna &amp; peran (mobile web); profil mobile ringkas, tema terang/gelap/sistem; absen: cek lokasi sebelum kamera, panduan izin; audit ulang di perangkat (TalkBack, skala font).</td><td class="eff">2–3 mgg</td><td class="small">web: <code>settings/*</code>, <code>notifications/*</code>, <code>shared_files/*</code>, <code>users/index.blade.php:45,:102</code>, <code>errors/*</code> · mobile: <code>ProfileScreen.tsx</code>, <code>components/profile/*</code>, <code>NotificationScreen.tsx</code>, <code>DocumentScreen.tsx</code>, <code>Attendance*Screen.tsx</code>, <code>OfflineQueueScreen.tsx</code>, <code>OfflineBanner.tsx</code>, <code>LockScreenPreview.tsx</code></td></tr>
+</table></div>
+
+<h2 id="keputusan">Keputusan terbuka untuk pemilik</h2>
+<div class="dec">
+  <div class="card"><h3>1. Hue merek tunggal</h3>
+    <p class="small">Saat ini ada tiga merah merek. Usulan <span class="sw" style="background:#BE1E2D"></span><code>#BE1E2D</code>, diturunkan dari piksel logo <code>#BA2A2A</code> dan digeser sedikit ke crimson agar terpisah ±25° dari bahaya <code>#B3400C</code>; teks putih 6,15:1.</p>
+    <ul class="opt"><li><span class="rec">Usulan:</span> pakai <code>#BE1E2D</code> di web, mobile, terang &amp; gelap (gelap: isian <code>#D42A3A</code>).</li><li>Alternatif: pakai warna dari pedoman merek resmi PTI bila ada (mohon dikirim).</li><li>Cadangan bila uji pengguna menunjukkan tombol merah terbaca "bahaya": tombol utama tinta, merah hanya identitas.</li></ul></div>
+  <div class="card"><h3>2. Perubahan navigasi mobile</h3>
+    <p class="small">Dari Beranda · Kehadiran · [Scan] · Pengajuan · Gaji menjadi <b>Beranda · Pengajuan · Inbox · Slip Gaji · Profil</b>. Tombol scan tengah hilang; absen dilakukan dari hero beranda; Kehadiran pindah ke Beranda &amp; Profil.</p>
+    <ul class="opt"><li><span class="rec">Usulan:</span> tab Inbox hanya untuk role approver (karyawan melihat 4 tab).</li><li>Alternatif: Inbox selalu ada, untuk karyawan berisi status pengajuannya sendiri.</li><li>Perlu disepakati: apakah web juga diganti ke IA baru sekaligus (nama menu sama dengan mobile).</li></ul></div>
+  <div class="card"><h3>3. Kebijakan setujui/tolak massal</h3>
+    <p class="small">Pola P6: massal mempercepat kerja HRD tetapi berisiko untuk uang.</p>
+    <ul class="opt"><li><span class="rec">Usulan:</span> massal untuk cuti, izin, lembur, koreksi absen; tampil ringkasan (orang, jam, rupiah) sebelum kirim; tolak massal wajib alasan.</li><li>Reimburse/pengajuan pusat: massal hanya di bawah ambang (contoh Rp 5 jt — angka perlu ditetapkan finance), di atasnya satu per satu.</li><li>Lembur yang melewati batas 40 jam: dikecualikan dari massal atau diberi peringatan?</li><li>Tier 3 (CEO/GM) dan Tier 4 (Taiwan): boleh massal atau tidak?</li></ul></div>
+  <div class="card"><h3>4. Lainnya</h3>
+    <ul class="opt" style="margin-top:0"><li>Font web Inter → Plus Jakarta Sans (sama dengan mobile &amp; slip).</li><li>Tier 4 Taiwan tetap web-only, atau perlu akses mobile?</li><li>Halaman blokir karyawan di web: tambahkan tautan/QR unduh aplikasi Sapa.</li><li>Uji alur absen &amp; inbox dengan ±5 pengguna sebelum Fase 2 dikunci.</li></ul></div>
+</div>
+
+<h2 id="batas">Batasan</h2>
+<p class="small mut">Skor adalah penilaian ahli dari screenshot (web ±85 layar dibuka dari 498 per viewport; mobile dari render web 390×844), bukan uji pengguna. Kamera, liveness, peta asli, loading, offline, 403/404 web, dan command palette tidak tertangkap. Sebagian angka janggal mungkin berasal dari data seed. Rasio kontras dihitung dari nilai token. Rincian di masing-masing laporan.</p>
+</main>
+</body>
+</html>

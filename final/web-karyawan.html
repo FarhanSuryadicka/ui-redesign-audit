@@ -1,0 +1,282 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karyawan (web)</title><link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.welcome{border-radius:var(--r-xl);padding:24px 26px;color:white;background:linear-gradient(140deg,var(--brand-800),var(--brand-700) 55%,var(--brand-500));position:relative;overflow:hidden;display:flex;gap:24px;align-items:center}
+.welcome::before{content:"";position:absolute;right:-90px;top:-110px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.welcome::after{content:"";position:absolute;right:120px;bottom:-140px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%)}
+.welcome>*{position:relative;z-index:1}
+.welcome small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.welcome h4{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:6px 0 8px}
+.welcome p{opacity:.85;font-size:13.5px;max-width:470px}
+.welcome .feat{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.welcome .feat span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:5px 10px;border-radius:999px}
+.qrw{background:white;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;color:black;flex:none;margin-left:auto}
+.qrw small{font-size:11px;font-weight:700;opacity:.7;text-transform:none;letter-spacing:0}
+.qr{width:128px;height:128px;position:relative}
+.qr svg{width:100%;height:100%;fill:black;display:block}
+.qr .qlogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:9px;background:var(--brand);color:white;font-size:9px;font-weight:800;display:grid;place-items:center;border:3px solid white}
+.store{display:inline-flex;align-items:center;gap:10px;background:black;color:white;border-radius:12px;padding:8px 14px;font-size:11px;line-height:1.1;font-weight:600;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
+.store b{font-size:14px;display:block}
+.ro-lock{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-3);font-weight:600}
+.prof{display:flex;align-items:center;gap:14px}
+.prof .av.xl{width:72px;height:72px}
+.prof b{font-size:17px;display:block;letter-spacing:-.01em}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
+.mini small{display:block;font-size:11.5px;color:var(--text-3);font-weight:600}
+.mini b{font-size:18px;font-weight:800;letter-spacing:-.02em;display:block;margin-top:4px}
+.mini span{font-size:11.5px;color:var(--text-3)}
+.sessrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.sessrow+.sessrow{border-top:1px solid var(--border)}
+.sessrow .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.sessrow b{font-size:13px;display:block}.sessrow small{font-size:12px;color:var(--text-3);display:block}
+.sessrow .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}
+.meter{display:flex;gap:6px}.meter i{flex:1;height:6px;border-radius:9px;background:var(--surface-3)}.meter i.on{background:var(--ok)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how .card{display:flex;flex-direction:column;gap:10px;position:relative}
+.how .nb{position:absolute;top:16px;right:18px;font:800 40px/1 "Plus Jakarta Sans",sans-serif;color:var(--surface-3);letter-spacing:-.04em}
+.how .ill{height:150px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;position:relative;overflow:hidden}
+.ph-mini{width:84px;height:136px;border-radius:16px;background:var(--text);padding:5px;margin-top:22px}
+.ph-mini>div{width:100%;height:100%;border-radius:12px;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:9px;font-weight:700;color:var(--text-2);padding:6px;text-align:center}
+.ph-mini .lg2{width:26px;height:26px;border-radius:8px;background:var(--brand);color:white;display:grid;place-items:center;font-size:8px;font-weight:800}
+.ph-mini .ln{width:80%;height:6px;border-radius:4px;background:var(--surface-3)}
+.ph-mini .bt{width:80%;height:12px;border-radius:6px;background:var(--brand)}
+.face-o{width:46px;height:58px;border-radius:50%;border:2px solid var(--ok);display:grid;place-items:center;color:var(--ok)}
+.poses{display:flex;gap:4px}.poses i{width:14px;height:6px;border-radius:3px;background:var(--ok)}
+.dev{display:flex;align-items:center;gap:16px}
+.dev .ai{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none}
+.fz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fz div{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;font-size:12.5px;font-weight:600;background:var(--surface)}
+.fz div .ai{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.hero403{display:grid;grid-template-columns:1.25fr 1fr;gap:0;overflow:hidden}
+.hero403 .l{padding:34px 36px;display:flex;flex-direction:column;gap:12px}
+.hero403 .r2{background:linear-gradient(155deg,var(--brand-750),var(--brand-600) 60%,var(--brand-450));color:white;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.hero403 .r2::before{content:"";position:absolute;left:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.hero403 .r2>*{position:relative;z-index:1}
+.slipc{width:250px;background:white;color:black;border-radius:18px;padding:14px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+.slipc small{display:block;font-size:11px;color:dimgray;font-weight:600}
+.slipc .amt{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:2px 0 8px}
+.slipc .sl-r{font-size:12px;padding:5px 0;display:flex;justify-content:space-between}
+.slipc .sl-r span{color:dimgray}
+.slipc .sl-r+.sl-r{border-top:1px dashed gainsboro}
+</style></head><body>
+<main class="doc">
+  <div class="doc-hero"><h1>Karyawan (web)</h1><p>Role <code class="mono">employee</code>, contoh Andi Saputra (Software Engineer, Engineering, NIK PTI-0241). Karyawan bekerja lewat aplikasi mobile Sapa; di web hanya tersedia akun, keamanan, dan panduan aplikasi. Semua rute HR lain mengembalikan 403 untuk employee (middleware <code class="mono">portal</code>), jadi layar 403 di sini dibuat ramah dan mengarahkan ke aplikasi.</p>
+    <div class="doc-toc"><a href="#s1">1 · Akun saya</a><a href="#s2">2 · Keamanan & 2FA</a><a href="#s3">3 · Aplikasi mobile</a><a href="#s4">4 · 403 ramah</a></div></div>
+
+  <!-- ============ 1 AKUN SAYA ============ -->
+  <section class="scr-sec" id="s1">
+    <h2><span class="no">W-KRY-01</span>Akun saya <span class="rt">/settings/account</span></h2>
+    <p class="d">Halaman pertama setelah karyawan masuk lewat web. Kartu sambutan langsung mengarahkan ke aplikasi; data kepegawaian hanya dibaca, kontak dan foto bisa diubah sendiri.</p>
+    <div class="stage">
+      <div class="web" data-role="employee" data-active="akun" data-crumb="Akun saya">
+        <div class="welcome mb16">
+          <div>
+            <small>Selamat pagi, Andi</small>
+            <h4>Absen, cuti, dan slip gaji ada di aplikasi Sapa</h4>
+            <p>Portal web hanya untuk akun dan keamanan. Pindai kode QR dengan ponsel Android Anda, atau buka Google Play dan cari "Sapa PTI".</p>
+            <div class="feat"><span><i data-i="face" class="sm"></i>Absen wajah</span><span><i data-i="plane" class="sm"></i>Cuti & izin</span><span><i data-i="moonClock" class="sm"></i>Lembur</span><span><i data-i="receipt" class="sm"></i>Reimburse</span><span><i data-i="wallet" class="sm"></i>Slip gaji</span></div>
+            <div class="row mt16"><span class="store"><i data-i="download"></i><span>Unduh di<b>Google Play</b></span></span><span class="small" style="opacity:.8">Android 9 ke atas · 28 MB</span></div>
+          </div>
+          <div class="qrw"><div class="qr"><span class="qlogo">PTI</span></div><small>Pindai untuk unduh</small></div>
+        </div>
+        <div class="g g-21">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Data kepegawaian</h4><span class="r"><span class="ro-lock"><i data-i="lock" class="sm"></i>Baca saja · diubah oleh HRD</span></span></div>
+              <div class="prof mb16"><div class="av xl a2">AS</div><div><b>Andi Saputra</b><div class="small muted">Software Engineer · Engineering</div><div class="row mt8"><span class="st ok dot">Aktif</span><span class="tag mono">PTI-0241</span><span class="tag">Karyawan tetap</span></div></div></div>
+              <div class="dl" style="grid-template-columns:150px 1fr 150px 1fr">
+                <dt>NIK</dt><dd class="mono">PTI-0241</dd>
+                <dt>Bergabung</dt><dd>3 Mar 2023 · 3 th 8 bln</dd>
+                <dt>Departemen</dt><dd>Engineering</dd>
+                <dt>Jabatan</dt><dd>Software Engineer</dd>
+                <dt>Atasan langsung</dt><dd><div class="who"><div class="av sm"><img src="../../mobile/mockup/assets/photos/01.webp" alt=""></div><div><b style="font-size:12.5px">Haryanto</b></div></div></dd>
+                <dt>Shift</dt><dd>Reguler 08.00–17.00</dd>
+                <dt>Lokasi absen</dt><dd>Kantor Pusat PTI, Cikarang</dd>
+                <dt>Radius</dt><dd>100 m</dd>
+              </div>
+              <div class="alert n mt16"><i data-i="info"></i><div class="alert-txt">Ada data yang salah (jabatan, departemen, rekening)? Ajukan koreksi ke HRD lewat aplikasi: <strong>Profil &gt; Ajukan perubahan data</strong>.</div></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Ringkasan dari aplikasi</h4><span class="r">Diperbarui 07.53</span></div>
+              <div class="mini">
+                <div><small>Absen hari ini</small><b>07.53</b><span>Masuk · Kantor Pusat</span></div>
+                <div><small>Sisa cuti tahunan</small><b>8 <span style="font-size:12px">/ 12 hari</span></b><span>Terpakai 4 hari</span></div>
+                <div><small>Slip gaji Oktober</small><b>Tersedia</b><span>Buka di aplikasi</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Foto profil</h4></div>
+              <div class="row" style="gap:14px"><div class="av xl a2">AS</div><div><span class="btn ghost sm"><i data-i="upload" class="sm"></i>Unggah foto</span><div class="xs muted mt8">JPG/PNG maks 2 MB. Foto profil berbeda dari foto wajah untuk absen.</div></div></div>
+            </div>
+            <div class="card">
+              <div class="ch"><h4>Kontak</h4><span class="r">Bisa diubah</span></div>
+              <div class="stack" style="gap:12px">
+                <div class="fld"><label>Email kantor</label><div class="inp" style="background:var(--surface-2)"><i data-i="mail" class="sm"></i>andi.saputra@pti.co.id<span class="suf"><i data-i="lock" class="sm"></i></span></div><span class="hint">Dipakai untuk masuk; diubah oleh HRD</span></div>
+                <div class="fld"><label>Nomor HP</label><div class="inp focus"><i data-i="phone" class="sm"></i>0812 8840 2217</div></div>
+                <div class="fld"><label>Email pribadi</label><div class="inp">andisaputra.dev@gmail.com</div><span class="hint">Untuk pemulihan bila email kantor tidak bisa diakses</span></div>
+                <div class="fld"><label>Kontak darurat</label><div class="inp">Rahma Saputri (istri) · 0813 1120 5541</div></div>
+                <span class="btn block">Simpan kontak</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Karyawan yang tersesat ke web paling butuh jalan ke aplikasi, jadi kartu sambutan + QR berada paling atas. Data kepegawaian ditampilkan agar karyawan bisa memeriksa, tetapi koreksinya lewat HRD.</div><div><b>State</b>Simpan kontak: toast "Kontak disimpan". Nomor HP tidak valid: galat di kolom. Belum ada data karyawan tertaut: kartu kepegawaian diganti pesan "Akun belum tertaut ke data karyawan, hubungi HRD".</div><div><b>Dari kode</b>Halaman akun saat ini hanya mengubah nama & email + sandi + 2FA. Nomor HP, email pribadi, kontak darurat, foto, dan ringkasan aplikasi adalah usulan dan butuh endpoint.</div></div>
+  </section>
+
+  <!-- ============ 2 KEAMANAN ============ -->
+  <section class="scr-sec" id="s2">
+    <h2><span class="no">W-KRY-02</span>Keamanan & 2FA <span class="rt">/settings/account#keamanan</span></h2>
+    <p class="d">Kata sandi, autentikasi dua faktor, dan semua perangkat yang sedang masuk, termasuk HP yang dipakai absen. Karyawan bisa mengeluarkan perangkat yang hilang sendiri.</p>
+    <div class="stage">
+      <div class="web" data-role="employee" data-active="keamanan" data-crumb="Keamanan & 2FA">
+        <div class="ph"><div><h3>Keamanan & 2FA</h3><p>Login terakhir 17 Nov 2026, 07.50 · Chrome di Windows · 103.47.12.8</p></div><div class="acts"><span class="st warn dot">2FA belum aktif</span></div></div>
+        <div class="g g-12">
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Kata sandi</h4><span class="r">Diubah 14 Jun 2026</span></div>
+              <div class="stack" style="gap:12px">
+                <div class="fld"><label>Kata sandi saat ini</label><div class="inp"><span style="letter-spacing:.2em">••••••••</span><span class="suf"><i data-i="eye" class="sm"></i></span></div></div>
+                <div class="fld"><label>Kata sandi baru</label><div class="inp focus"><span style="letter-spacing:.2em">••••••••••••</span></div><div class="row"><div class="meter" style="flex:1"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span class="st ok dot">Kuat</span></div><span class="hint">Minimal 8 karakter. Sandi yang sama dipakai untuk masuk aplikasi Sapa.</span></div>
+                <div class="fld"><label>Ulangi kata sandi baru</label><div class="inp"><span style="letter-spacing:.2em">••••••••••••</span><span class="suf" style="color:var(--ok)"><i data-i="check" class="sm"></i></span></div></div>
+                <span class="btn block">Perbarui kata sandi</span>
+              </div>
+            </div>
+            <div class="card" style="border-color:var(--warn)">
+              <div class="ch"><span class="ai warn" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center"><i data-i="shield"></i></span><h4>Autentikasi dua faktor</h4><span class="r"><span class="st warn dot">Nonaktif</span></span></div>
+              <p class="small t2">Minta kode dari aplikasi autentikator setiap kali masuk web, selain kata sandi. Disarankan, terutama bila Anda membuka portal dari komputer bersama.</p>
+              <span class="btn soft block mt12"><i data-i="shieldCheck" class="sm"></i>Aktifkan 2FA</span>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="ch"><h4>Perangkat yang sedang masuk</h4><span class="cnt n">3</span><span class="r"><span class="btn danger sm"><i data-i="logout" class="sm"></i>Keluar dari perangkat lain</span></span></div>
+              <div class="sessrow"><span class="ai br"><i data-i="phone"></i></span><div><b>Sapa 2.6.0 · Samsung Galaxy A54 <span class="st br" style="margin-left:6px"><i data-i="face" class="sm"></i>Perangkat absen</span></b><small>Android 14 · Cikarang, ID · absen masuk hari ini 07.53</small></div><div class="r"><span class="btn ghost sm">Keluarkan</span></div></div>
+              <div class="sessrow"><span class="ai ok"><i data-i="globe"></i></span><div><b>Chrome 131 · Windows 11 <span class="st ok dot" style="margin-left:6px">Perangkat ini</span></b><small>Cikarang, ID · 103.47.12.8 · aktif sekarang</small></div></div>
+              <div class="sessrow"><span class="ai n"><i data-i="globe"></i></span><div><b>Firefox 132 · Ubuntu 24.04</b><small>Bekasi, ID · 36.71.140.9 · 9 Nov 2026, 20.31</small></div><div class="r"><span class="btn ghost sm">Keluarkan</span></div></div>
+              <div class="alert info mt12"><i data-i="info"></i><div class="alert-txt">HP hilang atau ganti HP? Keluarkan perangkat absen di sini, lalu masuk di HP baru. Perangkat baru perlu persetujuan HRD sebelum bisa absen.</div></div>
+            </div>
+            <div class="card p0">
+              <div class="card-h"><h4>Aktivitas keamanan terbaru</h4><span class="r"><span class="btn link sm">Lihat semua</span></span></div>
+              <table class="tbl dense"><thead><tr><th>Aktivitas</th><th>Perangkat / browser</th><th>IP</th><th class="r">Waktu</th></tr></thead><tbody>
+                <tr><td><span class="st ok dot">Login berhasil</span></td><td>Chrome · Windows 11</td><td class="mono">103.47.12.8</td><td class="r">17 Nov 2026, 07.50</td></tr>
+                <tr><td><span class="st ok dot">Login berhasil</span></td><td>Sapa · Galaxy A54</td><td class="mono">114.124.6.77</td><td class="r">17 Nov 2026, 07.12</td></tr>
+                <tr><td><span class="st dg dot">Login gagal</span></td><td>Firefox · Ubuntu</td><td class="mono">36.71.140.9</td><td class="r">9 Nov 2026, 20.29</td></tr>
+                <tr><td><span class="st info dot">Sandi diubah</span></td><td>Chrome · Windows 11</td><td class="mono">103.47.12.8</td><td class="r">14 Jun 2026, 09.02</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Sesi web dan sesi aplikasi digabung dalam satu daftar karena karyawan menganggap keduanya "akun saya". Perangkat absen ditandai khusus karena mengeluarkannya berdampak pada absen besok.</div><div><b>State</b>Keluarkan perangkat absen: modal "Anda tidak bisa absen sampai masuk lagi di HP ini atau HP baru disetujui HRD." 2FA aktif: kartu hijau + Buat ulang kode + Nonaktifkan (alur sama dengan W-UM-06).</div><div><b>Dari kode</b>Tabel aktivitas sudah ada ("Sesi web atau Sapa mobile"). Daftar sesi aktif + keluarkan perangkat belum ada; token Sanctum aplikasi bisa dicabut per perangkat.</div></div>
+  </section>
+
+  <!-- ============ 3 APLIKASI MOBILE ============ -->
+  <section class="scr-sec" id="s3">
+    <h2><span class="no">W-KRY-03</span>Aplikasi mobile <span class="rt">/app (usulan)</span></h2>
+    <p class="d">Panduan tiga langkah untuk karyawan baru atau yang ganti HP, plus status perangkat absen dan registrasi wajah saat ini.</p>
+    <div class="stage">
+      <div class="web" data-role="employee" data-active="aplikasi" data-crumb="Aplikasi mobile">
+        <div class="ph"><div><h3>Mulai pakai aplikasi Sapa</h3><p>Tiga langkah, sekitar 5 menit. Siapkan HP Android dan pastikan GPS serta kamera aktif.</p></div><div class="acts"><span class="btn ghost"><i data-i="download" class="sm"></i>Panduan PDF</span></div></div>
+        <div class="how mb16">
+          <div class="card"><span class="nb">01</span>
+            <div class="ill"><div class="qr" style="width:104px;height:104px;background:white;padding:6px;border-radius:10px"><span class="qlogo">PTI</span></div></div>
+            <b>Unduh aplikasi</b>
+            <p class="small t2">Pindai QR atau cari "Sapa PTI" di Google Play. Butuh Android 9 ke atas.</p>
+            <div class="row"><span class="st ok"><i data-i="check" class="sm"></i>Selesai 4 Mar 2023</span></div>
+          </div>
+          <div class="card"><span class="nb">02</span>
+            <div class="ill"><div class="ph-mini"><div><span class="lg2">PTI</span><span class="ln"></span><span class="ln"></span><span class="bt"></span></div></div></div>
+            <b>Masuk dengan akun yang sama</b>
+            <p class="small t2">Pakai email kantor <b>andi.saputra@pti.co.id</b> dan kata sandi portal ini. Izinkan lokasi dan kamera.</p>
+            <div class="row"><span class="st ok"><i data-i="check" class="sm"></i>Masuk terakhir hari ini 07.12</span></div>
+          </div>
+          <div class="card"><span class="nb">03</span>
+            <div class="ill"><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="face-o"><i data-i="smile" class="lg"></i></div><div class="poses"><i></i><i></i><i></i></div><span class="xs muted">Depan · kiri · kanan</span></div></div>
+            <b>Daftarkan wajah</b>
+            <p class="small t2">Ambil 3 pose wajah di aplikasi. HRD meninjau dan menyetujui, biasanya di hari yang sama.</p>
+            <div class="row"><span class="st ok"><i data-i="check" class="sm"></i>Disetujui HRD 6 Mar 2023</span></div>
+          </div>
+        </div>
+        <div class="g g-21">
+          <div class="card">
+            <div class="ch"><h4>Perangkat absen terdaftar</h4><span class="r"><span class="st ok dot">Aktif</span></span></div>
+            <div class="dev mb16"><span class="ai br"><i data-i="phone" class="xl"></i></span><div><b style="font-size:15px">Samsung Galaxy A54</b><div class="small muted">Android 14 · Sapa 2.6.0 · terdaftar 4 Mar 2023</div></div><span class="btn ghost sm mla"><i data-i="refresh" class="sm"></i>Ganti perangkat</span></div>
+            <div class="kv" style="grid-template-columns:repeat(4,1fr)">
+              <div><small>Registrasi wajah</small><b><span class="st ok dot">Disetujui</span></b></div>
+              <div><small>Disetujui oleh</small><b>Sari Oktavia</b></div>
+              <div><small>Absen terakhir</small><b>Hari ini 07.53</b></div>
+              <div><small>Kecocokan wajah</small><b>0,82</b></div>
+            </div>
+            <div class="hr"></div>
+            <div class="small muted">Ganti HP? Masuk di HP baru, lalu daftar ulang wajah. Absen di HP lama otomatis berhenti setelah HP baru disetujui HRD.</div>
+          </div>
+          <div class="card">
+            <div class="ch"><h4>Yang ada di aplikasi</h4></div>
+            <div class="list">
+              <div class="li"><span class="ai br"><i data-i="face"></i></span><div><b>Absen wajah + lokasi</b><small>Masuk & pulang dalam radius 100 m</small></div></div>
+              <div class="li"><span class="ai info"><i data-i="plane"></i></span><div><b>Cuti, izin, lembur</b><small>Sisa cuti 8 hari</small></div></div>
+              <div class="li"><span class="ai warn"><i data-i="receipt"></i></span><div><b>Reimburse</b><small>Foto struk langsung</small></div></div>
+              <div class="li"><span class="ai ok"><i data-i="wallet"></i></span><div><b>Slip gaji</b><small>Oktober 2026 tersedia</small></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Setiap langkah punya status nyata (selesai/belum), jadi halaman yang sama berguna untuk karyawan baru dan untuk mengecek masalah absen.</div><div><b>State</b>Karyawan baru: langkah 1–3 belum selesai, langkah aktif disorot. Wajah menunggu: "Menunggu persetujuan HRD". Wajah ditolak: alasan dari HRD + tombol "Daftar ulang di aplikasi".</div><div><b>Dari kode</b>Rute ini belum ada; data perangkat dan status wajah sudah tersimpan untuk modul Registrasi wajah HRD dan bisa ditampilkan baca saja.</div></div>
+  </section>
+
+  <!-- ============ 4 403 RAMAH ============ -->
+  <section class="scr-sec" id="s4">
+    <h2><span class="no">W-KRY-04</span>403 ramah untuk karyawan <span class="rt">/payrolls · 403</span></h2>
+    <p class="d">Bila karyawan membuka menu HR (mis. tautan payroll yang dibagikan), tampilkan alasan yang jelas dan jalan langsung ke slip gaji di aplikasi, bukan halaman galat umum.</p>
+    <div class="stage">
+      <div class="web" data-role="employee" data-active="akun" data-crumb="Payroll">
+        <div class="card p0 hero403 mb16">
+          <div class="l">
+            <span class="tag mono" style="align-self:flex-start">403 · /payrolls</span>
+            <h3 style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15">Slip gaji Anda ada di aplikasi Sapa</h3>
+            <p class="t2" style="font-size:13.5px">Menu Payroll di web hanya untuk tim HRD dan Finance. Sebagai karyawan, slip gaji, absensi, cuti, lembur, dan reimburse Anda tersedia lengkap di aplikasi.</p>
+            <div class="steps mt8">
+              <div class="step"><span class="sd">1</span><div><b>Buka aplikasi Sapa di HP</b><small>Belum punya? Pindai QR di kanan</small></div></div>
+              <div class="step"><span class="sd">2</span><div><b>Ketuk tab Gaji</b><small>Slip Oktober 2026 sudah terbit 28 Okt</small></div></div>
+              <div class="step"><span class="sd">3</span><div><b>Unduh PDF bila perlu</b><small>Dilindungi PIN slip</small></div></div>
+            </div>
+            <div class="row"><span class="btn"><i data-i="phone" class="sm"></i>Kirim tautan ke HP saya</span><span class="btn ghost"><i data-i="user" class="sm"></i>Ke Akun saya</span></div>
+            <div class="xs muted">Merasa seharusnya punya akses? Hubungi HRD: hrd@pti.co.id · ext. 210</div>
+          </div>
+          <div class="r2">
+            <div class="slipc">
+              <small>Slip gaji · Oktober 2026</small>
+              <div class="amt">Rp 8.600.000</div>
+              <div class="sl-r"><span>Pendapatan</span><b>Rp 9.212.500</b></div>
+              <div class="sl-r"><span>Potongan</span><b>Rp 612.500</b></div>
+              <div class="sl-r"><span>Dibayar</span><b>28 Okt 2026</b></div>
+            </div>
+            <div class="row" style="gap:12px"><div class="qrw" style="margin:0;padding:8px"><div class="qr" style="width:84px;height:84px"><span class="qlogo" style="width:22px;height:22px;font-size:7px;border-width:2px">PTI</span></div></div><div style="font-size:12.5px;max-width:150px"><b style="display:block">Belum pasang aplikasi?</b><span style="opacity:.8">Pindai untuk unduh dari Google Play</span></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><h4>Menu HR yang Anda buka dan padanannya di aplikasi</h4></div>
+          <div class="fz">
+            <div><span class="ai ok"><i data-i="wallet" class="sm"></i></span>/payrolls<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Gaji</div>
+            <div><span class="ai br"><i data-i="clock" class="sm"></i></span>/attendances<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Kehadiran</div>
+            <div><span class="ai info"><i data-i="plane" class="sm"></i></span>/leaves<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Pengajuan</div>
+            <div><span class="ai vi"><i data-i="moonClock" class="sm"></i></span>/overtimes<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Pengajuan</div>
+            <div><span class="ai warn"><i data-i="receipt" class="sm"></i></span>/reimbursements<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Pengajuan</div>
+            <div><span class="ai n"><i data-i="mega" class="sm"></i></span>/announcements<i data-i="arrowR" class="sm mla" style="color:var(--text-3)"></i>Beranda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><div><b>Kenapa begini</b>Karyawan biasanya membuka tautan payroll karena mencari slip. Halaman langsung menjawab di mana slipnya, menampilkan ringkasan nominal yang sudah jadi haknya, dan memberi jalan ke HP.</div><div><b>State</b>Rute lain menampilkan judul sesuai modul ("Pengajuan cuti Anda ada di aplikasi Sapa"). Permintaan JSON tetap 403 dengan pesan "Akun karyawan tidak diizinkan mengakses modul administratif ini."</div><div><b>Dari kode</b>Sekarang <code class="mono">EnsurePortalAccess</code> merender <code class="mono">errors.portal-mobile-only</code> tanpa sidebar dan tombol Keluar saja. Usulan: render di shell employee (hanya 3 menu aman) dengan teks per modul. Menampilkan nominal slip perlu keputusan pemilik; bisa disembunyikan.</div></div>
+  </section>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis · data contoh · 17 Nov 2026</div></footer>
+<script>document.addEventListener('DOMContentLoaded',function(){var N=25,s=7,g=[],d='',x,y;function r(){s=s*16807%2147483647;return s/2147483647}for(y=0;y<N;y++){g[y]=[];for(x=0;x<N;x++)g[y][x]=r()<.47}function f(a,b){for(var j=-1;j<8;j++)for(var i=-1;i<8;i++){var X=a+i,Y=b+j;if(X<0||Y<0||X>=N||Y>=N)continue;var e=Math.max(Math.abs(i-3),Math.abs(j-3));g[Y][X]=e==3||e<=1}}f(0,0);f(N-7,0);f(0,N-7);for(y=0;y<N;y++)for(x=0;x<N;x++)if(g[y][x])d+='M'+x+' '+y+'h1v1h-1z';document.querySelectorAll('.qr').forEach(function(q){q.insertAdjacentHTML('afterbegin','<svg viewBox="-1 -1 27 27"><path d="'+d+'"/></svg>')})});</script>
+</body></html>

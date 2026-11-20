@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup HRMS Final</title>
+<link rel="stylesheet" href="assets/hr.css"><script src="assets/hr.js"></script>
+<style>
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.role{background:#fff;border:1px solid var(--page-line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.role .top{display:flex;align-items:center;gap:10px}
+.role .top i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff;background:var(--brand-500)}
+.role b{font-size:15px}
+.role p{font-size:12.5px;color:var(--page-muted)}
+.role .pl{display:flex;gap:6px;flex-wrap:wrap}
+.role .pl span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F4F2EF;color:var(--page-ink)}
+.role .pl span.no{color:#A8A29E;text-decoration:line-through}
+.role a{font-size:12.5px;font-weight:700;color:var(--brand-500);text-decoration:none}
+h2.sec{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+.tblw{overflow-x:auto}
+.prv{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.prv div{background:#fff;border:1px solid var(--page-line);border-radius:14px;padding:14px;font-size:13px;color:var(--page-muted)}
+.prv b{color:var(--page-ink);display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="doc-hero">
+    <h1>Mockup HRMS v2 · desain final lengkap</h1>
+    <p>Semua layar web untuk 5 akses (Super Admin, Admin Perusahaan, Management/HR, Karyawan, Taiwan Account) dan semua layar aplikasi mobile, memakai satu sistem desain: <b>Soft Bento</b> untuk web dan <b>hero marun dengan foto cutout</b> untuk mobile. Setiap halaman bisa dilihat dalam mode terang dan gelap (tombol di kanan atas).</p>
+  </div>
+
+  <h2 class="sec">5 akses dan tempat bekerjanya</h2>
+  <div class="roles">
+    <div class="role"><div class="top"><i>SA</i><div><b>Super Admin</b><p>Aranus Tech · penyedia platform</p></div></div><p>Mengelola tenant, paket, pengguna global, peran & izin, audit, integrasi, status layanan. Tidak mengurus operasional HR harian.</p><div class="pl"><span>Web</span><span class="no">Mobile</span></div><a href="web-superadmin.html">Buka layar →</a></div>
+    <div class="role"><div class="top"><i>AP</i><div><b>Admin Perusahaan</b><p>Konfigurasi tenant</p></div></div><p>Pengguna & akses, profil perusahaan, kantor & geofence, alur persetujuan, kebijakan cuti, shift. Modul operasional sama dengan Management.</p><div class="pl"><span>Web</span><span class="no">Mobile</span></div><a href="web-admin.html">Buka layar →</a></div>
+    <div class="role"><div class="top"><i>KR</i><div><b>Karyawan</b><p>Semua karyawan</p></div></div><p>Absen dengan wajah + lokasi, ajukan cuti/lembur/reimburse, lihat slip gaji, dokumen, notifikasi. Di web hanya akun & keamanan.</p><div class="pl"><span>Mobile</span><span>Web (akun)</span></div><a href="mobile-karyawan.html">Buka layar →</a></div>
+    <div class="role"><div class="top"><i>HR</i><div><b>Management / HR</b><p>General Manager · Asisten GM · Management</p></div></div><p>Operasional harian: persetujuan, karyawan, absensi, jadwal, cuti, lembur, payroll, reimburse, laporan. CEO dan R&amp;D Leader hanya muncul di alur pengajuan ke pusat (alur khusus · aktif untuk perusahaan tertentu (PTI)).</p><div class="pl"><span>Web</span><span>Mobile (approver)</span></div><a href="web-management.html">Buka layar →</a></div>
+    <div class="role"><div class="top"><i>TW</i><div><b>Taiwan Account</b><p>Kantor pusat Taiwan</p></div></div><p>Memantau semua data PTI dalam mode baca saja, menyetujui Pengajuan ke pusat, laporan & ekspor, bahasa ID/EN/中文.</p><div class="pl"><span>Web</span><span class="no">Mobile</span></div><a href="web-taiwan.html">Buka layar →</a></div>
+  </div>
+
+  <h2 class="sec">Semua halaman mockup</h2>
+  <div class="idx-grid">
+    <a class="idx-card" href="umum.html"><span class="n">W-UM</span><b>Login &amp; umum</b><span>Login, lupa/reset sandi, 2FA, pengaturan akun, 403/404/419/500, skeleton, pola modal & toast.</span></a>
+    <a class="idx-card" href="web-superadmin.html"><span class="n">W-SA</span><b>Super Admin</b><span>Dashboard platform, tenant & wizard, paket, pengguna global, peran & matriks izin, audit, integrasi, status layanan.</span></a>
+    <a class="idx-card" href="web-admin.html"><span class="n">W-ADM</span><b>Admin Perusahaan</b><span>Kesehatan konfigurasi, pengguna & undangan, profil perusahaan, geofence, alur persetujuan, kebijakan cuti, shift.</span></a>
+    <a class="idx-card" href="web-management.html"><span class="n">W-SDM</span><b>HR · SDM</b><span>Beranda, Inbox persetujuan, karyawan (daftar, detail, tambah, impor), departemen, posisi, resign, registrasi wajah.</span></a>
+    <a class="idx-card" href="web-management-waktu.html"><span class="n">W-WKT</span><b>HR · Waktu</b><span>Kehadiran harian, tinjauan absen, matriks, rekap, keterlambatan, koreksi, jadwal shift, libur, cuti & kuota, lembur.</span></a>
+    <a class="idx-card" href="web-management-keuangan.html"><span class="n">W-KEU</span><b>HR · Keuangan</b><span>Payroll (pipeline, evaluasi, koreksi, finalisasi, terkunci), komponen, slip, reimburse lokal, requisition, pengajuan ke pusat.</span></a>
+    <a class="idx-card" href="web-management-perusahaan.html"><span class="n">W-PRS</span><b>HR · Perusahaan</b><span>Pengumuman, dokumen, laporan, audit log, notifikasi, pengaturan, pencarian global, bantuan.</span></a>
+    <a class="idx-card" href="web-taiwan.html"><span class="n">W-TW</span><b>Taiwan Account</b><span>Beranda pusat (ID & EN), pengajuan ke pusat, semua modul baca saja, laporan & ekspor, akun & bahasa.</span></a>
+    <a class="idx-card" href="web-karyawan.html"><span class="n">W-KRY</span><b>Karyawan (web)</b><span>Akun saya, keamanan & 2FA, panduan aplikasi mobile, 403 ramah.</span></a>
+    <a class="idx-card" href="mobile-karyawan.html"><span class="n">M-02</span><b>Mobile · Absen</b><span>masuk, daftar wajah, beranda (semua state), scan liveness, memverifikasi (tanpa geser), berhasil/gagal, luar area, klarifikasi, riwayat.</span></a>
+    <a class="idx-card" href="mobile-pengajuan.html"><span class="n">M-20</span><b>Mobile · Layanan</b><span>pengajuan cuti/lembur/reimburse/ke pusat/koreksi, gaji & slip, notifikasi, dokumen, profil, layar kunci & widget.</span></a>
+    <a class="idx-card" href="mobile-approver.html"><span class="n">A-01</span><b>Mobile · Approver</b><span>beranda approver, inbox, detail per jenis, tolak/setujui massal, tim hari ini, riwayat, push, akun web-only (kode A-01…A-12).</span></a>
+    <a class="idx-card" href="mobile-profil.html"><span class="n">P-01</span><b>Mobile · Profil</b><span>profil utama (foto/monogram), ganti foto, edit profil, status wajah, keamanan, pengaturan, update, antrean kirim, lupa kata sandi, keluar (kode P-01…P-11).</span></a>
+    <a class="idx-card" href="PLAN-IMPLEMENTASI.md"><span class="n">PLAN</span><b>Rencana implementasi</b><span>Keputusan final, gap backend, fase F0–F9 per layar mockup, gate, template prompt agen.</span></a>
+  </div>
+
+  <h2 class="sec">Matriks akses menu (dari kode saat ini)</h2>
+  <div class="tblw"><table class="mtx">
+    <tr><th>Modul</th><th>Super Admin</th><th>Admin Perusahaan</th><th>Management (HRD)</th><th>CEO</th><th>R&amp;D Leader</th><th>Taiwan</th><th>Karyawan</th></tr>
+    <tr><td>Beranda / dashboard</td><td class="mt-y">Platform</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">Pusat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Inbox persetujuan</td><td class="mt-n">–</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">Ke pusat</td><td class="mt-n">–</td></tr>
+    <tr><td>Karyawan, departemen, posisi</td><td class="mt-r">Lihat</td><td class="mt-r">Lihat*</td><td class="mt-y">Kelola</td><td class="mt-r">Lihat</td><td class="mt-r">Lihat</td><td class="mt-r">Lihat</td><td class="mt-n">–</td></tr>
+    <tr><td>Registrasi wajah</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-y">✓</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Absensi (harian, matriks, rekap, evaluasi)</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-y">✓</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Cuti &amp; izin, kuota</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-r">Ajukan</td><td class="mt-r">Ajukan</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Lembur</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Payroll &amp; slip</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Reimburse</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Pengumuman</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Dokumen bersama</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-r">Lihat</td><td class="mt-r">Lihat</td><td class="mt-n">Mobile</td></tr>
+    <tr><td>Laporan</td><td class="mt-r">Rute†</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-y">✓ ekspor</td><td class="mt-n">–</td></tr>
+    <tr><td>Audit log</td><td class="mt-y">Global</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td></tr>
+    <tr><td>Pengguna &amp; akses</td><td class="mt-y">Global</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td></tr>
+    <tr><td>Pengaturan perusahaan</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-r">Sebagian</td><td class="mt-n">–</td><td class="mt-r">Kantor</td><td class="mt-n">–</td><td class="mt-n">–</td></tr>
+    <tr><td>Peran &amp; izin, tenant, integrasi</td><td class="mt-y">✓</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td><td class="mt-n">–</td></tr>
+    <tr><td>Akun &amp; 2FA</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td><td class="mt-y">✓</td></tr>
+  </table></div>
+  <p class="small" style="color:var(--page-muted);margin-top:8px">Disusun dari hasil tangkapan rute per role (200 vs 403) pada 16 Nov 2026. †Super Admin bisa membuka rute modul HR (status 200) tetapi menunya tidak ditampilkan; desain baru menyarankan akses ini lewat "masuk sebagai tenant" yang tercatat di audit. *Admin Perusahaan saat ini mendapat 403 di tambah/ubah/impor karyawan; perlu dikonfirmasi apakah disengaja. Management di desain ini mewakili General Manager / Asisten GM / HR; CEO dan R&amp;D Leader memakai shell yang sama dengan menu lebih sedikit.</p>
+
+  <h2 class="sec">Prinsip yang dipakai di semua layar</h2>
+  <div class="prv">
+    <div><b>Satu aksi merah per layar</b>Merah merek var(--brand-500) hanya untuk aksi utama, menu aktif, dan badge. Bahaya memakai oranye #B3400C agar tidak tertukar dengan merek.</div>
+    <div><b>Status = ikon/titik + teks + warna</b>Tidak pernah warna saja, supaya terbaca di layar pabrik yang silau dan oleh pengguna buta warna.</div>
+    <div><b>Keputusan di depan</b>Beranda web dimulai dari "Perlu tindakan"; beranda mobile dimulai dari tombol absen di kartu foto.</div>
+    <div><b>Konteks sebelum keputusan</b>Setiap persetujuan menampilkan saldo, rekan yang bentrok, dan batas lembur.</div>
+    <div><b>Baca saja yang jelas</b>Taiwan Account melihat banner baca saja dan tidak pernah melihat tombol yang tidak bisa dipakai.</div>
+    <div><b>Angka tabular</b>Semua angka uang, jam, dan jumlah memakai angka tabular agar kolom rata.</div>
+  </div>
+</main>
+<footer class="doc"><div class="doc-foot">Mockup statis HTML/CSS · data contoh · brand var(--brand-500) (perlu konfirmasi pemilik) · 17 Nov 2026 · Foto karyawan hanya untuk mockup internal.</div></footer>
+</body>
+</html>

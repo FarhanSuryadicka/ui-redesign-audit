@@ -1,0 +1,1201 @@
+{
+  "role": "super_admin",
+  "email": "aranustechnology@gmail.com",
+  "loggedIn": true,
+  "index": [
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "01",
+      "screen": "beranda",
+      "file": "super_admin/light/01-beranda.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/01-beranda--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "02",
+      "screen": "kehadiran",
+      "file": "super_admin/light/02-kehadiran.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/02-kehadiran--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "03",
+      "screen": "pengajuan-cuti",
+      "file": "super_admin/light/03-pengajuan-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/03-pengajuan-cuti--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "04",
+      "screen": "pengajuan-cuti-detail-modal",
+      "file": "super_admin/light/04-pengajuan-cuti-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "05",
+      "screen": "pengajuan-lembur",
+      "file": "super_admin/light/05-pengajuan-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/05-pengajuan-lembur--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "06",
+      "screen": "pengajuan-izin",
+      "file": "super_admin/light/06-pengajuan-izin.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/06-pengajuan-izin--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "07",
+      "screen": "pengajuan-izin-detail-modal",
+      "file": "super_admin/light/07-pengajuan-izin-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "08",
+      "screen": "penggajian",
+      "file": "super_admin/light/08-penggajian.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/08-penggajian--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "09",
+      "screen": "form-cuti",
+      "file": "super_admin/light/09-form-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/09-form-cuti--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "10",
+      "screen": "form-cuti-validation",
+      "file": "super_admin/light/10-form-cuti-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/10-form-cuti-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "11",
+      "screen": "form-izin",
+      "file": "super_admin/light/11-form-izin.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/11-form-izin--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "12",
+      "screen": "form-cuti-sakit",
+      "file": "super_admin/light/12-form-cuti-sakit.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/12-form-cuti-sakit--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "13",
+      "screen": "form-cuti-sakit-validation",
+      "file": "super_admin/light/13-form-cuti-sakit-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/13-form-cuti-sakit-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "14",
+      "screen": "form-lembur",
+      "file": "super_admin/light/14-form-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/14-form-lembur--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "15",
+      "screen": "form-lembur-validation",
+      "file": "super_admin/light/15-form-lembur-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/15-form-lembur-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "16",
+      "screen": "reimburse",
+      "file": "super_admin/light/16-reimburse.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "17",
+      "screen": "reimburse-pilih-jenis-sheet",
+      "file": "super_admin/light/17-reimburse-pilih-jenis-sheet.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "18",
+      "screen": "form-reimburse",
+      "file": "super_admin/light/18-form-reimburse.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/18-form-reimburse--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "19",
+      "screen": "form-reimburse-validation",
+      "file": "super_admin/light/19-form-reimburse-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/19-form-reimburse-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "20",
+      "screen": "form-pengajuan-pusat",
+      "file": "super_admin/light/20-form-pengajuan-pusat.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/20-form-pengajuan-pusat--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "21",
+      "screen": "form-pengajuan-pusat-validation",
+      "file": "super_admin/light/21-form-pengajuan-pusat-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/21-form-pengajuan-pusat-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "22",
+      "screen": "klarifikasi",
+      "file": "super_admin/light/22-klarifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "23",
+      "screen": "notifikasi",
+      "file": "super_admin/light/23-notifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "24",
+      "screen": "dokumen",
+      "file": "super_admin/light/24-dokumen.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "25",
+      "screen": "antrean-kirim",
+      "file": "super_admin/light/25-antrean-kirim.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "26",
+      "screen": "tim-hari-ini",
+      "file": "super_admin/light/26-tim-hari-ini.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/26-tim-hari-ini--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "27",
+      "screen": "persetujuan",
+      "file": "super_admin/light/27-persetujuan.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/27-persetujuan--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "28",
+      "screen": "detail-persetujuan-leave",
+      "file": "super_admin/light/28-detail-persetujuan-leave.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "29",
+      "screen": "detail-persetujuan-tolak-dialog",
+      "file": "super_admin/light/29-detail-persetujuan-tolak-dialog.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "30",
+      "screen": "detail-persetujuan-overtime",
+      "file": "super_admin/light/30-detail-persetujuan-overtime.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "31",
+      "screen": "detail-persetujuan-reimbursement-t1",
+      "file": "super_admin/light/31-detail-persetujuan-reimbursement-t1.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "32",
+      "screen": "detail-persetujuan-central_request-t4",
+      "file": "super_admin/light/32-detail-persetujuan-central_request-t4.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "33",
+      "screen": "detail-persetujuan-central_request-t3",
+      "file": "super_admin/light/33-detail-persetujuan-central_request-t3.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/33-detail-persetujuan-central_request-t3--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "34",
+      "screen": "detail-persetujuan-central_request-t2",
+      "file": "super_admin/light/34-detail-persetujuan-central_request-t2.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/34-detail-persetujuan-central_request-t2--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "35",
+      "screen": "detail-persetujuan-central_request-t1",
+      "file": "super_admin/light/35-detail-persetujuan-central_request-t1.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/35-detail-persetujuan-central_request-t1--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "36",
+      "screen": "profil",
+      "file": "super_admin/light/36-profil.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/light/36-profil--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "37",
+      "screen": "profil-ganti-password-modal",
+      "file": "super_admin/light/37-profil-ganti-password-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "38",
+      "screen": "profil-ganti-password-validation",
+      "file": "super_admin/light/38-profil-ganti-password-validation.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "39",
+      "screen": "profil-edit-modal",
+      "file": "super_admin/light/39-profil-edit-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "40",
+      "screen": "layar-kunci-preview",
+      "file": "super_admin/light/40-layar-kunci-preview.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "41",
+      "screen": "absen-sukses",
+      "file": "super_admin/light/41-absen-sukses.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "42",
+      "screen": "absen-gagal",
+      "file": "super_admin/light/42-absen-gagal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "43",
+      "screen": "absen-luar-area",
+      "file": "super_admin/light/43-absen-luar-area.png",
+      "note": "map tiles blocked offline; real map needs device",
+      "needsDevice": true
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "44",
+      "screen": "klarifikasi-dari-luar-area",
+      "file": "super_admin/light/44-klarifikasi-dari-luar-area.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "45",
+      "screen": "absen-scan",
+      "file": "super_admin/light/45-absen-scan.png",
+      "note": "camera/liveness/GPS need device",
+      "needsDevice": true
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "n": "46",
+      "screen": "daftar-wajah",
+      "file": "super_admin/light/46-daftar-wajah.png",
+      "note": "face enroll camera needs device",
+      "needsDevice": true
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "01",
+      "screen": "beranda",
+      "file": "super_admin/dark/01-beranda.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/01-beranda--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "02",
+      "screen": "kehadiran",
+      "file": "super_admin/dark/02-kehadiran.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/02-kehadiran--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "03",
+      "screen": "pengajuan-cuti",
+      "file": "super_admin/dark/03-pengajuan-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/03-pengajuan-cuti--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "04",
+      "screen": "pengajuan-cuti-detail-modal",
+      "file": "super_admin/dark/04-pengajuan-cuti-detail-modal.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "05",
+      "screen": "penggajian",
+      "file": "super_admin/dark/05-penggajian.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/05-penggajian--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "06",
+      "screen": "form-cuti",
+      "file": "super_admin/dark/06-form-cuti.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/06-form-cuti--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "07",
+      "screen": "form-cuti-validation",
+      "file": "super_admin/dark/07-form-cuti-validation.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/07-form-cuti-validation--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "08",
+      "screen": "form-lembur",
+      "file": "super_admin/dark/08-form-lembur.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/08-form-lembur--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "09",
+      "screen": "reimburse",
+      "file": "super_admin/dark/09-reimburse.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "10",
+      "screen": "form-reimburse",
+      "file": "super_admin/dark/10-form-reimburse.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/10-form-reimburse--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "11",
+      "screen": "form-pengajuan-pusat",
+      "file": "super_admin/dark/11-form-pengajuan-pusat.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/11-form-pengajuan-pusat--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "12",
+      "screen": "notifikasi",
+      "file": "super_admin/dark/12-notifikasi.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "13",
+      "screen": "dokumen",
+      "file": "super_admin/dark/13-dokumen.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "14",
+      "screen": "tim-hari-ini",
+      "file": "super_admin/dark/14-tim-hari-ini.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/14-tim-hari-ini--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "15",
+      "screen": "persetujuan",
+      "file": "super_admin/dark/15-persetujuan.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/15-persetujuan--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "16",
+      "screen": "detail-persetujuan-central_request",
+      "file": "super_admin/dark/16-detail-persetujuan-central_request.png",
+      "note": "",
+      "needsDevice": false
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "17",
+      "screen": "profil",
+      "file": "super_admin/dark/17-profil.png",
+      "note": "",
+      "needsDevice": false,
+      "full": "super_admin/dark/17-profil--full.png"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "n": "18",
+      "screen": "absen-sukses",
+      "file": "super_admin/dark/18-absen-sukses.png",
+      "note": "",
+      "needsDevice": false
+    }
+  ],
+  "errors": [
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "The action 'RESET' with payload {\"index\":0,\"routes\":[{\"name\":\"tabs\"}]} was not handled by any navigator.\n\nThis is a development-only warning and won't be shown in production."
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /reimbursements -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 1"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 2"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 10"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "light",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "The action 'RESET' with payload {\"index\":0,\"routes\":[{\"name\":\"tabs\"}]} was not handled by any navigator.\n\nThis is a development-only warning and won't be shown in production."
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /payroll -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /reimbursements -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "http",
+      "msg": "GET /face/status -> 404"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 1"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 2"
+    },
+    {
+      "role": "super_admin",
+      "theme": "dark",
+      "kind": "console",
+      "msg": "Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 10"
+    }
+  ],
+  "notes": [
+    "attendance day modal: not-found",
+    "no payslip data",
+    "reimburse detail reimburse: none clickable",
+    "reimburse detail central_request: none clickable"
+  ],
+  "approvals": [
+    {
+      "key": "leave",
+      "type": "leave",
+      "status": "pending"
+    },
+    {
+      "key": "overtime",
+      "type": "overtime",
+      "status": "pending"
+    },
+    {
+      "key": "reimbursement-t1",
+      "type": "reimbursement",
+      "tier": 1,
+      "tier_label": "Menunggu Persetujuan",
+      "status": "pending"
+    },
+    {
+      "key": "central_request-t4",
+      "type": "central_request",
+      "tier": 4,
+      "tier_label": "Tier 4: Pembayaran HQ Taiwan",
+      "status": "pending_taiwan"
+    },
+    {
+      "key": "central_request-t3",
+      "type": "central_request",
+      "tier": 3,
+      "tier_label": "Tier 3: Otorisasi Final CEO",
+      "status": "pending_ceo"
+    },
+    {
+      "key": "central_request-t2",
+      "type": "central_request",
+      "tier": 2,
+      "tier_label": "Tier 2: Verifikasi HRD & GM",
+      "status": "pending_gm"
+    },
+    {
+      "key": "central_request-t1",
+      "type": "central_request",
+      "tier": 1,
+      "tier_label": "Tier 1: Review Teknis (R&D Leader)",
+      "status": "pending_lead"
+    }
+  ]
+}
