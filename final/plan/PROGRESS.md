@@ -9,6 +9,7 @@ F3: SELESAI 2026-11-20 05:35 — commit 9c70057..0e5d65c
 TITIK CEK — perlu review pemilik sebelum fase berikutnya
 FB-5: SELESAI 2026-11-20 06:27 — commit 0c504a0..6d9046c
 FB-2b: SELESAI 2026-11-20 08:06 — commit 3c91685..fc756ef
+FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
 
 
 ### Laporan F0 · Persiapan
@@ -697,4 +698,86 @@ FB-2b: SELESAI 2026-11-20 08:06 — commit 3c91685..fc756ef
     1. `RouteAuthorizationMatrixTest::test_access_widens_consistently_from_employee_up_to_super_admin`: peran `company_admin` kini memiliki akses setara management HRD untuk pengelolaan karyawan perusahaan sendiri (G87).
     2. `MultiRoleAccessAndScopingTest::test_role_route_access_matrix_and_boundaries`: `company_admin` diizinkan pada seluruh rute CRUD karyawan (G87).
     3. `ScheduleManagementTest::test_api_v1_schedules_returns_authenticated_employee_weekly_schedule`: diperbarui ekspektasinya untuk menguji jadwal draf vs terbit pada mobile API (G35).
+- **Screenshot**: - (fase backend)
+
+
+### Laporan FB-4a · Periode Payroll, Evaluasi & Finansial
+- **Fase**: FB-4a — Periode Payroll, Evaluasi & Finansial
+- **Repo/branch**: web @ redesign/ui-v2, commit: 2c00f87..20f5963
+- **Layar selesai**: Fondasi & API/Backend Penggajian (W-KEU-01, W-KEU-03, W-KEU-04, W-KEU-05, W-KEU-06, W-KEU-07, W-KEU-08, W-KEU-10, W-KEU-11, W-ADM-12, W-SDM-01)
+- **File diubah**:
+  - `database/migrations/2026_11_24_100000_create_payroll_periods_table.php` (BARU)
+  - `database/migrations/2026_11_24_100100_create_payroll_evaluation_decisions_table.php` (BARU)
+  - `database/migrations/2026_11_24_100200_create_payroll_settings_table.php` (BARU)
+  - `database/migrations/2026_11_24_100300_add_applies_to_to_payroll_components_table.php` (BARU)
+  - `database/migrations/2026_11_24_100400_add_slip_tracking_to_payrolls_table.php` (BARU)
+  - `app/Models/PayrollSetting.php` (BARU)
+  - `app/Models/PayrollPeriod.php` (BARU)
+  - `app/Models/PayrollEvaluationDecision.php` (BARU)
+  - `app/Models/Payroll.php`
+  - `app/Models/PayrollComponent.php`
+  - `app/Services/Payroll/PayrollSettingsResolver.php` (BARU)
+  - `app/Services/Payroll/Pph21Calculator.php` (BARU)
+  - `app/Services/Payroll/PayrollCorrectionDiffService.php` (BARU)
+  - `app/Services/Payroll/PayrollPeriodLockService.php` (BARU)
+  - `app/Services/Payroll/PayrollBankFileBuilder.php` (BARU)
+  - `app/Services/Payroll/PayrollComponentResolver.php`
+  - `app/Services/Payroll/PayrollEvaluationRules.php`
+  - `app/Services/Payroll/PayrollPeriodService.php`
+  - `app/Services/Payroll/PayrollHistoryService.php`
+  - `app/Services/PayrollService.php`
+  - `app/Services/DashboardRolePayloadService.php` (BARU)
+  - `app/Services/DashboardMetricsService.php`
+  - `app/Services/AttendanceReminderService.php`
+  - `app/Exports/PayrollPeriodRecapExport.php` (BARU)
+  - `app/Exports/PayrollEmployeeHistoryExport.php` (BARU)
+  - `app/Http/Requests/Payroll/UpdatePayrollSettingsRequest.php` (BARU)
+  - `app/Http/Requests/Payroll/PreviewPayrollCorrectionRequest.php` (BARU)
+  - `app/Http/Requests/Payroll/UpdatePayrollCorrectionRequest.php`
+  - `app/Http/Requests/Payroll/ReopenPayrollPeriodRequest.php` (BARU)
+  - `app/Http/Requests/Payroll/StoreEvaluationDecisionRequest.php` (BARU)
+  - `app/Http/Requests/Payroll/StorePayrollComponentRequest.php`
+  - `app/Http/Requests/Payroll/UpdatePayrollComponentRequest.php`
+  - `app/Http/Controllers/PayrollSettingsController.php` (BARU)
+  - `app/Http/Controllers/PayrollPeriodShowController.php` (BARU)
+  - `app/Http/Controllers/PayrollEvaluationDecisionController.php` (BARU)
+  - `app/Http/Controllers/PayrollCorrectionController.php`
+  - `app/Http/Controllers/PayrollPeriodController.php`
+  - `app/Http/Controllers/PayrollComponentController.php`
+  - `app/Http/Controllers/PayrollController.php`
+  - `app/Http/Controllers/DashboardController.php`
+  - `app/Http/Controllers/Api/PayrollController.php`
+  - `resources/views/payrolls/settings.blade.php` (BARU)
+  - `resources/views/payrolls/period-show.blade.php` (BARU)
+  - `resources/views/payrolls/slip.blade.php`
+  - `resources/views/payrolls/pdf.blade.php`
+  - `resources/views/dashboard/summary-pdf.blade.php` (BARU)
+  - `routes/web.php`
+  - `lang/en.json`
+  - `lang/id/payrolls.php`
+  - `lang/en/payrolls.php`
+  - `lang/id/audit_logs.php`
+  - `lang/en/audit_logs.php`
+  - `tests/Feature/Pph21CalculatorTest.php` (BARU)
+  - `tests/Feature/PayrollSettingsTest.php` (BARU)
+  - `tests/Feature/PayrollCorrectionDiffTest.php` (BARU)
+  - `tests/Feature/PayrollPeriodLockTest.php` (BARU)
+  - `tests/Feature/PayrollEvaluationDecisionTest.php` (BARU)
+  - `tests/Feature/PayrollBankFileTest.php` (BARU)
+  - `tests/Feature/PayrollEmployeeHistoryTest.php` (BARU)
+  - `tests/Feature/PayrollSlipTrackingTest.php` (BARU)
+  - `tests/Feature/DashboardRolePayloadTest.php` (BARU)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4455 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:rollback --step=5 && php artisan migrate`: PASSED (5 migrasi baru teruji idempotent dengan down())
+  - `php artisan test`: 1205 passed, 1 kegagalan bawaan lingkungan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` (ketiadaan ext-zip pada test runner lokal sesuai F0).
+- **Selisih dengan mockup (disengaja)**:
+  - Metode PPh 21 TER (PMK 168/2023) ditolak dengan validasi 422 `payrolls.ter_unavailable` hingga tabel tarif disetujui Finance; kalkulasi PPh 21 menggunakan metode progresif UU HPP.
+  - Ekspor bank file menggunakan format generik CSV UTF-8 dengan BOM (BCA/Mandiri spesifik menunggu verifikasi akun bank).
+  - Pembukaan kembali periode terkunci (`payrolls.period.reopen`) dibatasi hanya untuk Super Admin dan Company Admin; Manager HRD ditolak 403.
+- **Keputusan terbuka yang ditemui**:
+  - Validasi evaluasi: aturan `missing_bank_account` dan `zero_components` dikunci agar tidak dapat ditandai benar (error data fatal harus diperbaiki).
+  - Pembacaan slip via mobile API (`/api/v1/payroll/{id}`) otomatis mencatat `employee_viewed_at` pertama kali untuk status `generated`, `paid`, atau `processed`.
 - **Screenshot**: - (fase backend)
