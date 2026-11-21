@@ -27,6 +27,7 @@ FB-6c: SELESAI 2026-11-21 13:27 — commit 6ef937d..921c70a
 F8e: SELESAI 2026-11-21 15:42 — commit 0927f85..f5b8210
 F8f: SELESAI 2026-11-21 17:13 - commit acb1122..dcd3a13
 F8g: SELESAI 2026-11-21 18:10 — commit 9715977..24eea94
+F8h: SELESAI 2026-11-21 21:15 — commit a5c6982..f2e4498
 
 
 
@@ -1898,3 +1899,47 @@ F8g: SELESAI 2026-11-21 18:10 — commit 9715977..24eea94
   - Tidak ada default FB-00 §6 yang memberi akses baru; tidak ada perubahan policy/role/rute.
 - **Screenshot**: belum diuji: tidak ada sesi browser + data seed lokal di runner ini.
 
+
+### Laporan F8h · Web — Karyawan (W-KRY-01 … W-KRY-04)
+- **Fase**: F8h — Web Karyawan (W-KRY-01 akun, W-KRY-02 keamanan, W-KRY-03 panduan aplikasi, W-KRY-04 403 karyawan)
+- **Repo/branch**: `web` @ `redesign/ui-v2`, commit: `a5c6982..f2e4498` (4 commit: `a5c6982`, `7302498`, `69e42ab`, `f2e4498`)
+- **Layar selesai**:
+  - W-KRY-01 — `/settings/account`: kartu sambutan employee (`x-ui.card class="welcome"`, gradien brand + chips `Absen wajah/Cuti & izin/Lembur/Reimburse/Slip gaji`), kartu `Data kepegawaian` baca-saja (`Nama`, `Kode karyawan`, `Departemen`, `Posisi`, `Bergabung`), hint `Koreksi data kepegawaian dilakukan lewat HRD.`, empty state bila akun belum tertaut employee. Shell tidak diubah (sidebar 2 item), sesuai pitfall §10.1.
+  - W-KRY-02 — jangkar `id="keamanan"` pada blok kata sandi + 2FA (sidebar `Keamanan & 2FA` menuju jangkar ini); blok 2FA aktivasi/nonaktif tetap memakai alur QR/kode yang ada (tidak ada endpoint baru).
+  - W-KRY-03 — tidak dibangun: G83 bertanda USULAN/NANTI (halaman `/app`, QR unduh, sesi aktif) → dilewati sesuai larangan; panduan aplikasi direpresentasikan oleh kartu sambutan + 403 per modul.
+  - W-KRY-04 — `errors/portal-mobile-only.blade.php`: judul per modul dari `request()->segment(1)` (`payrolls` → Slip gaji, `leave-requests`/`overtimes`/`reimbursements` → tab `Ajukan`, `attendances` → `Riwayat`), langkah bernomor `Buka aplikasi :app di ponsel Anda` → `Ketuk tab :tab`, tombol `Ke Akun Saya` + `Keluar`. Tetap `@extends('errors.guest-layout')` (tanpa sidebar, tanpa `id="notificationToggle"`).
+  - Sidebar employee: hanya `Akun Saya` + `Keamanan & 2FA` (tidak ada tautan `Ringkasan Pengaturan`/`/settings` yang 403).
+- **File diubah** (semua di daftar "File boleh diubah" dokumen fase):
+  - `resources/views/settings/account.blade.php`
+  - `resources/views/errors/portal-mobile-only.blade.php`
+  - `resources/views/components/sidebar.blade.php` (blok `@elseif ($isEmployee)`: 2 item)
+  - `resources/css/clean-ui.css` (blok `/* ---------- F8h ---------- */`: `.welcome*`, `.chips`, `.hint`, `.dl+.hint`, `.errp*`)
+  - `lang/id/portal.php`, `lang/en/portal.php` (`mobile_only_title` pakai `:app`, `mobile_only_message`)
+  - `lang/en.json` (`Ke Akun Saya`, `Buka aplikasi :app di ponsel Anda`, `Ketuk tab :tab`, judul per modul, `Absen, cuti, dan slip gaji ada di aplikasi :app`, `Data kepegawaian`, `Kode karyawan`, `Departemen`, `Bergabung`, `Koreksi data kepegawaian dilakukan lewat HRD.`, `Akun belum tertaut ke data karyawan, hubungi HRD.`)
+  - `tests/Feature/PortalAccessTest.php`
+- **Gate** (dari `web\`):
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 error)
+  - `php artisan test --compact`: 1354 tes — 1352 lulus, 2 gagal bawaan tercatat F0/F8a/F8d (`AttendanceManagementTest::test_summary_metrics_calculation`, `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`); kedua tes terbukti gagal juga pada tree bersih (uji ulang dengan `git stash`)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: `Kalimat diterjemahkan: 5348, tanpa terjemahan: 0`
+- **Cek lulus (§8)**:
+  - Grep terlarang: `perseverance|pti.co.id|persevarance` → 0; `Sapa` di 4 file lingkup → 0; `tier [123]|finance` → 0; `#[0-9A-Fa-f]{6}|E0182D|8B0D1A` di kedua view → 0; `play.google|qrcode|Rp 8` → 0; `@extends` = `errors.guest-layout`; `git diff --stat -- routes app database` = kosong: PASSED.
+  - `/settings/account` sebagai employee → 200, kartu sambutan + `Data kepegawaian` tampil, tanpa tautan `Ringkasan Pengaturan`: PASSED (`PortalAccessTest::test_an_employee_still_manages_their_own_account`).
+  - `/payrolls`, `/leave-requests`, `/attendances`, `/overtimes`, `/reimbursements`, `/employees`, `/dashboard` → 403 dengan judul modul yang benar (`PortalAccessTest::test_the_explanation_page_names_the_mobile_tab_per_module`, tes baru): PASSED.
+  - 403 tanpa sidebar (`assertDontSee('id="notificationToggle"')`) dan tanpa kebocoran payroll: PASSED (`test_the_explanation_page_points_to_the_mobile_app`, `test_employee_403_does_not_leak_payroll_or_admin_data`).
+  - JSON 403 (`Accept: application/json`) → `success=false`: PASSED (`test_a_json_request_gets_a_status_instead_of_a_page`).
+  - Aktivasi 2FA di `/settings/account` (QR/kode): tidak diuji ulang di fase ini — tidak ada endpoint baru; alur lama utuh dan `AccountSettingsTest`/`TwoFactorAuthTest` hijau.
+  - Screenshot terang/gelap 1280 px dan 375 px W-KRY-01/02/04: **belum diuji** — runner ini tidak punya instance web berjalan + data seed + sesi browser.
+- **Selisih dengan mockup (disengaja)**:
+  - 403 employee tidak memakai shell 3-menu (G86/USULAN): butir G86 tidak dibangun karena bertanda USULAN dan tes mengunci halaman 403 tanpa sidebar.
+  - Kartu sambutan memakai `x-ui.card` + kelas `.welcome` (bukan hero berdiri sendiri) agar komposisi halaman akun tetap 1 kolom seperti W-KRY-01.
+  - Warna putih pada teks hero memakai `#fff`/`rgba(255,255,255,…)` mengikuti konvensi `.btn` yang sudah ada di `clean-ui.css` (tidak ada var token `--on-pr`/`--white` di stylesheet ini).
+  - Halaman `/app` (G83) dan daftar sesi aktif (G84) tidak dibuat: butuh route/kolom baru di luar daftar file fase.
+- **Keputusan terbuka yang ditemui**:
+  - O-F8h-1 (nama aplikasi): default dipakai — semua teks baru memakai `config('product.name')`; teks `Sapa` di `layouts/app.blade.php`, `approvals`, dan aktivitas sesi tidak diubah (di luar lingkup, dicatat ke pemilik).
+  - O-F8h-2 (data kepegawaian yang boleh dilihat): default dipakai — nama, kode, departemen, posisi, tanggal bergabung; tanpa NIK/rekening/gaji.
+  - O-F8h-3 (nominal slip pada 403): default dipakai — tidak ditampilkan.
+  - Tidak ada default FB-00 §6 yang dipakai fase ini; tidak ada perubahan policy/role/rute, tidak ada migration.
+- **Test lama yang ekspektasinya diperbarui**: `Tests\Feature\PortalAccessTest::test_the_explanation_page_points_to_the_mobile_app` — kunci `portal.mobile_only_title` kini berisi placeholder `:app`, sehingga tes memanggilnya dengan `['app' => config('product.name')]` (perubahan sengaja sesuai pitfall §10.2). Tidak ada assertion izin/keamanan yang dilemahkan; dua tes baru ditambahkan (`test_the_explanation_page_names_the_mobile_tab_per_module`, perluasan `test_an_employee_still_manages_their_own_account`).
+- **Screenshot**: belum diuji — tidak ada sesi browser + data seed lokal di runner ini.
+- **TITIK CEK — perlu review pemilik sebelum fase berikutnya.**
