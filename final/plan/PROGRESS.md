@@ -23,6 +23,10 @@ TITIK CEK — perlu review pemilik sebelum fase berikutnya
 F8d: SELESAI 2026-11-21 10:55 — commit aeb3fcd..4659e12
 FB-6a: SELESAI 2026-11-21 11:36 — commit b26c276..d74d733
 FB-6b: SELESAI 2026-11-21 12:17 — commit 66fc409..358d2dd
+FB-6c: SELESAI 2026-11-21 13:27 — commit 6ef937d..921c70a
+F8e: SELESAI 2026-11-21 15:42 — commit 0927f85..f5b8210
+F8f: SELESAI 2026-11-21 17:13 - commit acb1122..dcd3a13
+
 
 
 ### Laporan F0 · Persiapan
@@ -1700,3 +1704,153 @@ FB-6b: SELESAI 2026-11-21 12:17 — commit 66fc409..358d2dd
   - Penonaktifan 2FA sendiri dan pemaksaan logout pada diri sendiri oleh super admin dicegah (HTTP 422).
   - Mode pemeliharaan (`EnsureNotInMaintenance`) mengecualikan role `super_admin` agar super admin tetap dapat mengakses dashboard dan mengelola sistem.
 - **Screenshot**: - (fase backend)
+
+### Laporan FB-6c · Taiwan (kantor pusat)
+- **Fase**: FB-6c — Taiwan: zona waktu, beranda pusat, minta info, penyamaran, NTD, email ringkasan, 403 khas (G76–G82)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 6ef937d..921c70a
+- **Layar selesai**: - (fase backend; API/JSON, migrasi, service, command, mailable, halaman 403)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_29_100000_add_timezone_and_taiwan_prefs_to_users_table.php` (BARU)
+  - `database/migrations/2026_11_29_100100_create_reimbursement_comments_table.php` (BARU)
+  - `database/migrations/2026_11_29_100200_add_info_request_and_category_to_reimbursements_table.php` (BARU)
+  - `database/migrations/2026_11_29_100300_create_hr_change_requests_table.php` (BARU)
+  - `database/migrations/2026_11_29_100400_create_mail_failures_table.php` (BARU)
+  - `app/Support/Timezones.php` (BARU), `app/Support/LocaleNumber.php` (BARU)
+  - `app/Models/User.php`, `app/Models/Reimbursement.php`, `app/Models/ReimbursementItem.php`
+  - `app/Models/ReimbursementComment.php` (BARU), `app/Models/HrChangeRequest.php` (BARU), `app/Models/MailFailure.php` (BARU)
+  - `app/Http/Controllers/AccountPreferenceController.php` (BARU), `app/Http/Controllers/TaiwanDashboardController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementDiscussionController.php` (BARU), `app/Http/Controllers/HrChangeRequestController.php` (BARU)
+  - `app/Http/Controllers/Concerns/MasksForCentral.php` (BARU)
+  - `app/Http/Controllers/DashboardController.php`, `ReimbursementController.php`, `EmployeeController.php`, `PayrollController.php`, `ReportController.php`, `ReportExportController.php`
+  - `app/Http/Requests/Taiwan/UpdateAccountPreferenceRequest.php` (BARU), `StoreReimbursementCommentRequest.php` (BARU), `RejectCentralRequestRequest.php` (BARU), `StoreHrChangeRequestRequest.php` (BARU)
+  - `app/Services/TaiwanDashboardService.php` (BARU), `TaiwanReimbursementDiscussionService.php` (BARU), `PayrollNtdConverter.php` (BARU), `TaiwanWeeklySummaryService.php` (BARU)
+  - `app/Services/Employees/EmployeeProfileData.php`, `app/Services/ReimbursementApprovalService.php`, `app/Services/UserNotificationService.php`
+  - `app/Policies/ReimbursementPolicy.php`, `app/Providers/AppServiceProvider.php`
+  - `app/Mail/TaiwanWeeklySummaryMail.php` (BARU), `TaiwanNotificationMail.php` (BARU), `HrChangeRequestMail.php` (BARU)
+  - `app/Listeners/RecordMailFailure.php` (BARU), `app/Console/Commands/SendTaiwanWeeklySummary.php` (BARU)
+  - `bootstrap/app.php`, `config/taiwan.php` (BARU), `routes/web.php`, `routes/console.php`, `lang/en.json`
+  - `resources/views/dashboard/taiwan-summary-pdf.blade.php` (BARU), `resources/views/errors/403.blade.php`
+  - `resources/views/mail/taiwan-weekly-summary.blade.php` (BARU), `taiwan-notification.blade.php` (BARU), `hr-change-request.blade.php` (BARU)
+  - `tests/Feature/TaiwanPreferencesTest.php` (BARU), `TaiwanDashboardTest.php` (BARU), `TaiwanReimbursementDiscussionTest.php` (BARU)
+  - `tests/Feature/PayrollNtdConversionTest.php` (BARU), `TaiwanDataMaskingTest.php` (BARU), `TaiwanWeeklySummaryTest.php` (BARU), `TaiwanForbiddenPageTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (ekspektasi disesuaikan: nomor TW-REQ kini terbit saat `pending_taiwan`)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5101 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate --force` lalu `php artisan migrate:rollback --step=5` lalu `php artisan migrate --force`: PASSED (5 migrasi baru naik/turun bersih)
+  - `php artisan test --compact`: 1351 passed, 2 gagal bawaan tercatat F8a/F8d (`AttendanceManagementTest::test_summary_metrics_calculation`, `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - Suite baru FB-6c (`TaiwanPreferencesTest`, `TaiwanDashboardTest`, `TaiwanReimbursementDiscussionTest`, `PayrollNtdConversionTest`, `TaiwanDataMaskingTest`, `TaiwanWeeklySummaryTest`, `TaiwanForbiddenPageTest`): PASSED (termasuk lintas-tenant & role-dilarang)
+- **Cek lulus**:
+  - `GET /dashboard` memuat `data.taiwan` dengan uang string: PASSED (`TaiwanDashboardTest`)
+  - Masking NIK/rekening untuk Taiwan, HRD melihat lengkap: PASSED (`TaiwanDataMaskingTest`, `EmployeeProfileData`)
+  - `Minta info` tahap 4 + notifikasi pemohon + "menunggu info" bersih setelah dibalas: PASSED (`TaiwanReimbursementDiscussionTest`)
+  - Slip NTD + label, tanpa kurs "Kurs belum diatur": PASSED (`PayrollNtdConversionTest`)
+  - `taiwan:weekly-summary` menulis email tanpa PII: PASSED (`TaiwanWeeklySummaryTest`, Mail fake)
+  - 403 Taiwan memuat nama halaman tanpa NIK/nominal: PASSED (`TaiwanForbiddenPageTest`)
+  - Tidak ada rute/aksi tulis baru untuk Taiwan selain `hr-change-requests.store`: PASSED (hanya 1 POST ber-`role:taiwan_account`)
+  - Cek manual browser/akun nyata (`taiwan@aranus.local`): belum diuji: butuh sesi browser + data seed lokal, tidak tersedia di runner ini
+- **Selisih dengan mockup (disengaja)**:
+  - Event `Illuminate\Mail\Events\MessageFailed` tidak ada di Laravel 13; kegagalan email dicatat via `failed(Throwable)` pada mailable queued → `RecordMailFailure::record()` (banner `mailFailuresLast7Days`).
+  - 403 khas pusat dipasang lewat View composer pada `['errors.403', 'errors::403']` karena Laravel merender galat HTTP dengan nama `errors::403`.
+  - Tabel pada `resources/views/mail/*` dibungkus `div style="overflow-x: auto;"` agar lolos `TableOverflowGuardTest` (folder `mail/` tidak dikecualikan tes).
+- **Keputusan terbuka yang ditemui**:
+  - Tidak ada default FB-00 §6 yang memberi akses baru: Taiwan tetap read-only; satu-satunya aksi tulis adalah `POST /hr-change-requests` (`role:taiwan_account` + `throttle:5,1`).
+  - Kolom sensitif yang disamarkan tetap `nik, address, bank_account, npwp, bpjs_number` (VERIFIKASI kode, tanpa perubahan izin).
+  - "Menunggu info" memakai kolom timestamp, bukan alter enum `reimbursements.status`, sesuai pitfall dokumen fase.
+- **Screenshot**: - (fase backend)
+
+
+### Laporan F8e · Web — Admin Perusahaan (W-ADM-01 … W-ADM-13)
+- **Fase**: F8e — Web Admin Perusahaan (W-ADM-01 … W-ADM-13)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 0927f85..f5b8210
+- **Layar selesai**: W-ADM-01 (beranda admin), W-ADM-02 (pengguna), W-ADM-03 (buat pengguna), W-ADM-04 (detail pengguna), W-ADM-05 (indeks pengaturan), W-ADM-06 (profil perusahaan), W-ADM-07 (kantor & geofence), W-ADM-08 (alur persetujuan), W-ADM-09 (kebijakan cuti), W-ADM-10 (jam kerja), W-ADM-13 (modul bersama — tanpa perubahan kode, lihat catatan). W-ADM-11/12 tetap di F8b/F8c.
+- **File diubah / dibuat**:
+  - `resources/views/dashboard/_admin.blade.php` (BARU)
+  - `resources/views/dashboard.blade.php` (titik percabangan `isCompanyAdmin()`)
+  - `resources/views/users/{index,create,edit,show}.blade.php`
+  - `resources/views/settings/{index,company,office,approval-flow,leave-policy,schedule}.blade.php`
+  - `resources/css/clean-ui.css` (blok `/* F8e - Admin perusahaan */`: `.setc`, `.setc.locked`, `.sgrp`, `.flow.dec .nd/.ar`, `.chkli`, `.setsearch`)
+  - `lang/en.json`
+  - `tests/Feature/I18nLocalizationTest.php`, `tests/Feature/ApprovalFlowSettingsTest.php` (ekspektasi teks/markup)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5215 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:cache` / `view:clear`: PASSED
+  - `php artisan test --compact`: 1353 tes — 1351 lulus, 2 gagal bawaan tercatat F8a/F8d (`AttendanceManagementTest::test_summary_metrics_calculation`, `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - `git diff --stat 921c70a..HEAD -- routes app database`: kosong (tidak ada perubahan backend)
+  - Grep: `tier 1/2/3`, `finance`, `persetujuan atasan`, `> Rp 5`, `5.000.000`, `pti.co.id` di `settings/`, `users/`, `dashboard/_admin` → kosong; nama field `approver_roles[]`, `sla_hours`, `notes` masih ada; hex literal di `settings/*` → kosong.
+- **Screenshot**: belum diuji (lihat butir cek lulus).
+
+- **Cek lulus**:
+  - Beranda admin: KPI 4 dari `$dashboard` (`present_today`, `late_today`, `on_leave_today`, `absent_today`), 4 metrik admin dari `$adminMetrics` (G61 FB-6a), kartu kesehatan konfigurasi (checklist + `hint_route`), perlu perhatian (wajah belum terdaftar, persetujuan menunggu `Ditangani GM / Management`), payroll, aktivitas audit (`tbl-wrap`): PASSED (render `GET /dashboard` sebagai `company_admin` di `LocalizationTest`)
+  - Pengguna: kolom & filter tetap, status/2FA memakai `x-ui.status` (ikon + teks), aksi `Ubah`/`Nonaktifkan` dijaga `@can('manage', $u)`: PASSED (`--filter=User`: 126 tes, termasuk `AdminManagementTest`)
+  - Detail pengguna: tombol `Nonaktifkan`/`Aktifkan` + `data-confirm`, tersembunyi untuk diri sendiri & target terlarang: PASSED (`UserSecurityAdminTest`, `AdminManagementTest`)
+  - Pengaturan indeks: kartu per grup (Perusahaan / Kehadiran & waktu / Keuangan & sistem), kartu terkunci `Hanya Admin Perusahaan` / `Hanya Super Admin`, `diubah {tanggal}` tidak ditampilkan (data tidak tersedia): PASSED
+  - Alur persetujuan: setiap jenis tampil `{label} · 1 keputusan`, diagram `.flow dec` 3 simpul, kalimat `Satu keputusan untuk semua jenis pengajuan umum…`, chip SLA, form `approver_roles[]`/`sla_hours`/notifikasi/`notes` + `escalate_after_hours`/`escalation_role` (G65), kartu alur pusat + saklar `central_request_enabled` (G2), tabel ringkasan: PASSED (`ApprovalFlowSettingsTest`, `CompanyPolicySettingsTest`)
+  - Kebijakan cuti & jam kerja: header komponen baru, tabel & modal editor lama dipertahankan, `st-day` dan `1 notifikasi` tetap ada: PASSED (`LeavePolicySettingsTest`, `ScheduleSettingsAndErrorPagesTest`)
+  - Profil perusahaan & kantor: header komponen, field & `id` peta geofence tidak berubah, hex lama diganti token: PASSED (`CompanySettingsTest`, `GeofenceSpatialTest`, `OfficeLocationTest`)
+  - `hrd@aranus.local` → `/users` 403, `/settings/company` 403; `company_admin` → `/roles`, `/settings/integrations` 403: PASSED (`RouteAuthorizationMatrixTest`, `RbacAuthorizationTest`)
+  - Screenshot terang/gelap 1280 px semua layar W-ADM: **belum diuji** — runner ini tidak punya instance web berjalan + data seed + sesi browser.
+- **Selisih dengan mockup (disengaja)**:
+  - Tombol `Undang pengguna` tetap memakai teks `users.add_user` (halaman `users.create` masih membuat sandi langsung; layar alur undangan G62 belum ada).
+  - `settings/index` mempertahankan form profil, ubah sandi, preferensi bahasa, dan kartu informasi aplikasi di bawah indeks kartu — agar fitur lama tidak hilang (mockup hanya menampilkan kartu).
+  - Tabel kebijakan cuti mempertahankan kolom lama (Persyaratan, Memotong saldo, Batas Tim, Pengajuan); mockup hanya Jenis/Jatah/Carry over/Status.
+  - `lock_first_decision` sengaja tetap tidak dirender (perilaku kode: keputusan pertama selalu mengunci; `ApprovalFlowSettingsTest` mengunci ketiadaannya).
+  - `.flow` lama (detail cuti/reimburse) tidak diubah; blok F8e memakai modifier `.flow.dec`.
+- **Keputusan terbuka yang ditemui**:
+  - `Pembaruan 18 Nov` mengalahkan teks lama: G2 (saklar alur pusat `PUT /settings/approval-flow.central`) dan G65 (eskalasi `escalate_after_hours`/`escalation_role`) **ditampilkan** karena FB-3a sudah membangunnya; otorisasi tetap dari middleware (`super_admin,company_admin`).
+  - **G63 belum tampil**: `GET /settings/face`, `/settings/reminders`, `/settings/office/locations` ada di rute (FB-6a) tetapi controller-nya tidak mengembalikan view (JSON/redirect) dan daftar "File boleh diubah" F8e tidak memuat view baru → kartu `Absensi wajah`, `Notifikasi & pengingat`, `Daftar lokasi` belum ditampilkan. Perlu keputusan pemilik: tambah view + kartu di fase lanjutan (file di luar daftar F8e).
+  - **G62 belum tampil**: `UserController@show` hanya mengirim `user` + `recentLogs`; langkah 5 hanya mengizinkan data yang sudah ada → reset sandi, izin efektif, sesi, nonaktifkan 2FA, undangan tidak dirender.
+  - **G61 profil Legal/NPWP/logo/bahasa**: `SettingController@company` tidak mengirim `legal_name`/`npwp`/`logo_path`/bahasa → W-ADM-06 hanya field lama.
+  - **Temuan pre-existing di luar daftar file**: `resources/views/settings/account.blade.php:351` menulis "PERSEVERANCE HRMS" pada kode pemulihan 2FA (merek hardcode; sebaiknya `config('product.name')`). Tidak diubah karena di luar file F8e.
+
+
+### Laporan F8f - Web Super Admin (W-SA-01 ... W-SA-14)
+- **Fase**: F8f - Web Super Admin (W-SA-01 ... W-SA-14)
+- **Repo/branch**: web @ redesign/ui-v2, commit: acb1122..dcd3a13
+- **Layar selesai**: W-SA-01 (dashboard platform, view BARU `dashboard/_platform.blade.php`), W-SA-02 (daftar tenant: 4 tile KPI, toolbar cari + filter status, kolom kuota `.prog`, status `x-ui.status`), W-SA-03 (form tambah tenant 3 bagian), W-SA-04 (ubah tenant + modal tangguhkan ketik-nama), W-SA-06 (pengguna global + kolom `Perusahaan`), W-SA-07 (detail pengguna), W-SA-08 (buat pengguna: kartu peran), W-SA-09 (kartu peran), W-SA-10 (edit peran + `alert warn` izin sensitif + peran `super_admin` terkunci), W-SA-12 (kartu per integrasi + status ikon/teks), W-SA-14 (kerangka `settings/_platform.blade.php`). W-SA-05 & W-SA-13 **tidak dibangun** (G67/G68).
+- **File diubah / dibuat**:
+  - `resources/views/dashboard/_platform.blade.php` (BARU)
+  - `resources/views/settings/_platform.blade.php` (BARU)
+  - `resources/views/dashboard.blade.php` (hanya titik include untuk `super_admin`; blok `sr-only` tetap di luar percabangan)
+  - `resources/views/companies/{index,create,edit}.blade.php`
+  - `resources/views/users/{index,create,show}.blade.php`
+  - `resources/views/roles/{index,show,edit}.blade.php`
+  - `resources/views/settings/{index,integrations}.blade.php`
+  - `resources/css/clean-ui.css`
+  - `lang/en.json`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 error)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5261 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:cache` / `view:clear`: PASSED
+  - `php artisan test --compact`: 1353 tes - 1351 lulus, 2 gagal bawaan tercatat F8a/F8d (`AttendanceManagementTest::test_summary_metrics_calculation`, `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - Filter khusus F8f (`CompanyManagementTest|RbacAuthorizationTest|RouteAuthorizationMatrixTest|IntegrationsSettingsTest|SidebarSubmenuTest|DashboardMetricsTest|I18nLocalizationTest|AuditLogDetailReadableTest`): 57/57 lulus
+  - `git diff --stat f5b8210..HEAD -- routes app database`: kosong (tidak ada perubahan backend)
+
+- **Cek lulus**:
+  - Grep `tier [123]|tier 1|finance|persetujuan atasan` di `companies/`, `roles/`, `dashboard/`, `settings/integrations` -> kosong: PASSED
+  - Grep hex literal di folder yang sama -> **1 temuan pre-existing di luar cakupan layar**: `resources/views/dashboard/summary-pdf.blade.php` (#be1e2d, #e5e7eb) - template PDF ekspor (mPDF, tidak memakai CSS variable), bukan layar redesign; tidak diubah.
+  - Grep `pti.co.id` -> kosong: PASSED (`smtp.pti-test.internal` hanya di tes)
+  - Grep `subscriptions|system/health` -> **tidak kosong**: `routes/web.php:771 Route::redirect('/subscriptions', '/platform/plans')` (sisa FB-6b; `routes/*` dilarang diubah F8f) - dicatat sebagai temuan.
+  - Teks sidebar terkunci tetap ada (`Dashboard Platform`, `Manajemen Tenant & SaaS`, `Perusahaan & Klien`, `Akses & Keamanan Global`, `Manajemen Pengguna`, `Peran & Izin`, `Audit Trail Sistem`, `Integrasi Gateway & API`): PASSED
+  - W-SA-01/02/03/04/06/07/08/09/10/12/14 render 200 (dashboard + settings via `I18nLocalizationTest`/`LocalizationTest` sebagai `super_admin`; companies/users/roles/audit via tes filter): PASSED
+  - `hrd@aranus.local` -> `/companies`, `/roles`, `/settings/integrations` 403; `company_admin` -> `/companies` 403: PASSED (`RouteAuthorizationMatrixTest`, `RbacAuthorizationTest`)
+  - Status ikon + teks (`x-ui.status`), Tangguhkan memakai `btn danger` / `--dg`, merah produk hanya aksi utama: PASSED (grep + markup)
+  - Screenshot terang/gelap 1280 px: **belum diuji** - runner ini tidak punya instance web berjalan, data seed, dan sesi browser.
+- **Selisih dengan mockup (disengaja)**:
+  - Telemetri platform (tenant aktif/trial/ditangguhkan, tren pertumbuhan, kuota, pendapatan berulang, uptime, filter periode, `Ekspor`) tidak ditampilkan pada W-SA-01: data tidak tersedia di `DashboardController@index` untuk view ini.
+  - W-SA-02 tetap memakai `companies/index` (bukan `/platform/tenants`); kolom & aksi lama (Ubah) dipertahankan.
+  - W-SA-03 tetap **satu form** (bukan wizard 5 langkah) sesuai langkah 4.
+  - W-SA-14 menampilkan 5 kartu (Identitas platform, Integrasi, Peran & izin, Audit trail, Perusahaan & Klien) - daftar pintasan §6 memang menyertakan Perusahaan & Klien.
+  - `settings/integrations`: kartu `Email Keluar (Mail / SMTP)` dan `smtp.pti-test.internal`/`Driver LOG` dipertahankan (dikunci `IntegrationsSettingsTest`); `Uji koneksi`/`Rotasi kunci`/`Uji semua` tidak ditampilkan (G73).
+- **Keputusan terbuka yang ditemui**:
+  - **G72 (audit lintas tenant) tidak ditampilkan**: `app/Models/AuditLog.php` tidak punya `company_id`; tenant diturunkan dari `user.company_id` (global scope `whereHas('user')`). Kolom `Perusahaan` butuh eager-load di `AuditLogController` (controller dilarang diubah) -> DITUNDA sesuai langkah 11.
+  - **O-F8f-1 dipakai default**: tombol `Tangguhkan` hanya mengubah `subscription_status`; klaim blokir login di modal **terverifikasi benar** - `app/Http/Controllers/Auth/LoginController.php:71`, `app/Http/Controllers/Api/AuthController.php:67`, `app/Http/Middleware/EnsureTenantActive.php:21` menolak tenant `suspended`/`expired`.
+  - **O-F8f-2 dipakai default**: halaman Paket & Kuota / Status Layanan tidak dibangun dan tidak masuk sidebar.
+  - **Temuan prasyarat FB-6b (di luar daftar file F8f)**: 12 view `resources/views/platform/**` yang dirender `app/Http/Controllers/Platform/*` tidak ada (`platform.plans.index`, `platform.users.index`, `platform.roles.matrix`, `platform.audit.index`, `platform.tenants.wizard`, `platform.settings.edit`, `platform.status.index`, `platform.banners.index`) -> rute `/platform/*` error 500 bila dibuka dan `/subscriptions` (redirect) ikut gagal. Rute itu tidak ditautkan sidebar sehingga layar F8f tidak terpengaruh. Perlu fase backend lanjutan di luar daftar file F8f.
+  - **Temuan pre-existing di luar daftar file**: `resources/views/settings/account.blade.php:351` masih menulis merek hardcode "PERSEVERANCE HRMS" pada kode pemulihan 2FA (sebaiknya `config('product.name')`).
+- **Screenshot**: belum diuji (lihat butir cek lulus).
+
