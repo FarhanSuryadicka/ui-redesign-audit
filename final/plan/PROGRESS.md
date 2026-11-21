@@ -10,6 +10,13 @@ TITIK CEK — perlu review pemilik sebelum fase berikutnya
 FB-5: SELESAI 2026-11-20 06:27 — commit 0c504a0..6d9046c
 FB-2b: SELESAI 2026-11-20 08:06 — commit 3c91685..fc756ef
 FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
+FB-4b: SELESAI 2026-11-20 21:10 — commit 475a4fe..b2c4a9b
+F4: SELESAI 2026-11-20 21:47 — commit e45df6c..9cdec3f
+F5: SELESAI 2026-11-21 05:01 — commit 39598a6..9e37816
+F6: SELESAI 2026-11-21 06:28 — commit 7070113..7c5adf6
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+F7: SELESAI 2026-11-21 09:40 — commit 63eec00..ca24d11 (+ docs)
+F8a: SELESAI 2026-11-21 08:32 — commit 4028b4d..333171b
 
 
 ### Laporan F0 · Persiapan
@@ -305,6 +312,64 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
 - **Screenshot**: - (fase backend)
 
 
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
+- **Screenshot**: - (fase backend)
+
+
 ### Laporan FB-3a · Persetujuan inti
 - **Fase**: FB-3a — Persetujuan inti (toggle pusat, riwayat keputusan, ringkasan approver, inbox, eskalasi)
 - **Repo/branch**: web @ redesign/ui-v2, commit: 385d5e0..43325e5
@@ -363,6 +428,64 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
   - Default FB-3a §6.G2: `PUT /settings/approval-flow/central` diizinkan untuk `super_admin` dan `company_admin`.
   - Default FB-3a §6.G65: eskalasi otomatis hanya mengirim pemberitahuan/notifikasi; tidak memberikan hak memutus tambahan (tetap single decision GM/Management).
   - Update ekspektasi test lama: `CompanyPolicySettingsTest` diperbarui ekspektasi jumlah aturan persetujuan default dari 3 menjadi 4 karena penambahan `attendance_correction`.
+- **Screenshot**: - (fase backend)
+
+
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
 - **Screenshot**: - (fase backend)
 
 
@@ -437,6 +560,64 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
   - Multi-employee overtime assignment bersifat atomik (`DB::transaction`): bila ada karyawan melebihi batas lembur bulanan dan checkbox override tidak dicentang, seluruh batch dibatalkan dengan detail error per karyawan (FB-3b §6.G39).
   - Pembatalan lembur (`cancelled`) dan pengingat GM (`remind`) dibatasi laju throttle 6 jam, eksklusif untuk pemilik pengajuan dalam status `pending` (FB-3b §6.G15).
   - Penyesuaian kuota massal (`bulk-adjust`) bukan persetujuan massal melainkan adjustment data oleh HRD berizin `manage_leave` (FB-00 §5 G38).
+- **Screenshot**: - (fase backend)
+
+
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
 - **Screenshot**: - (fase backend)
 
 
@@ -599,6 +780,64 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
 - **Screenshot**: - (fase backend)
 
 
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
+- **Screenshot**: - (fase backend)
+
+
 ### Laporan FB-2b · Jadwal, Libur & Data SDM
 - **Fase**: FB-2b — Jadwal, Libur & Data SDM
 - **Repo/branch**: web @ redesign/ui-v2, commit: 3c91685..fc756ef
@@ -701,6 +940,64 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
 - **Screenshot**: - (fase backend)
 
 
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
+- **Screenshot**: - (fase backend)
+
+
 ### Laporan FB-4a · Periode Payroll, Evaluasi & Finansial
 - **Fase**: FB-4a — Periode Payroll, Evaluasi & Finansial
 - **Repo/branch**: web @ redesign/ui-v2, commit: 2c00f87..20f5963
@@ -781,3 +1078,283 @@ FB-4a: SELESAI 2026-11-20 09:05 — commit 2c00f87..20f5963
   - Validasi evaluasi: aturan `missing_bank_account` dan `zero_components` dikunci agar tidak dapat ditandai benar (error data fatal harus diperbaiki).
   - Pembacaan slip via mobile API (`/api/v1/payroll/{id}`) otomatis mencatat `employee_viewed_at` pertama kali untuk status `generated`, `paid`, atau `processed`.
 - **Screenshot**: - (fase backend)
+
+
+### Laporan FB-4b · Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Fase**: FB-4b — Reimburse & Pengajuan ke Pusat (G47, G48, G49)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 475a4fe..b2c4a9b
+- **Layar selesai**: - (fase backend; fondasi untuk F4 mobile, F8c web keuangan, dan portal Taiwan)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_25_100001_create_exchange_rates_table.php` (BARU)
+  - `database/migrations/2026_11_25_100002_extend_reimbursements_for_fb4b.php` (BARU)
+  - `database/migrations/2026_11_25_100003_create_requisition_sequences_table.php` (BARU)
+  - `config/reimbursement.php` (BARU)
+  - `app/Models/ExchangeRate.php` (BARU)
+  - `app/Models/RequisitionSequence.php` (BARU)
+  - `app/Models/Reimbursement.php`
+  - `app/Models/ReimbursementAttachment.php`
+  - `app/Services/ExchangeRateService.php` (BARU)
+  - `app/Services/RequisitionNumberService.php` (BARU)
+  - `app/Services/ReimbursementRevisionService.php` (BARU)
+  - `app/Services/ReimbursementApprovalService.php`
+  - `app/Policies/ReimbursementPolicy.php`
+  - `app/Http/Requests/Reimbursement/StoreExchangeRateRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/RequestRevisionRequest.php` (BARU)
+  - `app/Http/Requests/Reimbursement/ResubmitReimbursementRequest.php` (BARU)
+  - `app/Http/Controllers/ExchangeRateController.php` (BARU)
+  - `app/Http/Controllers/ReimbursementController.php`
+  - `app/Http/Controllers/Api/ReimbursementApiController.php`
+  - `app/Console/Commands/SendReimbursementSlaReminders.php` (BARU)
+  - `app/Exports/ReimbursementExport.php`
+  - `resources/views/settings/exchange-rates.blade.php` (BARU)
+  - `resources/views/reimbursements/print.blade.php`
+  - `resources/views/reimbursements/show.blade.php`
+  - `routes/web.php`
+  - `routes/api.php`
+  - `routes/console.php`
+  - `lang/en.json`
+  - `tests/Feature/ExchangeRateTest.php` (BARU)
+  - `tests/Feature/RequisitionNumberTest.php` (BARU)
+  - `tests/Feature/ReimbursementRevisionTest.php` (BARU)
+  - `tests/Feature/Api/ReimbursementResubmitApiTest.php` (BARU)
+  - `tests/Feature/ReimbursementSlaReminderTest.php` (BARU)
+  - `tests/Feature/ReimbursementReportTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4552 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed`: PASSED
+  - `php artisan test`: PASSED (1227 passed, 1 kegagalan bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` sesuai F0)
+  - `php artisan reimbursements:send-sla-reminders`: PASSED (0 errors)
+  - `php artisan route:list --name=reimbursements`: PASSED (rute request-revision terdaftar; tidak ada rute bulk/batch approve)
+- **Selisih dengan mockup (disengaja)**:
+  - Sesuai keputusan triage FB-00 §4, sub-item aksi massal setuju (bulk-approve) DITOLAK demi akuntabilitas audit dan kepatuhan finansial.
+  - Nilai kurs menggunakan string/desimal bcmath 6 digit (bukan float) untuk mencegah rounding errors pada konversi IDR <-> TWD.
+  - Nomor TW-REQ (format `TW-REQ-YYYY-NNNN`) diterbitkan secara otomatis dan atomik saat otorisasi CEO ke status `pending_taiwan`, sedangkan `taiwan_requisition_no` tetap dipertahankan sebagai input nomor voucher Taiwan saat pencairan Tier 4.
+  - Pada cetak Payment Requisition, jika pengajuan ditolak di tier tertentu (mis. tier 3), baris approver penolak menampilkan tanda silang merah (`data-rejected="true"`) dan baris approver sesudahnya dikosongkan.
+- **Keputusan terbuka yang ditemui**:
+  - Pengaturan kurs default platform (`company_id = NULL`) hanya dapat diakses/disimpan oleh Super Admin. Pengaturan kurs untuk tenant dibatasi pada Company Admin dan Manager HRD.
+  - Pengajuan berstatus `needs_revision` dapat dibatalkan (`cancel`) oleh pemohon melalui API.
+- **Screenshot**: - (fase backend)
+
+
+### Laporan F4 · Layanan Karyawan (M-20 … M-49)
+- **Fase**: F4 — Layanan Karyawan (M-20 … M-49)
+- **Repo/branch**: mobile @ redesign/ui-v2, commit: e45df6c..9cdec3f
+- **Layar selesai**: M-20, M-21, M-23, M-24, M-25, M-26, M-27, M-28, M-29, M-30, M-31, M-32, M-33, M-34, M-35, M-38, M-39, M-40, M-41, M-42, M-43, M-44, M-45, M-46, M-49
+- **File diubah / dibuat**:
+  - `src/services/centralRequest.ts` (BARU)
+  - `src/services/centralRequest.test.ts` (BARU)
+  - `src/components/leave/ApprovalDecisionCard.tsx` (BARU)
+  - `src/components/leave/LeaveApprovalFlow.tsx`
+  - `src/components/leave/LeaveDetailModal.tsx`
+  - `src/components/leave/RequestTypeSheet.tsx` (BARU)
+  - `src/screens/LeaveScreen.tsx`
+  - `src/components/leave/LeaveDateSection.tsx`
+  - `src/components/leave/LeaveReasonSection.tsx`
+  - `src/screens/LeaveFormScreen.tsx`
+  - `src/screens/__tests__/LeaveFormScreen.test.tsx`
+  - `src/components/leave/OvertimeMonthCard.tsx` (BARU)
+  - `src/screens/OvertimeScreen.tsx`
+  - `src/screens/ReimburseScreen.tsx`
+  - `src/screens/ReimburseFormScreen.tsx`
+  - `src/screens/CentralRequestFormScreen.tsx`
+  - `src/screens/PayrollScreen.tsx`
+  - `src/screens/PayslipDetailScreen.tsx`
+  - `src/screens/NotificationScreen.tsx`
+  - `src/screens/LockScreenPreview.tsx`
+- **Gate**:
+  - `npm run lint`: PASSED (0 errors, 0 warnings)
+  - `npm run typecheck`: PASSED (0 errors)
+  - `npx vitest run`: PASSED (53 files, 303 tests)
+  - `npx jest --ci`: PASSED (8 suites, 28 tests)
+  - `git grep` 7 checks per §8: ALL PASSED (0 tier/supervisor di pengajuan 1 keputusan, TierStepper khusus central_request & approvals, bebas nama vendor/tenant 'Perseverance/PTI', tanpa `expo-local-authentication`, tanpa geser untuk absen, offlineCache bersih)
+- **Selisih dengan mockup (disengaja)**:
+  - Form cuti dipertahankan satu layar tergulung vertikal (bukan wizard multi-langkah) demi kenyamanan input cepat.
+  - Kode referensi pengajuan buatan mockup (`CT-2611-0187`, `LB-2611-0042`, `RB-2611-0091`) tidak ditampilkan karena API respons belum mengembalikan nomor urut referensi terformat.
+  - Nama pemutus spesifik (`Dimas Wirawan`) tidak dikarang; kartu keputusan menggunakan format resmi `Menunggu keputusan GM/Management`.
+  - Biometrik dan proteksi PIN pada pembukaan slip gaji (M-40) tidak diaktifkan karena dependensi `expo-local-authentication` tidak diizinkan; keamanan dipenuhi dengan mekanisme otomatis sembunyikan nominal saat aplikasi tidak aktif/ke latar belakang (`AppState !== 'active'`).
+  - Fitur kamera deteksi tepi struk reimbursement dilewati; menggunakan file upload/kamera standar.
+  - Fitur-fitur USULAN yang belum didukung backend/gap dilewati sesuai arahan dokumen (G11 estimasi upah lembur, G12 dokumen wajib-setujui, G14 rekan cuti berbarengan, G15 batalkan lembur/ingatkan).
+- **Keputusan terbuka yang ditemui**:
+  - Alur persetujuan: Cuti, izin, lembur, dan reimburse lokal sepenuhnya menggunakan model 1 keputusan GM/Management tanpa tahapan bertingkat atau Finance.
+  - Alur pengajuan ke pusat (`central_request`) mempertahankan alur khusus 4-tahap bertingkat (R&D Leader -> GM -> CEO -> Taiwan HQ).
+  - Pembatalan pengajuan dibatasi hanya saat status masih `pending` (untuk pengajuan lokal) atau sebelum otorisasi pusat Taiwan (`central_request`).
+- **Screenshot**: - (pengujian visual mockup via Jest/Vitest UI component tests dan perbandingan struktur token)
+
+
+### Laporan F6 · Mobile — Approver (A-01 … A-12)
+- **Fase**: F6 — Mobile: Approver (A-01 … A-12)
+- **Repo/branch**: mobile @ redesign/ui-v2, commit: 7070113..7c5adf6
+- **Layar selesai**:
+  - A-01 Beranda approver (kartu `Perlu keputusan Anda` per jenis, `Buka`, keadaan kosong `Semua beres`, gerbang peran `approverKind`), A-02 Inbox (chip jenis, grup, setujui cepat + toast `Batalkan`, sheet Tolak, state memuat/kosong/error/offline/403), A-03 Detail cuti & izin, A-04 Detail lembur (+ `Catatan untuk … (opsional)`), A-05 Detail reimburse lokal & Pengajuan ke pusat (`TierStepper` 4 tahap hanya untuk `central_request`), A-07 Sheet Tolak (alasan wajib ≥ 3 karakter; setujui massal TIDAK dibangun), A-08 Hasil keputusan & inbox kosong, A-09 Tim hari ini, A-11 Push persetujuan (tanpa perubahan kode; route push F2/F4 dipakai apa adanya), A-12 Akun web-only (`WebOnlyAccessScreen` + route `akses-web`).
+  - A-06 (koreksi absen) dan A-10 (riwayat keputusan) TIDAK dibangun oleh langkah bernomor fase ini — lihat "Keputusan terbuka".
+- **File diubah**:
+  - `src/components/approvals/ApprovalCard.tsx` (BARU)
+  - `src/components/approvals/ApprovalDetailParts.tsx` (BARU)
+  - `src/components/approvals/RejectSheet.tsx` (BARU)
+  - `src/components/home/ManagementCard.tsx`
+  - `src/components/home/TeamStatusCard.tsx`
+  - `src/components/home/useHomeFeed.ts`
+  - `src/components/ui/BottomSheet.tsx` (di luar daftar "MODIFY" fase — lihat catatan)
+  - `src/context/AuthContext.tsx`
+  - `src/navigation/AppNavigator.tsx`
+  - `src/navigation/CustomTabBar.tsx`
+  - `src/navigation/types.ts`
+  - `src/screens/ApprovalDetailScreen.tsx`
+  - `src/screens/ApprovalsScreen.tsx`
+  - `src/screens/HomeScreen.tsx`
+  - `src/screens/LeaveScreen.tsx`
+  - `src/screens/LoginScreen.tsx`
+  - `src/screens/TeamTodayScreen.tsx`
+  - `src/screens/WebOnlyAccessScreen.tsx` (BARU)
+  - `src/screens/__tests__/ApprovalDetailScreen.test.tsx`
+  - `src/screens/__tests__/ApprovalsScreen.test.tsx`
+  - `src/screens/__tests__/HomeScreen.test.tsx`
+  - `src/screens/__tests__/LoginScreen.test.tsx`
+  - `src/services/approvalView.ts` + `approvalView.test.ts` (BARU)
+  - `src/services/approverRole.ts` + `approverRole.test.ts` (BARU)
+  - `src/services/pendingDecisions.ts` + `pendingDecisions.test.ts` (BARU)
+- **Gate**:
+  - `npm run typecheck`: PASSED (0 errors)
+  - `npm run lint`: PASSED (0 errors, 0 warnings)
+  - `npx vitest run`: PASSED (56 files, 317 tests)
+  - `npx jest --ci`: PASSED (8 suites, 31 tests)
+  - Grep §8: `Tier [0-9]|tier_label` di layar/komponen kosong; `bulk|massal|pilih banyak` kosong; `TierStepper` hanya `ui/TierStepper.tsx`, `ApprovalDetailScreen.tsx`, `ReimburseScreen.tsx`; `Finance|persetujuan atasan|> Rp 5|5.000.000` kosong; `key={it.id}`/`=== 'reimburse'` kosong (chip filter memakai `=== 'reimbursement'`); `showAlert` di `ApprovalDetailScreen.tsx` kosong; `PTI/pti.co.id/Perseverance` di layar terkait kosong; `geser/tahan/swipe/hold` kosong; `web_only` ada di `AuthContext.tsx`, `LoginScreen.tsx`, `approverRole.ts`; hex mentah di `components/approvals` + `WebOnlyAccessScreen.tsx` kosong.
+  - Tes lama yang ekspektasinya diperbarui: `HomeScreen.test.tsx` (teks kartu `3 menunggu Anda` diganti kartu `Perlu keputusan Anda` + hitungan per jenis, langkah 22) dan `ApprovalsScreen.test.tsx` (kunci daftar unik `type:id` + filter chip reimburse, langkah 7). Tidak ada assertion izin/keamanan yang dihapus.
+- **Cek lulus**:
+  - [x] Gate + grep §8 (daftar di atas).
+  - [x] Perilaku kunci tercakup tes otomatis: `ApprovalsScreen.test.tsx` (kartu hilang saat setujui cepat, kembali saat `Batalkan`, tanpa panggilan API), `ApprovalDetailScreen.test.tsx` (tanpa dialog konfirmasi Setujui, tunda 5 dtk, alasan tolak wajib ≥ 3 karakter, `TierStepper` + teruskan ke pusat), `pendingDecisions.test.ts` (jadwal/batal/flush/key ganda), `approvalView.test.ts`, `approverRole.test.ts`, `LoginScreen.test.tsx` (`web_only_role` → `akses-web`).
+  - [ ] Uji manual per peran di Expo/HP: **belum diuji: butuh perangkat/emulator + akun seed; tidak tersedia di lingkungan agen**.
+  - [ ] Screenshot terang + gelap A-01…A-12: **belum diuji: alasan sama (tanpa emulator/peramban terkendali)**.
+  - [ ] Langkah 35 build preview ke pemilik: **belum dikirim**; jalankan `npx expo start` lalu beri QR Expo Go ke pemilik. Repo tidak punya `eas.json` (APK/EAS tidak disiapkan fase ini).
+- **Selisih dengan mockup (disengaja)**:
+  1. Inbox tetap layar stack `persetujuan` (bukan layar pertama tab Ajukan); jalan masuk lewat Beranda, badge tab, dan baris `Persetujuan · {n} menunggu` di atas segmen tab Ajukan.
+  2. Setujui massal / pilih banyak / tolak massal / layar hasil massal tidak dibangun (TOLAK, `FB-00` §4).
+  3. Segmen `Selesai` (riwayat) tidak ada — lihat keputusan terbuka G3.
+  4. A-12: `Kirim tautan ke email saya` tidak dibangun (tanpa endpoint); pemilih bahasa hanya ID & EN (mockup menampilkan 中文); alamat web dihitung dari `API_BASE_URL` (tanpa domain tertulis); tanpa nama pengguna karena sesi tidak dibuat → `Masuk sebagai {peran}`.
+  5. `super_admin` tetap diperlakukan `gm` (tidak diarahkan ke A-12), sesuai §6.
+  6. Catatan kode: `BottomSheet.tsx` diubah 2 baris pada commit `02542cf` (di luar daftar "MODIFY" fase) agar isi lembar tampil di frame pertama (`if (!visible && !mounted) return null;`). Dipertahankan karena dipakai `RejectSheet`/detail; perlu persetujuan pemilik bila dianggap di luar lingkup.
+- **Keputusan terbuka yang ditemui**:
+  - **G3 (A-10 riwayat / segmen `Selesai`)**: endpoint `GET /api/v1/approvals/history` sudah ada (FB-3a), tetapi (a) langkah 12 & §6 A-10 menyatakan segmen ini tidak dibangun, dan (b) F6 melarang mengubah `services/api.ts` sehingga belum ada pemanggil API. Perlu keputusan pemilik: bangun riwayat approver di fase lanjutan (butuh method API baru)?
+
+
+  - **G4 (`attendance_review`)**: FB-3a mengirim item koreksi absen read-only di inbox, sedangkan `approve`/`reject` untuk item itu dibalas HTTP 400 `invalid_type` (keputusan lewat route review FB-2a). Langkah F6 tidak mengatur tampilan item ini, jadi kartu `attendance_review` di mobile belum punya perlakuan khusus (tombol Setujui/Tolak berpotensi gagal). Perlu keputusan pemilik: sembunyikan tombol, beri label "tinjau di web", atau bangun alur tinjau di mobile?
+  - **G5 (belum absen, filter departemen, cari)**: langkah 24/25 menyatakan tidak dibangun; tetap begitu pada fase ini.
+  - **G8**: `AuthController` belum mengirim kode `web_only_role`; yang aktif hanya penjaga klien setelah `GET /employee` (sesuai langkah 27).
+  - **K1** (dari F3): login tetap email kantor saja.
+- **Screenshot**: belum ada (lihat "Cek lulus").
+- **Catatan Titik Cek**: `TITIK CEK — perlu review pemilik sebelum fase berikutnya` (wajib: kirim build preview `npx expo start` + keputusan G3/G4 di atas).
+### Laporan F7 · Web: Fondasi Umum (Shell, Komponen, Autentikasi, Galat, Akun)
+- **Fase**: F7 — Web: Fondasi Umum
+- **Repo/branch**: web @ redesign/ui-v2, commit: 63eec00..ca24d11 (+ docs)
+- **Layar/Fitur selesai**:
+  - Grup A: token & komponen dasar (`ui/card`, `ui/page-header`, `ui/data-table`, `ui/status`, `ui/button`, `ui/field`, `ui/drawer`, `ui/modal`, `ui/tabs`, `ui/empty`, `ui/kpi`, `product-mark`) + blok CSS "Redesign v2" (B-1…B-14) + sprite ikon Lucide di `layouts/app.blade.php`.
+  - Grup B: shell aplikasi (baris produk + blok tenant di sidebar, topbar peran, tombol buat per peran, banner offline, banner baca-saja, penyederhanaan menu karyawan).
+  - Grup C: `layouts/auth.blade.php` dua kolom (B-14) dan layar W-UM-01 login, W-UM-02 gagal/terkunci (+`errors/429.blade.php`), W-UM-03 lupa sandi (dua keadaan), W-UM-04 reset sandi (meter + checklist), W-UM-05 tantangan 2FA (6 kotak + mode pemulihan).
+  - Grup D: `errors/guest-layout` netral produk + sprite ikon, kotak ikon & baris peran di 403, kotak ikon di 404/419/500/503, penyesuaian `portal-mobile-only`.
+  - Grup E: stepper 3 langkah di `settings/two-factor-setup`, ringkasan akun di `settings/account` memakai komponen/kartu baru.
+  - Kontroler drawer/modal (fokus, Esc, scrim, reduced-motion) di `resources/js/app.js`; restyle `.modal-card`, Swal confirm/toast.
+- **File diubah**:
+  - `resources/css/app.css`, `resources/css/clean-ui.css`
+  - `resources/js/app.js`
+  - `resources/views/layouts/app.blade.php`, `resources/views/layouts/auth.blade.php`
+  - `resources/views/components/product-mark.blade.php`, `resources/views/components/sidebar.blade.php`
+  - `resources/views/components/ui/{button,card,data-table,drawer,empty,field,kpi,modal,page-header,status,tabs}.blade.php`
+  - `resources/views/auth/{login,forgot-password,reset-password,two-factor-challenge}.blade.php`
+  - `resources/views/errors/guest-layout.blade.php`, `resources/views/errors/{403,404,419,500,503}.blade.php`, `resources/views/errors/429.blade.php` (BARU), `resources/views/errors/portal-mobile-only.blade.php`
+  - `resources/views/settings/{account,two-factor-setup}.blade.php`
+  - `lang/en.json`
+  - `tests/Feature/LoginViewTest.php`, `tests/Feature/AuthShellNeutralityTest.php` (BARU)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4608 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:cache` / `view:clear`: PASSED
+  - `npm run build`: PASSED (exit 0)
+  - `php artisan test --compact`: 1230/1232 (2 gagal bawaan, terbukti gagal juga pada HEAD tanpa perubahan fase ini)
+    - `Tests\Feature\AttendanceManagementTest::test_summary_metrics_calculation`
+    - `Tests\Feature\PermissionRequestApiTest::test_can_submit_and_query_permission_requests`
+- **Selisih dengan mockup (disengaja)**:
+  - Ikon sidebar lama dipertahankan (urutan & label tidak diubah; `SidebarSubmenuTest` mengunci label).
+  - Item USULAN tidak dibangun: foto profil di pengaturan akun, sesi perangkat, bahasa per pengguna (G18), tombol Google Play aktif bila `config('platform.play_store_url')` kosong.
+  - Meter kekuatan sandi & checklist murni klien (saran), tanpa memblokir submit.
+  - `label="Web v..."` hanya tampil bila `config('platform.web_version')` terisi.
+- **Keputusan terbuka yang ditemui**:
+  - Baris menu Notifikasi & Bantuan disembunyikan untuk peran `employee` (konsisten dengan keputusan portal mobile-only); audit trail Taiwan dibatasi `@can('viewAny', AuditLog::class)`.
+  - Teks netral pra-login memakai `config('product.name')`; `common.app_name`/`common.company_name` tidak disentuh pada fase ini.
+- **Screenshot**: - (verifikasi struktur via feature test + kompilasi Blade; pemeriksaan visual manual di peramban disarankan pada titik cek)
+
+
+
+
+### Laporan F5 · Profil & Pengaturan (P-01 … P-11, + M-47)
+- **Fase**: F5 — Profil & Pengaturan (P-01 … P-11, + M-47)
+- **Repo/branch**: mobile @ redesign/ui-v2, commit: 39598a6..9e37816
+- **Layar selesai**: P-01 (Profil Utama), P-02 (Ganti Foto Profil), P-03 (Edit Profil), P-04 (Informasi Pribadi), P-05 (Status Wajah), P-06 (Keamanan Akun), P-07 (Pengaturan Aplikasi & Pengingat), P-08 (Pembaruan Aplikasi), P-09 (Antrean Kirim), P-10 (Lupa Kata Sandi), P-11 (Konfirmasi Keluar), M-47 (Keselarasan Identitas Hero).
+- **File diubah / dibuat**:
+  - `src/components/profile/ProfileUserCard.tsx`
+  - `src/components/profile/FaceStatusCard.tsx`
+  - `src/components/profile/PersonalInfoCard.tsx`
+  - `src/components/profile/EditProfileModal.tsx`
+  - `src/components/profile/SecurityCard.tsx`
+  - `src/components/profile/ChangePasswordModal.tsx`
+  - `src/components/profile/AppSettingsCard.tsx`
+  - `src/components/AttendanceReminderSettings.tsx`
+  - `src/components/profile/AppUpdateCard.tsx`
+  - `src/components/profile/SendQueueCard.tsx`
+  - `src/screens/OfflineQueueScreen.tsx`
+  - `src/screens/ForgotPasswordScreen.tsx`
+  - `src/screens/ProfileScreen.tsx`
+  - `src/screens/__tests__/ProfileScreen.test.tsx`
+- **Gate**:
+  - `node --stack-size=16384 node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit`: PASSED (0 errors)
+  - `npx eslint . --max-warnings 0`: PASSED (0 errors, 0 warnings)
+  - `npx vitest run`: PASSED (53 files, 303 tests)
+  - `npx jest --ci`: PASSED (8 suites, 28 tests)
+  - 7 pemeriksaan `git grep` per §8: ALL PASSED (0 kemunculan "Sapa" di TSX, 0 nama vendor/tenant "Perseverance/pti.co.id/Kantor PTI", 0 USULAN biometrik/ajukan ganti perangkat/expo-local-authentication di luar frasa resmi wajah, 0 TierStepper di profil, 0 hex mentah di file yang disentuh, 0 geser/tahan untuk aksi, tombol keluar memakai warna danger `colors.dg`).
+- **Selisih dengan mockup (disengaja)**:
+  - Item bertanda USULAN di mockup tidak dibangun sesuai K4 & F5 §6: baris "Perusahaan" di info pribadi, lembar pilihan kamera/hapus foto (tetap langsung buka galeri crop 1:1), kartu "Data pekerjaan baca-saja" (atasan/shift/bergabung/status kepegawaian), pesan inline merah pada nama kosong & password, alasan penolakan wajah di kartu profil (peninjau HRD/admin), "Masuk dengan biometrik", tombol "Ajukan ganti perangkat", halaman reset web di peramban, dan label "Keluar dan hapus antrean" (memakai "Keluar").
+  - Form edit profil dan ganti password dialihkan menggunakan komponen standar `BottomSheet` demi kenyamanan jempol dan konsistensi token A-10.
+  - Teks lokasi kantor dinetralkan dari "Kantor PTI" menjadi "Kantor".
+- **Keputusan terbuka yang ditemui**:
+  - Peninjau wajah dan reset binding perangkat: menggunakan peran resmi "HRD / admin" sesuai aturan sistem (00 §3 butir 9) alih-alih General Manager.
+  - Nama produk di kartu keamanan dan footer lupa kata sandi menggunakan konstanta dinamis `PRODUCT_NAME` ('HRMS') dan versi dinamis `CURRENT_APP_VERSION` / `CURRENT_BUILD_NUMBER`.
+- **Screenshot**: - (pengujian visual mockup via Jest/Vitest UI component tests dan perbandingan struktur token)
+
+### Laporan F8a · Web — SDM (W-SDM-01 … W-SDM-14)
+- **Fase**: F8a — Web SDM (beranda Management/CEO, inbox persetujuan, direktori & profil karyawan, tambah/impor, departemen, posisi, karyawan keluar, registrasi wajah)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 4028b4d..333171b
+- **Layar selesai**: W-SDM-01 (Beranda Management), W-SDM-02 (Beranda CEO), W-SDM-03 (Inbox berisi), W-SDM-04 (Detail pengajuan), W-SDM-05 (Inbox kosong), W-SDM-06 (Daftar karyawan), W-SDM-07 (Profil karyawan), W-SDM-08 (Kehadiran karyawan), W-SDM-09 (Tambah karyawan), W-SDM-10 (Impor karyawan), W-SDM-11 (Departemen + bagan), W-SDM-12 (Posisi), W-SDM-13 (Karyawan keluar/resign), W-SDM-14 (Registrasi wajah).
+- **File diubah / dibuat**:
+  - `resources/views/dashboard.blade.php`, `resources/views/dashboard/_ceo.blade.php` (BARU)
+  - `resources/views/approvals/index.blade.php`
+  - `resources/views/employees/{index,show,create,edit,import,resigned}.blade.php`
+  - `resources/views/departments/index.blade.php`, `resources/views/departments/structure.blade.php` (BARU — view bagan; `DepartmentStructureController` FB-2b sudah merujuk `view('departments.structure')`)
+  - `resources/views/positions/index.blade.php`
+  - `resources/views/face-enrollments/{index,show}.blade.php`
+  - `lang/en.json`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4742 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:cache` / `view:clear`: PASSED
+  - `php artisan test --compact`: 1230/1232 (2 gagal bawaan; terbukti gagal juga pada HEAD tanpa perubahan fase ini)
+    - `Tests\Feature\AttendanceManagementTest::test_summary_metrics_calculation`
+    - `Tests\Feature\PermissionRequestApiTest::test_can_submit_and_query_permission_requests`
+  - Pemeriksaan §8: `git diff --stat -- routes app` kosong (tidak ada perubahan backend); 0 kemunculan "tier 1/2/3", "finance", "persetujuan atasan", nama tenant statis (`perseverance`/`pti.co.id`); 0 hex mentah di view SDM yang disentuh (dialog keputusan memakai `swalTokenColor('--ok'|'--dg'|'--mut')` tanpa fallback hex, empty state memakai `.tile ok`).
+- **Selisih dengan mockup (disengaja)**:
+  - **O-F8a-1 default** dipakai: inbox tetap master-detail; tabel penuh + drawer `x-ui.drawer` tidak dibangun. Semua id/atribut `data-*` dan id panel detail dipertahankan agar JS inline tetap bekerja; `ApprovalInboxTest` hijau.
+  - **O-F8a-2 default** dipakai: data sensitif (NIK, rekening, NPWP, BPJS) tetap disamarkan seperti sebelumnya; tombol `Tampilkan data` hanya dirender bila `Gate::allows('revealSensitive', $employee)` dan memakai `employees.reveal` + `step-up.show` yang sudah ada (G24/FB-2b). Tidak ada pelonggaran penyamaran.
+  - **G22 setujui massal** tetap TIDAK dibangun (tombol "Setujui Semua Lembur" yang sudah ada dipertahankan apa adanya); **G29 deteksi mirip karyawan lain** tidak dibangun (NANTI).
+  - Aksi massal (G28) memakai endpoint FB-2b yang ada: opsi `activate|deactivate|export` tidak ditambah; shift/departemen/pengingat wajah dikirim lewat form massal yang sudah tersedia.
+  - Filter tersimpan (G28) dirender lewat `saved-filters.index?scope=employees` (JSON) agar daftar karyawan tidak menambah kueri per request; jumlah kueri halaman dijaga `EmployeeIndexQueryBudgetTest` (≤ 40; opsi shift di-cache 5 menit).
+  - `resources/views/departments/structure.blade.php` ditambahkan meski tidak ada di daftar MODIFY §4 karena controller FB-2b sudah merujuk view tersebut (tanpa view, rute bagan jatuh ke JSON). Tidak ada perubahan route/controller/policy.
+  - `dashboard/summary-pdf.blade.php` (template DomPDF) **tidak diubah**: masih memakai hex untuk warna cetak karena token CSS tidak berlaku di DomPDF dan file itu di luar daftar MODIFY fase ini — dicatat sebagai pengecualian pemeriksaan hex.
+- **Keputusan terbuka yang ditemui**:
+  - O-F8a-1 (bentuk inbox): default master-detail dipakai; drawer menunggu persetujuan pemilik.
+  - O-F8a-2 (penyamaran data sensitif): default "tidak diubah"; tombol Tampilkan mengikuti endpoint step-up yang sudah ada.
+  - O-F8a-3 (company_admin): default 403 untuk tambah/ubah dipakai; tombol `Tambah karyawan` untuk yang tidak berwenang dirender nonaktif (`aria-disabled`, ikon gembok, tooltip) sesuai Kode 3 plan; tidak ada perubahan `manage_employees`/middleware.
+  - Temuan keamanan lama (bukan bagian fase ini, perlu keputusan pemilik): `EmployeeController@index/show/resigned` tidak memanggil Gate; scope `company_id` tetap menjadi satu-satunya pembatas.
+- **Screenshot**: - (verifikasi struktur via feature test + kompilasi Blade + render `departments.structure` dengan data contoh; pemeriksaan visual manual di peramban tetap disarankan pada titik cek)
+
