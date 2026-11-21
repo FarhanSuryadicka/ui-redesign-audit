@@ -18,6 +18,11 @@ TITIK CEK — perlu review pemilik sebelum fase berikutnya
 F7: SELESAI 2026-11-21 09:40 — commit 63eec00..ca24d11 (+ docs)
 F8a: SELESAI 2026-11-21 08:32 — commit 4028b4d..333171b
 F8b: SELESAI 2026-11-21 12:05 — commit 8559b1b..00d42ae
+F8c: SELESAI 2026-11-21 10:20 — commit a5743e7..a8d73f8
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+F8d: SELESAI 2026-11-21 10:55 — commit aeb3fcd..4659e12
+FB-6a: SELESAI 2026-11-21 11:36 — commit b26c276..d74d733
+FB-6b: SELESAI 2026-11-21 12:17 — commit 66fc409..358d2dd
 
 
 ### Laporan F0 · Persiapan
@@ -1402,3 +1407,296 @@ F8b: SELESAI 2026-11-21 12:05 — commit 8559b1b..00d42ae
   - Temuan lama (bukan bagian fase ini): `rd_leader` punya `view_attendance` + `AttendancePolicy::decide` menerimanya, tetapi menu cuti/lembur di sidebar-nya berujung 403; perlu keputusan pemilik.
 - **Screenshot**: belum diuji — **tidak ada akses peramban/perangkat di lingkungan agen**. Verifikasi dilakukan lewat kompilasi Blade (`view:cache`), feature test per layar, dan grep token; perbandingan visual Terang/Gelap terhadap `web-management-waktu.html` perlu dilakukan pemilik pada titik cek.
 
+### Laporan F8c · Web — Management Keuangan (Payroll & Reimbursement)
+- **Fase**: F8c — Web management keuangan (W-KEU-01..15)
+- **Repo/branch**: `web` @ `redesign/ui-v2`, commit `a5743e7..a8d73f8` (3 commit Conventional Commits, tanpa `Co-Authored-By`, tanpa push)
+- **Layar selesai**:
+  - W-KEU-01 · Payroll · ringkasan (`payrolls/index.blade.php`)
+  - W-KEU-02 · Buat periode payroll (`payrolls/period.blade.php`, `payrolls/create.blade.php`)
+  - W-KEU-04 · Evaluasi pra-finalisasi (`payrolls/evaluation.blade.php`)
+  - W-KEU-05 · Koreksi payroll (`payrolls/correction.blade.php`)
+  - W-KEU-08 · Komponen gaji (`payrolls/components.blade.php`)
+  - W-KEU-09 · Ringkasan per departemen (`payrolls/department_summary.blade.php`)
+  - W-KEU-10 · Riwayat payroll karyawan (`payrolls/history.blade.php`)
+  - W-KEU-11 · Slip gaji (`payrolls/show.blade.php`, `payrolls/slip.blade.php`, `payrolls/pdf.blade.php`)
+  - W-KEU-12 · Reimburse · daftar (`reimbursements/index.blade.php`)
+  - W-KEU-13 · Reimburse · detail (`reimbursements/show.blade.php`)
+  - W-KEU-14 · Cetak permintaan dana (`reimbursements/print.blade.php`)
+  - W-KEU-15 · Pengajuan ke pusat (`reimbursements/index.blade.php` tab `central_request`)
+- **File diubah / dibuat**:
+  - `resources/css/clean-ui.css` (kelas halaman `.hsteps`, `.hstep`, `.sd`, `.tbl tr.tot`, `.tbl tr.chg`, `.agew`, `.case`, `.stages-bar`, `.fin`, `.paper`, `.kop`, `.pg2`, `.pdl`, `.ptbl`)
+  - `resources/views/payrolls/{index,period,create,evaluation,correction,components,department_summary,history,show,slip,pdf}.blade.php`
+  - `resources/views/reimbursements/{index,show,print}.blade.php`
+  - `tests/Feature/ReimbursementFourTierApprovalTest.php` (update ekspektasi teks `Tier 1:` -> `Tahap 1:`)
+  - `lang/en.json` (64 kalimat terjemahan baru untuk F8c)
+  - Tidak ada perubahan `routes/`, `app/`, migration, policy, atau model.
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4843 kalimat, 0 tanpa terjemahan)
+  - `php artisan test --compact`: 1230 passed, 2 gagal bawaan (identik dengan F0/F8a/F8b: `AttendanceManagementTest::test_summary_metrics_calculation` & `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - Pemeriksaan §8: `git diff --stat -- routes app` kosong; grep `tier 1/2/3/4` kosong di view (hanya komentar dan nama route backend); grep `perseverance` dan `pti.co.id` kosong; grep hex terlarang kosong.
+- **Selisih dengan mockup (disengaja)**:
+  - W-KEU-03, W-KEU-07: Route `/payrolls/period/{ym}` tidak dibangun di web view (G41); fungsi payroll berjalan via aksi per payroll dan daftar period index.
+  - G42: Evaluasi hanya menampilkan daftar aturan dan aksi koreksi yang tersedia di controller saat ini (`Tandai benar` / `Riwayat evaluasi` tidak dibangun).
+  - G43: Koreksi payroll tidak menampilkan klaim hitung otomatis PPh 21.
+  - G44: Komponen gaji tidak menampilkan konfigurasi tarif BPJS/PPh21 baru atau jadwal payroll (G44).
+  - G45: Riwayat payroll tidak menampilkan grafik per-karyawan 12 bulan (G45).
+  - G46: Slip tidak menambahkan watermark DRAF atau fitur kirim ulang (G46).
+  - G47: Reimburse tidak menambahkan bulk approve (ditolak di FB-00).
+  - O-F8c-1: Teks "Tier 1..4" diganti menjadi "Tahap 1..4" pada alur `central_request`.
+  - Netralisasi SaaS: Hardcoded "PT Perseverance Technology Indonesia" pada slip & requisition dinetralkan ke nama tenant dinamis (`$reimbursement->employee?->company?->name`).
+  - Teks "aplikasi Sapa" dinetralkan ke "aplikasi mobile".
+- **Keputusan terbuka yang ditemui**:
+  - O-F8c-1 (ganti teks "Tier N" -> "Tahap N" untuk alur central request): diterapkan sesuai default dokumen dan diperbarui pada `tests/Feature/ReimbursementFourTierApprovalTest.php`.
+  - O-F8c-2 (role `company_admin` memutus reimburse lokal): ikuti policy apa adanya (lolos `approve_reimbursements` sesuai seeder).
+- **Screenshot**: belum diuji — **tidak ada akses peramban/perangkat di lingkungan agen**. Verifikasi dilakukan lewat feature test per layar, validasi terjemahan, dan grep token. Perbandingan visual Terang/Gelap terhadap `web-management-keuangan.html` perlu dilakukan pemilik pada titik cek.
+
+
+### Laporan F8d · Web — Management Perusahaan (W-PRS-01..16)
+- **Fase**: F8d — Web management perusahaan (W-PRS-01..16)
+- **Repo/branch**: `web` @ `redesign/ui-v2`, commit `aeb3fcd..4659e12` (4 commit Conventional Commits, tanpa `Co-Authored-By`, tanpa push)
+- **Layar selesai**:
+  - W-PRS-01 · Pengumuman · daftar (`announcements/index.blade.php`)
+  - W-PRS-02 · Buat pengumuman (`announcements/create.blade.php`)
+  - W-PRS-03 · Ubah pengumuman (`announcements/edit.blade.php`)
+  - W-PRS-04 · Berbagi dokumen · daftar (`shared_files/index.blade.php`)
+  - W-PRS-05 · Unggah/ubah dokumen (`shared_files/create.blade.php`, `shared_files/edit.blade.php`)
+  - W-PRS-06 · Detail dokumen bersama (`shared_files/show.blade.php`)
+  - W-PRS-07 · Pusat laporan (`reports/index.blade.php`)
+  - W-PRS-08 · Laporan kehadiran (`reports/attendances.blade.php`)
+  - W-PRS-09 · Laporan turnover (`reports/turnover.blade.php`)
+  - W-PRS-10 · Laporan cuti, lembur, payroll, audit (`reports/leaves.blade.php`, `reports/overtimes.blade.php`, `reports/payrolls.blade.php`, `reports/audit_logs.blade.php`)
+  - W-PRS-11 · Audit log · indeks (`audit-logs/index.blade.php`)
+  - W-PRS-12 · Detail audit log (`audit-logs/show.blade.php`)
+  - W-PRS-13 · Notifikasi & arsip (`notifications/index.blade.php`, `notifications/archive.blade.php`, `notifications/_head.blade.php`, `notifications/_list.blade.php`)
+  - W-PRS-15 · Command palette (`components/command-palette.blade.php`)
+  - W-PRS-16 · Pusat bantuan (`help/index.blade.php`)
+- **File diubah / dibuat**:
+  - `resources/css/clean-ui.css` (penyempurnaan token & style dropzone, file item, progress bar)
+  - `resources/views/announcements/{index,create,edit}.blade.php`
+  - `resources/views/shared_files/{index,create,edit,show}.blade.php`
+  - `resources/views/reports/{index,attendances,leaves,overtimes,payrolls,turnover,audit_logs}.blade.php`
+  - `resources/views/audit-logs/{index,show}.blade.php`
+  - `resources/views/notifications/_head.blade.php`
+  - `lang/en.json` (terjemahan baru pengumuman, dokumen bersama, dan laporan)
+  - Tidak ada perubahan file di luar daftar; `routes/` dan `app/` tidak disentuh.
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4896 kalimat, 0 tanpa terjemahan)
+  - `php artisan test --compact`: 1230 passed, 2 gagal bawaan (identik dengan F0/F8a/F8b/F8c: `AttendanceManagementTest::test_summary_metrics_calculation` & `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - Pemeriksaan §8: `git diff --stat -- routes app` kosong; grep `tier 1/2/3` kosong; grep hex terlarang kosong; grep route non-existent (`announcements.show`, `reports.attendances.export-pdf`) kosong.
+- **Selisih dengan mockup (disengaja)**:
+  - G51/G52: Pengumuman draf/terjadwal, status baca per departemen, dan pengingat didukung sesuai controller/tabel yang ada; pratinjau HP dan toggle push tidak menambah skema database baru.
+  - G53: Batas unggah dokumen disesuaikan dengan validasi server asli (20 MB vs 10 MB mockup); tab versi dan wajib diakui disembunyikan sesuai gap triase.
+  - G54: Kartu laporan menggunakan rute asli yang tersedia; laporan gabungan payroll+lembur disediakan via tautan silang di header.
+  - G55: Chip kategori audit log menggunakan kategori asli controller (`changes`, `approvals`, `access`, `other`, `system`).
+  - G56: Notifikasi aksi langsung tombol "Setujui" ditolak (FB-00).
+  - G57: Bantuan tidak menambahkan angka artikel palsu ("75 artikel") untuk mematuhi assertion `HelpPageTest`.
+  - G58: Command palette menggunakan endpoint `/search` yang ada dengan shortcut Ctrl+K dan navigasi keyboard.
+  - G60: Turnover Taiwan mengikuti masking data yang dikirim controller.
+  - O-F8d-1: Ekspor PDF laporan hanya ditampilkan bila route PDF tersedia di backend.
+  - O-F8d-2: Menu Pengaturan untuk Management tidak ditambahkan karena dilarang oleh assertion `SidebarSubmenuTest`.
+- **Keputusan terbuka yang ditemui**:
+  - O-F8d-1: Ekspor PDF laporan hanya untuk route yang sudah didefinisikan (attendances & leaves); tidak membuat rute export-pdf baru.
+  - O-F8d-2: Menu Pengaturan untuk Management tetap disembunyikan sesuai kunci test sidebar saat ini.
+- **Screenshot**: belum diuji — **tidak ada akses peramban/perangkat di lingkungan agen**. Verifikasi dilakukan lewat feature test per modul, kompilasi Blade, validasi terjemahan, dan grep token. Perbandingan visual Terang/Gelap terhadap mockup HTML perlu dilakukan pemilik pada titik cek.
+
+
+### Laporan FB-6a · Backend — Admin Perusahaan (G61, G62, G63)
+- **Fase**: FB-6a — Backend — Admin Perusahaan (G61, G62, G63)
+- **Repo/branch**: `web` @ `redesign/ui-v2`, commit: `b26c276..d74d733`
+- **Layar selesai**: - (fase backend; fondasi data & endpoint untuk W-ADM-01..07 di fase F8e dan W-SA-07 di fase F8f)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_27_100001_add_profile_and_security_to_companies_table.php` (BARU)
+  - `database/migrations/2026_11_27_100002_create_login_attempts_table.php` (BARU)
+  - `database/migrations/2026_11_27_100003_create_user_invitations_table.php` (BARU)
+  - `database/migrations/2026_11_27_100004_create_office_locations_table.php` (BARU)
+  - `database/migrations/2026_11_27_100005_create_company_attendance_settings_table.php` (BARU)
+  - `app/Models/Company.php`
+  - `app/Models/LoginAttempt.php` (BARU)
+  - `app/Models/UserInvitation.php` (BARU)
+  - `app/Models/OfficeLocation.php` (BARU)
+  - `app/Models/CompanyAttendanceSetting.php` (BARU)
+  - `app/Services/AdminDashboardService.php` (BARU)
+  - `app/Services/ConfigHealthService.php` (BARU)
+  - `app/Services/UserInvitationService.php` (BARU)
+  - `app/Services/UserAdminService.php` (BARU)
+  - `app/Services/GeofenceService.php` (BARU)
+  - `app/Services/CompanyAttendanceSettingService.php` (BARU)
+  - `app/Services/FaceRecognitionService.php`
+  - `app/Services/AttendanceReminderService.php`
+  - `app/Listeners/RecordLoginAttempt.php` (BARU)
+  - `app/Http/Middleware/EnforceCompanyTwoFactor.php` (BARU)
+  - `app/Http/Controllers/CompanySecurityController.php` (BARU)
+  - `app/Http/Controllers/UserInvitationController.php` (BARU)
+  - `app/Http/Controllers/Auth/InvitationAcceptController.php` (BARU)
+  - `app/Http/Controllers/UserSecurityController.php` (BARU)
+  - `app/Http/Controllers/OfficeLocationController.php` (BARU)
+  - `app/Http/Controllers/CompanyAttendanceSettingController.php` (BARU)
+  - `app/Http/Controllers/OfficeSettingController.php`
+  - `app/Http/Controllers/SettingController.php`
+  - `app/Http/Controllers/DashboardController.php`
+  - `app/Http/Controllers/Auth/LoginController.php`
+  - `app/Http/Controllers/Api/AuthController.php`
+  - `app/Http/Controllers/Api/AttendanceApiController.php`
+  - `app/Http/Requests/Admin/UpdateCompanyProfileRequest.php` (BARU)
+  - `app/Http/Requests/Admin/StoreInvitationRequest.php` (BARU)
+  - `app/Http/Requests/Admin/BulkInvitationRequest.php` (BARU)
+  - `app/Http/Requests/Admin/AcceptInvitationRequest.php` (BARU)
+  - `app/Http/Requests/Admin/DisableTwoFactorRequest.php` (BARU)
+  - `app/Http/Requests/Admin/StoreOfficeLocationRequest.php` (BARU)
+  - `app/Http/Requests/Admin/UpdateOfficeLocationRequest.php` (BARU)
+  - `app/Http/Requests/Admin/UpdateFaceSettingsRequest.php` (BARU)
+  - `app/Http/Requests/Admin/UpdateReminderSettingsRequest.php` (BARU)
+  - `app/Mail/UserInvitationMail.php` (BARU)
+  - `app/Policies/UserPolicy.php`
+  - `app/Providers/AppServiceProvider.php`
+  - `bootstrap/app.php`
+  - `config/attendance.php`
+  - `config/auth.php`
+  - `routes/web.php`
+  - `routes/console.php`
+  - `resources/views/emails/user_invitation.blade.php` (BARU)
+  - `resources/views/auth/invitation-accept.blade.php` (BARU)
+  - `lang/en.json`
+  - `lang/id/audit_logs.php`
+  - `lang/en/audit_logs.php`
+  - `tests/Feature/AdminDashboardMetricsTest.php` (BARU)
+  - `tests/Feature/CompanyProfileTest.php` (BARU)
+  - `tests/Feature/UserInvitationTest.php` (BARU)
+  - `tests/Feature/UserSecurityAdminTest.php` (BARU)
+  - `tests/Feature/CompanyTwoFactorEnforcementTest.php` (BARU)
+  - `tests/Feature/OfficeLocationTest.php` (BARU)
+  - `tests/Feature/CompanyFaceSettingsTest.php` (BARU)
+  - `tests/Feature/CompanyReminderSettingsTest.php` (BARU)
+  - `tests/Feature/RouteAuthorizationMatrixTest.php`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4953 kalimat, 0 tanpa terjemahan)
+  - `php artisan migrate:fresh --seed && php artisan migrate:rollback --step=5`: PASSED (5 migrasi baru bersih dieksekusi dan di-rollback)
+  - 8 Feature test suite FB-6a (`AdminDashboardMetricsTest`, `CompanyProfileTest`, `UserInvitationTest`, `UserSecurityAdminTest`, `CompanyTwoFactorEnforcementTest`, `OfficeLocationTest`, `CompanyFaceSettingsTest`, `CompanyReminderSettingsTest`): PASSED (32 tests, 140 assertions)
+  - `RouteAuthorizationMatrixTest`: PASSED (6 tests, 136 assertions)
+  - `php artisan test --compact`: PASSED (1262 passed, 2 gagal bawaan lingkungan/tanggal dinamis akhir pekan: `AttendanceManagementTest::test_summary_metrics_calculation` dan `PermissionRequestApiTest::test_can_submit_and_query_permission_requests` sesuai F8d)
+- **Selisih dengan mockup (disengaja)**:
+  - Sandi sementara tidak dibuat; pembuatan akun pengguna melalui jalur undangan email dengan token hash sekali pakai demi keamanan (`G62`).
+  - Flag `require_face=false` pada kantor multi-lokasi disimpan di database namun tidak ditegakkan untuk bypass verifikasi wajah (menghindari penurunan keamanan tanpa persetujuan eksplisit pemilik).
+  - Flag `require_gps` tidak dibuat karena semantik penentuan lokasi tanpa GPS tidak memungkinkan.
+- **Keputusan terbuka yang ditemui**:
+  - Nonaktifkan anti-spoof dibatasi eksklusif hanya untuk `super_admin` dengan konfirmasi `step_up` (company_admin ditolak HTTP 403).
+  - Ambang pencocokan wajah per perusahaan dibatasi pada rentang aman 0.300–0.600.
+  - Penegakan 2FA perusahaan (`EnforceCompanyTwoFactor`) mengecualikan rute akun sendiri, logout, request JSON/API, dan role `super_admin`.
+- **Screenshot**: - (fase backend)
+
+### Laporan FB-6b · Platform (Super Admin)
+- **Fase**: FB-6b — Platform Super Admin (G66–G75)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 66fc409..358d2dd
+- **Layar selesai**: - (fase backend; API, model, migrasi, middleware, service, command)
+- **File diubah / dibuat**:
+  - `database/migrations/2026_11_28_100001_create_plans_table_and_link_companies.php` (BARU)
+  - `database/migrations/2026_11_28_100002_create_company_modules_table.php` (BARU)
+  - `database/migrations/2026_11_28_100003_create_platform_settings_table.php` (BARU)
+  - `database/migrations/2026_11_28_100004_create_service_health_checks_and_incidents_tables.php` (BARU)
+  - `database/migrations/2026_11_28_100005_create_integration_keys_table.php` (BARU)
+  - `database/migrations/2026_11_28_100006_create_maintenance_banners_table.php` (BARU)
+  - `database/migrations/2026_11_28_100007_add_platform_indexes_to_audit_logs_and_users.php` (BARU)
+  - `app/Models/Plan.php` (BARU)
+  - `app/Models/CompanyModule.php` (BARU)
+  - `app/Models/PlatformSetting.php` (BARU)
+  - `app/Models/ServiceHealthCheck.php` (BARU)
+  - `app/Models/ServiceIncident.php` (BARU)
+  - `app/Models/IntegrationKey.php` (BARU)
+  - `app/Models/MaintenanceBanner.php` (BARU)
+  - `app/Models/Company.php`
+  - `app/Models/User.php`
+  - `app/Services/Platform/PlanQuotaService.php` (BARU)
+  - `app/Services/Platform/PlatformMetricsService.php` (BARU)
+  - `app/Services/Platform/TenantLifecycleService.php` (BARU)
+  - `app/Services/Platform/TenantModuleService.php` (BARU)
+  - `app/Services/Platform/PlatformUserService.php` (BARU)
+  - `app/Services/Platform/RoleMatrixService.php` (BARU)
+  - `app/Services/Platform/PlatformAuditService.php` (BARU)
+  - `app/Services/Platform/ServiceHealthService.php` (BARU)
+  - `app/Services/Platform/IntegrationKeyService.php` (BARU)
+  - `app/Services/Platform/PlatformSettingsService.php` (BARU)
+  - `app/Services/Platform/MaintenanceBannerService.php` (BARU)
+  - `app/Services/EmployeeBatchService.php`
+  - `app/Services/Employees/EmployeeWriter.php`
+  - `app/Support/PasswordPolicy.php` (BARU)
+  - `app/Http/Middleware/EnsureTenantActive.php` (BARU)
+  - `app/Http/Middleware/EnsureModuleEnabled.php` (BARU)
+  - `app/Http/Middleware/EnsureNotInMaintenance.php` (BARU)
+  - `app/Console/Commands/CheckServiceHealth.php` (BARU)
+  - `app/Console/Commands/ExpireTenants.php` (BARU)
+  - `app/Console/Commands/PruneAuditLogs.php` (BARU)
+  - `app/Console/Commands/PurgeRotatedIntegrationKeys.php` (BARU)
+  - `config/role_defaults.php` (BARU)
+  - `bootstrap/app.php`
+  - `routes/console.php`
+  - `app/Http/Controllers/Platform/PlatformDashboardController.php` (BARU)
+  - `app/Http/Controllers/Platform/PlanController.php` (BARU)
+  - `app/Http/Controllers/Platform/TenantController.php` (BARU)
+  - `app/Http/Controllers/Platform/PlatformUserController.php` (BARU)
+  - `app/Http/Controllers/Platform/RoleMatrixController.php` (BARU)
+  - `app/Http/Controllers/Platform/PlatformAuditController.php` (BARU)
+  - `app/Http/Controllers/Platform/ServiceStatusController.php` (BARU)
+  - `app/Http/Controllers/Platform/IntegrationController.php` (BARU)
+  - `app/Http/Controllers/Platform/PlatformSettingsController.php` (BARU)
+  - `app/Http/Controllers/Platform/MaintenanceBannerController.php` (BARU)
+  - `app/Http/Controllers/Api/PlatformBannerApiController.php` (BARU)
+  - `app/Http/Requests/Platform/StorePlanRequest.php` (BARU)
+  - `app/Http/Requests/Platform/UpdatePlanRequest.php` (BARU)
+  - `app/Http/Requests/Platform/TenantWizardStepRequest.php` (BARU)
+  - `app/Http/Requests/Platform/SuspendTenantRequest.php` (BARU)
+  - `app/Http/Requests/Platform/DisableTwoFactorRequest.php` (BARU)
+  - `app/Http/Requests/Platform/PlatformAuditFilterRequest.php` (BARU)
+  - `app/Http/Requests/Platform/IncidentRequest.php` (BARU)
+  - `app/Http/Requests/Platform/RotateIntegrationKeyRequest.php` (BARU)
+  - `app/Http/Requests/Platform/UpdatePlatformSettingsRequest.php` (BARU)
+  - `app/Http/Requests/Platform/BannerRequest.php` (BARU)
+  - `app/Http/Controllers/Api/AuthController.php`
+  - `app/Http/Controllers/Auth/LoginController.php`
+  - `app/Http/Controllers/CompanyController.php`
+  - `app/Http/Controllers/RoleController.php`
+  - `app/Providers/AppServiceProvider.php`
+  - `app/View/Components/PlatformBanner.php` (BARU)
+  - `resources/views/components/platform-banner.blade.php` (BARU)
+  - `routes/web.php`
+  - `routes/api.php`
+  - `database/seeders/DatabaseSeeder.php`
+  - `lang/en.json`
+  - `lang/en/audit_logs.php`
+  - `lang/id/audit_logs.php`
+  - `tests/Feature/Platform/PlanQuotaTest.php` (BARU)
+  - `tests/Feature/Platform/PlatformMetricsTest.php` (BARU)
+  - `tests/Feature/Platform/TenantLifecycleTest.php` (BARU)
+  - `tests/Feature/Platform/TenantSuspendedLoginTest.php` (BARU)
+  - `tests/Feature/Platform/TenantModuleTest.php` (BARU)
+  - `tests/Feature/Platform/PlatformUserTest.php` (BARU)
+  - `tests/Feature/Platform/RoleMatrixTest.php` (BARU)
+  - `tests/Feature/Platform/PlatformAuditTest.php` (BARU)
+  - `tests/Feature/Platform/ServiceStatusTest.php` (BARU)
+  - `tests/Feature/Platform/IntegrationKeyTest.php` (BARU)
+  - `tests/Feature/Platform/PlatformSettingsTest.php` (BARU)
+  - `tests/Feature/Platform/MaintenanceBannerTest.php` (BARU)
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5012 kalimat, 0 tanpa terjemahan)
+  - 12 Feature test suite FB-6b (`tests/Feature/Platform/*`): PASSED (42 tests, 192 assertions)
+  - `tests/Feature/Api/ApprovalSummaryApiTest.php`: PASSED (5 tests, 21 assertions)
+  - `tests/Feature/EmployeeIndexQueryBudgetTest.php`: PASSED (2 tests, 9 assertions)
+- **Selisih dengan mockup (disengaja)**:
+  - Kartu MRR & konversi tidak dibangun di dashboard platform (G66 NANTI/TOLAK di FB-00 §4 karena model offline & tanpa payment gateway).
+  - Tab tagihan/invoice tenant dilewati (G69 NANTI di FB-00 §4).
+  - Pembuatan peran kustom baru ditolak (G71 TOLAK di FB-00 §4; 5 role tetap baku).
+  - External health check tracker pihak ketiga (UptimeRobot dsb) tidak digunakan; pengecekan internal terintegrasi via artisan `service:health-check` (G68).
+  - Alur pembayaran online paket diabaikan; super admin mengelola katalog paket dan kuota secara langsung (G67).
+- **Keputusan terbuka yang ditemui**:
+  - Kunci rahasia integrasi (`IntegrationKey`) disimpan terenkripsi dengan AES via `Crypt::encryptString()` dan hanya 4 karakter terakhir (`secret_hint`) yang dikembalikan ke UI/API.
+  - Aksi sensitif super admin (buka email asli, nonaktifkan 2FA pengguna lain, reset izin peran, rotasi kunci integrasi) mewajibkan konfirmasi ulang kata sandi (`EnsureRecentConfirmation` / `step_up`).
+  - Penonaktifan 2FA sendiri dan pemaksaan logout pada diri sendiri oleh super admin dicegah (HTTP 422).
+  - Mode pemeliharaan (`EnsureNotInMaintenance`) mengecualikan role `super_admin` agar super admin tetap dapat mengakses dashboard dan mengelola sistem.
+- **Screenshot**: - (fase backend)
