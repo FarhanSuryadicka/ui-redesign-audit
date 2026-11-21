@@ -17,6 +17,7 @@ F6: SELESAI 2026-11-21 06:28 — commit 7070113..7c5adf6
 TITIK CEK — perlu review pemilik sebelum fase berikutnya
 F7: SELESAI 2026-11-21 09:40 — commit 63eec00..ca24d11 (+ docs)
 F8a: SELESAI 2026-11-21 08:32 — commit 4028b4d..333171b
+F8b: SELESAI 2026-11-21 12:05 — commit 8559b1b..00d42ae
 
 
 ### Laporan F0 · Persiapan
@@ -1357,4 +1358,47 @@ F8a: SELESAI 2026-11-21 08:32 — commit 4028b4d..333171b
   - O-F8a-3 (company_admin): default 403 untuk tambah/ubah dipakai; tombol `Tambah karyawan` untuk yang tidak berwenang dirender nonaktif (`aria-disabled`, ikon gembok, tooltip) sesuai Kode 3 plan; tidak ada perubahan `manage_employees`/middleware.
   - Temuan keamanan lama (bukan bagian fase ini, perlu keputusan pemilik): `EmployeeController@index/show/resigned` tidak memanggil Gate; scope `company_id` tetap menjadi satu-satunya pembatas.
 - **Screenshot**: - (verifikasi struktur via feature test + kompilasi Blade + render `departments.structure` dengan data contoh; pemeriksaan visual manual di peramban tetap disarankan pada titik cek)
+
+
+### Laporan F8b · Web — Management Waktu (Absensi, Jadwal, Cuti, Lembur, Libur)
+- **Fase**: F8b — Web management waktu (W-WKT-01..16)
+- **Repo/branch**: `web` @ `redesign/ui-v2`, commit `8559b1b..00d42ae` (8 commit kecil, tanpa `Co-Authored-By`, tanpa push)
+- **Layar selesai**:
+  - W-WKT-01 absensi harian (`attendances.index`), W-WKT-02 detail absensi (`attendances.show`)
+  - W-WKT-03 antrean tinjauan (`review_queue` di `attendances.index`), W-WKT-04/05 matriks & rekap bulanan (`attendances.matrix`, `attendances.recap`)
+  - W-WKT-06 evaluasi keterlambatan (`attendances.evaluation`), W-WKT-08 jadwal shift, W-WKT-09 libur nasional
+  - W-WKT-10 daftar cuti, W-WKT-11 detail cuti, W-WKT-12 kuota cuti, W-WKT-13 modal rincian kuota, W-WKT-14 form ajukan cuti
+  - W-WKT-15 daftar lembur (KPI + kapasitas 40 jam), W-WKT-16 form lembur (+ halaman detail lembur yang dipakai alur setuju/tolak)
+- **File diubah / dibuat** (`git diff --stat 333171b..HEAD`):
+  - `resources/views/attendances/{index,show,matrix,recap,evaluation}.blade.php`
+  - `resources/views/schedules/index.blade.php`, `resources/views/settings/holidays.blade.php`
+  - `resources/views/leave_requests/{index,show,create,quotas,quota_detail_modal}.blade.php`
+  - `resources/views/overtimes/{index,create,show}.blade.php`
+  - `resources/css/clean-ui.css` (blok kelas khusus halaman di bawah penanda "Redesign v2")
+  - `lang/en.json` (teks baru: 40 baris), tes ekspektasi teks: `AttendanceMatrixTest`, `AttendanceRecapTest`, `EnterpriseOverhaulRegressionTest`, `HolidayManagementTest`, `I18nLocalizationTest`, `LeaveManagementTest`, `ScheduleManagementTest`
+  - Tidak ada perubahan `routes/`, `app/`, migration, policy, atau role.
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (4800 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:clear` / `view:cache`: PASSED
+  - `php artisan test --compact`: 1230/1232 (2 gagal bawaan yang sudah tercatat pada F8a; terbukti gagal juga tanpa perubahan fase ini)
+    - `Tests\Feature\AttendanceManagementTest::test_summary_metrics_calculation`
+    - `Tests\Feature\PermissionRequestApiTest::test_can_submit_and_query_permission_requests`
+  - Pemeriksaan §8: `git diff --stat -- routes app` kosong; grep `tier 1/2/3`, `finance`, `persetujuan atasan`, `atasan langsung`, `> Rp 5`, `perseverance`, `pti.co.id` → kosong di direktori layar fase ini; grep hex mentah di layar → kosong (sisa hex hanya di template PDF `attendances/monthly_card.blade.php` dan `attendances/pdf.blade.php` yang tidak termasuk layar web dan tidak diubah); `.wk-ot` dan legenda linimasa lembur kini memakai `var(--wrs)/var(--wr)`.
+- **Selisih dengan mockup (disengaja)**:
+  - Matriks absen: legenda & huruf tetap dari kode (`O/T/L`…), bukan `H/T/C/S/A/L/O` mockup (pitfall 2 — makna huruf berbeda).
+  - `attendances.show` tetap halaman penuh dengan redirect `attendances.review_saved` (pitfall 3, O-F8b-1 default: tanpa drawer/fetch).
+  - `review_note` tetap opsional di server; `required` hanya di klien saat tolak (pitfall 4).
+  - Sidebar `rd_leader` masih menampilkan tautan cuti/lembur yang berujung 403 — tidak diubah di F8b (pitfall 5).
+  - `schedules/index`: tombol `Salin minggu lalu`, `Publikasikan`, deteksi konflik, seret-lepas, dan keterisian (G35) tidak dibangun; route tetap mati saat `SHIFT_SCHEDULING_ENABLED=false` (default).
+  - Libur nasional: kalender tahun, `Impor SKB 2027`, dan dampak ke jadwal/cuti (G36) tidak dibangun.
+  - Cuti: kalender tim, `sebelum → sesudah`, ikon bentrok (G37) tidak dibangun; form `Ajukan atas nama` hanya bila pengguna punya `manage_leave` (Gate/policy yang sudah ada).
+  - Lembur: multi-karyawan, estimasi upah, dan override batas (G39) tidak dibangun; bar kapasitas memakai `.prog` dengan `--dg` (>40 jam), `--wr` (>30 jam), `--ok` selain itu.
+  - Status kini selalu ikon + teks (`x-ui.status`), `Menunggu` bernada `--wr` dengan subteks `menunggu keputusan GM / Management` di cuti dan lembur.
+- **Keputusan terbuka yang ditemui**:
+  - O-F8b-1 (bentuk halaman detail absensi): default halaman penuh dipakai, drawer menunggu persetujuan pemilik.
+  - Penjagaan tombol setuju/tolak di view kini memakai `Gate::allows('approve'|'create', ...)` (policy yang sudah ada) menggantikan cek `role?->permissions` manual — tidak ada perluasan izin; `OvertimeManagementTest` (15 tes) dan tes cuti tetap hijau.
+  - Temuan lama (bukan bagian fase ini): `rd_leader` punya `view_attendance` + `AttendancePolicy::decide` menerimanya, tetapi menu cuti/lembur di sidebar-nya berujung 403; perlu keputusan pemilik.
+- **Screenshot**: belum diuji — **tidak ada akses peramban/perangkat di lingkungan agen**. Verifikasi dilakukan lewat kompilasi Blade (`view:cache`), feature test per layar, dan grep token; perbandingan visual Terang/Gelap terhadap `web-management-waktu.html` perlu dilakukan pemilik pada titik cek.
 
