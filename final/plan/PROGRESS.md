@@ -26,6 +26,7 @@ FB-6b: SELESAI 2026-11-21 12:17 — commit 66fc409..358d2dd
 FB-6c: SELESAI 2026-11-21 13:27 — commit 6ef937d..921c70a
 F8e: SELESAI 2026-11-21 15:42 — commit 0927f85..f5b8210
 F8f: SELESAI 2026-11-21 17:13 - commit acb1122..dcd3a13
+F8g: SELESAI 2026-11-21 18:10 — commit 9715977..24eea94
 
 
 
@@ -1853,4 +1854,47 @@ F8f: SELESAI 2026-11-21 17:13 - commit acb1122..dcd3a13
   - **Temuan prasyarat FB-6b (di luar daftar file F8f)**: 12 view `resources/views/platform/**` yang dirender `app/Http/Controllers/Platform/*` tidak ada (`platform.plans.index`, `platform.users.index`, `platform.roles.matrix`, `platform.audit.index`, `platform.tenants.wizard`, `platform.settings.edit`, `platform.status.index`, `platform.banners.index`) -> rute `/platform/*` error 500 bila dibuka dan `/subscriptions` (redirect) ikut gagal. Rute itu tidak ditautkan sidebar sehingga layar F8f tidak terpengaruh. Perlu fase backend lanjutan di luar daftar file F8f.
   - **Temuan pre-existing di luar daftar file**: `resources/views/settings/account.blade.php:351` masih menulis merek hardcode "PERSEVERANCE HRMS" pada kode pemulihan 2FA (sebaiknya `config('product.name')`).
 - **Screenshot**: belum diuji (lihat butir cek lulus).
+
+### Laporan F8g · Web — Akun Taiwan (W-TW-01 … W-TW-19)
+- **Fase**: F8g — Web Taiwan Account (W-TW-01 … W-TW-19)
+- **Repo/branch**: web @ redesign/ui-v2, commit: 9715977..24eea94
+- **Layar selesai**: W-TW-01/02 (beranda pusat `dashboard/_taiwan`), W-TW-03 (daftar pengajuan ke pusat), W-TW-04 (detail + panel keputusan tahap 4), W-TW-05 (modal tolak), W-TW-06 … W-TW-16 (badge `Baca saja` + kontrol tulis disembunyikan di employees, attendances, leave-requests, overtimes, payrolls, reports, shared-files), W-TW-17 (catatan 2FA akun pusat), W-TW-18 (403 ramah akun pusat), W-TW-19 (di mobile, F6 — tidak ada perubahan web).
+- **File berubah** (`web/`):
+  - `resources/views/dashboard.blade.php`, `resources/views/dashboard/_taiwan.blade.php` (BARU)
+  - `resources/views/reimbursements/index.blade.php`, `resources/views/reimbursements/show.blade.php`
+  - `resources/views/components/sidebar.blade.php` (href cabang Taiwan → `type=central_request`)
+  - `resources/views/employees/index.blade.php`, `resources/views/attendances/{recap,matrix,show}.blade.php`
+  - `resources/views/leave_requests/index.blade.php`, `resources/views/overtimes/index.blade.php`
+  - `resources/views/payrolls/index.blade.php`, `resources/views/reports/index.blade.php`, `resources/views/shared_files/index.blade.php`
+  - `resources/views/settings/account.blade.php`, `resources/views/errors/403.blade.php`, `lang/en.json`
+- **Gate**:
+  - `vendor/bin/pint --test`: PASSED (0 issues)
+  - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+  - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5326 kalimat, 0 tanpa terjemahan)
+  - `php artisan view:cache`: PASSED
+  - `php artisan test --compact`: 1353 tes — 1351 lulus, 2 gagal bawaan tercatat F8a/F8d (`AttendanceManagementTest::test_summary_metrics_calculation`, `PermissionRequestApiTest::test_can_submit_and_query_permission_requests`)
+  - `git diff --stat <awal fase> -- routes app database`: kosong (tidak ada perubahan backend/rute/policy)
+- **Cek lulus**:
+  - Gate di atas: PASSED (kecuali 2 gagal bawaan F0/F8a).
+  - Grep `tier 1|tier 2|tier 3|tier 4` / `finance` / `persetujuan atasan` / `> Rp 5` di `reimbursements/`, `dashboard/_taiwan`, `errors/403`: kosong (hanya komentar/nama route `disburse-tier-4`).
+  - Grep hex literal (`#[0-9A-Fa-f]{6}`) di `_taiwan`, `errors/403`, `reimbursements/{index,show}`: kosong (hanya token CSS).
+  - Grep `perseverance|pti.co.id` di `_taiwan` / `errors/403`: kosong.
+  - Grep `isReadOnlyViewer` tersebar di layar yang disebut §6 + `errors/403`: PASSED.
+  - Teks non-Latin di `resources/views` + `lang/en.json`: hanya kunci lama `請款單 / PAYMENT REQUISITION` (judul bilingual cetak A4, sudah ada sebelum F8g dan tidak diubah); tidak ada teks non-Latin baru dari fase ini.
+  - Render sebagai akun `taiwan_account` (uji sementara, dihapus lagi) — `employees.index`, `attendances.recap`, `attendances.matrix`, `leave-requests.index`, `overtimes.index`, `payrolls.index`, `reports.index`, `shared-files.index`: status 200, hanya 1 `<form method="POST">` (keluar), badge `Baca saja` tampil, tanpa tombol tambah/impor, tanpa tautan ekspor (`xlsx`), `Evaluasi keterlambatan` tidak tampil: PASSED.
+  - `reimbursements?type=central_request` (Taiwan): tab `Menunggu Taiwan`/`Di tahap PTI`/`Disetujui`/`Dibayar`/`Ditolak`, kolom `Tahap`, tanpa kolom aksi, tanpa `Ekspor Excel`: PASSED (uji render sementara).
+  - `reimbursements/{id}` tahap 4 (Taiwan): panel voucher + `amount_twd` + `decision_note` + form `Tolak pengajuan` (`ReimbursementFourTierApprovalTest` hijau); status lain → info `Pengajuan ini tidak lagi menunggu keputusan pusat`: PASSED.
+  - `/employees/create` sebagai Taiwan → 403 ramah (judul `Halaman ini untuk mengubah data, akun pusat hanya membaca`, caption `Read-only account`, tanpa NIK/rekening): PASSED (`TaiwanForbiddenPageTest`, `ScheduleSettingsAndErrorPagesTest`).
+  - `/payrolls` tanpa tombol tulis (`@can('manage')` menolak Taiwan), `/reports` tanpa ekspor (`$canExport=false`), `/audit-logs` 403 + menu audit dihapus dari sidebar Taiwan: PASSED (`RouteAuthorizationMatrixTest`, `RbacAuthorizationTest`, `ReportController::canExport`).
+  - Screenshot terang/gelap 1280 px semua layar W-TW: **belum diuji** — runner ini tidak punya instance web berjalan + data seed + sesi browser.
+- **Selisih dengan mockup (disengaja)**:
+  - 403 akun pusat tetap memuat kalimat konteks halaman + tombol `Minta HRD mengubah`: fitur G82 (FB-6c: `POST /hr-change-requests` + email HRD) sudah ada dan dikunci `TaiwanForbiddenPageTest`; menghapusnya = menghapus fitur. Judul/ikon/pesan baru ditambahkan di atasnya.
+  - Panel keputusan tahap 4 tetap memakai penjaga yang sudah ada (`isTaiwanAccount()`/`isSuperAdmin()` + `Gate` tahap 4), bukan variabel baru, agar policy tidak berubah.
+  - `payrolls/components`, `payrolls/period`, `payrolls/correction` tetap 403 untuk Taiwan karena rutenya dijaga `PayrollPolicy::manage` (controller/rute tidak boleh diubah di fase ini) — tombol tulis di view-nya tidak terjangkau akun pusat.
+  - Penyamaran NIK/alamat/rekening: ditangani backend FB-6c (`TaiwanDataMaskingTest`); view tidak menyembunyikan data sendiri (G79 tetap terbuka).
+- **Keputusan terbuka yang ditemui**:
+  - O-F8g-1 (ekspor laporan Taiwan): default dokumen dipakai — tombol ekspor tidak ditampilkan; `export-reports` tetap menolak Taiwan.
+  - O-F8g-2 (tombol terkunci vs disembunyikan): default dipakai — kontrol tulis disembunyikan.
+  - Tidak ada default FB-00 §6 yang memberi akses baru; tidak ada perubahan policy/role/rute.
+- **Screenshot**: belum diuji: tidak ada sesi browser + data seed lokal di runner ini.
 
