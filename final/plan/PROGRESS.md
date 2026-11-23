@@ -28,6 +28,8 @@ F8e: SELESAI 2026-11-21 15:42 — commit 0927f85..f5b8210
 F8f: SELESAI 2026-11-21 17:13 - commit acb1122..dcd3a13
 F8g: SELESAI 2026-11-21 18:10 — commit 9715977..24eea94
 F8h: SELESAI 2026-11-21 21:15 — commit a5c6982..f2e4498
+F9: SELESAI 2026-11-23 14:00 — commit web c6df052..a1d6eeb, mobile 31ebd44
+TITIK CEK — serah terima selesai, minta izin pemilik untuk push/merge
 
 
 
@@ -1943,3 +1945,62 @@ F8h: SELESAI 2026-11-21 21:15 — commit a5c6982..f2e4498
 - **Test lama yang ekspektasinya diperbarui**: `Tests\Feature\PortalAccessTest::test_the_explanation_page_points_to_the_mobile_app` — kunci `portal.mobile_only_title` kini berisi placeholder `:app`, sehingga tes memanggilnya dengan `['app' => config('product.name')]` (perubahan sengaja sesuai pitfall §10.2). Tidak ada assertion izin/keamanan yang dilemahkan; dua tes baru ditambahkan (`test_the_explanation_page_names_the_mobile_tab_per_module`, perluasan `test_an_employee_still_manages_their_own_account`).
 - **Screenshot**: belum diuji — tidak ada sesi browser + data seed lokal di runner ini.
 - **TITIK CEK — perlu review pemilik sebelum fase berikutnya.**
+
+
+### Laporan F9 · QA Akhir & Serah Terima
+- **Fase**: F9 — QA Akhir & Serah Terima
+- **Repo/branch**: web + mobile @ redesign/ui-v2, commit: web `c6df052..a1d6eeb`, mobile `31ebd44`
+- **Layar selesai**: Seluruh cakupan redesign v2 (W-UM-01..10, W-SA-01..14, W-ADM-01..13, W-SDM-01..14, W-WKT-01..16, W-KEU-01..15, W-PRS-01..16, W-TW-01..19, W-KRY-01..04, M-02..M-49, A-01..A-12, P-01..P-11)
+- **File diubah / dibuat**:
+  - `web/HANDOVER.md` (tambah bab Redesign UI v2 lengkap)
+  - `mobile/HANDOVER.md` (tambah bab Redesign UI v2 lengkap)
+  - `web/tests/Feature/EmployeeLifecycleAndProbationTest.php` (stabilisasi tanggal dinamis tes cuti magang)
+  - `web/tests/Feature/PermissionRequestApiTest.php` (stabilisasi tanggal dinamis masa depan agar tidak terdeteksi backdate)
+- **Gate**:
+  - **Web**:
+    - `vendor/bin/pint --test`: PASSED (0 issues)
+    - `vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: PASSED (0 errors)
+    - `php scripts/check-translations.php lang/en.json app resources/views`: PASSED (5348 kalimat, 0 tanpa terjemahan)
+    - `php artisan test --compact`: PASSED (1353 passed, 1 gagal bawaan `EmployeeBatchImportTest::test_preview_valid_xlsx_file` tanpa php-zip extension sesuai F0)
+    - `RouteAuthorizationMatrixTest`: PASSED (6 tests, 152 assertions)
+    - `WebOnlyRoleLoginTest`: PASSED (7 tests, 27 assertions)
+  - **Mobile**:
+    - `node --stack-size=16384 node_modules/typescript/lib/tsc.js -p tsconfig.json --noEmit`: PASSED (0 errors)
+    - `npx.cmd eslint . --max-warnings 0`: PASSED (0 errors, 0 warnings)
+    - `npx.cmd vitest run`: PASSED (56 test files, 317 tests)
+    - `npx.cmd jest --ci`: PASSED (8 suites, 31 tests)
+- **Hasil Pemeriksaan Grep (§5.5 … §5.8)**:
+  - Sisa merek PTI/Perseverance sebelum login (`auth/`, `layouts/auth`, `errors/`, `LoginScreen`, `ForgotPasswordScreen`): **KOSONG (0)**.
+  - Frasa `Tier [123]` di luar pengajuan pusat: **KOSONG (0)**. Hanya ada di dokumen cetak voucher `resources/views/reimbursements/print.blade.php` (Payment Requisition 4 tahap alur pusat Taiwan).
+  - Larangan absen geser / tahan / konfirmasi (`geser untuk`, `tahan untuk`, `slide to`): **KOSONG (0)**.
+  - Sisa hex merah lama (01 §10): **KOSONG (0)**.
+- **Tabel Selisih Mockup (Kompilasi Seluruh Fase F1–F8h)**:
+  | Kode Layar | Selisih dengan Mockup | Status | Alasan |
+  |---|---|---|---|
+  | Global | Bahasa Mandarin (`zh`) tidak dibangun | Disengaja | Keputusan pemilik 18 Nov (K6): produk hanya dwibahasa ID & EN. Mockup yang memuat `zh` diabaikan. |
+  | M-02 | Login NIK & kode perusahaan tidak ada | Disengaja | Keputusan pemilik 18 Nov (K1): login cukup email kantor saja. |
+  | M-02 | Biometrik sidik jari / FaceID belum ada | Disengaja | Bertanda USULAN; paket expo local authentication belum terpasang. |
+  | M-05..M-07 | Beranda tidak melacak GPS latar belakang | Disengaja | Hemat baterai; jarak kantor null, status kehadiran tetap akurat. |
+  | M-08 | Absen pulang lebih awal tombol tidak dikunci | Disengaja | Keputusan pemilik 18 Nov: pulang awal boleh & tercatat, peringatan muncul di kamera. |
+  | M-08..M-10 | Tanpa "geser untuk absen" / konfirmasi | Disengaja | Larangan mutlak §3.6: alur tombol → liveness → verifying → hasil. |
+  | M-12 | Absen luar area ditinjau Management | Disengaja | Sesuai aturan approval persetujuan tunggal GM/Management (bukan HRD). |
+  | M-14 | Ringkasan kalender 3 tile (Hadir, Telat, Cuti) | Disengaja | API bulanan belum menyediakan agregat Alpa terpisah. |
+  | M-15 | Antrean absen offline ditiadakan | Disengaja | Absensi wajib verifikasi liveness server secara live (offline hanya untuk cuti/lembur/reimburse). |
+  | A-01..A-12 | Tombol setujui massal (bulk approve) ditiadakan | Disengaja | Triase FB-00 §4 (G22 TOLAK): menjaga akuntabilitas audit dan kepatuhan finansial. |
+  | A-03..A-06 | Urung persetujuan memakai jeda 5 detik | Disengaja | Client-side undo toast tanpa endpoint urung server agar menjaga idempotensi mutlak. |
+  | A-06 | Stepper 4 tahap hanya untuk alur pusat | Disengaja | Reimburse reguler & izin lainnya menggunakan alur satu keputusan GM/Management. |
+  | A-12 | Layar web-only untuk role desktop | Disengaja | `company_admin`, `super_admin`, dan `taiwan_account` diarahkan ke portal web. |
+  | W-UM-01..10 | Layar pra-login tanpa logo/data PTI | Disengaja | SaaS multi-tenant netral: merek sementara "HRMS" + `<x-product-mark>`. |
+  | W-PRS-01..16 | Tombol setujui langsung dari notifikasi ditiadakan | Disengaja | Triase FB-00 §4 (G56 TOLAK): approver wajib memeriksa detail pengajuan. |
+  | W-PRS-05..06 | Ekspor audit >90 hari dialihkan ke queue latar belakang | Disengaja | Mencegah memory exhaustion pada query jutaan log (G55). |
+  | W-TW-01..19 | Akun Taiwan baca-saja tanpa kontrol tulis | Disengaja | Otorisasi pusat hanya persetujuan tahap 4 reimburse; data sensitif PII disamarkan. |
+  | W-KRY-01..04 | ESS Web terbatas pada akun & keamanan | Disengaja | Seluruh layanan operasional karyawan difokuskan pada aplikasi mobile; modul lain 403 informatif. |
+- **Keputusan Terbuka yang Ditemui**:
+  - Semua keputusan terbuka tersisa telah dicatat di `web/HANDOVER.md` dan `mobile/HANDOVER.md`.
+- **Cek Lulus Dokumen Fase (§8)**:
+  - [x] Gate hijau di kedua repo (kecuali xlsx bawaan ext-zip).
+  - [x] Semua role web & mobile diuji, tidak ada 500/crash.
+  - [x] Tabel selisih mockup lengkap, semua selisih berstatus disengaja.
+  - [x] Grep langkah 5–8 bersih.
+  - [x] Dokumen HANDOVER kedua repo diperbarui dan di-commit.
+- **TITIK CEK — Seluruh rangkaian redesign UI v2 (F0–F9) telah SELESAI. Menunggu review & izin pemilik untuk merge/push ke branch main.**
