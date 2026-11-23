@@ -24,3 +24,26 @@ Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 320 tests, jest 31 
 3. Navigasi sistem 3-tombol dan gestur: Gulir Profil dan Persetujuan sampai bawah, pastikan kartu/teks terakhir berada di atas bar navigasi.
 4. Header: Tab Ajukan (judul & tombol + Ajukan berada di bawah status bar).
 5. Beranda scroll: Compact bar melayang dengan latar solid, tidak transparan menumpuk bento tile di bawahnya.
+
+P0-7: BELUM SELESAI 2026-11-24 05:39 — commit 050d37e..804bf4e — belum diuji di HP: alur scan kamera liveness native, GPS geofence, dan interaksi perangkat fisik memerlukan verifikasi langsung di perangkat fisik oleh pemilik
+
+### Laporan Fase P0-7 — Mobile: Absen (peringatan pulang awal, restart() melewati cek, fallback kamera, attemptCount)
+Repo/branch: mobile @ fix/audit-2026-11, commit: 050d37e..804bf4e
+Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed, jest 39 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B1 | Diperbaiki | 050d37e | AttendanceScanScreen.test.tsx | Mengembalikan blok dialog konfirmasi earlyClockOutWindow di initSession sebelum izin & sesi kamera |
+| B2 | Diperbaiki | 050d37e | AttendanceScanScreen.test.tsx | Render LoadErrorCard layar penuh ketika !nativeLiveness / livenessBroken sesuai spec step 27 |
+| B3 | Diperbaiki | 050d37e | AttendanceScanScreen.test.tsx | Unifikasi restart() memanggil initSession() sehingga pemeriksaan mock GPS dan redirect luar area tidak dilewati |
+| B4 | Diperbaiki | 804bf4e | AttendanceFailedScreen.test.tsx | Menambahkan attemptCount pada rute absen-scan & absen-gagal, inkremen saat "Coba Lagi", batas 3x memicu klarifikasi |
+| B5 | Diperbaiki | 804bf4e | AttendanceFailedScreen.test.tsx | Menurunkan status lapis verifikasi gagal dari code (tidak dinilai bila dihentikan di lapis sebelumnya), format skor & threshold desimal |
+
+#### Daftar uji untuk pemilik di HP:
+1. Absen Pulang lebih awal: Buka Absen Pulang sebelum jam pulang shift selesai. Pastikan dialog "Absen pulang lebih awal?" muncul dengan sisa waktu, dan tombol "Batal" membatalkan proses.
+2. Kamera tanpa Liveness native: Buka pemindaian di perangkat tanpa library liveness native/Expo Go, pastikan muncul LoadErrorCard ("Absen wajib memakai verifikasi gerakan wajah...") beserta tombol tutup dan coba lagi.
+3. Coba Lagi dari Blocked View: Matikan GPS hingga muncul blocked location view, nyalakan GPS di luar kantor lalu ketuk "Coba lagi", pastikan terarah ke layar absen luar area (bukan bypass langsung ke kamera).
+4. Batas Percobaan (Attempt Count): Lakukan simulasi gagal presensi wajah. Pastikan counter bertambah (1/3 -> 2/3 -> 3/3). Pada percobaan ke-3, tombol "Coba Lagi" hilang dan digantikan CTA utama "Ajukan Klarifikasi".
+5. Lapis Verifikasi Gagal: Periksa layar absen gagal saat spoof atau mismatch: skor tampil dalam format desimal (mis. 0,31 · ambang 0,45) dan lapis yang belum dinilai berstatus "Tidak dinilai".
+
+P0-8: SEDANG 2026-11-24 05:41

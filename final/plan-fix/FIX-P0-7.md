@@ -31,11 +31,11 @@ Absen: peringatan pulang awal, restart() melewati cek, fallback kamera, attemptC
 | B5 | M-11 | Bug | The layer statuses are made up. "Kemiripan" is always "Gagal", even for spoof or location failures (mockup: "tidak dinilai"). "Wajah asli" shows "Lolos" for every non-spoof code. Location shows "Lolos / Terbaca akurat" when distance is unknown. The threshold falls back to 0.8 and is shown as a %, while the mockup uses "0,31 · ambang 0,45". | AttendanceFailedScreen.tsx:45, ~118-205. | Derive each layer from `code`. Show "Tidak dinilai" or hide a layer when there is no data. Use decimal format. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji di HP: verifikasi alur kamera liveness native, GPS, dan interaksi perangkat fisik memerlukan pengujian langsung di HP oleh pemilik).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
