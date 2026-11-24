@@ -249,3 +249,26 @@ Screenshot: 32 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 | A08 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Mengganti tone `wr` ke `warn` dengan ikon status yang sesuai pada modal `leave_requests/quota_detail_modal.blade.php`, serta menampilkan label terjemahan `leave_type_label` |
 | B11 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Menyelaraskan kelas tone tile periode aktif di `payrolls/index.blade.php` ke token tile yang valid (`ok/wr/in/mt`), dan memperbaiki kelas elemen status `#spStatus` menjadi `st info dot` |
 | B12 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Mengganti mapping tone kategori pengumuman kebijakan `'policy' => 'wr'` menjadi `'policy' => 'warn'` pada `announcements/index.blade.php` agar tag status memiliki warna styling |
+
+P0-11: SELESAI 2026-11-24 09:37 — commit 09f51af..d5d799b
+
+### Laporan Fase P0-11 — Web: 500 berulang, matriks tak terbaca, halaman stub tanpa gaya
+Repo/branch: web @ fix/audit-2026-11 (commit 09f51af..d5d799b)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, WebMatrixStubAndSettingsFixTest 5 passed / 26 assertions, npm run build ok)
+Screenshot: 24 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-11/`:
+- `W-SDM-06-employees-index_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SDM-10-employees-import_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-WKT-04-attendances-matrix_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-07-payrolls-period_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-08-payrolls-settings_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-08-exchange-rates_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| VWS-01 | Diperbaiki | 09f51af | WebMatrixStubAndSettingsFixTest | Pindahkan caching opsi shift ke `EmployeeController@index` dengan format array skalar (`Shift::orderBy('name')->pluck('name', 'id')->all()`), menghilangkan simpanan objek model Eloquent di cache Blade sehingga request berturut-turut tidak lagi error 500 unserialize |
+| VWS-04 | Diperbaiki | 668fa97 | WebMatrixStubAndSettingsFixTest | Menambahkan kunci terjemahan `employees.import_subtitle` di `lang/id/employees.php`, `lang/en/employees.php`, dan `lang/en.json`; mengganti input file browser biasa dengan dropzone `.drop` terintegrasi dan stepper horizontal langkah Unggah/Pratinjau/Selesai |
+| VWS-14 | Diperbaiki | 73beffa | WebMatrixStubAndSettingsFixTest | Mengganti hardcoded `repeat(31, 22px)` pada `.wk-g` di `clean-ui.css` menjadi CSS variable `--mx-cols` yang diatur dinamis sesuai `$daysInMonth` di `attendances/matrix.blade.php`, serta memberi `z-index: 2` pada header `.nm.hd` sehingga sel matriks tidak bergeser atau tertimpa pada bulan <31 hari |
+| VWS-24 | Diperbaiki | 9b3d974 | WebMatrixStubAndSettingsFixTest | Restyle penuh `payrolls/period-show.blade.php` dengan `x-ui.page-header`, banner terkunci, stepper tahapan, KPI bruto/potongan/bersih/karyawan, tabel payroll berkelas `.tbl.dense`, modal buka kembali dengan backdrop tersembunyi (hanya tampil untuk admin/superadmin), dan menambahkan tautan tombol "Detail periode" pada kartu aktif di `payrolls/index.blade.php` |
+| VWS-31 | Diperbaiki | d5d799b | WebMatrixStubAndSettingsFixTest | Membungkus dan merestil formulir `payrolls/settings.blade.php` dan `settings/exchange-rates.blade.php` menggunakan kartu token desain standar (`.card`, `.fl`, `.inp`, `.tbl.dense`, chip/grid 12 bulan), serta menautkan kedua halaman tersebut melalui tombol aksi di `payrolls/components.blade.php` |
+
+CATATAN PEMILIK 2026-11-24: Fase berstatus BELUM SELESAI / KODE SELESAI - UJI MANUAL TERTUNDA (P0-10, P0-7, P0-8, dst.) hanya menunggu screenshot dan uji manual. Semua uji manual dikerjakan pemilik di AKHIR setelah seluruh fase selesai. Agen jangan menunggu atau mengulang fase itu.

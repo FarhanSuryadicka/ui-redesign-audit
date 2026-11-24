@@ -34,11 +34,11 @@ Web: 500 berulang, matriks tak terbaca, halaman stub tanpa gaya. Perbaiki **hany
 | VWS-31 | Pengaturan payroll dan kurs (W-KEU-08 terkait) | Bug | `/payrolls/settings` ("Pengaturan Payroll") dan `/settings/exchange-rates` ("Pengaturan Kurs IDR→TWD") terbuka tetapi tanpa gaya: label dan kontrol rapat tanpa kartu, `input type=date` dan select native, tombol tanpa jarak, tabel "Riwayat & Kurs Efektif 12 Bulan" berupa sel-sel mentah. Tidak ada tautan dari menu. | real-manager_hrd-d-light-payrolls.settings.png; real-manager_hrd-d-light-settings.exchange-rates.png | `payrolls/settings.blade.php` dan `settings/exchange-rates.blade.php`: pakai `x-ui.card`/`x-ui.field`, tambahkan tautan di Komponen gaji (M13). |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
