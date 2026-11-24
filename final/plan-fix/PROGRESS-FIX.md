@@ -194,3 +194,25 @@ Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px untuk web; 390px untuk 
 
 
 
+
+P0-6: SELESAI 2026-11-24 09:10 — commit 22ef714..f97a892
+
+### Laporan Fase P0-6 — Navigasi ke 403 dan izin tombol/menu
+Repo/branch: web @ fix/audit-2026-11 (commit 22ef714..f97a892)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, NavigationAndActionPermissionsTest 6 passed / 42 assertions, npm run build ok)
+Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-6/`:
+- `W-KRY-01-employee-account_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-UM-08-employee-403_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-11-payroll-show_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-07-payroll-period-show_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| F7-1 | Diperbaiki | 22ef714 | NavigationAndActionPermissionsTest | Sidebar employee membungkus link Beranda di `@unless($isEmployee)`, mengarahkan blok tenant `.ws` ke `settings.account`, menyembunyikan global search bar, dan menambahkan tab Keamanan & Aplikasi mobile |
+| F7-2 | Diperbaiki | 22ef714 | NavigationAndActionPermissionsTest | Topbar lonceng notifikasi `#notificationMenu` disembunyikan (`hidden`, `display: none`) untuk role employee |
+| F7-3 | Diperbaiki | 22ef714 | NavigationAndActionPermissionsTest | Halaman galat terautentikasi (404, 500, 403) mengarahkan employee ke `settings.account` (bukan `/dashboard`), tombol kembali topbar fallback ke `settings.account`, dan Pusat Bantuan disembunyikan untuk employee |
+| F8h-5 | Diperbaiki | 22ef714 | NavigationAndActionPermissionsTest | `LoginController::completeLogin` mengarahkan login employee ke `settings.account` secara default dan menghapus intended session yang menargetkan `/dashboard` (403) |
+| B09 | Diperbaiki | f97a892 | NavigationAndActionPermissionsTest | Tombol "Koreksi" di `payrolls/show.blade.php` hanya tampil bila `status !== 'paid'` dan periode payroll belum terkunci (`!isPeriodLocked`) |
+| B10 | Diperbaiki | f97a892 | NavigationAndActionPermissionsTest | Tombol "Buka Kembali" dan form dialog `reopen-dialog` di `payrolls/period-show.blade.php` hanya tampil untuk role `super_admin` dan `company_admin` (disembunyikan dari `manager_hrd`) |
+| A32 | Diperbaiki | f97a892 | NavigationAndActionPermissionsTest | Tautan "Buka audit log" (Tab Riwayat) diproteksi izin `view_audit_logs` dan tautan "Kelola Dokumen" (Tab Dokumen) diproteksi izin `view_shared_files` di `employees/show.blade.php` |
+
