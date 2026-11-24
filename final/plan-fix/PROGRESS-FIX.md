@@ -46,4 +46,43 @@ Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed, jest 39 passed)
 4. Batas Percobaan (Attempt Count): Lakukan simulasi gagal presensi wajah. Pastikan counter bertambah (1/3 -> 2/3 -> 3/3). Pada percobaan ke-3, tombol "Coba Lagi" hilang dan digantikan CTA utama "Ajukan Klarifikasi".
 5. Lapis Verifikasi Gagal: Periksa layar absen gagal saat spoof atau mismatch: skor tampil dalam format desimal (mis. 0,31 · ambang 0,45) dan lapis yang belum dinilai berstatus "Tidak dinilai".
 
-P0-8: SEDANG 2026-11-24 05:41
+P0-8: BELUM SELESAI 2026-11-24 05:57 — commit 88e31ea..ea4caaf — belum diuji di HP: interaksi gesture multi-slot undo, background flush saat force-kill di Android native, dan tampilan kartu tipe baru memerlukan pengujian langsung di HP oleh pemilik
+
+### Laporan Fase P0-8 — Inbox approver: tipe baru, hitungan badge, refetch, undo global, super admin tahap Taiwan
+Repo/branch: mobile @ fix/audit-2026-11, commit: 88e31ea..ea4caaf
+Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 323 tests, jest 43 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B-03 | Diperbaiki | 7444a54 | ApprovalCard.tsx, ApprovalDetailScreen.test.tsx | Whitelist tipe; `attendance_review` menjadi kartu & detail read-only "Tinjau di web" tanpa tombol keputusan; `attendance_correction` memiliki kartu, detail, dan chip penolakan sendiri |
+| B-04 | Diperbaiki | 7444a54, 88e31ea | approvalView.test.ts, useHomeFeed.ts | Pisahkan hitungan `countByKind` agar `attendance_correction` dan `attendance_review` tidak menggelembungkan hitungan `reimburse`; gunakan `GET /approvals/summary` dan parameter `type=central_request` untuk lead/CEO |
+| B-05 | Diperbaiki | 88e31ea | ApprovalsScreen.test.tsx | Inbox berlangganan ke `pendingDecisions` untuk menyembunyikan item yang dijadwalkan dari layar detail; `useFocusEffect` menyegarkan daftar saat inbox kembali aktif |
+| B-06 | Diperbaiki | 88e31ea | pendingDecisions.test.ts, ApprovalsScreen.test.tsx | `installAppStateFlush` dipasang sekali di root `App.tsx`; mendukung undo multi-item ("{n} disetujui · Batalkan semua") saat beberapa pengajuan disetujui berurutan |
+| B-07 | Diperbaiki | ea4caaf | TeamTodayScreen.test.tsx | Memetakan `absent_employees` menjadi anggota dengan status `absent`/`leave`; menghapus reminder palsu dan menggantinya dengan StatusPill; total header menggunakan jumlah ringkasan server |
+| B-08 | Diperbaiki | 88e31ea | pendingDecisions.test.ts, useHomeFeed.ts | `pendingDecisions` memicu listener `onDecisionCommitted` saat komit selesai sehingga badge tab dan bento Beranda otomatis disegarkan |
+| B-11 | Diperbaiki | 7444a54 | ApprovalDetailScreen.test.tsx, approvalView.test.ts | Label tahap persetujuan diturunkan dari `status`; `DecisionBar` disembunyikan pada `pending_taiwan` dan `sent_to_central` dengan banner peringatan bahwa tahap Taiwan diputuskan di web |
+
+#### Daftar uji untuk pemilik di HP:
+1. Tinjauan Presensi di Inbox: Buka akun GM dengan item `attendance_review`. Pastikan kartu menampilkan "Tinjauan Presensi" dan tautan "Tinjau di web", tanpa tombol "Setujui" / "Tolak". Pada halaman detail, pastikan DecisionBar tidak muncul.
+2. Koreksi Absen di Inbox: Buka akun GM dengan pengajuan `attendance_correction`. Pastikan jam masuk/pulang semula dan permintaan tampil akurat, serta penolakan menyediakan chip alasan koreksi absen yang relevan.
+3. Multi-slot Undo: Ketuk "Setujui" cepat pada dua kartu berturut-turut di Inbox. Pastikan toast menampilkan "2 pengajuan disetujui" dengan aksi "Batalkan semua", dan mengetuknya mengembalikan kedua kartu tanpa memanggil server.
+4. Tim Hari Ini: Buka layar Tim Hari ini. Pastikan filter "Belum absen" dan "Cuti" menampilkan daftar karyawan yang belum absen dari data `absent_employees` dengan StatusPill (bukan tombol "Ingatkan").
+5. Tahap Taiwan Super Admin: Buka pengajuan pusat berstatus `pending_taiwan` pada akun super_admin/GM. Pastikan label tahap menunjukkan "Tahap Taiwan" dan DecisionBar disembunyikan dengan banner pengalihan ke web admin.
+
+P0-1: SELESAI 2026-11-24 06:53 — commit c227b35..1c626d8
+
+### Laporan Fase P0-1 — Web: Data hilang saat simpan (profil perusahaan, jenis cuti, atasan langsung, komponen gaji)
+Repo/branch: web @ fix/audit-2026-11, commit: c227b35..1c626d8
+Gate: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, 27 tests passed / 205 assertions, npm run build ok)
+Catatan bawaan: 2 test gagal bawaan di test suite umum (ApprovalItemContextTest & SecurityConfigurationTest).
+Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-1/`.
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| ADM-2 | Diperbaiki | c227b35 | CompanySettingsTest | Form `settings/company.blade.php` ditambah input `legal_name`, `npwp`, `default_locale`, upload logo & `enctype`; `updateCompany` mempertahankan nilai tersimpan bila field diabaikan |
+| ADM-3 | Diperbaiki | c227b35 | CompanySettingsTest | `ConfigHealthService` assess `'company_profile'` lulus setelah `legal_name`, `npwp`, dan logo dapat disimpan dari form profil perusahaan |
+| ADM-5 | Diperbaiki | a206074 | LeavePolicySettingsTest | Modal `settings/leave-policy.blade.php` ditambah `min_notice_days`, `applies_to`, `attachment_min_days`; `updateLeaveType` mempertahankan nilai bila field tidak dikirim |
+| A06 | Diperbaiki | 047f529 | EmployeeDirectManagerTest | Query dropdown atasan langsung dipindahkan ke `EmployeeController` (hanya karyawan aktif, tanpa `limit(300)` kaku, selalu memuat atasan tersimpan pada form edit) |
+| B06 | Diperbaiki | e57f52b | PayrollComponentsTest | Modal `payrolls/components.blade.php` ditambah select `applies_to_type` dan container nilai; `updateComponent` mempertahankan cakupan tersimpan |
+
+

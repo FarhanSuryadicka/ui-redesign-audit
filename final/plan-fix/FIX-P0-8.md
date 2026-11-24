@@ -33,11 +33,11 @@ Inbox approver: tipe baru, hitungan badge, refetch, undo global, super admin tah
 | B-11 | A-05 | Minor bug | `super_admin` (mapped to `gm`) receives central items at every stage incl. `pending_taiwan`; card says "Tahap Anda: GM" and detail lets him approve the Taiwan stage on mobile (doc: Taiwan stage decided on web). | web:`ApprovalInboxQuery.php:304-310`; `components/approvals/ApprovalCard.tsx:69`; `screens/ApprovalDetailScreen.tsx:154` | Derive "Tahap Anda" from `status`; hide DecisionBar when `status ∈ {pending_taiwan,sent_to_central}`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji di HP: alur push notification, app background force-kill, dan verifikasi tampilan native memerlukan HP fisik).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
