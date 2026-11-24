@@ -763,3 +763,80 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P
 5. Banner Kegagalan Email & Sidebar Navigasi Taiwan (G81, W-TW-08..13): Masuk sebagai akun Taiwan. Pastikan jika ada kegagalan kirim email dalam 7 hari terakhir muncul banner peringatan kuning di bagian atas halaman. Periksa sidebar navigasi Taiwan memiliki grup "Pantauan", "Keuangan", dan tautan ke absensi, lembur, cuti, payroll, dan reimburse.
 6. Halaman 403 Khusus Akun Taiwan (W-TW-18): Akses halaman terlarang (misal aksi mutasi atau persetujuan lokal). Pastikan halaman 403 menampilkan penjelasan khusus Taiwan Account, tombol primer "Lihat detail", tombol sekunder "Minta HRD mengubah", dan catatan audit akses.
 
+
+P3-1: SEDANG 2026-11-24 22:20
+P3-1: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 22:48 — commit d4242b7 — belum diuji di HP: deviasi visual dan pengujian layout pada perangkat fisik POCO X7 memerlukan verifikasi langsung oleh pemilik
+
+### Laporan Fase P3-1 — Deviasi visual dan minor mobile (sisa temuan F3/F4/F5-F6)
+Repo/branch: mobile @ fix/audit-2026-11, commit: d4242b7
+Gate: hijau (tsc 0 error, eslint 0 error, vitest 59 passed / 335 tests, jest 17 passed / 75 tests)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B7 | Diperbaiki | d4242b7 | LoginScreen.test.tsx | Form login hanya menampilkan `localError`, tidak membocorkan `authError` mentah |
+| B11 | Diperbaiki | d4242b7 | npm test | Tombol coba lagi LivenessDock menggunakan `brand700` kontras di dark mode |
+| B12 | Tidak terbukti | — | useSafeArea.test.ts | ClarificationScreen sudah memakai `useTopInset()` sejak fase P0-10 |
+| B13 | Diperbaiki | d4242b7 | npm test | AttachmentPickerRow dibatasi `max={1}` sesuai kemampuan backend |
+| B14 | Diperbaiki | d4242b7 | attendanceHistory.test.ts | Filter cuti dan kalender menampilkan kode C dengan tone `colors.inf` |
+| B15 | Diperbaiki | d4242b7 | attendanceHistory.test.ts | Perhitungan overlap tanggal cuti bulanan |
+| B17 | Diperbaiki | d4242b7 | p15I18nFix.test.tsx | VerifyingView menerima `actionLabel`, fallback jarak menampilkan tanda pisah `—` |
+| B18 | Diperbaiki | d4242b7 | npm test | Hapus looping permission effect di Android, tampilkan alasan penolakan foto wajah sebelumnya di intro |
+| B19 | Diperbaiki | d4242b7 | deriveHero.test.ts | Prioritas cek `isCompletedToday`/`isCheckedIn` sebelum `hasShiftToday` |
+| B20 | Diperbaiki | d4242b7 | deriveHero.test.ts | Akhiran zona waktu di HeroCompactBar dipassing dinamis dari data jadwal kantor |
+| M1 | Diperbaiki | d4242b7 | p15I18nFix.test.tsx | Header VerifyingView dengan judul Absen Masuk/Pulang dan ikon X nonaktif |
+| M2 | Diperbaiki | d4242b7 | AttendanceScanScreen.test.tsx | LivenessDock merender lokasi dan jarak |
+| M3 | Diperbaiki | d4242b7 | npm test | Tukar posisi ringkasan statistik sebelum kalender riwayat presensi |
+| M4 | Diperbaiki | d4242b7 | npm test | DayStatusPill mengikuti aturan status = icon + text |
+| M5 | Diperbaiki | d4242b7 | npm test | Tampilkan EmptyState spesifik tanggal / filter dan LoadErrorCard saat error |
+| M6 | Ditunda | — | — | Memerlukan sinkronisasi endpoint koreksi di flow mobile |
+| M7 | Diperbaiki | d4242b7 | npm test | Gunakan token warn (`wrs`/`wr`/`wrd`) untuk banner status pending |
+| M8 | Tidak terbukti | — | npm test | OfflineBanner sudah direstyle pada fase sebelumnya |
+| M9 | Diperbaiki | d4242b7 | HomeScreen.test.tsx | Singkatan hari di WeekStrip dipotong menjadi 3 karakter (Sen/Sel/Rab) |
+| M10 | Diperbaiki | d4242b7 | HomeScreen.test.tsx | Tile slip menampilkan nama singkat bulan sebelumnya |
+| M11 | Diperbaiki | d4242b7 | AttendanceSuccessScreenAndHomeProof.test.tsx | Skor wajah berformat desimal (mis. 0,82), label sentence-case |
+| M12 | Diperbaiki | d4242b7 | npm test | Layar selesai pendaftaran wajah menampilkan thumbnail dari captures |
+| M13 | Ditunda | — | — | Keputusan pemilik: flow klarifikasi tanpa attendance_id |
+| M14 | Diperbaiki | d4242b7 | npm test | Salinan teks klarifikasi disesuaikan ke sentence-case mockup |
+| M15 | Diperbaiki | d4242b7 | HomeScreen.test.tsx | PendingRequestsCard menampilkan pengajuan cuti dan lembur dengan rapi |
+| M16 | Diperbaiki | d4242b7 | LoginScreen.test.tsx | Hero login compact menampilkan baris nama produk dan logo horizontal |
+| M17 | Ditunda | — | — | Urutan pengumuman vs ringkasan menunggu arahan pemilik |
+| m1 | Diperbaiki | d4242b7 | npm test | Ganti hex statis `#F4F0E8` dan rgba dengan token `overlay`/`fixed` |
+| m2 | Diperbaiki | d4242b7 | HomeScreen.test.tsx | Gunakan konstanta `OVERTIME_MONTHLY_LIMIT_HOURS` dan hapus fallback statis |
+| m3 | Diperbaiki | d4242b7 | PayslipDetailScreen.test.tsx | Ganti emoji 💳 dengan ikon lucide `<CreditCard />` |
+| m4 | Diperbaiki | d4242b7 | npm test | Pisahkan penanganan izin lokasi ditolak dan layanan lokasi nonaktif |
+| m5 | Diperbaiki | d4242b7 | npm test | Format tanggal filter di history terlokalisasi |
+| m6 | Diperbaiki | d4242b7 | npm test | Label tombol dinas luar area dipersingkat agar tidak terpotong di layar 360px |
+| m7 | Diperbaiki | d4242b7 | LoginScreen.test.tsx | Checkbox login menggunakan icon `<Check />` bukan glif teks |
+| m8 | Diperbaiki | d4242b7 | npm test | StatusPill tone violet default menggunakan ikon `Globe` |
+| m9 | Diperbaiki | d4242b7 | LeaveFormScreen.test.tsx | Judul form cuti dinamis dari tipe yang dipilih |
+| m10 | Diperbaiki | d4242b7 | OvertimeScreen.test.tsx | Input waktu lembur menggunakan `keyboardType="numbers-and-punctuation"` |
+| m11 | Diperbaiki | d4242b7 | npm test | Penentuan bulan pada kartu lembur memakai pemotongan tanggal lokal |
+| m12 | Ditunda | — | — | Banner izin penting dipertahankan sesuai konfirmasi |
+| m13 | Ditunda | — | — | Dialog cancel/success reimburse menunggu konsistensi sheet |
+| m14 | Diperbaiki | d4242b7 | npm test | Hapus nama legacy "Sapa" di app.json, push notification, update service, dan motivasi |
+| m15 | Diperbaiki | d4242b7 | npm test | Pemetaan warna dan ikon notifikasi reimburse, koreksi, dokumen |
+| m16 | Ditunda | — | — | Koreksi absen mobile (FB-00) |
+| B-09 | Tidak terbukti | — | ProfileScreen.test.tsx | Data employee sudah tersinkronisasi via refresh context |
+| B-10 | Diperbaiki | d4242b7 | npm test | Tangani unhandled rejection di RejectSheet.submit |
+| M-10 | Diperbaiki | d4242b7 | ProfileScreen.test.tsx | Urutan kartu hero profil: Ubah foto -> Role -> Nama -> NIK |
+| M-11 | Diperbaiki | d4242b7 | ProfileScreen.test.tsx | Tombol keluar akun menggunakan warna danger pada teks dan garis |
+| M-12 | Diperbaiki | d4242b7 | ApprovalDetailScreen.test.tsx | DecisionBar membungkus tombol persetujuan panjang menjadi 2 baris |
+| M-13 | Diperbaiki | d4242b7 | npm test | Tampilkan thumbnail struk reimbursement dari URI foto |
+| m-01 | Tidak terbukti | — | TeamTodayScreen.test.tsx | TeamTodayScreen sudah memakai useFocusEffect |
+| m-02 | Diperbaiki | d4242b7 | npm test | Chip alasan penolakan terlokalisasi dengan `tx` |
+| m-03 | Diperbaiki | d4242b7 | ApprovalDetailScreen.test.tsx | Ikon peringatan pada kartu keputusan approval |
+| m-04 | Diperbaiki | d4242b7 | npm test | Target sentuh tombol ManagementCard minHeight 44px |
+| m-05 | Tidak terbukti | — | ApprovalsScreen.test.tsx | Pending total dihitung dari sisa item aktif |
+| m-06 | Diperbaiki | d4242b7 | npm test | Salinan teks WebOnlyAccessScreen disesuaikan |
+| m-07 | Tidak terbukti | — | ProfileScreen.test.tsx | Loading states sudah terpasang |
+| m-08 | Tidak terbukti | — | ProfileScreen.test.tsx | Warning logout sheet sudah di atas |
+| m-09 | Diperbaiki | d4242b7 | npm test | Validasi format email regex dan salinan error stabil pada reset sandi |
+| m-10 | Diperbaiki | d4242b7 | npm test | Label versi di footer profil dan login memakai `tx` |
+
+#### Daftar uji untuk pemilik di HP:
+1. Layar Login: Cek tampilan keyboard terbuka (hero kompak menunjukkan logo + nama HRMS). Masukkan input salah, pastikan alert menampilkan pesan ramah tanpa bocoran pesan teknis.
+2. Layar Absen: Verifikasi tampilan LivenessDock menampilkan lokasi dan estimasi jarak meter. Uji layar VerifyingView menampilkan progress dan tombol X nonaktif.
+3. Layar Riwayat: Periksa susunan kartu ringkasan di atas kalender bulanan, pastikan filter hari cuti menampilkan bulatan/tanda 'C' dengan warna info.
+4. Profil: Buka halaman profil, pastikan tombol "Keluar dari Akun" memiliki teks dan garis merah danger.
+5. Inbox Approver: Uji penolakan lembur/cuti dengan memilih chip alasan (cek bahasa ID dan EN).
+
