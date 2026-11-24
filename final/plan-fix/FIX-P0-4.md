@@ -34,11 +34,11 @@ Area /platform/* super admin: 12 view tidak ada. Perbaiki **hanya** temuan yang 
 | VWS-40 | Platform (semua rute `/platform/*`) | Bug | Perilaku nyata untuk super_admin: `/platform/dashboard` = JSON mentah di halaman putih; semua rute `/platform/*` lain = HTTP 500 (`View [platform.xxx] not found`). Tidak ada tautan sidebar menuju rute ini, jadi pengguna hanya menemuinya lewat URL/API, tetapi seluruh modul W-SA-03/04/05/06/07/09/10/11/12/13/14 versi mockup tidak ada satu pun yang berjalan. | real-super_admin-d-light-platform.plans-500.png; real-super_admin-d-light-platform.dashboard-json.png | Buat `resources/views/platform/*` (lihat F02) atau arahkan rute ke view `companies/users/roles` yang ada; minimal ganti 500 dengan 404/redirect. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

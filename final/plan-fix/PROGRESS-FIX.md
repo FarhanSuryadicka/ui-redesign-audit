@@ -143,3 +143,29 @@ Screenshot: 20 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 
 
 
+
+P0-4: SELESAI 2026-11-24 07:51 — commit d83f946..8dfc984
+
+### Laporan Fase P0-4 — Area /platform/* super admin: 12 view tidak ada
+Repo/branch: web @ fix/audit-2026-11, commit: d83f946..8dfc984
+Gate: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, 44 tests passed / 229 assertions, npm run build ok)
+Catatan bawaan: 2 test gagal bawaan di test suite umum (ApprovalItemContextTest & SecurityConfigurationTest).
+Screenshot: 48 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-4/`:
+- `W-SA-05-plans_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-02-tenants_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-03-tenants-wizard_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-04-tenants-detail_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-06-users_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-07-users-detail_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-10-roles-matrix_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-11-audit_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-13-status_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-12-integrations_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-14-settings_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SA-banners_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| F02 | Diperbaiki | d83f946, 8dfc984 | PlatformViewsTest | Membangun seluruh 12 view di `resources/views/platform/` (plans, tenants index/wizard/show, users index/show, roles matrix, audit, status, integrations, settings, banners) dan mendaftarkan rute `tenants.index` |
+| VWS-40 | Diperbaiki | d83f946 | PlatformViewsTest | Mengubah `PlatformDashboardController::index` agar permintaan browser dialihkan ke `/dashboard` (dashboard platform super admin) alih-alih menghasilkan JSON mentah di halaman putih |
+
