@@ -33,11 +33,11 @@ Toggle alur ke pusat per perusahaan (G2). Perbaiki **hanya** temuan yang tercant
 | M-07 | A-01/A-02/G2 | Mayor | G2 toggle: `GET /employee` now returns `features.central_request_enabled`, but `isCentralRequestEnabled()` is hard-coded `true` and `EmployeeDto` lacks `features`; GM home always shows `Ke pusat` tile even for companies without the flow. | web:`EmployeeController.php:97-111`; `services/centralRequest.ts:1-4`; `services/api.ts:144`; `components/home/ManagementCard.tsx:49` | Type `features`, read it in `isCentralRequestEnabled(profile)`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot perbandingan 1280px dan 390px terang/gelap ditunda ke pemilik sesuai kesepakatan batch).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

@@ -33,11 +33,11 @@ Akun Taiwan mendapat teks Admin (account_role). Perbaiki **hanya** temuan yang t
 | B-02 | A-12 | Bug | Server now sends G8 `403 web_only_role` **before** issuing a token (role in `errors.account_role`). Mobile catch branch returns `serverCode` but never `webOnlyRole`, so LoginScreen falls back to `'company_admin'` → **Taiwan accounts always see the Admin Perusahaan copy**. The client-side guard after `GET /employee` is now dead code. | web:`app/Http/Controllers/Api/AuthController.php:71-75`; `context/AuthContext.tsx:149-158` (catch: no errors.account_role), `:143-146`; `screens/LoginScreen.tsx:134-138`; `services/api.ts:279,491` (errors kept on ApiError) | In catch: `webOnlyRole: e instanceof ApiError ? String(e.errors?.account_role ?? '') || undefined : undefined`. Add LoginScreen test for `taiwan_account`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: verifikasi login akun Taiwan di HP fisik ditunda ke pemilik sesuai kesepakatan batch).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

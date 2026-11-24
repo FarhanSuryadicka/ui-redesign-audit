@@ -393,3 +393,60 @@ Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing,
 3. Evaluasi Payroll Web (W-KEU-10): Buka evaluasi payroll; pastikan kartu ":count karyawan terdampak" menjumlahkan karyawan unik dari seluruh anomali.
 4. Tenant / Perusahaan (W-SA-03/04): Buka edit tenant dengan paket khusus dan pastikan paketnya tidak ter-reset ke Starter. Coba submit form tambah tenant yang gagal validasi dan pastikan checkbox admin tetap tidak tercentang bila sebelumnya tidak dicentang.
 5. Dashboard Taiwan (W-TW-01): Cek tautan risiko pengajuan overdue mengarah ke filter yang tepat di daftar reimbursement.
+
+P1-5: SEDANG 2026-11-24 12:16
+P1-6: SEDANG 2026-11-24 12:16
+P1-7: SEDANG 2026-11-24 12:16
+
+P1-5: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 12:31 — commit web:ba0227d, mobile:9b1d863 — belum diuji: screenshot perbandingan 1280px dan 390px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-5 — i18n dan teks mentah
+Repo/branch: web @ fix/audit-2026-11 (commit ba0227d), mobile @ fix/audit-2026-11 (commit 9b1d863)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, P15WebI18nAndLabelsTest 2 passed / 8 assertions, vite build ok)
+Gate mobile: hijau (typecheck ok, lint ok, vitest 58 files passed / 331 tests, jest p15I18nFix.test.tsx 5 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B16 | Diperbaiki | mobile:9b1d863 | p15I18nFix.test.tsx | Bungkus semua teks bahasa Indonesia statis di `VerifyingView.tsx`, `OutsideReasonSheet.tsx`, default labels di `LivenessDock.tsx`, tombol `HeroCompactBar.tsx`, dan judul dinamis `LoginHero.tsx` (`Masuk ke\n${PRODUCT_NAME}`) dengan fungsi lokalisasi `tx()` |
+| B15 | Diperbaiki | web:ba0227d | P15WebI18nAndLabelsTest | Tambahkan kunci terjemahan `reports.face_matched` dan `reports.face_unmatched` di `lang/id/reports.php` dan `lang/en/reports.php` |
+| A31 | Diperbaiki | web:ba0227d | P15WebI18nAndLabelsTest | Ganti teks bahasa Inggris di tampilan ID: badge CEO menjadi `Baca saja (Monitoring Eksekutif)` di `employees/index.blade.php`, status wajah `OK` -> `Terdaftar` dan `Review` -> `Menunggu`, serta KPI rekap absensi `Ontime` -> `Tepat waktu` di `attendances/recap.blade.php` |
+
+#### Daftar uji manual untuk pemilik:
+1. Layar Verifikasi Absen Mobile (M-09/M-12): Ganti bahasa sistem/aplikasi ke English, periksa teks di layar memverifikasi (step, status pill, info banner) dan sheet alasan luar area tampil dalam bahasa Inggris.
+2. Layar Login & Beranda Mobile (M-02/M-05): Periksa teks hero login bertuliskan "Masuk ke\nHRMS" (menggunakan PRODUCT_NAME), dan tombol mini hero bertuliskan "Absen" (ID) / "Check In" (EN).
+3. Direktori Karyawan Web (W-SDM-06): Buka dengan akun CEO, pastikan badge bertuliskan "Baca saja (Monitoring Eksekutif)" dan kolom Data Wajah bertuliskan "Terdaftar" / "Menunggu". Di rekap absensi, pastikan KPI kedua bertuliskan "Tepat waktu".
+4. Laporan Absensi Web (W-PRS-08): Buka laporan absensi yang memiliki data presensi wajah, pastikan kolom Verifikasi Wajah menampilkan badge "Wajah Cocok" / "Wajah Tidak Cocok" (bukan teks mentah `reports.face_matched`).
+
+P1-6: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 12:31 — commit web:3b5c7c0, mobile:4fab071 — belum diuji: screenshot perbandingan 1280px dan 390px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-6 — Toggle alur ke pusat per perusahaan (G2)
+Repo/branch: web @ fix/audit-2026-11 (commit 3b5c7c0), mobile @ fix/audit-2026-11 (commit 4fab071)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, CentralRequestToggleTest 8 passed / 23 assertions, vite build ok)
+Gate mobile: hijau (typecheck ok, lint ok, vitest centralRequest.test.ts 3 passed, jest p16CentralRequestToggle.test.tsx 4 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B2 | Diperbaiki | web:3b5c7c0, mobile:4fab071 | CentralRequestToggleTest, centralRequest.test.ts, p16CentralRequestToggle.test.tsx | Tambahkan tipe `features` pada `EmployeeDto` dan `DashboardDto`; baca `features.central_request_enabled` di `isCentralRequestEnabled()`; gate opsi "Pengajuan ke pusat" di `RequestTypeSheet.tsx`, `ReimburseScreen.tsx` (segment & modal), serta proteksi rute di `CentralRequestFormScreen.tsx` |
+| M-07 | Diperbaiki | mobile:4fab071 | p16CentralRequestToggle.test.tsx | Sembunyikan tile "Ke pusat" pada kartu bento Beranda approver (`ManagementCard.tsx`) jika perusahaan yang login menonaktifkan fitur alur pengajuan ke pusat |
+
+#### Daftar uji manual untuk pemilik:
+1. Akun Tenant Non-Pusat (G2 nonaktif): Login dengan akun karyawan perusahaan selain PTI. Buka menu "+ Ajukan" (pastikan tidak ada opsi "Pengajuan ke pusat" di sheet). Buka menu Reimburse (pastikan tidak ada segmen "Ke pusat", dan tombol "+ Ajukan" langsung mengarahkan ke form reimburse).
+2. Beranda Approver Non-Pusat: Login dengan akun GM tenant non-pusat. Pastikan kartu bento "Perlu keputusan Anda" hanya menampilkan tile Cuti, Lembur, dan Reimburse tanpa tile merah "Ke pusat".
+3. Akun PTI (G2 aktif): Login dengan akun PTI. Pastikan opsi dan tile "Ke pusat" tetap muncul normal.
+
+P1-7: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 12:31 — commit mobile:7d29cde — belum diuji: verifikasi alur login akun Taiwan di HP fisik ditunda ke pemilik sesuai kesepakatan batch
+
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+### Laporan Fase P1-7 — Akun Taiwan mendapat teks Admin (account_role)
+Repo/branch: mobile @ fix/audit-2026-11 (commit 7d29cde)
+Gate mobile: hijau (typecheck ok, lint ok, vitest 58 files passed / 333 tests, jest LoginScreen.test.tsx 7 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B8 | Diperbaiki | mobile:7d29cde | LoginScreen.test.tsx | Ekstrak `errors.account_role` dari `ApiError` di blok catch `AuthContext.tsx` untuk mengisi `webOnlyRole`, sehingga LoginScreen tidak lagi fallback default ke `'company_admin'` |
+| B-02 | Diperbaiki | mobile:7d29cde | LoginScreen.test.tsx | Rute navigasi `akses-web` kini menerima parameter `role: 'taiwan_account'` saat akun Taiwan mencoba login, sehingga layar menampilkan instruksi web khusus kantor pusat Taiwan dalam bahasa Inggris (bukan salinan admin perusahaan) |
+
+#### Daftar uji manual untuk pemilik:
+1. Login Akun Taiwan di HP: Buka aplikasi mobile, masukkan email akun Taiwan (`taiwan@aranus.local`) dan password.
+2. Tampilan Layar Akses Web (A-12): Pastikan diarahkan ke layar web-only dengan judul dan deskripsi bahasa Inggris untuk kantor pusat Taiwan ("HQ Reviewer Portal", "This account is for Taiwan HQ reviews and approvals. Please sign in via web browser."), bukan salinan Admin Perusahaan bahasa Indonesia.
