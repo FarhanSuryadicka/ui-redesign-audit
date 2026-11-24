@@ -29,11 +29,11 @@ Data asli di layar absen dan Beranda. Perbaiki **hanya** temuan yang tercantum d
 | B10 | M-05/M-07 | Bug | While face status is loading, or when `/face/status` fails offline, approved users see "Wajah Anda Belum Terdaftar". The pending text "Dikirim hari ini" is hard-coded even though `updated_at` exists. | FaceStatusBanner.tsx:18-24, 52. DataContext.tsx:19, 37 (stays null on error). | Return null when `faceStatus==null`. Format the date from `updated_at`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot perbandingan 390px terang/gelap dan pengujian di HP ditunda ke pemilik sesuai kesepakatan batch).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

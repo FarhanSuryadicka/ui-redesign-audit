@@ -304,3 +304,42 @@ Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing,
 1. Layar Akun Karyawan (W-KRY-01): Cek kartu sambutan "Absen, cuti, dan slip gaji..." memiliki gradien merah di mode gelap & terang dan teks putih terbaca.
 2. Responsif Desktop 1280px: Buka Kebijakan Cuti, Audit Log, Lembur, Payroll, dan Tenant (Perusahaan). Pastikan tidak ada kolom tabel atau tombol Aksi yang terpotong di tepi kanan.
 3. Responsif Mobile 375px: Buka halaman dengan topbar, pastikan crumb tidak meluap, tombol navigasi tidak bertumpuk, dan kartu vertikal tersusun rapi.
+
+
+P1-1: SEDANG 2026-11-24 10:09
+P1-2: SEDANG 2026-11-24 10:09
+
+P1-1: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 10:16 — commit web:10948c7, mobile:ed7e4df — belum diuji: screenshot perbandingan 1280px dan 390px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-1 — Data palsu dan branding (BCA/4821, PTI HRMS, Perseverance, Sapa, 中文)
+Repo/branch: web @ fix/audit-2026-11 (commit 10948c7), mobile @ fix/audit-2026-11 (commit ed7e4df)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, P1FakeDataAndBrandingFixTest 3 passed / 18 assertions, vite build ok)
+Gate mobile: hijau (typecheck ok, lint ok, PayslipDetailScreen.test.tsx 2 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B10 | Diperbaiki | ed7e4df | PayslipDetailScreen.test.tsx | Sembunyikan baris transfer bank di `PayslipDetailScreen.tsx` bila `bank_name` dan `bank_account_number` tidak tersedia |
+| B11 | Diperbaiki | ed7e4df | PayslipDetailScreen.test.tsx | Ganti hardcoded "PTI HRMS" dengan token produk `PRODUCT_NAME` di footer disclaimer `PayslipDetailScreen.tsx` |
+| B08 | Diperbaiki | 10948c7 | P1FakeDataAndBrandingFixTest | Hapus fallback BCA, ••••4821, dan alamat palsu di `payrolls/slip.blade.php`, `payrolls/pdf.blade.php`, dan `reimbursements/show.blade.php`, tampilkan "Rekening: belum diisi" / "—" |
+| F37 | Diperbaiki | 10948c7 | P1FakeDataAndBrandingFixTest | Hapus teks Chinese `請款單 / ` pada template A4 cetak `reimbursements/print.blade.php` dan `lang/en.json` (menjadi `PAYMENT REQUISITION`) |
+
+#### Daftar uji manual untuk pemilik:
+1. Detail Slip Gaji Mobile (M-40): Buka slip gaji untuk karyawan yang belum memiliki data bank; pastikan baris transfer disembunyikan dan teks disclaimer bertuliskan "HRMS" (bukan PTI HRMS).
+2. Cetak Form Reimburse A4 Web (W-TW-03): Buka cetak voucher pengajuan reimburse, pastikan judul header dalam Bahasa Inggris `PAYMENT REQUISITION` tanpa teks Mandarin.
+3. Detail Payroll & PDF Web (W-KEU-11): Buka slip web dan cetak PDF untuk akun tanpa rekening bank; pastikan menampilkan "Rekening: belum diisi" tanpa teks BCA / TB Simatupang.
+
+P1-2: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 10:19 — commit 97b01b3 — belum diuji: verifikasi visual di perangkat HP fisik ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-2 — Data asli di layar absen dan Beranda
+Repo/branch: mobile @ fix/audit-2026-11 (commit 97b01b3)
+Gate mobile: hijau (typecheck ok, lint ok, AttendanceSuccessScreenAndHomeProof.test.tsx 6 passed, HomeScreen.test.tsx 4 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B6 | Diperbaiki | 97b01b3 | AttendanceSuccessScreenAndHomeProof.test.tsx | Gunakan detik dari `recorded_at`, akurasi GPS riil dari `location_accuracy` (sembunyikan bila kosong), format jam durasi kerja riil saat check-out, dan shift dari `resolveWorkSchedule` di `AttendanceSuccessScreen.tsx` |
+| B9 | Diperbaiki | 97b01b3 | AttendanceSuccessScreenAndHomeProof.test.tsx | Sembunyikan tile Alpa dari `MonthSummaryCard.tsx` saat `absentCount` tidak didefinisikan (menghapus nilai buatan 0 di `HomeScreen.tsx`) |
+| B10 | Diperbaiki | 97b01b3 | AttendanceSuccessScreenAndHomeProof.test.tsx | Cegah banner "Wajah Belum Terdaftar" muncul saat `faceStatus === null` (loading/offline error) di `FaceStatusBanner.tsx`, serta format tanggal kirim dari `updated_at` |
+
+#### Daftar uji manual untuk pemilik:
+1. Layar Beranda Mobile (M-05): Saat koneksi offline atau status wajah sedang loading, pastikan banner wajah tidak mendadak muncul menyatakan belum terdaftar. Di kartu ringkasan bulan, pastikan tidak ada tile Alpa bernilai 0 palsu.
+2. Layar Sukses Absen (M-10): Lakukan absen masuk dan keluar; pastikan detik sesuai jam rekaman server, durasi kerja tertera durasi riil saat check-out, dan akurasi GPS menampilkan nilai riil (bukan hardcoded ±5 m).
