@@ -272,3 +272,35 @@ Screenshot: 24 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 | VWS-31 | Diperbaiki | d5d799b | WebMatrixStubAndSettingsFixTest | Membungkus dan merestil formulir `payrolls/settings.blade.php` dan `settings/exchange-rates.blade.php` menggunakan kartu token desain standar (`.card`, `.fl`, `.inp`, `.tbl.dense`, chip/grid 12 bulan), serta menautkan kedua halaman tersebut melalui tombol aksi di `payrolls/components.blade.php` |
 
 CATATAN PEMILIK 2026-11-24: Fase berstatus BELUM SELESAI / KODE SELESAI - UJI MANUAL TERTUNDA (P0-10, P0-7, P0-8, dst.) hanya menunggu screenshot dan uji manual. Semua uji manual dikerjakan pemilik di AKHIR setelah seluruh fase selesai. Agen jangan menunggu atau mengulang fase itu.
+
+P0-12: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 09:57 — commit 9f66c39 — belum diuji: screenshot perbandingan 1280px dan 375px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+### Laporan Fase P0-12 — Web: CSS global (kartu kosong, tabel terpotong, topbar 375 px)
+Repo/branch: web @ fix/audit-2026-11 (commit 9f66c39)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, GlobalCssAndLayoutFixTest 13 passed / 41 assertions, vite build ok)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| VWU-01 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | Tambahkan `:not(.welcome)` pada `.card` di `app.css` dan perkuat gradien `.welcome` di `clean-ui.css` |
+| VWU-02 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | Hapus `overflow:hidden` pada kartu pembungkus tabel di `leave-policy`, `reports/attendances`, `reports/payrolls`, dan pastikan `.tbl-wrap` memiliki `overflow-x: auto` |
+| VWU-04 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | Media query `@media (max-width:860px)` di akhir `clean-ui.css` untuk `.topbar`, crumb truncation, dan sembunyikan span tombol action |
+| VWU-05 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | Tumpuk langkah vertikal `.flow.dec` di <600px, flex-wrap pada `.chkli`, tombol 100% width, min-width 0 pada kartu nilai |
+| VWS-02 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `employees/index`: hilangkan min-width kaku, gabungkan NIK di bawah nama karyawan, gunakan `.tbl.dense.tight` |
+| VWS-15 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `overtimes/index`: pindahkan rail samping jam lembur ke bawah tabel (lebar penuh), judul dipersingkat |
+| VWS-16 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `leave_requests/index`: pasang kalender strip mingguan (`.wk7`) sesuai mockup W-WKT-10 dan modal/toggle expand bulanan |
+| VWS-21 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `payrolls/index`: ubah grid 2 kolom menjadi tabel 1 kolom penuh, pindahkan KPI/evaluasi ke grid bawah, tautan nama netral `--ink` |
+| VWS-25 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `payrolls/evaluation`: perbaiki sentence case judul, tombol evaluasi sekunder `.btn.ghost.sm` |
+| VWS-28 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `reimbursements/show`: stepper flex-wrap, lengkapi kartu ringkasan status 4 tahap dengan info PIC dan estimasi TWD |
+| VWS-29 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `reimbursements/index`: chip ke pusat menggunakan warna violet `vi`, tab indicator aktif, padding kanan tabel |
+| VWS-33 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `reports/attendances` & `reports/payrolls`: hapus `overflow:hidden`, tombol PDF menjadi `.btn.ghost` |
+| VWS-34 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `audit-logs/index`: tabel lebar penuh, aktivitas terbaru & entitas teratas di bawah tabel, judul "Audit log" |
+| VWS-38 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `announcements/create`: perbaiki rule `.req` dan `em` agar asterisk wajib tetap inline dan tidak membuat baris baru |
+| VWS-41 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `companies/index`: sesuaikan kolom tabel dengan mockup W-SA-02, tampilkan kuota karyawan dengan peringatan, padding kanan aksi |
+| VWS-43 | Diperbaiki | 9f66c39 | GlobalCssAndLayoutFixTest | `users/index` & `users/show`: tambahkan terjemahan `'status'`, segmen tab role horizontal scroll, hapus avatar duplikat di show |
+
+#### Daftar uji untuk pemilik:
+1. Layar Akun Karyawan (W-KRY-01): Cek kartu sambutan "Absen, cuti, dan slip gaji..." memiliki gradien merah di mode gelap & terang dan teks putih terbaca.
+2. Responsif Desktop 1280px: Buka Kebijakan Cuti, Audit Log, Lembur, Payroll, dan Tenant (Perusahaan). Pastikan tidak ada kolom tabel atau tombol Aksi yang terpotong di tepi kanan.
+3. Responsif Mobile 375px: Buka halaman dengan topbar, pastikan crumb tidak meluap, tombol navigasi tidak bertumpuk, dan kartu vertikal tersusun rapi.
