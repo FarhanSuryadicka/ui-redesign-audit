@@ -38,11 +38,11 @@ Super admin: tangguhkan/pulihkan, G66-G75, banner, menu. Perbaiki **hanya** temu
 | F19 | W-SA-09/12/14 | Mayor | `settings._nav`, included on SA pages (roles, integrations, settings), shows tenant-HR tabs to super_admin: Profil perusahaan, Kantor & aturan absen, Jam kerja, Hari libur, Kebijakan cuti, Alur persetujuan, Komponen gaji. The mockup says the SA settings are "hanya global; pengaturan tenant tetap di role Admin Perusahaan". | settings/_nav.blade.php:4-12,16-65; web-superadmin.html:669 note | Hide the tenant tabs when `$canSuperAdmin`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI). (belum diuji: screenshot dan pengujian visual ditunda ke pemilik sesuai kesepakatan batch)
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

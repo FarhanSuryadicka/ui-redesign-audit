@@ -709,3 +709,32 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P
 4. Restyle Reimbursement & Template PDF Bersama (W-PRS-08..10): Buka Laporan Reimbursement (`reports/reimbursements`), pastikan tampilan konsisten dengan header UI modern dan opsi pusat tersembunyi jika toggle nonaktif. Unduh laporan dalam format PDF dan pastikan footer/header memuat nama perusahaan dinamis penyewa saat ini.
 5. Filter & Ekspor Audit Log (W-PRS-11): Buka Audit Logs (`audit-logs`). Periksa chip filter "Mencurigakan" dan "Sistem". Lakukan filter dan klik tombol "Ekspor"; pastikan seluruh parameter URL filter terbawa dan notifikasi toast info muncul saat rentang tanggal lebih dari 90 hari.
 6. Notifikasi & Halaman Bantuan (W-PRS-13, W-PRS-16): Buka panel notifikasi (`notifications`) untuk memeriksa status persetujuan tertera jelas (nama approver dan waktu). Buka menu Bantuan (`help`), periksa kartu kontak dukungan memuat email dan nomor bantuan dari konfigurasi platform.
+P2-10: SEDANG 2026-11-24 21:45
+
+P2-10: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 21:56 — commit ee9ceb5 — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+
+### Laporan Fase P2-10 — Super admin: tangguhkan/pulihkan, G66-G75, banner, menu
+Repo/branch: web @ fix/audit-2026-11, commit: ee9ceb5
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P210SuperAdminEnhancementsTest 6/6 passed 32 assertions, PlatformViewsTest 2/2 passed 37 assertions, CompanyManagementTest 6/6 passed 27 assertions)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| F08 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menghubungkan modal tangguhkan di `companies/edit.blade.php` ke route `platform.tenants.suspend` (`TenantLifecycleService::suspend`), menyediakan pilihan dropdown `reason`, menampilkan angka dampak pengguna & karyawan `impact()`, opsi kirim email, dan input konfirmasi ketik nama tenant |
+| F09 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menambahkan state tenant ditangguhkan (`alert dg` banner) dan tombol form "Pulihkan tenant" ke `platform.tenants.reactivate` pada `companies/edit.blade.php` |
+| F10 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Memperbarui dashboard super admin `dashboard/_platform.blade.php` membaca `PlatformMetricsService::summary(period)`: KPI tenant aktif/trial/suspended, kapasitas kursi, tabel tenant mendekati batas kuota, status layanan, dan tombol filter 7d/30d/12m & Ekspor |
+| F11 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menambahkan item sidebar navigasi Super Admin "Paket & Kuota" mengarah ke `platform.plans.index` pada `components/sidebar.blade.php` |
+| F12 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menambahkan item sidebar navigasi Super Admin "Status Layanan" mengarah ke `platform.status.index` pada `components/sidebar.blade.php` |
+| F13 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menghubungkan sidebar navigasi "Pengaturan" Super Admin langsung ke `platform.settings.edit` pada `components/sidebar.blade.php` |
+| F14 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Memasang `<x-platform-banner/>` di atas konten utama pada `layouts/app.blade.php` serta restyle menggunakan token desain alert (`alert warn/dg/info`) di `components/platform-banner.blade.php` |
+| F15 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menyelaraskan masking email `PlatformUserService::maskEmail()` pada tabel pengguna `users/index.blade.php` untuk Super Admin |
+| F16 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Mengarahkan tombol header aksi "Matriks izin" di `roles/index.blade.php` ke route `platform.roles.matrix` |
+| F17 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menambahkan kolom "Tenant" pada tabel jejak audit `audit-logs/index.blade.php` khusus untuk peran Super Admin dengan eager-loading `user.company` |
+| F18 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menambahkan tombol form "Uji semua" ke `platform.integrations.test-all` di `settings/integrations.blade.php` |
+| F19 | Diperbaiki | ee9ceb5 | P210SuperAdminEnhancementsTest | Menyembunyikan tab pengaturan internal tenant (Profil perusahaan, Kantor, Jam kerja, Hari libur, Kebijakan cuti, Alur persetujuan) pada `settings/_nav.blade.php` ketika dilihat oleh Super Admin |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Penangguhan & Pemulihan Tenant (W-SA-04): Buka edit tenant (`companies/{id}/edit`). Pastikan tombol "Tangguhkan tenant" membuka modal dialog dengan pilihan alasan dan hitungan pengguna yang terdampak. Ketik nama perusahaan untuk mengaktifkan tombol tangguhkan. Setelah ditangguhkan, periksa apakah banner peringatan merah muncul dan tombol berganti menjadi "Pulihkan tenant".
+2. Dashboard Platform Super Admin (W-SA-01): Buka dashboard dengan akun Super Admin. Pastikan KPI tenant (Aktif, Masa Percobaan, Ditangguhkan, Kapasitas Kursi) tampil dengan benar, tabel tenant mendekati batas kuota muncul bila ada, dan tombol filter rentang waktu (7 hr, 30 hr, 12 bln) serta tombol Ekspor berfungsi.
+3. Banner Pemeliharaan / Insiden Global (G75): Buka halaman banner platform (`platform/banners`) dan buat sebuah banner aktif tipe pemeliharaan atau insiden. Periksa seluruh halaman aplikasi untuk memastikan banner muncul di bagian atas konten dengan gaya token yang sesuai.
+4. Navigasi Sidebar & Matriks Izin (W-SA-05, W-SA-09, W-SA-13): Periksa sidebar akun Super Admin untuk memastikan menu "Paket & Kuota", "Status Layanan", dan tautan langsung "Pengaturan" tersedia. Buka halaman Peran & Izin dan periksa tombol "Matriks izin" mengarahkan langsung ke matriks per modul.
+5. Log Audit Lintas Tenant (W-SA-11): Buka menu Audit Trail (`audit-logs`). Pastikan kolom "Tenant" tampil dan menampilkan nama perusahaan dari pengguna yang melakukan aksi.
