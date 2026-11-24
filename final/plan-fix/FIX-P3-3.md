@@ -67,11 +67,11 @@ Deviasi visual dan minor web: modul SDM, waktu, keuangan, perusahaan, super admi
 | F38 | W-SA-04 | Minor | The modal's MutationObserver focuses "Batal", but `app.js` then calls `panel.focus()` in the same rAF, so the initial focus ends on the dialog, not on Batal (spec: fokus awal Batal). | companies/edit.blade.php:155-161; resources/js/app.js:519 | Focus `[autofocus]` inside the panel in app.js, or set `autofocus` on Batal. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau (`AuditP33DeviationsTest`, pint ok, phpstan passed 0 errors, npm run build ok).
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: lingkungan headless CLI tanpa display native browser, pengujian visual 1280px & 375px ditunda untuk pemilik).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

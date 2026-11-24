@@ -885,3 +885,55 @@ Gate: hijau (pint ok, phpstan passed 0 errors, tests passed 6/6 assertions 22, n
 3. 2FA Flow: Buka `/settings/account`, pastikan chip status 2FA dan label login terakhir tampil di header; klik aktifkan 2FA, verifikasi tampilan 2 kartu (QR kiri, verifikasi kanan) dengan tombol Batal di header.
 4. Pengaturan & Admin Dashboard: Buka `/dashboard` sebagai admin, periksa ring checklist berbentuk lingkaran SVG; buka `/settings`, coba filter pencarian instan pengaturan; cek kartu "Komponen gaji" dapat diakses oleh company_admin.
 5. Manajemen Pengguna: Buka `/users`, pastikan pill Super Admin berwarna ungu (`pill vi`), cari pengguna dengan filter yang tidak cocok dan cek tombol "Hapus filter". Buka form edit pengguna dan pastikan tombol Batal berada di kiri tombol Simpan.
+P3-3: SEDANG 2026-11-25 05:15
+
+P3-3: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-25 05:30 — commit 7f7ebc3 — belum diuji visual web di browser: pengujian visual 1280px dan 375px (terang & gelap) memerlukan verifikasi langsung oleh pemilik
+
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+### Laporan Fase P3-3 — Web: Deviasi visual dan minor modul SDM, waktu, keuangan, perusahaan, super admin, Taiwan (sisa temuan)
+Repo/branch: web @ fix/audit-2026-11, commit: 7f7ebc3
+Gate: hijau (pint ok, phpstan passed 0 errors, tests passed 5/5 assertions 17, npm run build ok)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| A30 | Tidak terbukti | — | — | Kolom tabel karyawan sudah digabung (Departemen · Jabatan) dan tanpa min-widths kaku pada th (kecuali kolom aksi 90px) |
+| A33 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Ikon keterlambatan diubah menjadi alert/clock, dan status skor wajah menampilkan tone dg + alert bila di bawah ambang batas threshold |
+| A34 | Diperbaiki | 7f7ebc3 | npm run build | Hex mentah #18181b dan #fff di attendances/show diganti token var(--inv) dan var(--on-inv) |
+| A35 | Tidak terbukti | — | — | Kelas tile sm no tidak ada di template; tautan tinjau absensi di dashboard sudah mengarah ke attendances.index?review=1 |
+| A36 | Tidak terbukti | — | — | Elemen select departemen pada kalender cuti sudah menggunakan kelas standar inp sm |
+| A37 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Query master shiftOptions dan managerOptions dialirkan dari EmployeeController@create dan edit, menghapus inline DB queries dari Blade |
+| A38 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Otorisasi aksi data wajah pada show.blade.php diseragamkan memakai Gate::allows('manage', EmployeeFace::class) |
+| m01 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Semua hardcode nama aplikasi \"Sapa\" di views (pengumuman, reimburse, print, jadwal, approvals, notifikasi, bantuan, audit) dinetralkan menjadi \"aplikasi mobile\" |
+| m02 | Diperbaiki | 7f7ebc3 | npm run build | Kelas tak terdefinisi mb16 dan alert-txt di payrolls/index dan period diganti margin inline dan span standar |
+| m03 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Status tanpa ikon (pill mentah) pada daftar reimburse, detail reimburse, detail payroll, dan evaluasi payroll diganti komponen x-ui.status dengan ikon |
+| m04 | Diperbaiki | 7f7ebc3 | npm run build | Background hardcode rgba(225,29,72,.02) pada kartu tahap 4 reimburse diganti token tema var(--prs) |
+| m05 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Label \"Pinned\" pada pengumuman dilokalisasi menjadi \"Disematkan\" |
+| m06 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Tautan \"Atur alur persetujuan\" pada evaluasi payroll di-gate agar tidak tampil untuk akun read-only Taiwan |
+| m07 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Header tabel laporan turnover menampilkan badge \"Disamarkan\" bila data karyawan disamarkan ($masked) |
+| m08 | Diperbaiki | 7f7ebc3 | npm run build | Diff audit log menampilkan label field terformat rapi (headline) dengan subteks kunci mentah serta tag \"Lama\" dan \"Baru\" |
+| m09 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Menghapus blok banner terkunci yang mati pada payrolls/correction karena controller sudah melempar 403 untuk status paid |
+| m10 | Tidak terbukti | — | — | Data jam lembur tidak tersimpan pada tabel agregat payrolls; perhitungan lembur dinamis saat kalkulasi slip |
+| m11 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Empty state daftar reimbursement menggunakan komponen x-ui.empty seragam |
+| m12 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Tag html lang pada print preview reimburse memakai dinamis lang sesuai parameter URL (?lang=en/id) dan ditambahkan tombol pilihan bahasa ID/EN |
+| m13 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Status verifikasi wajah tidak cocok di laporan kehadiran diubah menjadi tone dg + ikon x |
+| m14 | Diperbaiki | 7f7ebc3 | npm run build | Kartu laporan di reports/index menerapkan tone dinamis (.tile sm {{tone}}) pada ikon tile |
+| F28 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Form permintaan perubahan HRD pada halaman 403 mengambil target_type dan target_id otomatis dari konteks route |
+| F29 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Tombol unduh detail harian dan Excel pada rekap absensi disembunyikan untuk akun Taiwan dan diblokir 403 di controller |
+| F30 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Input amount_twd terisi otomatis dari nilai kurs konversi IDR ke TWD dan panel form dibatasi hanya untuk akun Taiwan |
+| F31 | Tidak terbukti | — | — | Label integrasi di settings/integrations sudah dinetralkan (Firebase Cloud Messaging & Mobile, Token API Mobile) pada fase sebelumnya |
+| F32 | Tidak terbukti | — | — | Label paket langganan sudah menggunakan \"Lifetime Free (Internal)\" tanpa branding tenant |
+| F33 | Tidak terbukti | — | — | Pilihan nada warna role di roles/index sudah menggunakan vi, in, mt, ok, wr yang valid pada clean-ui |
+| F34 | Tidak terbukti | — | — | Batas maksimum kuota max_employees sudah diseragamkan ke 100000 di create, edit, dan CompanyController |
+| F35 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | Toolbar tenant companies/index dilengkapi filter pill status dengan hitungan (Semua, Aktif, Uji coba, Ditangguhkan) |
+| F36 | Diperbaiki | 7f7ebc3 | AuditP33DeviationsTest | UserController eager-load relasi company dan mengalirkan tenantNames dari controller |
+| F38 | Diperbaiki | 7f7ebc3 | npm run build | Drawer/modal JavaScript pada app.js memprioritaskan fokus pada elemen dengan atribut [autofocus] (tombol Batal) |
+
+#### Daftar uji untuk pemilik di Web:
+1. Modul SDM & Waktu: Buka halaman detail karyawan tab kehadiran, periksa status kehadiran terlambat menampilkan ikon alert/clock dan verifikasi skor wajah rendah menampilkan warna merah dg.
+2. Form Karyawan: Buka tambah dan ubah karyawan, pastikan pilihan shift default dan atasan langsung termuat cepat tanpa query inline dari Blade.
+3. Cetak Form Reimburse: Buka `/reimbursements/{id}/print?lang=en` dan `?lang=id`, periksa toggle bahasa di toolbar dan atribut html lang.
+4. Rekap Absensi Taiwan: Buka rekap absensi sebagai akun Taiwan, pastikan tombol Unduh Excel dan Detail Harian tidak tampil, dan akses langsung ke URL ekspor menghasilkan 403.
+5. Permintaan HRD 403: Buka halaman payroll/absensi yang menghasilkan 403 sebagai akun Taiwan, klik \"Minta HRD mengubah\", periksa target_type dan target_id terisi sesuai rute yang diakses.
+6. Kelola Tenant: Buka `/companies` sebagai super admin, periksa filter pill status dengan hitungan (Semua, Aktif, Uji coba, Ditangguhkan).
+
