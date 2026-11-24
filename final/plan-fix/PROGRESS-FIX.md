@@ -169,3 +169,28 @@ Screenshot: 48 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 | F02 | Diperbaiki | d83f946, 8dfc984 | PlatformViewsTest | Membangun seluruh 12 view di `resources/views/platform/` (plans, tenants index/wizard/show, users index/show, roles matrix, audit, status, integrations, settings, banners) dan mendaftarkan rute `tenants.index` |
 | VWS-40 | Diperbaiki | d83f946 | PlatformViewsTest | Mengubah `PlatformDashboardController::index` agar permintaan browser dialihkan ke `/dashboard` (dashboard platform super admin) alih-alih menghasilkan JSON mentah di halaman putih |
 
+P0-5: SELESAI 2026-11-24 08:52 — commit web:57a486e..7f8df32, mobile:043303e..6d83102
+
+### Laporan Fase P0-5 — Form yang selalu 422 (category reimburse, rejection_category, override lembur 40 jam, cuti mundur/lampiran, validasi jam lembur)
+Repo/branch: web @ fix/audit-2026-11 (commit 57a486e..7f8df32), mobile @ fix/audit-2026-11 (commit 043303e..6d83102)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, OvertimeLimitOverrideFormTest & LeaveRequestBackdateAttachmentFormTest & CentralRequestRejectFormTest 10 passed / 28 assertions, npm run build ok)
+Gate mobile: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 326 tests)
+Catatan bawaan: 2 test gagal bawaan di test suite umum web (ApprovalItemContextTest & SecurityConfigurationTest).
+Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px untuk web; 390px untuk mobile) disimpan di `ui-redesign-audit/evidence/P0-5/`:
+- `W-TW-05-reject-modal_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-WKT-16-overtimes-create_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-WKT-14-leave-create_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `M-29-overtime-form_light_390px.png` / `dark_390px.png`
+- `M-31-reimburse-form_light_390px.png` / `dark_390px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B05 | Diperbaiki | web:57a486e | CentralRequestRejectFormTest | Modal tolak `rejectCentralModal` ditambahkan ke `reimbursements/show.blade.php` dengan dropdown `rejection_category` (5 opsi config) dan textarea `decision_note`; accessor `rejection_category_label` di model `Reimbursement` |
+| F01 | Diperbaiki | web:57a486e | CentralRequestRejectFormTest | Modal tolak central request diintegrasikan di seluruh titik penolakan pusat: tahap 1–4 di `reimbursements/show.blade.php`, tombol tolak baris di `reimbursements/index.blade.php`, dan inbox persetujuan `approvals/index.blade.php`; lolos validasi `RejectCentralRequestRequest` |
+| B1 | Diperbaiki | mobile:043303e | api.test.ts, formValidation.test.ts, ReimburseFormScreen.test.tsx | Form reimburse mobile `ReimburseFormScreen.tsx` ditambah chips kategori biaya (Transport, Makan dinas, Perlengkapan, Kesehatan); payload `type: 'reimburse'` mewajibkan `category` sesuai config backend; draft offline aman |
+| B9 | Diperbaiki | mobile:6d83102 | format.test.ts, OvertimeScreen.test.tsx | Validasi waktu lembur `validTimes` di `OvertimeScreen.tsx` mewajibkan `toMinutes(endTime) > toMinutes(startTime)`; jam selesai sebelum/sama dengan jam mulai ditolak dengan pesan kesalahan inline dan tombol submit dinonaktifkan |
+| A02 | Diperbaiki | web:96544ad, 7f8df32 | OvertimeLimitOverrideFormTest | Form lembur web `overtimes/create.blade.php` ditambah multi-karyawan `employee_ids[]`, select `supervisor_employee_id`, estimasi jam/upah `overtimes.estimate`, kotak centang `limit_override` beserta alasan `limit_override_reason` & slot error `@error('employee_ids')` dan `@error('limit_override_reason')` |
+| A03 | Diperbaiki | web:a893f9a, 7f8df32 | LeaveRequestBackdateAttachmentFormTest | Form cuti web `leave_requests/create.blade.php` ditambah `enctype="multipart/form-data"`, input file `attachment` & slot error, centang pengajuan susulan `is_backdated` + textarea `backdate_reason` & slot error untuk HR/Admin, serta auto-deteksi via `GET /leave-requests/context` |
+
+
+

@@ -47,11 +47,11 @@ Form yang selalu 422 (category reimburse, rejection_category, override lembur 40
 | A03 | W-WKT-14 | Bug | Two cases of the "Ajukan atas nama" leave form always fail with errors the form does not show. (1) Backdated leave (the subtitle's stated purpose, "pengajuan susulan"): HR channel requires `is_backdated` + `backdate_reason`, but the form has no such fields and no `@error('backdate_reason')`. (2) Leave types with `requires_attachment`: there is no `attachment` input, no `enctype="multipart/form-data"` and no `@error('attachment')`. | LeaveRequestController.php:335-337,373-384; app/Services/LeaveContextService.php:394-430; leave_requests/create.blade.php (names only `employee_id, leave_type, start_date, end_date, reason`; @error only lines 43-67) | Add the susulan checkbox + reason, file input + enctype, and the error slots. Use `leave-requests.context` (unused) for working-day count and doctor-letter hint |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
