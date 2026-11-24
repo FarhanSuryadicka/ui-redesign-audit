@@ -840,3 +840,48 @@ Gate: hijau (tsc 0 error, eslint 0 error, vitest 59 passed / 335 tests, jest 17 
 4. Profil: Buka halaman profil, pastikan tombol "Keluar dari Akun" memiliki teks dan garis merah danger.
 5. Inbox Approver: Uji penolakan lembur/cuti dengan memilih chip alasan (cek bahasa ID dan EN).
 
+P3-2: BELUM SELESAI 2026-11-25 04:27 — commit 5d26dfd — belum diuji visual web di browser: agen berjalan di headless environment tanpa display/browser native runtime, pengujian visual 1280px dan 375px (terang & gelap) memerlukan verifikasi langsung oleh pemilik
+
+### Laporan Fase P3-2 — Web: Deviasi visual dan minor shell, login, akun, admin (sisa temuan)
+Repo/branch: web @ fix/audit-2026-11, commit: 5d26dfd
+Gate: hijau (pint ok, phpstan passed 0 errors, tests passed 6/6 assertions 22, npm run build ok)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| ADM-6 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Komponen gaji di-gate `@can('viewAny', \App\Models\Payroll::class)` sehingga terbuka untuk company_admin |
+| F7-8 | Diperbaiki | 5d26dfd | npm run build | Media query `<=860px` topbar padding `10px 16px!important` & `.crumb` truncate |
+| F7-9 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Teks spec W-UM-03, link kembali di atas, status B dengan ikon surat, 3 langkah panduan, countdown 60 detik |
+| F7-10 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Judul W-UM-04 "Tautan sudah kedaluwarsa", tombol `.btn lg block`, tombol "Kembali ke login", `is-invalid` pada konfirmasi password |
+| F7-11 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Judul "Masukkan kode verifikasi", auto-submit 6 digit, divider ATAU, clear input on error, animasi `.otp.bad` |
+| F7-12 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | 2FA setup dipecah 2 kartu (QR kiri, verifikasi kanan), Batal di header, `is-invalid` input kode |
+| F7-13 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Baris ringkasan (status 2FA chip `shieldCheck` & browser/waktu), kartu kode pemulihan dipindah ke bawah 2FA |
+| F7-14 | Diperbaiki | 5d26dfd | npm run build | Angka kode 403/404 neutral (`var(--mut)`), hanya 500/503 yang berwarna danger (`var(--dg)`) dengan kelas `.err` |
+| F7-15 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Menambahkan tombol pencarian `<button data-cmd>` untuk pengguna login pada halaman 404 |
+| F7-16 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Tautan "Lupa kata sandi?" dipindah ke baris label password, hapus duplikasi pesan error per field |
+| F8h-6 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Header akun memiliki chip status 2FA dan label browser login terakhir; kartu password menampilkan "Diubah {tanggal}" |
+| F8h-7 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Sembunyikan pencarian Ctrl+K untuk role employee; ikon keamanan diganti `shieldCheck` dan state active via hash `#keamanan` |
+| F7-17 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Tombol keluar pada portal 403 menggunakan warna merah bahaya (`btn no`) dan catatan hubungi HRD |
+| F7-18 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Tombol dan input tersembunyi 2FA konsisten menggunakan `$user->hasTwoFactorEnabled()` |
+| F7-19 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | String terjemahan JS disuntikkan secara aman menggunakan `@json(__(...))` |
+| F7-20 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Chip tenant memakai logo bila ada, fallback string netral 'Perusahaan', teks role diterjemahkan, avatar memakai `avatar_url` |
+| F7-21 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Hapus `aria-hidden="true"` pada panel `.art`; sembunyikan pill Google Play jika URL tidak dikonfigurasi |
+| F7-22 | Diperbaiki | 5d26dfd | npm run build | Renamed stepper class `.stp` ke `.stepper`; batasi cakupan selector `.welcome .hint, .dl+.hint` |
+| F7-23 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Teks salam diubah dari "Selamat datang kembali" menjadi sapaan dinamis waktu ("Selamat pagi/siang/sore/malam"); tag "Baca saja · diubah oleh HRD" pada data kepegawaian |
+| ADM-12/13 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Lingkaran persentase SVG circular ring pada kartu checklist kesehatan konfigurasi; perbaikan rute `users.index` untuk 2FA dan ikon/detail tiap item |
+| ADM-16 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Ikon lokasi kantor menggunakan `pin`; ditambahkan filter pencarian client-side `.setsearch` pada daftar pengaturan |
+| ADM-18 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Hapus fallback hardcoded PTI dan referensi Sapa pada tiruan GPS; link Ubah Profil di-gate akses company_admin/super_admin |
+| ADM-21/22/23 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Hapus kartu statistik dan catatan SLA ganda; status alur persetujuan dinamis aktif/tidak aktif dan nama perusahaan dinamis |
+| ADM-26/27 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Tombol kembali `:back="route('settings.index')"` pada leave-policy & schedule; pill status menggunakan dot indicator |
+| ADM-28 | Tidak terbukti | — | — | Label status pengguna sudah terlokalisasi di `lang/id/users.php` ('status' => 'Status') pada commit sebelumnya (9f66c39) |
+| ADM-29 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Empty state pengguna menggunakan `<x-ui.empty>` lengkap dengan tombol "Hapus filter" |
+| ADM-30 | Diperbaiki | 5d26dfd | npm run build | Ditambahkan `flex-wrap: wrap; gap: 2px` pada kontrol segmen `.seg` agar tidak overflow saat banyak tab |
+| ADM-31 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Pill peran Super Admin diseragamkan ke ungu violet (`pill vi`) pada daftar dan detail pengguna |
+| ADM-32 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Menghapus kata terlarang "tingkat" dari deskripsi peran CEO di seeder dan tampilan pembuatan pengguna |
+| ADM-33/34/35 | Diperbaiki | 5d26dfd | AuditP32DeviationsTest | Tombol Batal diposisikan sebelum Simpan; form edit pengguna menggunakan kartu radio pilihan peran `.ropts` seragam dengan create |
+
+#### Daftar uji untuk pemilik di Web:
+1. Shell & Topbar: Buka tampilan mobile (viewport 375px), pastikan padding topbar 16px rapi, remah roti (.crumb) terpotong elipsis bila panjang, dan tenant chip menampilkan logo atau fallback netral.
+2. Login & Reset Sandi: Buka `/login`, pastikan link "Lupa kata sandi?" di samping label password. Buka `/forgot-password`, kirim email, cek status surat besar, 3 langkah, dan hitungan mundur 60 detik.
+3. 2FA Flow: Buka `/settings/account`, pastikan chip status 2FA dan label login terakhir tampil di header; klik aktifkan 2FA, verifikasi tampilan 2 kartu (QR kiri, verifikasi kanan) dengan tombol Batal di header.
+4. Pengaturan & Admin Dashboard: Buka `/dashboard` sebagai admin, periksa ring checklist berbentuk lingkaran SVG; buka `/settings`, coba filter pencarian instan pengaturan; cek kartu "Komponen gaji" dapat diakses oleh company_admin.
+5. Manajemen Pengguna: Buka `/users`, pastikan pill Super Admin berwarna ungu (`pill vi`), cari pengguna dengan filter yang tidak cocok dan cek tombol "Hapus filter". Buka form edit pengguna dan pastikan tombol Batal berada di kiri tombol Simpan.
