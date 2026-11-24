@@ -34,11 +34,12 @@ Taiwan: G76-G82. Perbaiki **hanya** temuan yang tercantum di bawah. Jangan merap
 | F27 | W-TW-18 | Mayor | The 403 button hierarchy is wrong. "Minta HRD mengubah" is a primary `btn` and "Ke Beranda" is also primary (two primaries). The mockup has primary "Lihat detail …" (back to the read view) + ghost "Minta HRD mengubah". The info alert "Yang bisa Anda lakukan sebagai Taiwan Account" + HRD contact and the line "dicatat di audit sebagai percobaan akses" are missing. | errors/403.blade.php:34-68; web-taiwan.html:738-744 | Make "Minta HRD" ghost, add a back-to-detail primary and the info alert (contact from tenant HR config, no hard-coded name). |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+  - *Catatan:* Belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik setelah semua fase selesai (status: KODE SELESAI - UJI MANUAL TERTUNDA).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

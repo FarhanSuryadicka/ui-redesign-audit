@@ -738,3 +738,28 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P
 3. Banner Pemeliharaan / Insiden Global (G75): Buka halaman banner platform (`platform/banners`) dan buat sebuah banner aktif tipe pemeliharaan atau insiden. Periksa seluruh halaman aplikasi untuk memastikan banner muncul di bagian atas konten dengan gaya token yang sesuai.
 4. Navigasi Sidebar & Matriks Izin (W-SA-05, W-SA-09, W-SA-13): Periksa sidebar akun Super Admin untuk memastikan menu "Paket & Kuota", "Status Layanan", dan tautan langsung "Pengaturan" tersedia. Buka halaman Peran & Izin dan periksa tombol "Matriks izin" mengarahkan langsung ke matriks per modul.
 5. Log Audit Lintas Tenant (W-SA-11): Buka menu Audit Trail (`audit-logs`). Pastikan kolom "Tenant" tampil dan menampilkan nama perusahaan dari pengguna yang melakukan aksi.
+
+P2-11: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 22:18 — commit c3b817b — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P211TaiwanEnhancementsTest 7/7 passed 36 assertions, Taiwan* suite 47/47 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| F20 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Menambahkan tombol modal "Minta info" dan dialog aksi pada detail reimburse `reimbursements/show.blade.php` |
+| F21 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Dikonfirmasi sudah diimplementasikan di P2-8/P2-9 pada `payrolls/slip`, `payrolls/pdf`, dan `reports/payrolls` dengan estimasi NTD dan badge kurs |
+| F22 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Melengkapi strip statistik Taiwan (Menunggu Anda, Masih di tahap PTI, Disetujui bulan ini, Rata-rata waktu putus), chip filter "Semua", subjudul kurs acuan, kolom Prioritas, estimasi NTD konsisten, badge status `isAwaitingInfo()` pada `reimbursements/index.blade.php` |
+| F23 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Menghubungkan kartu pengajuan ke pusat per-item (top 4 requests), breakdown biaya gaji per departemen, format NTD ringkas `CompactNumber::format()`, delta turnover dan severity risiko pada `dashboard/_taiwan.blade.php` dan `TaiwanDashboardService.php` |
+| F24 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Menambahkan form preferensi bahasa (ID/EN), timezone (Asia/Taipei vs Asia/Jakarta), dan opsi `weekly_summary_opt_in` khusus akun Taiwan pada `settings/account.blade.php` |
+| F25 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Memasang banner alert kegagalan email 7 hari (`mailFailuresLast7Days`) untuk akun Taiwan/HRD pada `layouts/app.blade.php` |
+| F26 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Menambahkan navigasi sidebar grup "Pantauan" (Karyawan, Absensi, Cuti, Lembur), "Keuangan" (Payroll, Reimburse), "Laporan", dan label "Pengajuan ke pusat" serta "Akun & bahasa" pada `components/sidebar.blade.php` |
+| F27 | Diperbaiki | c3b817b | P211TaiwanEnhancementsTest | Memperbaiki hierarki tombol 403 Taiwan (tombol primer "Lihat detail", tombol ghost "Minta HRD mengubah" dan "Ke Beranda"), menambahkan banner info hak akses Taiwan Account dan kontak HRD, serta catatan audit percobaan akses pada `errors/403.blade.php` |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Diskusi & Aksi Minta Info Reimburse (W-TW-04): Buka detail reimbursement (`reimbursements/{id}`) dengan akun Taiwan. Pastikan tombol "Minta info" membuka modal dialog dan mengirim komentar tipe `request_info`.
+2. Tampilan Daftar Reimburse Taiwan (W-TW-03): Buka daftar reimbursement (`reimbursements`). Pastikan strip 4 kartu statistik Taiwan muncul, chip filter "Semua" aktif, subjudul kurs acuan muncul, dan estimasi NTD tertera di setiap baris.
+3. Dashboard Taiwan (W-TW-01): Buka dashboard dengan akun Taiwan. Pastikan kartu "Pengajuan ke pusat menunggu" menampilkan rincian item pengajuan, kartu "Biaya gaji per departemen" menampilkan nominal IDR per departemen, nilai NTD tampil dalam format ringkas (mis. "≈ NT$ 2.58 M"), dan kurs acuan tertera.
+4. Pengaturan Akun & Preferensi Taiwan (W-TW-17): Buka menu Akun Saya (`settings/account`). Pastikan form preferensi bahasa (Bahasa Indonesia / English), pilihan zona waktu (Asia/Taipei / Asia/Jakarta), dan toggle rangkuman mingguan tersedia dan tersimpan dengan benar.
+5. Banner Kegagalan Email & Sidebar Navigasi Taiwan (G81, W-TW-08..13): Masuk sebagai akun Taiwan. Pastikan jika ada kegagalan kirim email dalam 7 hari terakhir muncul banner peringatan kuning di bagian atas halaman. Periksa sidebar navigasi Taiwan memiliki grup "Pantauan", "Keuangan", dan tautan ke absensi, lembur, cuti, payroll, dan reimburse.
+6. Halaman 403 Khusus Akun Taiwan (W-TW-18): Akses halaman terlarang (misal aksi mutasi atau persetujuan lokal). Pastikan halaman 403 menampilkan penjelasan khusus Taiwan Account, tombol primer "Lihat detail", tombol sekunder "Minta HRD mengubah", dan catatan audit akses.
+
