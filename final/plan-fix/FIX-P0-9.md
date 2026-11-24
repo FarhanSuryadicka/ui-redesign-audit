@@ -66,11 +66,11 @@ Layout/ikon/CSS rusak: div berlebih, sprite, clean-ui.css, tone tidak valid, for
 | VWU-03 | Alur persetujuan (W-ADM-08) | Bug | Konfirmasi ADM-1 secara visual: setelah kartu Lembur, kartu Koreksi absen dan seterusnya bergeser keluar kolom. Tombol "Simpan aturan" menjadi pil vertikal merah raksasa. Kartu Alur ke pusat dan Ringkasan melebar penuh. Mockup memakai tab jenis, kartu alur reimburse, kartu Alur ke pusat dan Eskalasi berdampingan. | real-company_admin-d-light-approval-flow.png; mock-W-ADM-08-light.png | Hapus `</div>` ekstra di `settings/approval-flow.blade.php` (~l.222), lalu cocokkan ke tab per jenis. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

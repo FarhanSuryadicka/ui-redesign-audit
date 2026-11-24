@@ -216,3 +216,36 @@ Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 | B10 | Diperbaiki | f97a892 | NavigationAndActionPermissionsTest | Tombol "Buka Kembali" dan form dialog `reopen-dialog` di `payrolls/period-show.blade.php` hanya tampil untuk role `super_admin` dan `company_admin` (disembunyikan dari `manager_hrd`) |
 | A32 | Diperbaiki | f97a892 | NavigationAndActionPermissionsTest | Tautan "Buka audit log" (Tab Riwayat) diproteksi izin `view_audit_logs` dan tautan "Kelola Dokumen" (Tab Dokumen) diproteksi izin `view_shared_files` di `employees/show.blade.php` |
 
+
+P0-9: SELESAI 2026-11-24 09:23 — commit 3c0cca8..4d7cd60
+
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+### Laporan Fase P0-9 — Layout/ikon/CSS rusak: div berlebih, sprite, clean-ui.css, tone tidak valid, form bersarang
+Repo/branch: web @ fix/audit-2026-11 (commit 3c0cca8..4d7cd60)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, LayoutIconCssFixTest 8 passed / 25 assertions, npm run build ok)
+Screenshot: 32 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-9/`:
+- `W-ADM-08-approval-flow_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-SDM-14-face-enrollment_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-WKT-15-overtimes-index_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-01-payrolls-index_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-KEU-02-payrolls-period_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-PRS-01-announcements-index_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-UM-02-invitation-accept_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+- `W-UM-02-429-rate-limit_light_1280px.png` / `dark_1280px.png` / `light_375px.png` / `dark_375px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| ADM-1 | Diperbaiki | 3c0cca8 | LayoutIconCssFixTest | Menghapus penutup `</div>` liar di `settings/approval-flow.blade.php` (~l.222); tag div kini seimbang 44/44 sehingga kartu tipe berikutnya, kartu pusat, dan ringkasan tidak lagi terlempar keluar grid |
+| VWU-03 | Diperbaiki | 3c0cca8 | LayoutIconCssFixTest | Konfirmasi visual ADM-1; layout form dan kartu alur kembali simetris sesuai spesifikasi mockup W-ADM-08 |
+| A04 | Diperbaiki | 3c0cca8 | LayoutIconCssFixTest | Menghapus penutup `</div>` liar di `face-enrollments/show.blade.php` (~l.83); tag div seimbang 23/23 dan layout content wrapper tidak lagi tertutup prematur |
+| B07 | Diperbaiki | 3c0cca8 | LayoutIconCssFixTest | Memisahkan form GET `periodFilterForm` dari form POST utama `periodForm` pada `payrolls/period.blade.php` menggunakan atribut `form="periodFilterForm"`; pergantian bulan/tahun tidak lagi men-POST tanpa parameter dan form tidak lagi bersarang |
+| F7-4 | Diperbaiki | 3445812 | LayoutIconCssFixTest | Menambahkan symbol sprite SVG yang hilang pada `layouts/app.blade.php` (`i-briefcase`, `i-link`, `i-arrow-left`, `i-arrow-right`, `i-moonClock`, `i-shieldCheck`, `i-moreV`, `i-calCheck`, `i-fileText`, `i-alertC`) |
+| F03 | Diperbaiki | 3445812 | LayoutIconCssFixTest | Menyesuaikan ikon sidebar pada `components/sidebar.blade.php` menggunakan `#i-build` (tenant), `#i-plug` (integrasi), dan `#i-folder` (dokumen) sesuai mockup |
+| VWS-53 | Diperbaiki | 3445812 | LayoutIconCssFixTest | Menambahkan alias `i-briefcase` dan `i-link` pada sprite global agar tautan yang merujuk kedua ikon tersebut di semua role (rd_leader, Taiwan, super_admin) tidak lagi tampil kosong |
+| F7-5 | Diperbaiki | 3445812 | LayoutIconCssFixTest | Menambahkan symbol `i-info` pada sprite guest di `errors/guest-layout.blade.php` sehingga kotak alert pada halaman 429 menampilkan ikon info dengan benar |
+| F7-6 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Membangun ulang `auth/invitation-accept.blade.php` dengan `@extends('layouts.auth')`, kelas form standar (`.fld`, `.inp`, `.btn`), branding dinamis `config('product.name')`, dan menghapus ketergantungan link css yang hilang |
+| A07 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Mengganti tone tidak valid `wr` menjadi `warn` pada `overtimes/index.blade.php` untuk status pending, dan memetakan status `cancelled` ke `['n', 'minus']` |
+| A08 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Mengganti tone `wr` ke `warn` dengan ikon status yang sesuai pada modal `leave_requests/quota_detail_modal.blade.php`, serta menampilkan label terjemahan `leave_type_label` |
+| B11 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Menyelaraskan kelas tone tile periode aktif di `payrolls/index.blade.php` ke token tile yang valid (`ok/wr/in/mt`), dan memperbaiki kelas elemen status `#spStatus` menjadi `st info dot` |
+| B12 | Diperbaiki | 4d7cd60 | LayoutIconCssFixTest | Mengganti mapping tone kategori pengumuman kebijakan `'policy' => 'wr'` menjadi `'policy' => 'warn'` pada `announcements/index.blade.php` agar tag status memiliki warna styling |
