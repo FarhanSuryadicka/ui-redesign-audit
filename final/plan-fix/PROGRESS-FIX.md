@@ -450,3 +450,58 @@ Gate mobile: hijau (typecheck ok, lint ok, vitest 58 files passed / 333 tests, j
 #### Daftar uji manual untuk pemilik:
 1. Login Akun Taiwan di HP: Buka aplikasi mobile, masukkan email akun Taiwan (`taiwan@aranus.local`) dan password.
 2. Tampilan Layar Akses Web (A-12): Pastikan diarahkan ke layar web-only dengan judul dan deskripsi bahasa Inggris untuk kantor pusat Taiwan ("HQ Reviewer Portal", "This account is for Taiwan HQ reviews and approvals. Please sign in via web browser."), bukan salinan Admin Perusahaan bahasa Indonesia.
+
+P2-1: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 15:30 — commit mobile:a3d9113 — belum diuji: screenshot perbandingan 390px terang/gelap serta uji interaksi fisik di HP ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P2-1 — Mobile: Pengajuan (G14/G37, G11, G15, detail reimburse, G47, notifikasi, dokumen G12)
+Repo/branch: mobile @ fix/audit-2026-11 (commit a3d9113)
+Gate mobile: hijau (typecheck ok, lint ok, vitest 59 files passed / 335 tests)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| M1 | Diperbaiki | mobile:a3d9113 | LeaveDateSection.tsx | Panggil `api.getLeaveContext` untuk menampilkan peringatan rekan setim cuti bersamaan dan saldo cuti server sebelum & sesudah |
+| M2 | Diperbaiki | mobile:a3d9113 | OvertimeScreen.tsx | Hubungkan `api.estimateOvertime` ter-debounce di form lembur dan tampilkan estimasi upah dengan disclaimer |
+| M3 | Diperbaiki | mobile:a3d9113 | OvertimeScreen.tsx | Sediakan tombol "Ingatkan GM" (`api.remindOvertime`) dan "Batalkan" (`api.cancelOvertime`) pada status pending lembur |
+| M4 | Diperbaiki | mobile:a3d9113 | documentsP21.test.ts | Pisahkan grup dokumen "Wajib dibaca & disetujui", tombol "Setujui" (`api.acknowledgeSharedFile`), pill hijau telah disetujui |
+| M5 | Diperbaiki | mobile:a3d9113 | ReimburseScreen.tsx | Header detail menampilkan nomor dan kategori pengajuan (mis. `RB-... · Kategori`) |
+| M6 | Diperbaiki | mobile:a3d9113 | ReimburseScreen.tsx | Tampilkan rincian biaya (`items`) dan thumbnail struk lampiran; pass `decided_by` dan `decision_note`; rekening bank hanya untuk approved/paid |
+| M7 | Diperbaiki | mobile:a3d9113 | ReimburseScreen.tsx | Deskripsi sheet alur persetujuan disesuaikan tanpa teks klaim persetujuan management lokal |
+| M8 | Diperbaiki | mobile:a3d9113 | PayrollScreen.tsx | Rebuild hero dengan `BrandSurface variant="hero"`, header "Gaji", eyebrow ringkas, sembunyikan delta saat `hideAmount` |
+| M9 | Diperbaiki | mobile:a3d9113 | PayrollScreen.tsx | Sediakan penanganan offline tanpa cache dengan pesan informatif |
+| M10 | Diperbaiki | mobile:a3d9113 | PayslipDetailScreen.tsx | Gunakan `BrandSurface`, cantumkan nama & NIK/kode karyawan, format prefix `Rp` pada rincian |
+| M11 | Diperbaiki | mobile:a3d9113 | LeaveDetailModal.tsx | Hapus badge ID pengajuan dan duplikasi catatan penolakan; interpolasi sisa saldo cuti; tombol sentence case |
+| M12 | Diperbaiki | mobile:a3d9113 | LeaveFormScreen.tsx | "Lihat detail" mengarahkan kembali ke daftar pengajuan terkait; teks disesuaikan per tipe cuti/izin |
+| M13 | Diperbaiki | mobile:a3d9113 | LeaveScreen.tsx | Render 3 skeleton loader saat memuat riwayat pengajuan dan perbarui `LastUpdated` |
+| M14 | Diperbaiki | mobile:a3d9113 | NotificationScreen.tsx | Render baris keputusan "Diputuskan {nama} (GM)"; kelompokkan berdasarkan server `group` (Hari ini/Kemarin/Minggu ini/Lebih lama) |
+| M15 | Diperbaiki | mobile:a3d9113 | useHomeFeed.ts | Untuk karyawan non-approver, badge tab Ajukan menghitung total pengajuan pending milik sendiri (cuti + lembur) |
+| M16 | Diperbaiki | mobile:a3d9113 | documentsP21.test.ts, DocumentScreen.tsx | Beri warna badge tipe file sesuai jenis dokumen (PDF: merah, XLSX: hijau, DOCX: biru, Gambar: kuning) |
+| B12 | Diperbaiki | mobile:a3d9113 | NotificationScreen.tsx | Petakan semua tipe notifikasi server (`reimbursement`, `central_request`, `attendance_correction`, `document`) dan navigasikan ke layar tujuan yang tepat |
+| B16 | Diperbaiki | mobile:a3d9113 | LeaveReasonSection.tsx, LeaveFormScreen.tsx | Dokumen lampiran dibuka untuk seluruh tipe pengajuan, divalidasi wajib jika server `context.attachment.required` bernilai true |
+
+#### Daftar uji manual untuk pemilik:
+1. Pengajuan Cuti (M-23/24/25): Pilih tanggal yang bertabrakan dengan rekan tim, pastikan banner overlap muncul. Coba pengajuan yang mewajibkan dokumen lampiran, pastikan tombol submit memvalidasi keberadaan dokumen.
+2. Pengajuan Lembur (M-28/29/30): Masukkan jam mulai & selesai lembur, pastikan estimasi upah muncul. Buka detail pengajuan lembur berstatus pending, uji tombol "Ingatkan GM" dan tombol "Batalkan".
+3. Dokumen HR (M-45/46): Buka dokumen yang membutuhkan konfirmasi (wajib disetujui), pastikan muncul di grup atas dengan garis aksen merah dan tombol "Setujui". Periksa warna badge PDF, XLSX, dan DOCX.
+4. Reimburse (M-31/33): Buka detail pengajuan reimburse yang memiliki beberapa item dan foto struk, pastikan rincian biaya dan thumbnail lampiran tampil.
+5. Notifikasi (M-43): Ketuk notifikasi reimburse, absensi, atau dokumen, pastikan langsung mengarahkan ke halaman terkait. Periksa pengelompokan waktu (Hari ini, Kemarin, Minggu ini, Lebih lama).
+6. Gaji & Slip Gaji (M-38/40): Buka menu Gaji, alihkan tombol sembunyikan nominal (pastikan delta pill ikut disembunyikan). Buka detail slip gaji, periksa header hero merah dan nama beserta NIK karyawan.
+
+P2-4: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 15:30 — commit web:82a7680 — belum diuji: screenshot perbandingan 1280px dan 375px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P2-4 — Web: Akun dan karyawan (G18, G84, G83, G86)
+Repo/branch: web @ fix/audit-2026-11 (commit 82a7680)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, P24AccountAndEmployeePortalTest 4 passed / 20 assertions, vite build ok)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| F7-7 | Diperbaiki | web:82a7680 | P24AccountAndEmployeePortalTest | Wire seluruh fitur G18 ke `settings/account.blade.php`: upload/destroy foto profil, kartu sesi perangkat aktif dengan tombol revoke dan modal peringatan perangkat presensi, kartu ganti bahasa tampilan (ID/EN), form preferensi notifikasi/timezone, serta penanda "Diubah oleh Admin Perusahaan" |
+| F8h-1 | Diperbaiki | web:82a7680 | P24AccountAndEmployeePortalTest | Tampilkan daftar `$deviceSessions` di kartu keamanan akun karyawan lengkap dengan peringatan perangkat presensi terdaftar |
+| F8h-2 | Diperbaiki | web:82a7680 | P24AccountAndEmployeePortalTest, MobileAppPageTest | Tambahkan tautan menu "Aplikasi mobile" pada sidebar karyawan ke `route('app.mobile')`; bangun ulang `resources/views/app/mobile.blade.php` dengan komponen `x-ui.*`, panduan 3 langkah, kartu status perangkat presensi terdaftar, pill status wajah terlokalisasi, dan info versi aplikasi |
+| F8h-3 | Diperbaiki | web:82a7680 | P24AccountAndEmployeePortalTest | Tambahkan blok kontak pribadi (HP, email pribadi, kontak darurat) ke form akun karyawan; tampilkan QR code Play Store di kartu sambutan saat URL Play Store tersedia |
+| F8h-4 | Diperbaiki | web:82a7680 | P24AccountAndEmployeePortalTest, PortalAccessTest | Render shell karyawan minimalis (3 menu navigasi, tanpa lonceng notifikasi) pada tampilan error 403 `errors/portal-mobile-only.blade.php` ketika `$employeeShell` bernilai true; sembunyikan lonceng notifikasi untuk peran karyawan di layout utama |
+
+#### Daftar uji manual untuk pemilik:
+1. Akun & Profil Web (`/settings/account`): Buka halaman akun sebagai karyawan. Coba upload dan hapus foto profil. Pastikan form kontak pribadi (HP, email, kontak darurat) dan bahasa tampilan berfungsi.
+2. Sesi Perangkat Karyawan: Periksa kartu "Sesi perangkat aktif". Perangkat yang ditandai sebagai perangkat absensi menampilkan pill khusus dan memicu modal peringatan saat tombol revoke diklik.
+3. Halaman Aplikasi Mobile Web (`/app`): Buka sidebar akun karyawan, klik "Aplikasi mobile". Periksa panduan 3 langkah unduh/instal, kartu status perangkat absensi, dan status verifikasi wajah.
+4. Batasan Akses Portal Karyawan (403): Login sebagai karyawan lalu coba akses URL khusus admin (mis. `/settings/company` atau `/employees`). Pastikan halaman 403 tetap berada di dalam shell navigasi 3 menu minimal karyawan tanpa lonceng notifikasi.

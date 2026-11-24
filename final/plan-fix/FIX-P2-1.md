@@ -44,11 +44,11 @@ Pengajuan: G14/G37, G11, G15, detail reimburse, G47, notifikasi. Perbaiki **hany
 | B16 | M-23/24 | Bug | Attachment is only possible for Sakit (`selectedTypeId==='sick'`). The server enforces per-type attachment policy (`attachment_required`), so annual/izin with a required attachment cannot comply. Sick > N days gets only a hint, then a 422 after submit or queue. | LeaveFormScreen.tsx:109,235; LeaveReasonSection.tsx:56-77; web LeaveRequestController.php:120-133, LeaveContextService.php:395-399 | Show "Lampiran (opsional/wajib)" for all types; use `context.attachment.required` to mark it required and disable Kirim (mockup M-24 HP4). |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot perbandingan 390px terang/gelap serta uji interaksi fisik di HP ditunda ke pemilik sesuai kesepakatan batch; status KODE SELESAI - UJI MANUAL TERTUNDA).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

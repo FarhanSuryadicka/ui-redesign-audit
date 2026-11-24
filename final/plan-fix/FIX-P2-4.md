@@ -31,11 +31,11 @@ Akun dan karyawan: G18, G84, G83, G86. Perbaiki **hanya** temuan yang tercantum 
 | F8h-4 | W-KRY-04 / G86 | Mayor | The middleware passes `['employeeShell' => true]` for the minimal 3-menu employee shell (FB-1), and the view ignores it. The page still uses the bare `guest-layout`. Pembaruan 18 Nov lists G86 as BANGUN ("403 di shell karyawan minimal + PortalAccessTest disesuaikan"). The F8h report calls it USULAN. | `EnsurePortalAccess.php:45`; `errors/portal-mobile-only.blade.php:6`; F8h doc l.15 | Render a minimal employee shell when `$employeeShell` is set (3 menus, no bell) and update `PortalAccessTest`. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot perbandingan 1280px dan 375px terang/gelap ditunda ke pemilik sesuai kesepakatan batch; status KODE SELESAI - UJI MANUAL TERTUNDA).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
