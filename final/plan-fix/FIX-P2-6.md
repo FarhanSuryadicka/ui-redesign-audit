@@ -35,11 +35,11 @@ SDM: dashboard (G21), inbox (G22), resign (G25), impor (G23), dept/posisi (G26/2
 | A17 | W-SDM-11/12 | Mayor | G26/G27 data cannot be entered. Department create/edit forms lack `head_employee_id`, `location`, `group_name`. Position create/edit lack `level`, `salary_min/max`, `is_hiring`, `hiring_slots`. The controllers validate these and positions/index displays level and salary. Department index has no Kepala/Lokasi column, and "Hadir hari ini" is text only (plan: bar + x/y). | DepartmentController.php:166-173; PositionController.php:189-193; departments/{create,edit}.blade.php, positions/{create,edit}.blade.php (no such names); departments/index.blade.php:58-84 | Add the fields to the forms (salary behind `manageSalary`). Add the columns and the bar |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (tertulis "belum diuji: screenshot dan uji manual (HP/browser) ditunda untuk pemilik" dan status fase KODE SELESAI - UJI MANUAL TERTUNDA).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

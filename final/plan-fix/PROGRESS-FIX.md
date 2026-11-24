@@ -582,3 +582,29 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed 55
 6. Multi-Lokasi Kantor & Geofence (W-ADM-07): Buka Pengaturan Kantor. Pastikan ada dropdown tipe zona (Radius Lingkaran vs Polygon Geofence), serta tabel daftar multi-lokasi kantor dengan aksi Jadikan Utama dan Hapus.
 7. Alur Persetujuan (W-ADM-08): Buka Pengaturan Alur Persetujuan. Klik tab Cuti, Lembur, Reimbursement (pastikan `?type=` aktif memfilter). Periksa kolom Eskalasi dan daftar Pemutus dinamis.
 8. Kebijakan Cuti & Linimasa Shift (W-ADM-09 & W-ADM-10): Buka Pengaturan Kebijakan Cuti, periksa kolom Lampiran, Min. Pengajuan, Berlaku Untuk, serta kartu Pratinjau Dampak. Buka Pengaturan Jam Kerja, periksa tabel Shift & linimasa visual 24 jam serta form Aturan Lembur PP 35/2021.
+
+P2-6: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 19:35 — commit 549d259 — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+
+### Laporan Fase P2-6 — SDM: dashboard (G21), inbox (G22), resign (G25), impor (G23), dept/posisi (G26/27), skor wajah (G29)
+Repo/branch: web @ fix/audit-2026-11, commit: 549d259
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed 19/19 tests 127 assertions)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| A09 | Diperbaiki | 549d259 | DashboardMetricsTest, P26HrManagementModuleTest | Render kartu mockup SDM G21: Payroll ring SVG + stepper, Belum absen + Ingatkan, Pengumuman, antrian Koreksi absen, dan tombol Unduh ringkasan |
+| A10 | Diperbaiki | 549d259 | DashboardMetricsTest, P26HrManagementModuleTest | Menyelaraskan layout 4 KPI tiles (Hadir hari ini, Terlambat, Cuti & izin, Belum absen), grid g-21 (Perlu tindakan di kiri, ring payroll di kanan), kartu Kehadiran minggu ini, Tidak masuk hari ini, Ulang tahun & Kontrak habis |
+| A11 | Diperbaiki | 549d259 | ApprovalInboxTest, P26HrManagementModuleTest | Mengintegrasikan antrian Koreksi Absen (`attendance_correction`) di ApprovalController, chip filter Koreksi Absen, dan auto-select item berbasis `openRequestId` di JS |
+| A12 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Menghapus tombol massal "Setujui semua lembur" sesuai keputusan pemilik (FB-00 §4) |
+| A13 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Menggunakan status pill dengan ikon dan mengganti overdue pill menjadi status kuning/warning `pill wr` |
+| A14 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Menambahkan tombol & modal Proses Resign di halaman show & resigned, banner interaktif checklist item keluar dengan tombol checklist toggle, serta sinkronisasi status resigned dan kolom tabel |
+| A15 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Mengganti tabel biasa ke antrian kartu wajah (queue cards) dengan foto 3 pose, per-pose score, consistency score, anti-spoofing score, retake suggestion, tombol Setujui/Minta ulang, dan filter tab status (`?status=`) |
+| A16 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Menambahkan tombol unduh laporan error (.xlsx) saat terjadi error impor, stepper tahapan, dan status badge `x-ui.status` |
+| A17 | Diperbaiki | 549d259 | P26HrManagementModuleTest | Menambahkan field Kepala Departemen, Lokasi, dan Grup di form departemen; level, rentang gaji (dibatasi `manageSalary`), hiring slots di form posisi; kolom Kepala & Lokasi dan bar mini kehadiran di indeks departemen |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Dashboard SDM (W-SDM-01): Buka dashboard dengan akun Manager HRD. Pastikan 4 KPI tiles (Hadir hari ini, Terlambat, Cuti & izin, Belum absen) muncul, tombol Unduh ringkasan aktif, ring payroll SVG tampil di kolom kanan, dan kartu Ulang tahun serta Kontrak habis tampil di baris bawah.
+2. Approval Inbox (W-SDM-03/04): Buka Kotak Masuk Persetujuan. Pastikan tombol massal "Setujui semua lembur" tidak ada. Cek chip filter "Koreksi absen". Buka URL dengan parameter `?open=attendance_correction_<id>` dan pastikan item tersebut langsung terpilih aktif di panel kanan.
+3. Alur Resign & Exit Checklist (W-SDM-13): Buka Karyawan > Resign. Klik tombol "Proses resign", isi form modal dan simpan. Buka profil karyawan tersebut, periksa banner checklist keluar dan centang semua item checklist hingga selesai.
+4. Skor Wajah & Verifikasi (W-SDM-14): Buka Kelola Wajah Karyawan. Periksa tab filter status (Menunggu, Disetujui, Ditolak, Belum daftar). Pada tab Menunggu, pastikan queue cards menampilkan preview 3 pose foto, skor per pose, skor konsistensi desimal, saran retake, dan tombol inline Setujui / Minta ulang.
+5. Impor Karyawan (W-SDM-10): Buka Impor Karyawan, lakukan simulasi unggah file dengan data invalid. Pastikan tombol "Unduh laporan error (.xlsx)" muncul.
+6. Departemen & Posisi (W-SDM-11/12): Buka Kelola Departemen > Tambah Departemen. Pastikan field Kepala Departemen, Lokasi, dan Grup dapat diisi dan tampil pada kolom tabel indeks departemen bersama bar mini kehadiran. Buka Kelola Posisi > Tambah Posisi, pastikan field Level, Status Hiring, dan Rentang Gaji dapat diinput.
