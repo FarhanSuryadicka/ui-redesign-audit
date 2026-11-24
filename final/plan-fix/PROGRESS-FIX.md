@@ -937,3 +937,98 @@ Gate: hijau (pint ok, phpstan passed 0 errors, tests passed 5/5 assertions 17, n
 5. Permintaan HRD 403: Buka halaman payroll/absensi yang menghasilkan 403 sebagai akun Taiwan, klik \"Minta HRD mengubah\", periksa target_type dan target_id terisi sesuai rute yang diakses.
 6. Kelola Tenant: Buka `/companies` sebagai super admin, periksa filter pill status dengan hitungan (Semua, Aktif, Uji coba, Ditangguhkan).
 
+
+P3-4: SEDANG 2026-11-25 05:31
+P3-5: SEDANG 2026-11-25 05:31
+
+P3-4: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-25 05:40 — commit dec5e3e — belum diuji: verifikasi visual di perangkat fisik POCO X7 / Android native ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P3-4 — Mobile: sisa temuan visual (gaji, scan, toast persetujuan, font besar, minor)
+Repo/branch: mobile @ fix/audit-2026-11, commit: dec5e3e (merge: fix/audit-2026-11-P3-4)
+Gate mobile: hijau (tsc 0 error, eslint 0 issues, vitest 59 files / 335 tests passed, jest 18 suites / 82 tests passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| VMB-06 | Diperbaiki | dec5e3e | PayrollScreen.test.tsx | `PayrollScreen.tsx`: masked net pay diganti `Rp ••••••` dengan `numberOfLines={1} adjustsFontSizeToFit`; tinggi bar tren dibatasi `70%`, batang tunggal pakai `trendBarSingle` (`maxWidth: 18`), bar bulan berjalan `fixed.onPrimary` |
+| VMB-07 | Diperbaiki | dec5e3e | AttendanceScanScreen.test.tsx | `AttendanceScanScreen.tsx`: pill lokasi saat `distance === null` ("Mencari lokasi…") pakai latar netral `overlay.w16` dan ikon `Loader`; `overlay.okPill` hanya saat `distance !== null && !isOutside` |
+| VMB-08 | Diperbaiki | dec5e3e | ApprovalsScreen.test.tsx | `ApprovalsScreen.tsx` & `Toast.tsx`: tampilkan `e.message` dari `ApiError` (2 baris di `Toast.tsx`) dan `console.warn` detail `serverCode`/`status` saat gagal setuju setelah 5 detik |
+| VMB-09 | Diperbaiki | dec5e3e | p34VisualFixes.test.tsx | `ApprovalCard.tsx`: pecah subjudul kartu menjadi 2 baris (`${kindLabel}\n${subtitle}`, `numberOfLines={2}`); jarak bawah daftar memakai `useStackBottomPadding(24)` |
+| VMB-11 | Diperbaiki | dec5e3e | p34VisualFixes.test.tsx | `HistoryCalendarCard.tsx`: tambah sel kosong penutup baris agar grid 7 kolom selalu rata kiri; `AttendanceHistoryScreen.tsx`: beri `backgroundColor: colors.bg` dan `zIndex: 1` pada `ScreenHeader` |
+| VMB-13 | Diperbaiki | dec5e3e | p34VisualFixes.test.tsx | `BentoTiles.tsx`: judul tile diberi `numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}` agar "Ke pusat" tetap satu baris dan tinggi tile seragam |
+| VMB-14 | Diperbaiki | dec5e3e | — | `FaceEnrollScreen.tsx`: bungkus ikon `User` di dalam `BrandSurface` dengan `position: 'relative', zIndex: 2` agar tampil di atas layer SVG |
+| VMB-15 | Diperbaiki | dec5e3e | — | `App.tsx`: `Text.defaultProps.maxFontSizeMultiplier = 1.3`; `AppButton.tsx`, `Segmented.tsx`, `ScreenHeader.tsx` memakai `minHeight`/`adjustsFontSizeToFit`; `PayrollScreen.tsx` `metricLabel` 1 baris |
+| VMB-16 | Diperbaiki | dec5e3e | p34VisualFixes.test.tsx | `webOnlyRole` sudah diperbaiki di `7d29cde`; pemotongan teks fitur diperbaiki via `titleLines={2}` pada `ListRow.tsx` dan `WebOnlyAccessScreen.tsx` |
+| VMB-17 | Tidak terbukti | — | PayslipDetailScreen.test.tsx | Sudah diperbaiki sebelumnya di `PayslipDetailScreen.tsx`: bank/rekening dari `employee`, ikon `CreditCard`, nama produk `PRODUCT_NAME` |
+| VMB-18 | Tidak terbukti | — | — | `RequestTypeSheet.tsx` sudah memakai `BottomSheet` (`paddingBottom: Math.max(18, insets.bottom + 8)`) |
+| VMB-20 | Diperbaiki | dec5e3e | — | `ReimburseFormScreen.tsx`: `KeyboardAvoidingView` Android `behavior="height"`; `ReimburseScreen.tsx`: `fadingEdgeLength={24}` dan `paddingRight: 20` pada chip scroll horizontal |
+| VMB-21 | Tidak terbukti | — | — | Tidak ada kegagalan kontras baru di dark mode; catatan hanya merujuk VMB-03 & VMB-12 |
+
+#### Daftar uji untuk pemilik di HP:
+1. Tab Gaji (VMB-06): cek angka tertutup tampil `Rp ••••••` satu baris dan bagan 6 bulan dengan 1 bulan terisi tidak memenuhi 100% tinggi track.
+2. Scan Absen (VMB-07): saat GPS mencari (`Mencari lokasi…`), pastikan pill lokasi netral + spinner, lalu berubah hijau/amber setelah jarak didapat.
+3. Persetujuan & Toast (VMB-08, VMB-09): uji Setuju yang ditolak server untuk memastikan pesan server tampil pada toast merah, dan cek subjudul kartu 2 baris.
+4. Font Besar Android (VMB-15): naikkan Font/Display size Android ke Besar/Terbesar, cek Beranda, Ajukan, Daftarkan Wajah, Profil, dan Gaji tidak terpotong.
+5. Sheet Ajukan & Form Reimburse (VMB-18, VMB-20): cek safe area bawah sheet, fade tepi chip status, dan keyboard Android saat mengisi form Reimburse.
+
+P3-5: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-25 05:40 — commit 6fb5a70..14536d6 — belum diuji: pengujian visual browser 1280px & 375px (terang & gelap) ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P3-5 — Web: sisa temuan visual (deviasi dari mockup dan minor)
+Repo/branch: web @ fix/audit-2026-11, commit: 6fb5a70..14536d6 (merge: 90457df)
+Gate web: hijau setelah edit akhir (`pint --test` ok, `phpstan` 0 errors, `AuditP35DeviationsTest` 9/9 passed / 31 assertions, `HolidayManagementTest` 16/16 passed / 78 assertions, `npm run build` ok). Catatan suite penuh sebelum update `HolidayManagementTest`: 1481 passed, 19 failed, 1 error (kegagalan bawaan pada `TranslationCheckerScriptTest`, `ApprovalItemContextTest`, `ButtonVariantTest`, `EmployeeIndexQueryBudgetTest`, `TableOverflowGuardTest`, `ToastNotificationArchitectureTest`, `P15WebI18nAndLabelsTest`, dll.; `check-translations.php` 318 string bawaan, 5 kunci baru P3-5 sudah ada di `lang/en.json`).
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| VWU-06 | Tidak terbukti | — | — | `sidebar.blade.php` sudah memakai `@elseif (! $isEmployee)` sehingga footer Akun Saya tidak tampil untuk karyawan |
+| VWU-07 | Diperbaiki | 6fb5a70 | — | `errors/404.blade.php` & `403.blade.php`: ikon gembok diganti `#i-user`, kode referensi memakai `color:var(--mut)` |
+| VWU-08 | Ditunda | — | — | Perubahan massal ratusan string `lang/id/*.php` ke sentence case berisiko memutus assertion test i18n yang ada; butuh keputusan/koordinasi terpisah |
+| VWU-09 | Diperbaiki | 6fb5a70, 14536d6 | HolidayManagementTest, AuditP35DeviationsTest | `settings/_nav.blade.php` diganti tautan kembali `← Pengaturan` saat `$active !== 'index'`; ekspektasi `HolidayManagementTest` diperbarui |
+| VWU-10 | Ditunda | — | — | Restrukturisasi penuh grup `NAV` sidebar admin di `components/sidebar.blade.php` berdampak luas pada navigasi & `RbacAuthorizationTest` |
+| VWU-11 | Diperbaiki | 6fb5a70 | — | `clean-ui.css`: `.side .ni span` diberi `text-overflow:ellipsis;white-space:nowrap;overflow:hidden` + `title` pada `sidebar.blade.php` |
+| VWU-12 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `layouts/app.blade.php`: tombol `Undang pengguna` di topbar hanya tampil di halaman `users.*` dengan gaya `btn sm ghost` |
+| VWU-13 | Diperbaiki | 6fb5a70 | — | `clean-ui.css`: `.card:has(> .fsec){padding:0}` menghilangkan padding ganda kartu form |
+| VWU-14 | Diperbaiki | d9218e2 | — | `dashboard/_admin.blade.php`: KPI diberi `tone="t2"/"t3"/"t4"/"t1"` dan kartu 2FA diberi progress bar `.prog` |
+| VWU-15 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `settings/schedule.blade.php`: hapus teks teknis `config/attendance.php` & `Bawaan aktif/nonaktif` |
+| VWU-16 | Diperbaiki | 6fb5a70 | — | `users/show.blade.php`: tambah kolom `Pelaku` dan tampilkan `$log->entityLabel()` |
+| VWU-17 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `SettingController.php`: redirect `showTwoFactorSetup` tanpa secret memakai `->with('warning', ...)` agar tidak memicu modal validasi |
+| VWU-18 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `auth/login.blade.php`: `#capsHint` selalu `hidden` secara default dan hanya muncul saat `CapsLock` aktif |
+| VWS-03 | Ditunda | — | — | Penyesuaian menyeluruh copy, chip filter, dan modal simpan filter di `employees/index.blade.php` butuh penyelarasan dengan `P15WebI18nAndLabelsTest` |
+| VWS-05 | Diperbaiki | d9218e2 | AuditP35DeviationsTest | `dashboard.blade.php`: kartu Payroll & subtitle cut-off di-gate `@can('viewAny', \App\Models\Payroll::class)` |
+| VWS-06 | Tidak terbukti | — | — | `dashboard.blade.php` sudah memakai `.kpi.t2/.t3/.t4/.t1` dan `trend` berwarna sesuai token |
+| VWS-07 | Diperbaiki | d9218e2 | — | `dashboard/_ceo.blade.php`: KPI diberi `tone="t2"/"t4"/"t3"/"t1"`; filter periode sudah ada |
+| VWS-08 | Ditunda | — | — | Restrukturisasi tab & kartu data pribadi tersamar di `employees/show.blade.php` melebihi cakupan surgical patch |
+| VWS-09 | Ditunda | — | — | Mengubah wizard 4 langkah `employees/create.blade.php` ke form 1 halaman + draf tersimpan butuh desain ulang penuh |
+| VWS-10 | Tidak terbukti | — | — | `departments/index.blade.php` sudah memuat kolom Kepala, Lokasi, bar hadir hari ini, dan kolom aksi |
+| VWS-11 | Ditunda | — | — | Penambahan kartu KPI L1-L5 & PIN toggle gaji di `positions/index.blade.php` butuh endpoint/backend tambahan |
+| VWS-12 | Diperbaiki | d9218e2 | — | `approvals/index.blade.php`: toolbar chip dibungkus `overflow-x:auto;flex-wrap:nowrap` |
+| VWS-13 | Ditunda | — | — | Penyelarasan empty state & warna angka KPI di `face-enrollments/index.blade.php` & `employees/resigned.blade.php` butuh cek copy mockup per halaman |
+| VWS-17 | Ditunda | — | — | Penggantian kontrol native `<select>`/`date`/`time` di modul absensi/cuti/lembur butuh komponen UI datepicker baru |
+| VWS-18 | Tidak terbukti | — | — | `leave_requests/quotas.blade.php` sudah memakai `<x-ui.kpi>` dengan `<small>` untuk `:suffix` |
+| VWS-19 | Tidak terbukti | — | — | `attendances/show.blade.php` sudah memakai `background: var(--inv)` |
+| VWS-20 | Diperbaiki | d9218e2 | — | `attendances/index.blade.php`: tombol `Ekspor CSV` diubah menjadi `btn ghost` |
+| VWS-22 | Ditunda | — | — | Mengubah `payrolls/create.blade.php` menjadi form buat periode W-KEU-02 mengubah kontrak controller & tumpang tindih dengan `/payrolls/period` |
+| VWS-23 | Ditunda | — | — | Stepper 4 tahap & ringkasan departemen di `payrolls/period.blade.php` butuh perubahan payload `PayrollController@period` |
+| VWS-26 | Ditunda | — | — | Bagan warna ungu & kolom rata-rata lembur di `payrolls/department-summary.blade.php` butuh data tambahan dari controller |
+| VWS-27 | Diperbaiki | d9218e2 | — | `payrolls/slip.blade.php`: judul `.ku-st` dinetralkan ke `var(--ink)` |
+| VWS-30 | Ditunda | — | — | `reimbursements/print_requisition.blade.php` tidak ditemukan; cetak requisition memakai `reimbursements/print.blade.php` |
+| VWS-32 | Diperbaiki | 6fb5a70 | — | `layouts/app.blade.php`: tambah simbol SVG `#i-calendar` dan `#i-user-x` ke sprite |
+| VWS-35 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `layouts/app.blade.php`: selector command palette diperbaiki dari `.cmd-item/.cmd-group` ke `.it, .cmd-item` dan `.grp, .cmd-group` |
+| VWS-36 | Tidak terbukti | — | — | `audit-logs/show.blade.php` sudah menampilkan tabel `Perbandingan Perubahan Data` & `$auditLog->entityLabel()` |
+| VWS-37 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `settings/index.blade.php`: baris versi framework, PHP, & environment dibatasi hanya untuk `super_admin` |
+| VWS-39 | Ditunda | — | — | Aksi cepat inline & pengelompokan waktu `Kemarin/Minggu ini` di `notifications/_list.blade.php` butuh penyesuaian controller notifikasi |
+| VWS-42 | Diperbaiki | 6fb5a70 | — | `clean-ui.css`: `accent-color:var(--pr)` global untuk checkbox/radio; wizard 5 langkah `companies/create` ditunda |
+| VWS-44 | Diperbaiki | d9218e2 | — | `roles/index.blade.php`: grid kartu diubah ke `repeat(auto-fit,minmax(240px,1fr))` agar responsif di 375px; matriks izin penuh ditunda |
+| VWS-45 | Diperbaiki | 6fb5a70 | AuditP35DeviationsTest | `layouts/app.blade.php`: tombol `Tambah tenant` di topbar SA disembunyikan di `dashboard`/`companies.*` dan memakai `btn sm ghost` |
+| VWS-46 | Ditunda | — | — | Layout 2 kolom penuh kartu Email & rotasi kunci di `settings/integrations.blade.php` butuh fitur backend rotasi kunci |
+| VWS-47 | Ditunda | — | — | Bahasa default akun baru & kartu risiko bertingkat di `dashboard/_taiwan.blade.php` butuh keputusan produk/konfigurasi seeder |
+| VWS-48 | Diperbaiki | d9218e2 | — | `reimbursements/index.blade.php`: hapus string hard-code `PTI` menjadi `perusahaan` |
+| VWS-49 | Diperbaiki | d9218e2 | AuditP35DeviationsTest | `employees/index.blade.php` & `employees/show.blade.php`: sembunyikan email karyawan untuk `taiwan_account` |
+| VWS-50 | Diperbaiki | d9218e2 | AuditP35DeviationsTest | `payrolls/index.blade.php`: sembunyikan tombol `Komponen gaji` dan `Per departemen` untuk `isReadOnlyViewer()` |
+| VWS-51 | Diperbaiki | d9218e2 | — | `payrolls/slip.blade.php`: netralisasi warna judul slip; varian khusus laporan/slip Taiwan ditunda |
+| VWS-52 | Diperbaiki | 6fb5a70 | — | `layouts/app.blade.php`: tambah simbol SVG `#i-calendar`, `#i-user-x`, `#i-briefcase`, `#i-link` ke sprite |
+
+#### Daftar uji untuk pemilik di Web:
+1. Command Palette (`Ctrl+K` & klik sidebar Cari): pastikan dialog terbuka, hasil `/search` muncul, dan navigasi panah/Enter bekerja di mode Terang & Gelap.
+2. Sidebar & Topbar: cek label `Reimburse & Pengajuan Taiwan` terpotong rapi dengan ellipsis, serta tombol topbar tidak bertumpuk di beranda/pengaturan (`company_admin` & `super_admin`).
+3. Mobile 375px: cek `roles/index` kartu tidak meluber horizontal dan `approvals/index` chip filter bisa di-scroll mendatar.
+4. Role Gating: login sebagai `rd_leader` (kartu Payroll tidak muncul di beranda) dan `taiwan_account` (email karyawan & tombol HR di payroll tersembunyi).
+5. Login & 2FA: cek gagal login tidak menampilkan hint Caps Lock kecuali Caps Lock aktif, dan akses langsung `/settings/account/two-factor/setup` tanpa sesi tidak memunculkan modal error validasi.

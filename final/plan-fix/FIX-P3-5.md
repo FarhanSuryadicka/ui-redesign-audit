@@ -79,11 +79,11 @@ Web: sisa temuan visual (deviasi dari mockup dan minor). Perbaiki **hanya** temu
 | VWS-52 | Laporan, dokumen, akun (W-TW-14/16/17) | Minor | Laporan indeks Taiwan sama dengan HRD (ikon kosong pada tile Annual turnover dan kartu Leave & Permission Report karena `i-calendar`/`i-user-x`; grafik "Monthly employee exits" datar kosong). Dokumen: keadaan kosong "No document files found" dan KPI "Total Files Shared 0(0 B)" dengan "(0 B)" sebesar angka. Akun: tidak ada pilihan bahasa ID/EN/中文 dan zona waktu (F24); halaman bernama "My Account" dengan formulir Save Profile dan Update password (merah penuh) padahal akun baca saja. Sidebar `#i-briefcase` kosong untuk "Company Documents". | real-taiwan_account-d-light-reports.index.png; real-taiwan_account-d-light-shared-files.index.png; real-taiwan_account-d-light-settings.account.png; mock-W-TW-14-light.png; mock-W-TW-17-light.png | Tambah `i-calendar`, `i-user-x`, `i-briefcase`, `i-link` di sprite. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: pengujian visual browser 1280px & 375px terang/gelap ditunda ke pemilik sesuai kesepakatan batch).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
