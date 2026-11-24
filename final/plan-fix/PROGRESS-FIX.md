@@ -102,6 +102,44 @@ Screenshot: 4 screenshot (Terang/Gelap @ 390px) disimpan di `ui-redesign-audit/e
 |---|---|---|---|---|
 | B-01 | Diperbaiki | web:792fc82, mobile:ef04a6c | EmployeeProfileAddressTest.php, profileForms.test.ts, ProfileScreen.test.tsx | Backend: `EmployeeController::formatEmployeeDto` menambahkan `address` dan `birth_date` (termasuk profil super admin). Mobile: `profileUpdatePayload` dan `EditProfileModal` mengabaikan `address` bila tidak berubah / belum dimuat sehingga tidak menimpa alamat tersimpan di database. |
 
+P0-3: SELESAI 2026-11-24 07:34 — commit 93835c6..4946ab9
+
+### Laporan Fase P0-3 — Web: Halaman error 500 / view tidak ada (reports, pengumuman stats, jadwal laporan, payroll_overtime, koreksi absen)
+Repo/branch: web @ fix/audit-2026-11, commit: 93835c6..4946ab9
+Gate: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, 39 tests passed / 224 assertions, npm run build ok)
+Catatan bawaan: 2 test gagal bawaan di test suite umum (ApprovalItemContextTest & SecurityConfigurationTest).
+Screenshot: 20 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesign-audit/evidence/P0-3/`:
+- `W-PRS-07-reports-schedules_light_1280px.png`
+- `W-PRS-07-reports-schedules_dark_1280px.png`
+- `W-PRS-07-reports-schedules_light_375px.png`
+- `W-PRS-07-reports-schedules_dark_375px.png`
+- `W-PRS-03-announcement-stats_light_1280px.png`
+- `W-PRS-03-announcement-stats_dark_1280px.png`
+- `W-PRS-03-announcement-stats_light_375px.png`
+- `W-PRS-03-announcement-stats_dark_375px.png`
+- `W-PRS-10-reports-payroll-overtime_light_1280px.png`
+- `W-PRS-10-reports-payroll-overtime_dark_1280px.png`
+- `W-PRS-10-reports-payroll-overtime_light_375px.png`
+- `W-PRS-10-reports-payroll-overtime_dark_375px.png`
+- `W-WKT-07-attendance-corrections_light_1280px.png`
+- `W-WKT-07-attendance-corrections_dark_1280px.png`
+- `W-WKT-07-attendance-corrections_light_375px.png`
+- `W-WKT-07-attendance-corrections_dark_375px.png`
+- `W-WKT-07-attendance-correction-detail_light_1280px.png`
+- `W-WKT-07-attendance-correction-detail_dark_1280px.png`
+- `W-WKT-07-attendance-correction-detail_light_375px.png`
+- `W-WKT-07-attendance-correction-detail_dark_375px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B01 | Diperbaiki | 93835c6 | ReportManagementTest | Mengganti rute unduh riwayat ekspor di `reports/index.blade.php` dari `reports.scheduled.download` yang tidak ada menjadi `reports.exports.download` |
+| B02 | Diperbaiki | ed093a6 | AnnouncementReadStatsTest | Membuat view statistik keterbacaan pengumuman `announcements/stats.blade.php` (W-PRS-03) lengkap dengan KPI, progres departemen, daftar belum baca, dan tombol ingatkan; menambahkan tautan aksi di `announcements/index.blade.php` |
+| B03 | Diperbaiki | 93835c6 | ReportManagementTest | Membuat view jadwal laporan berkala `reports/schedules/index.blade.php` (G54) lengkap dengan drawer tambah jadwal, toggle aktif/nonaktif, dan hapus; menambahkan tombol pintasan di header `reports/index.blade.php` |
+| B04 | Diperbaiki | 7f1a13e | ReportManagementTest | Membuat view laporan gabungan payroll & lembur `reports/payroll_overtime.blade.php` (W-PRS-10) lengkap dengan KPI gaji/lembur, filter periode/departemen, dan ekspor; menambahkan tombol tautan silang di `reports/payrolls.blade.php` dan `reports/overtimes.blade.php` |
+| A01 | Diperbaiki | fb4cbc1 | AttendanceCorrectionTest | Membangun antarmuka lengkap W-WKT-07: indeks koreksi absen dengan tab status dan filter pencarian (`attendances/corrections/index.blade.php`), form pengajuan koreksi (`create.blade.php`), dan detail dengan perbandingan data presensi serta panel keputusan setujui/tolak/batal (`show.blade.php`) |
+
+
+
 
 
 

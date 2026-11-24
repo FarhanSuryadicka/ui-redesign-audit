@@ -36,11 +36,11 @@ Halaman error 500 / view tidak ada (reports, pengumuman stats, jadwal laporan, p
 | A01 | W-WKT-07 | Bug | `/attendances/corrections`, `/create` and `/{id}` return raw unstyled HTML (`<html><body><h1>Attendance Corrections</h1>`) because no `attendances/corrections/*.blade.php` view exists. The approve, reject and cancel routes have no UI anywhere. This leaves G31/G4 corrections undecidable on the web. | app/Http/Controllers/AttendanceCorrectionController.php:51-55,64-68,97-101; routes/web.php:391-406; `ls resources/views/attendances` (no corrections dir) | Build W-WKT-07 views (index, create, show + decision panel), following mockup web-management-waktu.html:342-366 |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
