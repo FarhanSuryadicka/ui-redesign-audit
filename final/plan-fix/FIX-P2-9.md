@@ -38,11 +38,11 @@ Perusahaan: G51-G56, bantuan, bug pengumuman/audit. Perbaiki **hanya** temuan ya
 | B18 | W-PRS-11 | Bug | Ekspor audit >90 hari diantrekan, flash pakai kunci `status` yang tidak dirender layout (hanya success/error/warning/info) → klik Ekspor diam; `reports.exports.download` tidak ditautkan di mana pun → file antrean tak bisa diunduh dari UI. | `app/Http/Controllers/ReportExportController.php:42`; `layouts/app.blade.php:425`; route-usage `reports.exports.download`=0 | Render `status`/ganti ke `info`; tautkan riwayat ekspor (lihat B01). |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot dan uji manual tampilan/HP ditunda untuk pemilik setelah semua fase selesai, status fase KODE SELESAI - UJI MANUAL TERTUNDA).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

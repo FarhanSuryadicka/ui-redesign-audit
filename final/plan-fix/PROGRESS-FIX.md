@@ -679,3 +679,33 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P
 8. Indeks Reimbursement & Central Toggle (W-KEU-12 & W-KEU-15): Buka daftar reimbursement. Jika toggle pengajuan pusat dinonaktifkan di perusahaan, pastikan tab dan filter pusat tidak tampil. Periksa kolom baru: Pengaju, Kategori, Nominal (dengan est NTD), Bukti, Posisi, Umur (SLA), Status, dan tombol "Buka".
 9. Detail Reimbursement, Alert Bukti, & Diskusi (W-KEU-13): Buka detail reimbursement yang tidak memiliki lampiran kuitansi, pastikan banner kuning "Tidak ada bukti terlampir" muncul. Periksa kartu "Keputusan GM / Management" dan kartu "Diskusi & Catatan" dengan formulir pengiriman balasan/catatan.
 10. Pengaturan Valuta & Pengumuman (W-KEU-08, W-PRS-01): Buka Pengaturan untuk melihat tautan "Kurs valuta (IDR→TWD)" dan "Pengaturan payroll". Buka daftar Pengumuman (`announcements`), pastikan chip filter status (Semua/Terbit/Terjadwal/Draf), tombol "Ekspor", dan tombol "Ingatkan" pada pengumuman terbit muncul.
+
+
+P2-9: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 21:42 — commit ba4be2d — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+
+### Laporan Fase P2-9 — Perusahaan: G51-G56, bantuan, bug pengumuman/audit
+Repo/branch: web @ fix/audit-2026-11, commit: ba4be2d
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed: P29CompanyModuleEnhancementsTest 11/11 passed 48 assertions, SharedFileManagementTest 11/11 passed 42 assertions)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| M15 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Multi-select `department_ids[]` dan `shift_ids[]` pada `announcements/create.blade.php`, pratinjau draf otomatis, dan passing `$shifts` di `AnnouncementController.php` |
+| M16 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest, SharedFileManagementTest | Menambahkan folder (`#newFolderDialog`), versi file (`versions.store/download`), kartu pengakuan (`$acknowledged`/`$pending`), tombol "Edit Dokumen" ke `shared-files.edit`, kuota penyimpanan, dan opsi `access_scope`/`requires_acknowledgement` di `shared_files` index, create, edit, show |
+| M17 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menambahkan kartu jadwal pengiriman laporan otomatis (`reports.schedules.index`) dan tautan laporan gabungan Payroll & Lembur (`reports.payroll-overtime`) di `reports/index.blade.php` |
+| M18 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menambahkan chip filter `Mencurigakan` (`suspicious`) dan `Sistem` (`system`), serta meneruskan seluruh query filter aktif pada tautan ekspor audit log di `audit-logs/index.blade.php` |
+| M19 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menampilkan badge keputusan inline ("Sudah disetujui / Ditolak oleh [decided_by_name] · [decided_at]") dan menggunakan `resolveGroup()` pada `notifications/_list.blade.php` |
+| M20 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menambahkan kartu "Kontak Dukungan" membaca `config('platform.support_email')`, `config('platform.support_phone')`, dan `config('platform.support_hours')` di `help/index.blade.php` |
+| M21 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menambahkan selector mata uang (`idr`, `both`, `ntd`) dan merender kolom NT$ saat `$ntdCurrency` aktif di `reports/payrolls.blade.php` |
+| M22 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menghapus hardcoded "PT. Perseverance HRMS" dan "Sistem HRMS Perseverance" pada template PDF laporan, menggantinya dengan nama perusahaan dinamis `$pdfCompanyName` dan `config('app.name', 'HRMS')` di `reports/pdf/layout.blade.php` |
+| M23 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Restyle `reports/reimbursements.blade.php` menggunakan `<x-ui.page-header>` dan `<x-ui.kpi>`, serta memproteksi opsi/filter pusat dengan cek `$centralEnabled` |
+| B16 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Memperbaiki bug edit pengumuman di `AnnouncementController::update` dan `announcements/edit.blade.php` agar deseleksi departemen/shift tersinkronisasi bersih kembali ke semua karyawan tanpa dinonaktifkan oleh JS submit |
+| B17 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Menambahkan penanganan status `archived` di `announcements/index.blade.php` (tone `n`, ikon `archive`, label `Diarsipkan`) dan chip filter Diarsipkan di controller |
+| B18 | Diperbaiki | ba4be2d | P29CompanyModuleEnhancementsTest | Memetakan session `status` ke flash `info` pada `layouts/app.blade.php` dan `ReportExportController.php` sehingga ekspor audit >90 hari tidak lagi diam |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Pengumuman Multi-Target & Draft Hint (W-PRS-02, W-PRS-01): Buka form buat dan edit pengumuman (`announcements/create` dan `announcements/{id}/edit`). Pastikan multi-select departemen dan shift dapat dipilih lebih dari satu, teks "Draf tersimpan otomatis" tampil, dan status pengumuman `archived` memiliki label "Diarsipkan" berwarna abu-abu netral (`n`).
+2. Berkas Bersama / Shared Files (W-PRS-04/05/06): Buka berkas bersama (`shared-files`). Pastikan tombol "Buat Folder" membuka modal folder, bar kuota penyimpanan tampil, tombol "Edit" dan form edit dokumen berfungsi, form unggah mendukung `access_scope` dan `requires_acknowledgement`, serta halaman detail menampilkan riwayat versi dan kartu pengakuan penerima.
+3. Laporan Berkala & Valuta NTD (W-PRS-07, W-PRS-10): Buka menu Laporan (`reports`). Pastikan kartu jadwal laporan otomatis tampil dan mengarah ke `reports/schedules`. Buka Laporan Penggajian (`reports/payrolls`) dengan pilihan valuta NTD/Keduanya dan periksa kolom NT$.
+4. Restyle Reimbursement & Template PDF Bersama (W-PRS-08..10): Buka Laporan Reimbursement (`reports/reimbursements`), pastikan tampilan konsisten dengan header UI modern dan opsi pusat tersembunyi jika toggle nonaktif. Unduh laporan dalam format PDF dan pastikan footer/header memuat nama perusahaan dinamis penyewa saat ini.
+5. Filter & Ekspor Audit Log (W-PRS-11): Buka Audit Logs (`audit-logs`). Periksa chip filter "Mencurigakan" dan "Sistem". Lakukan filter dan klik tombol "Ekspor"; pastikan seluruh parameter URL filter terbawa dan notifikasi toast info muncul saat rentang tanggal lebih dari 90 hari.
+6. Notifikasi & Halaman Bantuan (W-PRS-13, W-PRS-16): Buka panel notifikasi (`notifications`) untuk memeriksa status persetujuan tertera jelas (nama approver dan waktu). Buka menu Bantuan (`help`), periksa kartu kontak dukungan memuat email dan nomor bantuan dari konfigurasi platform.
