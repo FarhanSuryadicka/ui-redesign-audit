@@ -27,11 +27,11 @@ Alamat profil terhapus saat simpan (GET /employee tanpa address). Perbaiki **han
 | B-01 | P-03/P-04 | Bug | **Every profile save wipes the stored address.** `GET /employee` DTO has no `address` field, so `profile.address` is always undefined → edit sheet prefills `''` → `profileUpdatePayload` sends `address: ''` → Laravel converts to null and `array_key_exists('address')` overwrites the DB value. Side effect: "Alamat Domisili" always `—` and the "Lengkapi data Anda" banner is permanently shown. | web:`app/Http/Controllers/Api/EmployeeController.php:52-68` (formatEmployeeDto, no address), `:139`, `:172-174`; `components/profile/EditProfileModal.tsx:27,34,39`; `services/profileForms.ts:15-17`; `screens/ProfileScreen.tsx:101`; `components/profile/PersonalInfoCard.tsx:24-25,89` | Backend: add `address` (and `birth_date`) to `formatEmployeeDto`. Mobile meanwhile: omit `address` from payload when it was never loaded / unchanged. |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

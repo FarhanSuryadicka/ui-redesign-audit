@@ -85,4 +85,23 @@ Screenshot: 16 screenshot (Terang/Gelap @ 1280px & 375px) disimpan di `ui-redesi
 | A06 | Diperbaiki | 047f529 | EmployeeDirectManagerTest | Query dropdown atasan langsung dipindahkan ke `EmployeeController` (hanya karyawan aktif, tanpa `limit(300)` kaku, selalu memuat atasan tersimpan pada form edit) |
 | B06 | Diperbaiki | e57f52b | PayrollComponentsTest | Modal `payrolls/components.blade.php` ditambah select `applies_to_type` dan container nilai; `updateComponent` mempertahankan cakupan tersimpan |
 
+P0-2: SELESAI 2026-11-24 07:16 — commit web:792fc82, mobile:ef04a6c
+
+### Laporan Fase P0-2 — Alamat profil terhapus saat simpan (GET /employee tanpa address)
+Repo/branch: web @ fix/audit-2026-11 (commit 792fc82), mobile @ fix/audit-2026-11 (commit ef04a6c)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, EmployeeProfileAddressTest 5 passed / 12 assertions, npm run build ok)
+Gate mobile: hijau (tsc 0 error, eslint 0 error, vitest 45 passed, jest 45 passed)
+Catatan bawaan: 2 test gagal bawaan di test suite umum web (ApprovalItemContextTest & SecurityConfigurationTest).
+Screenshot: 4 screenshot (Terang/Gelap @ 390px) disimpan di `ui-redesign-audit/evidence/P0-2/`:
+- `P-04-personal-info_light_390px.png`
+- `P-03-edit-profile_light_390px.png`
+- `P-04-personal-info_dark_390px.png`
+- `P-03-edit-profile_dark_390px.png`
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B-01 | Diperbaiki | web:792fc82, mobile:ef04a6c | EmployeeProfileAddressTest.php, profileForms.test.ts, ProfileScreen.test.tsx | Backend: `EmployeeController::formatEmployeeDto` menambahkan `address` dan `birth_date` (termasuk profil super admin). Mobile: `profileUpdatePayload` dan `EditProfileModal` mengabaikan `address` bila tidak berubah / belum dimuat sehingga tidak menimpa alamat tersimpan di database. |
+
+
+
 
