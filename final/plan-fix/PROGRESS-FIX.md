@@ -343,3 +343,53 @@ Gate mobile: hijau (typecheck ok, lint ok, AttendanceSuccessScreenAndHomeProof.t
 #### Daftar uji manual untuk pemilik:
 1. Layar Beranda Mobile (M-05): Saat koneksi offline atau status wajah sedang loading, pastikan banner wajah tidak mendadak muncul menyatakan belum terdaftar. Di kartu ringkasan bulan, pastikan tidak ada tile Alpa bernilai 0 palsu.
 2. Layar Sukses Absen (M-10): Lakukan absen masuk dan keluar; pastikan detik sesuai jam rekaman server, durasi kerja tertera durasi riil saat check-out, dan akurasi GPS menampilkan nilai riil (bukan hardcoded ±5 m).
+
+P1-3: SEDANG 2026-11-24 10:27
+P1-4: SEDANG 2026-11-24 10:27
+
+P1-3: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 10:57 — commit mobile:9a9262e — belum diuji: verifikasi visual HP terang/gelap pada layar pengajuan cuti/lembur/reimburse ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-3 — Mobile: Status dan hitungan pengajuan (cuti/lembur/reimburse, hari kerja)
+Repo/branch: mobile @ fix/audit-2026-11 (commit 9a9262e)
+Gate mobile: hijau (typecheck ok, lint ok, vitest 58 files passed / 331 tests passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| B3 | Diperbaiki | 9a9262e | ReimburseScreen.tsx | Petakan `paid` ke status approved dengan kartu "Dibayar", petakan `needs_revision` ke label "Perlu revisi" dengan aksi "Revisi pengajuan" |
+| B4 | Diperbaiki | 9a9262e | ReimburseScreen.tsx | Hitung pengajuan berstatus `pending` dan `pending_*` (pusat) pada summary counter & filter chip "Menunggu", ubah label ringkasan menjadi "Menunggu persetujuan" |
+| B5 | Diperbaiki | 9a9262e | p13Submissions.test.ts, leaveHistory.test.ts | Tambah status `cancelled` di `leaveDisplayStatus`, render pill netral + icon Minus di `LeaveScreen.tsx`, dan prioritaskan pengecekan status cancelled di `LeaveDetailModal.tsx` |
+| B6 | Diperbaiki | 9a9262e | leaveDateRange.test.ts, p13Submissions.test.ts | Hitung hari kerja aktual (kecualikan Sabtu/Minggu dan hari libur) untuk durasi cuti, preset durasi, dan proyeksi saldo di `LeaveDateSection.tsx`, `LeaveFormScreen.tsx`, `leaveHistory.ts` |
+| B7 | Diperbaiki | 9a9262e | LeaveFormScreen.tsx | Teruskan `leaveType={selectedTypeId}` ke `<LeaveApprovalFlow />` sehingga catatan pemotongan saldo hanya muncul pada cuti tahunan |
+| B8 | Diperbaiki | 9a9262e | RequestTypeSheet.tsx, LeaveScreen.tsx | Hitung sisa kuota lembur bulan berjalan dari `data.overtime` (40 − approved − pending) dan sembunyikan subtitle jika data tidak tersedia |
+| B13 | Diperbaiki | 9a9262e | LeaveDetailModal.tsx, ApprovalDecisionCard.tsx | Format `approved_at` dengan `formatDateTimeWib` sebelum ditampilkan di kartu keputusan |
+| B14 | Diperbaiki | 9a9262e | OvertimeMonthCard.tsx, OvertimeScreen.tsx | Perhitungan sisa kuota lembur dan total proyeksi bulan berjalan kini memperhitungkan approved + pending (40 − approved − pending) |
+| B15 | Diperbaiki | 9a9262e | OvertimeScreen.tsx | Tambahkan pemetaan status lembur dibatalkan ke pill netral "Dibatalkan", serta filter riwayat lembur agar sesuai bulan berjalan |
+
+#### Daftar uji manual untuk pemilik:
+1. Layar Reimburse Mobile (M-20/M-33): Buka reimburse lokal yang berstatus `paid` (pastikan tampil Disetujui + info Dibayar) dan `needs_revision` (pastikan tampil tombol revisi pengajuan). Cek kartu ringkasan "Menunggu persetujuan" menghitung pengajuan lokal dan pusat.
+2. Pengajuan Cuti (M-20, M-23, M-25): Ajukan cuti tahunan yang melewati akhir pekan (Jumat s/d Senin); pastikan durasi dihitung 2 hari kerja dan saldo terpotong 2 hari (bukan 4 hari kalender). Cek alur persetujuan saat memilih Sakit/Izin tidak menyebut pemotongan saldo tahunan.
+3. Riwayat Cuti & Lembur Dibatalkan (M-25, M-28): Cek pengajuan cuti dan lembur yang dibatalkan menampilkan badge abu-abu netral "Dibatalkan" dan tidak masuk perhitungan alokasi jam.
+4. Sheet Pilihan Pengajuan (M-21): Buka menu "Mau mengajukan apa?", cek subjudul lembur menampilkan angka riil sisa kuota lembur bulan berjalan.
+
+P1-4: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 10:57 — commit web:73f7b3d — belum diuji: screenshot perbandingan 1280px dan 375px terang/gelap ditunda ke pemilik sesuai kesepakatan batch
+
+### Laporan Fase P1-4 — Web: KPI dan hitungan salah (CEO card, pengumuman, evaluasi, Taiwan)
+Repo/branch: web @ fix/audit-2026-11 (commit 73f7b3d)
+Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing, P14KpiAndCountsFixTest 7 passed / 24 assertions, vite build ok)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| A05 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Tampilkan daftar item pending CEO, selector periode `?period=month\|quarter\|year`, tautan tinjau langsung, dan sembunyikan placeholder statis |
+| B13 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | KPI total pengumuman, dipublikasikan, dijadwalkan, dan draf dihitung dari query database seluruh data (bukan koleksi halaman 15 baris) |
+| B14 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Tile ringkasan karyawan terdampak pada evaluasi payroll dihitung dari union unik payroll karyawan bermasalah |
+| F04 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Ringkasan kartu reimburse Taiwan di-scope ke tab tipe aktif, dan status "Di tahap PTI" mencakup pending_lead, pending_gm, pending_ceo |
+| F05 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Edit company mempertahankan paket langganan tersimpan (termasuk paket custom seperti `basic`) agar tidak otomatis berubah menjadi Starter saat disimpan |
+| F06 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Form buat perusahaan baru tidak lagi otomatis mencentang kembali checkbox "Buat Akun Administrator" setelah terjadi kegagalan validasi |
+| F07 | Diperbaiki | 73f7b3d | P14KpiAndCountsFixTest | Tautan risiko keterlambatan pengajuan pusat Taiwan diperbaiki ke rute filter yang valid (`status=sent_to_central&type=central_request&sla=breach`) |
+
+#### Daftar uji manual untuk pemilik:
+1. Dashboard CEO Web (W-CEO-01): Buka dashboard dengan akun CEO. Cek selector periode (Bulan ini / Kuartal / Tahun) dan daftar pengajuan pending CEO dengan tombol "Tinjau".
+2. Pengumuman Web (W-HR-07): Buat lebih dari 15 pengumuman, buka halaman index dan pastikan angka KPI di atas sesuai dengan total keseluruhan data.
+3. Evaluasi Payroll Web (W-KEU-10): Buka evaluasi payroll; pastikan kartu ":count karyawan terdampak" menjumlahkan karyawan unik dari seluruh anomali.
+4. Tenant / Perusahaan (W-SA-03/04): Buka edit tenant dengan paket khusus dan pastikan paketnya tidak ter-reset ke Starter. Coba submit form tambah tenant yang gagal validasi dan pastikan checkbox admin tetap tidak tercentang bila sebelumnya tidak dicentang.
+5. Dashboard Taiwan (W-TW-01): Cek tautan risiko pengajuan overdue mengarah ke filter yang tepat di daftar reimbursement.
