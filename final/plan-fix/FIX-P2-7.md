@@ -38,11 +38,11 @@ Waktu: G40, G33, G34, G35, G36, G37, G38, lembur. Perbaiki **hanya** temuan yang
 | A29 | W-WKT-01 | Mayor | The table lacks the mockup columns `Shift` and `Wajah` (face score with threshold colour). The KPI row shows `WFH` instead of `Cuti / izin`, and "Hadir" has no `/total · %`. The review subtitle says "kasus hari ini" but counts the whole month range. | attendances/index.blade.php:9,70-90,249-256; mockup web-management-waktu.html:103-147 | Add Shift + Wajah (score < threshold = `--dg` + text), a Cuti/izin tile, and fix the copy |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot dan uji manual browser/HP ditunda untuk pemilik di akhir proyek).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.

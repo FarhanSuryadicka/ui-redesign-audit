@@ -608,3 +608,38 @@ Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed 19
 4. Skor Wajah & Verifikasi (W-SDM-14): Buka Kelola Wajah Karyawan. Periksa tab filter status (Menunggu, Disetujui, Ditolak, Belum daftar). Pada tab Menunggu, pastikan queue cards menampilkan preview 3 pose foto, skor per pose, skor konsistensi desimal, saran retake, dan tombol inline Setujui / Minta ulang.
 5. Impor Karyawan (W-SDM-10): Buka Impor Karyawan, lakukan simulasi unggah file dengan data invalid. Pastikan tombol "Unduh laporan error (.xlsx)" muncul.
 6. Departemen & Posisi (W-SDM-11/12): Buka Kelola Departemen > Tambah Departemen. Pastikan field Kepala Departemen, Lokasi, dan Grup dapat diisi dan tampil pada kolom tabel indeks departemen bersama bar mini kehadiran. Buka Kelola Posisi > Tambah Posisi, pastikan field Level, Status Hiring, dan Rentang Gaji dapat diinput.
+
+P2-7: SEDANG 2026-11-24 19:51
+
+P2-7: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 20:13 — commit d9e184a — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+
+### Laporan Fase P2-7 — Waktu: G40, G33, G34, G35, G36, G37, G38, lembur
+Repo/branch: web @ fix/audit-2026-11, commit: d9e184a
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed 10/10 feature tests 60 assertions)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| A18 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Mengintegrasikan tombol "Minta klarifikasi" (`attendances.request-clarification`), card "Riwayat 30 hari" (`$history`), dan Leaflet map config di `attendances/show.blade.php` |
+| A19 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menghubungkan kunci rekap `$lock` dengan header action (Kunci Rekap / Buka Kunci), banner warning ketika status `isLocked()`, serta modal konfirmasi lock dan unlock di `attendances/recap.blade.php` |
+| A20 | Diperbaiki | d9e184a | P27TimeManagementModuleTest, WebMatrixStubAndSettingsFixTest | Menambahkan kode `l` (Libur nasional) dan `o` (Dinas luar) pada `AttendanceMatrixLegend`, swatch dengan huruf, titik abu `·` untuk hari belum terjadi, total 4 kolom (`H`, `T`, `C/S`, `A`), serta tombol Cetak & Ekspor Excel di `attendances/matrix.blade.php` |
+| A21 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Mengganti kelas `.wk-c.c` dari warna merah produk (`var(--prs)/var(--prd)`) menjadi warna token info (`var(--ins)/var(--in)`) di `clean-ui.css` |
+| A22 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan tombol/badge SP per baris karyawan, tautan unduh PDF SP (`attendances.warnings.pdf`), dan modal penerbitan SP (`attendances.evaluation.warn`) di `attendances/evaluation.blade.php` |
+| A23 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan tombol toolbar "Salin minggu lalu" (`schedules.copy-week`), "Auto-isi" (`schedules.auto-fill`), "Publikasikan" (`schedules.publish`), banner konflik terdeteksi, dan kartu keterisian staf shift di `schedules/index.blade.php` |
+| A24 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan tombol "Impor SKB" di header, modal wizard impor 3 langkah (`holidays.import.template/preview/process`), dan deteksi AJAX dampak libur (`holidays.impact`) di `settings/holidays.blade.php` |
+| A25 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan tautan unduh dokumen bukti (`attachment_path`) dan analisis konteks cuti (hari kerja vs kalender, saldo sebelum → sesudah, minimal notice, overlap tim) di `leave_requests/show.blade.php`, serta kolom Hari dan Saldo di `leave_requests/index.blade.php` |
+| A26 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan bar penyesuaian kuota massal (`leave-requests.quotas.bulk-adjust`), KPI tile "Hangus ≤30 hari" (`$expiring`), dan form penyesuaian kuota berizin `manageQuota` di `leave_requests/quota_detail_modal.blade.php` |
+| A27 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Memproteksi tombol "Ajukan cuti / atas nama" dan tautan "Atur kebijakan" dengan izin `manage_leave` / `@can('manageQuota')` di `leave_requests/quotas.blade.php` |
+| A28 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan tombol "Ekspor", banner peringatan limit 40 jam (`$summary['over_limit'] > 0`), kolom "Total bulan ini / 40 j" dengan bar `.prog`, dan tombol pembatalan lembur pending (`overtimes.cancel`) di `overtimes/index.blade.php` |
+| A29 | Diperbaiki | d9e184a | P27TimeManagementModuleTest | Menambahkan kolom "Shift" dan "Wajah" (dengan warna merah jika skor di bawah ambang), tile KPI "Cuti / izin", label rasio Hadir `/ total · %`, dan memperbaiki subtitle mode review di `attendances/index.blade.php` |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Detail Presensi & Map (W-WKT-02): Buka detail kehadiran karyawan (`attendances/{id}`). Pastikan Leaflet map titik lokasi presensi muncul, kartu "Riwayat 30 hari" terisi, dan tombol "Minta klarifikasi" aktif dengan modal alasan.
+2. Kunci Rekap Presensi (W-WKT-05): Buka Rekap Presensi. Klik "Kunci Rekap" pada periode berjalan, pastikan banner kuning peringatan terkunci muncul dan tombol berganti menjadi "Buka Kunci". Uji form buka kunci dengan mengisi alasan.
+3. Matriks Presensi (W-WKT-04): Buka Matriks Kehadiran. Pastikan legenda menampilkan huruf di dalam swatch dan menyertakan Libur (L) & Dinas Luar (O), hari yang belum terjadi dirender titik abu, kolom total adalah H/T/C·S/A, serta tombol Cetak dan Ekspor Excel berfungsi.
+4. Evaluasi Keterlambatan & SP (W-WKT-06): Buka Evaluasi Presensi. Pastikan muncul tombol "SP" pada baris karyawan terlambat berulang, buka modal penerbitan SP, terbitkan SP, lalu klik tautan unduh PDF SP.
+5. Jadwal Shift & Konflik (W-WKT-08): Buka Jadwal Kerja Mingguan. Pastikan tombol "Salin minggu lalu", "Auto-isi", dan "Publikasikan" muncul di toolbar atas. Cek banner peringatan konflik jadwal dan kartu keterisian shift (coverage) per divisi.
+6. Impor Hari Libur SKB (W-WKT-09): Buka Pengaturan Hari Libur. Klik tombol "Impor SKB", pastikan modal wizard 3 langkah (unduh template, upload berkas, proses) muncul. Cek dialog peringatan dampak libur saat menambah hari libur baru.
+7. Konteks & Bukti Cuti (W-WKT-10 & W-WKT-11): Buka daftar Cuti, pastikan kolom "Hari" dan "Saldo sebelum → sesudah" tampil. Buka salah satu detail pengajuan cuti, pastikan tautan "Lampiran Dokumen Bukti" muncul (jika ada file), serta panel Konteks Cuti (hari kerja vs kalender, saldo, min notice, bentrok tim) terisi.
+8. Kuota Cuti & Penyesuaian (W-WKT-12 & W-WKT-13): Buka Kuota Cuti. Pastikan tile KPI "Hangus ≤30 hari" tampil, tombol "Ajukan atas nama" terproteksi izin, bar "Penyesuaian Massal" aktif saat checklist karyawan dipilih, dan modal detail kuota memiliki form penyesuaian kuota.
+9. Lembur & Batas 40 Jam (W-WKT-15): Buka Pengajuan Lembur. Pastikan banner peringatan muncul jika ada staf melewati 40 jam, periksa kolom "Total bulan ini / 40 j" dengan progress bar, tombol "Ekspor", dan tombol aksi "Batalkan" pada pengajuan lembur yang masih pending.
+10. Daftar Presensi Shift & Skor Wajah (W-WKT-01): Buka Daftar Presensi Harian. Pastikan tabel memiliki kolom "Shift" dan kolom "Wajah" (angka skor desimal berwarna merah jika di bawah ambang batas kantor). Pastikan tile KPI Cuti/izin muncul.
