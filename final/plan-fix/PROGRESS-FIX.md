@@ -548,3 +548,37 @@ Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 320 tests, jest 40 
 4. Beranda Approver (A-01): Buka beranda sebagai lead/approver. Pastikan kartu "Perlu keputusan Anda" langsung di bawah hero card, tile Koreksi/Tinjau muncul beserta peringatan overdue, dan pratinjau tim menampilkan daftar belum absen / terlambat / cuti.
 5. Pengaturan Notifikasi Approver: Buka Profil > Preferensi Notifikasi Persetujuan. Ganti mode pengiriman (langsung vs ringkasan) dan toggle pengingat pagi 07.00 / sembunyikan isi.
 6. Info Perusahaan Profil: Buka Profil Karyawan, pastikan baris Perusahaan menampilkan nama perusahaan dan kode tenant.
+
+P2-5: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 19:05 — commit 1ae3bcc — belum diuji visual: screenshot dan uji manual (HP/browser) ditunda untuk pemilik
+
+TITIK CEK — perlu review pemilik sebelum fase berikutnya
+
+### Laporan Fase P2-5 — Web: Admin perusahaan: G61-G65
+Repo/branch: web @ fix/audit-2026-11, commit: 1ae3bcc
+Gate: hijau (pint ok, phpstan passed 0 errors, npm run build ok, tests passed 55/55 tests 280 assertions)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| ADM-4 | Diperbaiki | 1ae3bcc | CompanySettingsTest | Mengganti hardcoded logo fallback PTI ke monogram CSS av lg berbasis inisial nama perusahaan |
+| ADM-7 | Diperbaiki | 1ae3bcc | UserSecurityAdminTest | Menambahkan kartu izin efektif, form reset kata sandi, tombol nonaktifkan 2FA, dan tabel sesi aktif perangkat beserta tombol keluarkan sesi di detail user |
+| ADM-8 | Diperbaiki | 1ae3bcc | UserInvitationTest | Menambahkan tombol aksi undangan di header dan topbar serta seksi daftar undangan tertunda beserta aksi kirim ulang & batalkan |
+| ADM-9 | Diperbaiki | 1ae3bcc | UserInvitationTest | Mengarahkan catatan pembuatan akun manual ke alur undangan email resmi |
+| ADM-10 | Diperbaiki | 1ae3bcc | CompanySettingsTest | Menambahkan aksi cepat kirim pengingat dan kartu aksen status 2FA web wajib |
+| ADM-11 | Diperbaiki | 1ae3bcc | CompanySettingsTest | Menyusun ulang layout grid dashboard admin (g g-21) dan menambahkan kolom Perubahan & avatar pada audit log |
+| ADM-14 | Diperbaiki | 1ae3bcc | CompanyFaceSettingsTest, CompanyReminderSettingsTest | Menambahkan kartu pengaturan absensi wajah dan pengingat beserta view edit form khusus |
+| ADM-15 | Diperbaiki | 1ae3bcc | CompanySettingsTest | Membersihkan blok redundan dan duplikat geofence lama di indeks pengaturan |
+| ADM-17 | Diperbaiki | 1ae3bcc | OfficeLocationTest | Menambahkan selektor tipe zona (radius/polygon) dan tabel daftar multi-lokasi kantor beserta form kelola |
+| ADM-19 | Diperbaiki | 1ae3bcc | ApprovalFlowSettingsTest | Menambahkan kolom Eskalasi dan menampilkan pemutus dinamis berdasarkan approver_roles |
+| ADM-20 | Diperbaiki | 1ae3bcc | ApprovalFlowSettingsTest | Memperbaiki filter tab tipe alur persetujuan berbasis parameter query riil `?type=` |
+| ADM-24 | Diperbaiki | 1ae3bcc | LeavePolicySettingsTest | Menyelaraskan kolom kebijakan cuti (lampiran, min. pengajuan, berlaku untuk) dan kartu pratinjau dampak |
+| ADM-25 | Diperbaiki | 1ae3bcc | ScheduleSettingsAndErrorPagesTest | Menampilkan daftar shift, linimasa 24 jam visual, dan form konfigurasi aturan lembur perusahaan |
+
+#### Daftar uji manual untuk pemilik di Web:
+1. Logo Perusahaan (W-ADM-06): Buka Pengaturan Perusahaan tanpa mengunggah logo custom. Pastikan logo fallback adalah monogram avatar inisial perusahaan (`av lg`), bukan file PTI.
+2. Keamanan & Sesi Pengguna (W-ADM-04): Buka Pengguna > Detail Pengguna. Coba aksi form Reset Kata Sandi, tombol Nonaktifkan 2FA, periksa tabel Izin Efektif serta tabel Sesi Aktif dan tombol Keluarkan Sesi.
+3. Undangan Pengguna (W-ADM-02 & W-ADM-03): Buka Pengguna > Index. Pastikan ada tombol Tambah Manual & Undang Pengguna, serta tabel daftar Undangan Tertunda (Kirim Ulang / Batalkan). Buka Tambah Pengguna manual, pastikan link rekomendasi alur undangan via email aktif.
+4. Dashboard Admin (W-ADM-01): Buka Dashboard dengan peran Admin Perusahaan. Periksa grid 2 kolom (g g-21), kartu aksen Wajibkan 2FA, aksi cepat Kirim Pengingat, serta tabel audit log dengan kolom Perubahan dan avatar.
+5. Pengaturan Presensi Wajah & Pengingat (W-ADM-05): Buka Pengaturan Perusahaan. Pastikan ada kartu Absensi Wajah dan Notifikasi & Pengingat. Buka form masing-masing, ubah nilai ambang/liveness dan waktu pengingat lalu simpan.
+6. Multi-Lokasi Kantor & Geofence (W-ADM-07): Buka Pengaturan Kantor. Pastikan ada dropdown tipe zona (Radius Lingkaran vs Polygon Geofence), serta tabel daftar multi-lokasi kantor dengan aksi Jadikan Utama dan Hapus.
+7. Alur Persetujuan (W-ADM-08): Buka Pengaturan Alur Persetujuan. Klik tab Cuti, Lembur, Reimbursement (pastikan `?type=` aktif memfilter). Periksa kolom Eskalasi dan daftar Pemutus dinamis.
+8. Kebijakan Cuti & Linimasa Shift (W-ADM-09 & W-ADM-10): Buka Pengaturan Kebijakan Cuti, periksa kolom Lampiran, Min. Pengajuan, Berlaku Untuk, serta kartu Pratinjau Dampak. Buka Pengaturan Jam Kerja, periksa tabel Shift & linimasa visual 24 jam serta form Aturan Lembur PP 35/2021.
