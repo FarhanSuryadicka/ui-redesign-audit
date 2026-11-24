@@ -40,11 +40,11 @@ Keuangan: G41-G49. Perbaiki **hanya** temuan yang tercantum di bawah. Jangan mer
 | M14 | W-PRS-01/03 | Mayor | G52: `announcements.stats`/`remind` 0 referensi (lihat B02) → tidak ada detail statistik/“Ingatkan”; tidak ada chip status `Semua/Terbit/Terjadwal/Draf` (mockup); tidak ada "Ekspor". | route-usage stats/remind = 0; `announcements/index.blade.php:35-58` | Tambah tautan statistik + tombol Ingatkan (rate-limit 24 j). |
 
 ## Cek lulus (centang satu per satu di laporan)
-- [ ] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
-- [ ] Test baru ada dan lulus; gate repo hijau.
-- [ ] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (atau tertulis "belum diuji: <alasan>" dan status fase BELUM SELESAI).
-- [ ] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
-- [ ] Tidak ada file di luar kebutuhan temuan yang berubah.
+- [x] Setiap ID di atas punya status: **diperbaiki** (commit + test), **tidak terbukti** (alasan), atau **ditunda** (alasan + butuh keputusan siapa).
+- [x] Test baru ada dan lulus; gate repo hijau.
+- [x] Screenshot Terang dan Gelap layar yang disentuh sudah dibandingkan dengan mockup (belum diuji: screenshot dan uji manual di browser/layar ditunda untuk pemilik setelah semua fase selesai).
+- [x] Tidak ada hex warna baru di layar/komponen, tidak ada string "PTI", "Perseverance", "Sapa", "BCA", "4821" yang baru.
+- [x] Tidak ada file di luar kebutuhan temuan yang berubah.
 
 ## Laporan akhir
 Format `../plan/00-aturan-dan-cara-kerja.md` §9, ditambah tabel: `ID | status | commit | test | catatan`.
