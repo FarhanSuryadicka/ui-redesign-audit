@@ -505,3 +505,46 @@ Gate web: hijau (pint ok, phpstan passed 0 errors, check-translations 0 missing,
 2. Sesi Perangkat Karyawan: Periksa kartu "Sesi perangkat aktif". Perangkat yang ditandai sebagai perangkat absensi menampilkan pill khusus dan memicu modal peringatan saat tombol revoke diklik.
 3. Halaman Aplikasi Mobile Web (`/app`): Buka sidebar akun karyawan, klik "Aplikasi mobile". Periksa panduan 3 langkah unduh/instal, kartu status perangkat absensi, dan status verifikasi wajah.
 4. Batasan Akses Portal Karyawan (403): Login sebagai karyawan lalu coba akses URL khusus admin (mis. `/settings/company` atau `/employees`). Pastikan halaman 403 tetap berada di dalam shell navigasi 3 menu minimal karyawan tanpa lonceng notifikasi.
+
+P2-2: SEDANG 2026-11-24 16:52
+P2-3: SEDANG 2026-11-24 16:52
+
+P2-2: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 17:12 — commit - (sudah diselesaikan di P0-10) — belum diuji di HP: uji visual notch / Android status bar ditunda ke pemilik
+
+### Laporan Fase P2-2 — Mobile: Dokumen wajib-setujui (G12), slip offline, mode sembunyi nominal
+Repo/branch: mobile @ fix/audit-2026-11
+Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 320 tests, jest 40 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| m4 | Tidak terbukti | f6312b0 (P0-10) | useSafeArea.test.ts | Fixed `paddingTop: 40` di `LeaveFormScreen.tsx`, `PayrollScreen.tsx`, dan `DocumentScreen.tsx` sudah diganti menjadi `useTopInset() + 8` pada fase P0-10 (commit f6312b0). Tidak ada perubahan file tambahan yang diperlukan. |
+
+#### Daftar uji manual untuk pemilik:
+1. Safe-area insets di HP fisik (notch/punch-hole): Buka LeaveFormScreen, PayrollScreen, DocumentScreen di perangkat dengan punch-hole/notch. Pastikan konten atas tidak menabrak status bar.
+
+P2-3: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-24 17:12 — commit 4c80589 — belum diuji di HP: interaksi filter sheet, push deep link, dan toggle preferensi di HP fisik ditunda ke pemilik
+
+### Laporan Fase P2-3 — Mobile: Approver: riwayat/filter, G9/G10, detail tunggal, ringkasan, Tim hari ini, G13, G6
+Repo/branch: mobile @ fix/audit-2026-11, commit: 4c80589
+Gate: hijau (tsc 0 error, eslint 0 error, vitest 57 passed / 320 tests, jest 40 passed)
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| M-01 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx, ApprovalsScreen.test.tsx | Tambahkan endpoint `getApprovalHistory`, parameter `sort`/`type`/`age`; buat segment tab ("Menunggu" vs "Selesai"), Filter Bottom Sheet ("terlama dulu", filter umur > 1 hari / > 2 hari), dan active filter pill dengan tombol hapus filter |
+| M-02 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Perluas DTO `ApprovalDetailsDto` (`balance`, `team_overlap`, `attachment`, `history`, `month`, `attendance_out`, `limit_override`); tampilkan bar sisa cuti sebelum→sesudah, indikator tumpang tindih tim, lampiran surat dokter, serta progres lembur bulanan (29/40 j) & banner peringatan batas 40 jam pada kartu & layar detail |
+| M-03 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tambahkan `api.getApproval(type, id)` langsung di `ApprovalDetailScreen` untuk deep link notifikasi push tanpa scan berulang halaman list; fallback 404 informatif "Pengajuan tidak lagi menunggu persetujuan Anda" |
+| M-04 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tambahkan tile "Koreksi" dan "Tinjau", indikator overdue "{count} sudah lebih dari 2 hari" di `ManagementCard`; tampilkan baris pratinjau "Belum absen", "Terlambat", dan "Cuti / Izin" di `TeamStatusCard` |
+| M-05 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Pindahkan `ManagementCard` ("Perlu keputusan Anda") tepat di bawah `HeroCard` untuk peran approver (GM, Lead, CEO) di `HomeScreen` |
+| M-06 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tampilkan chip navigasi `Ke pusat` pada `ApprovalsScreen` bila `isCentralRequestEnabled(employee)` bernilai true |
+| M-07 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tambahkan properti `features` pada `EmployeeDto`; `isCentralRequestEnabled(employee)` membaca `employee?.features?.central_request_enabled` dinamis |
+| M-08 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tambahkan client method `getApprovalNotificationPreferences()` dan `updateApprovalNotificationPreferences()`; buat komponen `ApprovalNotificationSettings` (opsi langsung/ringkasan, pengingat pagi 07.00, sembunyikan isi) di layar Profil |
+| M-09 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Tambahkan properti `company` pada `EmployeeDto`; tampilkan baris `Perusahaan` dengan nama dan kode perusahaan pada `PersonalInfoCard` di layar Profil |
+| B-07 | Diperbaiki | 4c80589 | p23ApproverSuite.test.tsx | Integrasi `absent_employees` pada data tim hari ini, eliminasi klaim palsu tombol ingatkan tanpa endpoint riil, perbarui baris status tim |
+
+#### Daftar uji manual untuk pemilik di HP:
+1. Tab Selesai & Filter Sheet (A-02/A-10): Buka menu Persetujuan sebagai approver. Pindah ke tab "Selesai", buka Filter Bottom Sheet, ubah urutan "terlama dulu" dan filter umur "Lebih dari 2 hari". Pastikan filter pill aktif tampil dan dapat dihapus.
+2. Detail Lembur & Cuti (A-03/A-04): Buka detail pengajuan lembur dan cuti. Periksa sisa cuti (sebelum -> sesudah), overlap tim, lampiran surat dokter, progres lembur bulanan (X/40 j), serta banner batas 40 jam jika terlampaui.
+3. Notifikasi Push Deep Link (A-11): Simulasikan notifikasi push persetujuan langsung membuka `ApprovalDetailScreen`. Pastikan memanggil GET /approvals/{type}/{id} dan menampilkan pesan informatif jika pengajuan sudah ditangani (404).
+4. Beranda Approver (A-01): Buka beranda sebagai lead/approver. Pastikan kartu "Perlu keputusan Anda" langsung di bawah hero card, tile Koreksi/Tinjau muncul beserta peringatan overdue, dan pratinjau tim menampilkan daftar belum absen / terlambat / cuti.
+5. Pengaturan Notifikasi Approver: Buka Profil > Preferensi Notifikasi Persetujuan. Ganti mode pengiriman (langsung vs ringkasan) dan toggle pengingat pagi 07.00 / sembunyikan isi.
+6. Info Perusahaan Profil: Buka Profil Karyawan, pastikan baris Perusahaan menampilkan nama perusahaan dan kode tenant.
