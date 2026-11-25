@@ -1032,3 +1032,38 @@ Gate web: hijau setelah edit akhir (`pint --test` ok, `phpstan` 0 errors, `Audit
 3. Mobile 375px: cek `roles/index` kartu tidak meluber horizontal dan `approvals/index` chip filter bisa di-scroll mendatar.
 4. Role Gating: login sebagai `rd_leader` (kartu Payroll tidak muncul di beranda) dan `taiwan_account` (email karyawan & tombol HR di payroll tersembunyi).
 5. Login & 2FA: cek gagal login tidak menampilkan hint Caps Lock kecuali Caps Lock aktif, dan akses langsung `/settings/account/two-factor/setup` tanpa sesi tidak memunculkan modal error validasi.
+
+
+VAL-HP-1: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-25 07:12 — commit mobile:c7d1ee9, b4a0d2e, ea918a1 (+ belum di-commit: mobile approvalPrefs, web LeaveContextService) — belum diuji di HP: hasil visual perbaikan perlu dicek pemilik
+
+### Laporan Validasi HP — 17 screenshot mobile (POCO X7, 25 Nov 2026 06.36–06.42) terhadap klaim P0-7, P0-8, P0-10, P1-1, P1-2, P1-3, P2-1, P3-1, P3-4
+Repo/branch: mobile @ main (Gate: tsc 0 error, eslint 0 issues, vitest 59 files / 337 tests, jest 18 suites / 82 tests); web @ fix/audit-2026-11 (pint ok, phpstan 0 errors, check-translations 0 missing, tes cuti hijau kecuali ApprovalItemContextTest bawaan)
+
+Klaim yang terkonfirmasi di screenshot: P0-10 VMB-10 (padding bawah Profil), P0-7 (lokasi di dock, header VerifyingView, X nonaktif), P3-4 VMB-07 (pill "Mencari lokasi…" netral), P1-2 B6/B9 (detik, akurasi GPS, skor 0,68 desimal, tile Alpa hilang), P1-1 B10/B11 (slip tanpa baris bank, footer "HRMS"), P1-3 B8 / P2-1 (kuota lembur 40 dari 40 jam), P3-1 M3/M9/M10/M-10/m6/m7/B16, P0-2 B-01 (alamat profil), P0-8 B-08 (badge Ajukan menyegar).
+
+| ID | Status | Commit | Test | Catatan |
+|---|---|---|---|---|
+| V-01 | Diperbaiki | b4a0d2e | tsc/eslint/vitest/jest | Bento Beranda tidak rata: `BentoGrid` tidak lagi `alignItems: 'flex-start'`, tile kiri `flexGrow: 1` (menyentuh VMB-12) |
+| V-02 | Diperbaiki | b4a0d2e | tsc/eslint/vitest/jest | Kotak persegi di belakang foto cutout (hero, profil, sukses absen): fade datar `brand600` diganti mask SVG; deteksi gagal muat lewat `Image.prefetch` (menyentuh VMB-05) |
+| V-03 | Diperbaiki | c7d1ee9 | tsc/eslint/vitest/jest | Tepi hitam hero slip gaji: hapus `borderWidth` tanpa `borderColor` di `PayslipDetailScreen.tsx` (menyentuh M10) |
+| V-04 | Diperbaiki | c7d1ee9 | tsc/eslint/vitest/jest | Garis hitam di sheet "Mau mengajukan apa?": baris terakhir `RequestTypeSheet.tsx` diberi `borderBottomColor` transparan (menyentuh VMB-18) |
+| V-05 | Diperbaiki | c7d1ee9 | tsc/eslint/vitest/jest | Kalender Riwayat: hari cuti disetujui selalu berkode "C" sehingga sinkron dengan hitungan Cuti (menyentuh B14/B15) |
+| V-06 | Diperbaiki | c7d1ee9 | tsc/eslint/vitest/jest | Tile slip Beranda memakai bulan slip terbaru dari data payroll, bukan "bulan lalu" tetap |
+| V-07 | Diperbaiki | c7d1ee9 | ProfileScreen.test.tsx | Profil tidak lagi memakai `id` sebagai NIK (`employee_code ?? id`); badge NIK kosong bila `employee_code` belum diisi. Fixture tes diberi `employee_code` |
+| V-08 | Diperbaiki | ea918a1 | tsc/eslint/vitest/jest | Format jarak seragam lewat `formatDistance` (<1 km "850 m", selebihnya "3,3 km") di scan, sukses, verifikasi, hero, luar area |
+| V-09 | Diperbaiki | ea918a1 | tsc/eslint/vitest/jest | Profil: footer versi duplikat dihapus; garis "Keluar dari Akun" memakai `colors.dg` (menyentuh M-11) |
+| V-10 | Diperbaiki | ea918a1 | tsc/eslint/vitest/jest | `ManagementCard`: tombol "Buka" hanya tampil bila ada persetujuan menunggu |
+| V-11 | Tidak terbukti | — | — | Celah compact bar ke bento dan subjudul "Periode…" Riwayat terpotong: konten ter-scroll terpotong di tepi header solid, perilaku normal (menyentuh VMB-04, VMB-11) |
+| V-12 | Diperbaiki | belum di-commit | approvalPrefs.test.ts | Toggle Notifikasi Persetujuan langsung mati lagi: backend mengirim `delivery`/`daily_reminder`/`hide_content`, mobile membaca `approval_*`. Ditambah `normalizeApprovalPrefs` di `services/approvalPrefs.ts` dan dipakai di `api.ts` (menyentuh P2-3). Backend tidak diubah (tes `ApprovalNotificationPreferenceTest` mengunci bentuk respons) |
+| V-13 | Diperbaiki | belum di-commit | LeaveContextServiceTest (2 tes baru) | Cuti sakit tumpang tindih (10–11 Nov dan 10 Nov): `LeaveContextService::assertSubmittable` (dipakai web dan API) menolak pengajuan yang beririsan dengan cuti sendiri berstatus pending/approved; rejected boleh, dibatalkan sudah dihapus. Terjemahan EN ditambah di `lang/en.json`. Data lama di akun pemilik tidak ikut terhapus |
+| V-14 | Ditunda | — | — | Kartu "Status Tim Hari Ini": sejak 663ba2d hanya tampil untuk GM dan hanya hitungan (dulu semua role dengan jenis cuti, dinas luar, izin terlambat). Menunggu keputusan pemilik: role mana, dan apakah dikembalikan |
+| V-15 | Ditunda | — | — | Absen luar area menunggu "review Management" untuk akun Management sendiri (review diri sendiri): menunggu keputusan alur dari pemilik |
+
+#### Daftar uji untuk pemilik di HP:
+1. Beranda: bento tiga tile (Sisa cuti kiri setinggi dua tile kanan), foto cutout di hero Beranda, hero Profil, dan layar sukses absen tanpa kotak persegi. Bila foto tidak muncul sama sekali, SVG Image gagal memuat uri jarak jauh dan V-02 perlu pendekatan lain.
+2. Slip gaji: hero tanpa tepi hitam. Sheet Ajukan: tanpa garis hitam di bawah baris terakhir.
+3. Riwayat: hari cuti 10 dan 11 Nov berkode C, hitungan Cuti sama dengan jumlah tanda C.
+4. Profil: tidak ada versi ganda, "Keluar dari Akun" bergaris merah, badge NIK hilang bila employee_code kosong, dan toggle Pengingat Pagi 07.00 serta Sembunyikan Isi tetap aktif setelah diketuk (V-12).
+5. Jarak: layar luar area, scan, verifikasi, dan sukses menampilkan format yang sama ("3,3 km").
+6. Beranda approver: tombol "Buka" tidak muncul saat 0 persetujuan menunggu.
+7. Ajukan cuti di tanggal yang sudah punya cuti pending/disetujui: harus ditolak dengan pesan "Anda sudah punya pengajuan cuti di tanggal tersebut.". Batalkan atau hapus salah satu dari dua cuti sakit 10 Nov di akun pemilik.
