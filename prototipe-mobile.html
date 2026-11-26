@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe HRMS Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#F6F3F1; --sf:#FFFFFF; --mt:#EFEDEB; --ink:#18181B; --mut:#52525B; --ln:#E7E3E0;
+  --pr:#BE1E2D; --prh:#A3192A; --prd:#7A121D; --prs:#FCEBEC;
+  --ok:#15803D; --oks:#E7F6EC; --wn:#A16207; --wns:#FEF6DC; --dg:#B3400C; --dgs:#FDECE4; --in:#3730A3; --ins:#ECEBFB;
+  --cam:#0B0B0D; --page:#E9E5E1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--pr);color:#fff}
+.page{max-width:1480px;margin:0 auto;padding:48px 24px 80px}
+.page>header{max-width:760px;margin-bottom:40px}
+.page>header h1{font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.page>header p{margin-top:12px;color:var(--mut);font-size:16px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:56px 40px;align-items:flex-start;margin-bottom:72px}
+.pair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.notes{width:280px;padding-top:8px}
+.notes h2{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+.notes ul{list-style:none;display:grid;gap:10px}
+.notes li{font-size:14px;line-height:1.5;color:var(--mut);padding-left:18px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--pr)}
+.notes li b{color:var(--ink);font-weight:600}
+
+/* phone */
+.phone{color:var(--ink);width:390px;height:844px;border-radius:44px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(40,20,20,.35),0 0 0 10px #1c1a1a;flex:none}
+.sb{height:47px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:600}
+.sb .r{display:flex;gap:6px;align-items:center}
+.scroll{position:absolute;inset:47px 0 0;overflow:hidden;padding:0 20px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* header */
+.hd{display:flex;align-items:center;gap:12px;padding:8px 0 4px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--mt) center 18%/220% no-repeat;flex:none}
+.hd .t{flex:1;min-width:0}
+.hd .d{font-size:13px;color:var(--mut)}
+.hd .n{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sf);border:1px solid var(--ln);position:relative;color:var(--ink)}
+.iconbtn .dot{position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--pr);border:2px solid var(--sf)}
+
+/* hero */
+.hero{margin-top:44px;border-radius:24px;background:radial-gradient(120% 90% at 85% 0%,#D3283A 0%,var(--pr) 38%,var(--prd) 100%);color:#fff;padding:20px 20px 20px;position:relative;box-shadow:0 18px 32px -18px rgba(122,18,29,.7)}
+.cut{position:absolute;right:-18px;bottom:92px;width:172px;height:236px;background:center bottom/contain no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);pointer-events:none}
+.hero .st{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13px;font-weight:600}
+.hero .st i{width:8px;height:8px;border-radius:50%;background:#6EE7A0;box-shadow:0 0 0 3px rgba(110,231,160,.25)}
+.big{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:12px}
+.big small{font-size:22px;font-weight:700;letter-spacing:-.02em;opacity:.8;margin:0 6px 0 2px}
+.cap{font-size:14px;color:#FBD5D8;margin-top:6px}
+.shift{margin-top:16px}
+.track{height:6px;border-radius:3px;background:rgba(255,255,255,.18);position:relative}
+.track b{position:absolute;left:0;top:0;bottom:0;width:47%;border-radius:3px;background:#fff}
+.track em{position:absolute;left:47%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:#FBD5D8;margin-top:8px}
+.ticks b{color:#fff;font-weight:700}
+.cta{margin-top:16px;height:50px;border-radius:16px;background:#fff;color:var(--pr);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+
+.notice{margin-top:12px;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--wns);color:#7A4A06}
+.notice .t{flex:1;font-size:13px;line-height:1.4}
+.notice .t b{display:block;font-size:14px;color:#5C3A05}
+
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.quick span{width:56px;height:56px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);display:grid;place-items:center;color:var(--pr)}
+
+.stats{margin-top:14px;background:var(--sf);border-radius:20px;border:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr)}
+.stats>div{padding:12px 14px 11px}
+.stats>div+div{border-left:1px solid var(--ln)}
+.stats .v{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.stats .v small{font-size:13px;font-weight:600;color:var(--mut);margin-left:3px;letter-spacing:0}
+.stats .l{font-size:12.5px;color:var(--mut);margin-top:2px}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sec h3{font-size:17px;letter-spacing:-.02em}
+.sec a{font-size:13px;font-weight:600;color:var(--pr);text-decoration:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:10px 8px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:12px;font-size:11.5px;color:var(--mut)}
+.week b{font-size:16px;color:var(--ink)}
+.week i{width:6px;height:6px;border-radius:50%;background:transparent}
+.week .s-h i{background:var(--ok)} .week .s-t i{background:var(--wn)}
+.week .now{background:var(--ink);color:#C9C9CF}.week .now b{color:#fff}
+
+/* tab bar */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:88px;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 0}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#71717A;text-decoration:none}
+.tabs a.on{color:var(--pr)}
+.tabs .scan{margin-top:-26px}
+.tabs .scan span{width:60px;height:60px;border-radius:20px;background:var(--pr);color:#fff;display:grid;place-items:center;box-shadow:0 10px 18px -8px rgba(122,18,29,.75)}
+.tabs .scan svg.i{width:26px;height:26px}
+.home-ind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.85}
+
+/* dark */
+.dark{--bg:#0E0E10;--sf:#18181B;--mt:#26262B;--ink:#F4F4F5;--mut:#A1A1AA;--ln:#2A2A30;--pr:#E5484D;--prd:#8E1622;--wns:#2A2210;--ok:#4ADE80;--wn:#FACC15}
+.dark .notice{color:#F5D77A}.dark .notice .t b{color:#FDE68A}
+.dark .hero{background:radial-gradient(120% 90% at 85% 0%,#C7283A 0%,#A3192A 40%,#5E0E17 100%)}
+.dark .cta{color:#A3192A}
+.dark .week .now{background:#F4F4F5;color:#52525B}.dark .week .now b{color:#18181B}
+.dark .tabs a{color:#8E8E96}.dark .tabs a.on{color:#FF7A7E}
+.dark .tabs .scan span{background:#E5484D}
+.dark .quick span{color:#FF8589}
+
+/* camera screens */
+.cam{background:var(--cam);color:#fff}
+.cam .sb{color:#fff}
+.camtop{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 0}
+.camtop .iconbtn{background:rgba(255,255,255,.1);border:0;color:#fff}
+.camtop h2{font-size:17px;font-weight:700}
+.loc{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:600}
+.loc.ok{background:rgba(74,222,128,.14);color:#86EFAC}
+.center{display:flex;justify-content:center}
+.frame{margin:18px auto 0;width:300px;height:380px;border-radius:150px/190px;position:relative}
+.frame.off{background:#18181B;display:grid;place-items:center;text-align:center}
+.pulse{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);box-shadow:0 0 0 14px rgba(255,255,255,.03),0 0 0 30px rgba(255,255,255,.02);color:#fff;margin:0 auto}
+.pulse svg.i{width:32px;height:32px}
+.frame.off p{margin-top:28px;font-size:15px;font-weight:600}
+.frame.off small{display:block;margin-top:6px;font-size:13px;color:#A1A1AA;font-weight:500}
+.frame.live{background:#2a2624 center 35%/150% no-repeat;overflow:hidden}
+.ring{position:absolute;left:-10px;top:-10px;pointer-events:none}
+.prompt{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:2}
+.dock{position:absolute;left:12px;right:12px;bottom:28px;background:#18181B;border-radius:28px;padding:22px 20px 20px}
+.dock h3{font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.dock p{font-size:14px;color:#A1A1AA;margin-top:6px;line-height:1.5}
+.steps{display:flex;gap:6px;margin-top:18px}
+.steps div{flex:1;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#8E8E96;font-weight:600}
+.steps i{height:4px;border-radius:2px;background:#2E2E34}
+.steps .done{color:#86EFAC}.steps .done i{background:#4ADE80}
+.steps .cur{color:#fff}.steps .cur i{background:linear-gradient(90deg,#fff 55%,#2E2E34 55%)}
+.gesture{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.badge{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+
+/* riwayat */
+.title{display:flex;justify-content:space-between;align-items:center;padding:8px 0 4px}
+.title h1{font-size:26px;letter-spacing:-.03em}
+.month{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.month b{font-size:16px}
+.month .iconbtn{width:40px;height:40px}
+.sum{display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.sum span{display:flex;align-items:center;gap:6px}
+.sum b{color:var(--ink);font-size:15px}
+.sum i{width:8px;height:8px;border-radius:50%}
+.cal{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:12px 10px 8px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}
+.cal .w{font-size:11.5px;color:var(--mut);font-weight:600;padding-bottom:6px}
+.cal .w.we{color:var(--dg)}
+.cal .c{height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;border-radius:12px}
+.cal .c i{width:5px;height:5px;border-radius:50%}
+.cal .c.mut{color:#B5B0AC}
+.cal .c.sel{background:var(--ink);color:#fff}
+i.s-h{background:var(--ok)}i.s-t{background:var(--wn)}i.s-c{background:var(--in)}
+.seg{display:flex;gap:6px;margin-top:16px;overflow:hidden}
+.seg a{flex:none;height:36px;padding:0 14px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--mut);background:var(--sf);border:1px solid var(--ln);text-decoration:none}
+.seg a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:20px}
+.li{display:flex;gap:14px;align-items:center;padding:13px 14px}
+.li+.li{border-top:1px solid var(--ln)}
+.dt{width:44px;text-align:center;flex:none}
+.dt b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+.dt small{font-size:11.5px;color:var(--mut)}
+.li .m{flex:1;min-width:0}
+.li .m b{font-size:15px;font-weight:600}
+.li .m small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;flex:none}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.wn{background:var(--wns);color:var(--wn)}.pill.dg{background:var(--dgs);color:var(--dg)}
+
+/* pengajuan */
+.btn-s{height:40px;padding:0 14px 0 10px;border-radius:12px;background:var(--pr);color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.tabsel{display:grid;grid-template-columns:repeat(4,1fr);background:var(--mt);border-radius:14px;padding:4px;margin-top:14px}
+.tabsel a{height:36px;border-radius:10px;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--mut);text-decoration:none}
+.tabsel a.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.bal{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px}
+.bal .top{display:flex;justify-content:space-between;align-items:flex-end}
+.bal .v{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.bal .v small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
+.bal .k{font-size:13px;color:var(--mut);text-align:right;line-height:1.5}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--mt);margin-top:14px;gap:2px}
+.bar b{background:var(--pr)}.bar i{background:#F0A3AA}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.req .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.req .m small{white-space:normal}
+
+/* gaji */
+.pay{margin-top:14px;background:#1C1917;color:#fff;border-radius:22px;padding:18px}
+.pay .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pay .lbl{font-size:13px;color:#C4BDB8}
+.pay .mo{font-size:16px;font-weight:700;margin-top:2px}
+.pay .eyebtn{height:36px;padding:0 12px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pay .amt{font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:18px}
+.pay .amt span{letter-spacing:.06em;color:#E7E1DC}
+.pay .meta{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#C4BDB8}
+.pay .paid{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,.15);color:#86EFAC;font-weight:700;font-size:12px}
+.pay .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pay .split div{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;font-size:12.5px;color:#C4BDB8}
+.pay .split b{display:block;color:#fff;font-size:15px;margin-top:2px;letter-spacing:.04em}
+.slip-ic{width:44px;height:44px;border-radius:14px;background:var(--prs);color:var(--pr);display:grid;place-items:center;flex:none}
+.back{display:flex;align-items:center;gap:12px;padding:6px 0 2px}
+.back h1{font-size:20px;letter-spacing:-.02em}
+.net{margin-top:16px;text-align:center}
+.net small{font-size:13px;color:var(--mut)}
+.net b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+.net .paid{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 12px;border-radius:999px;background:var(--oks);color:var(--ok);font-weight:700;font-size:12.5px}
+.tbl{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:6px 16px}
+.tbl h4{font-size:14px;padding:10px 0 6px;display:flex;justify-content:space-between}
+.tbl .r{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;color:var(--mut)}
+.tbl .r b{color:var(--ink);font-weight:600}
+.tbl .sep{height:1px;background:var(--ln);margin:6px 0}
+.tbl .neg b{color:var(--dg)}
+.btn-full{position:absolute;left:20px;right:20px;bottom:30px;height:52px;border-radius:16px;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15.5px;box-shadow:0 8px 16px -10px rgba(122,18,29,.8)}
+
+/* persetujuan */
+.grp{font-size:14px;font-weight:700;margin:18px 0 8px;display:flex;justify-content:space-between}
+.grp span{font-weight:500;color:var(--mut);font-size:13px}
+.ap{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:10px}
+.ap .who{display:flex;gap:12px;align-items:center}
+.ini{width:40px;height:40px;border-radius:50%;background:var(--prs);color:var(--pr);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.ap .who .m{flex:1;min-width:0}
+.ap .who b{font-size:15px}
+.ap .who small{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+.ap .when{font-size:12px;color:var(--mut);text-align:right}
+.ap .fact{margin-top:10px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.ap .fact span{color:var(--mut)}
+.ap .fact b{color:var(--ink);font-weight:600}
+.warn{margin-top:8px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dg);font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
+.acts a{height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700}
+.acts .no{border:1px solid var(--ln);color:var(--ink);background:var(--sf)}
+.acts .yes{background:var(--pr);color:#fff}
+.flow{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:11.5px;font-weight:600;color:var(--mut)}
+.flow span{padding:3px 8px;border-radius:999px;background:var(--mt)}
+.flow .d{background:var(--oks);color:var(--ok)}
+.flow .me{background:var(--ink);color:#fff}
+.flow i{width:8px;height:1px;background:var(--ln)}
+.open{margin-top:12px;height:42px;border-radius:12px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:var(--pr)}
+.vstep{margin-top:6px}
+.vstep .s{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.vstep .s:not(:last-child)::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--ln)}
+.vstep .s.d:not(:last-child)::after{background:var(--ok)}
+.vstep .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--mt);color:var(--mut);font-size:12px;font-weight:700}
+.vstep .d .k{background:var(--ok);color:#fff}
+.vstep .me .k{background:var(--ink);color:#fff}
+.vstep b{font-size:14px;display:block}
+.vstep small{font-size:12.5px;color:var(--mut)}
+.att{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--mt);margin-top:8px}
+.att .th{width:44px;height:52px;border-radius:8px;background:linear-gradient(#fff,#F1ECE8);border:1px solid var(--ln);display:grid;place-items:center;color:var(--mut)}
+.att b{font-size:14px;display:block}.att small{font-size:12px;color:var(--mut)}
+.bottombar{position:absolute;left:0;right:0;bottom:0;padding:12px 20px 30px;background:var(--sf);border-top:1px solid var(--ln);display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.bottombar a{height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.bottombar .no{border:1px solid var(--ln);color:var(--ink)}
+.bottombar .yes{background:var(--pr);color:#fff}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px 16px;margin-top:12px}
+.card h4{font-size:14px;margin-bottom:8px}
+
+/* hasil absen */
+.res{text-align:center;padding-top:28px}
+.res .ph{width:132px;height:132px;border-radius:50%;margin:0 auto;background:var(--mt) center 20%/170% no-repeat;position:relative}
+.res .ph i{position:absolute;right:-2px;bottom:4px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;border:4px solid var(--bg)}
+.res h2{font-size:24px;letter-spacing:-.02em;margin-top:20px}
+.res p{font-size:14.5px;color:var(--mut);margin-top:6px;line-height:1.5;padding:0 12px}
+.res .time{font-size:48px;font-weight:800;letter-spacing:-.04em;margin-top:14px}
+.facts{margin-top:18px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;text-align:left}
+.facts .r{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:14px;color:var(--mut)}
+.facts .r+.r{border-top:1px solid var(--ln)}
+.facts .r b{color:var(--ink);font-weight:600}
+.facts .bad b{color:var(--dg)}
+.tips{margin-top:12px;font-size:13.5px;color:var(--mut);text-align:left;display:grid;gap:8px;padding:0 4px}
+.tips div{display:flex;gap:10px;align-items:flex-start}
+.tips svg.i{width:18px;height:18px;color:var(--ok);margin-top:1px}
+.two{position:absolute;left:20px;right:20px;bottom:30px;display:grid;gap:10px}
+.two a{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15.5px}
+.two .p{background:var(--pr);color:#fff}
+.two .g{border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+
+/* profil & notif */
+.prof{display:flex;gap:16px;align-items:center;margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:16px}
+.prof .ph{width:72px;height:72px;border-radius:50%;background:var(--mt) center 18%/200% no-repeat;flex:none}
+.prof b{font-size:18px;letter-spacing:-.02em;display:block}
+.prof small{font-size:13px;color:var(--mut);display:block;margin-top:2px}
+.prof .nik{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mt)}
+.rows{background:var(--sf);border:1px solid var(--ln);border-radius:20px;margin-top:8px}
+.rows .r{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:14.5px}
+.rows .r+.r{border-top:1px solid var(--ln)}
+.rows .r .k{flex:1}
+.rows .r .v{color:var(--mut);font-size:14px}
+.rows .r svg.i{color:var(--mut)}
+.rows .r .empty{color:var(--pr);font-weight:600}
+.lbl2{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin:18px 2px 0}
+.lbl2 a{font-size:13px;color:var(--pr)}
+.facestat{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--oks);color:var(--ok);font-size:14px;font-weight:600}
+.facestat small{display:block;font-weight:500;color:#2F6B45;font-size:12.5px}
+.nt{display:flex;gap:12px;padding:13px 14px;position:relative}
+.nt+.nt{border-top:1px solid var(--ln)}
+.nt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.nt .m{flex:1;min-width:0}
+.nt b{font-size:14.5px;font-weight:600;display:block}
+.nt p{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.45}
+.nt time{font-size:12px;color:var(--mut);flex:none}
+.nt.unread b{font-weight:700}
+.nt.unread::after{content:"";position:absolute;right:16px;bottom:16px;width:8px;height:8px;border-radius:50%;background:var(--pr)}
+
+/* v4: peran */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.toc a{height:40px;padding:0 16px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.toc a:hover{border-color:var(--ink)}
+.sumtbl{margin-top:28px;width:100%;max-width:1100px;border-collapse:collapse;background:var(--sf);border-radius:16px;overflow:hidden;font-size:14px}
+.sumtbl th,.sumtbl td{text-align:left;padding:12px 16px;vertical-align:top;border-bottom:1px solid var(--ln);line-height:1.5}
+.sumtbl th{font-size:13px;color:var(--mut);font-weight:600;background:#FBFAF9}
+.sumtbl td:first-child{font-weight:700;white-space:nowrap}
+.sumtbl tr:last-child td{border-bottom:0}
+.role{margin:88px 0 36px;padding-top:28px;border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px 48px;max-width:1180px}
+.role h2{font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.role .who2{margin-top:8px;color:var(--mut);font-size:15px;line-height:1.5}
+.role ol{list-style:none;counter-reset:f;display:grid;gap:12px}
+.role li{counter-increment:f;font-size:14.5px;line-height:1.55;color:var(--mut);padding-left:40px;position:relative}
+.role li::before{content:counter(f);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.role li b{color:var(--ink)}
+.role li em{font-style:normal;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;margin-right:6px;background:var(--prs);color:var(--prd)}
+.role li em.p2{background:var(--wns);color:#7A4A06}
+
+/* pra-login */
+.brand{display:flex;align-items:center;gap:10px;margin-top:28px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand i{width:36px;height:36px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.hello{font-size:28px;letter-spacing:-.03em;line-height:1.15;margin-top:36px}
+.hello+p{font-size:15px;color:var(--mut);margin-top:8px;line-height:1.5}
+.toggle2{display:grid;grid-template-columns:1fr 1fr;background:var(--mt);border-radius:14px;padding:4px;margin-top:24px}
+.toggle2 a{height:38px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--mut)}
+.toggle2 a.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.fld{margin-top:16px}
+.fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.fld .in{height:52px;border-radius:14px;border:1.5px solid #CFC8C2;background:var(--sf);display:flex;align-items:center;padding:0 14px;font-size:15.5px;gap:10px;color:var(--ink)}
+.fld .in.ph{color:#77706B}
+.fld .in.focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(24,24,27,.08)}
+.fld small{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.linkrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px}
+.linkrow a{color:var(--pr);font-weight:600}
+.chk{display:flex;align-items:center;gap:8px}
+.chk i{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center}
+.btn-dark{height:54px;border-radius:16px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-top:24px}
+.foot{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12.5px;color:var(--mut)}
+.webonly{margin-top:40px;text-align:center}
+.webonly .gl{width:72px;height:72px;border-radius:22px;background:var(--ins);color:var(--in);display:grid;place-items:center;margin:0 auto}
+.webonly .gl svg.i{width:32px;height:32px}
+.webonly h2{font-size:24px;letter-spacing:-.02em;margin-top:22px}
+.webonly p{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.55}
+.url{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:var(--sf);border:1px solid var(--ln);text-align:left}
+.url b{font-size:15px}.url small{display:block;font-size:12.5px;color:var(--mut)}
+.url span{font-size:13px;font-weight:700;color:var(--pr)}
+
+/* luar area */
+.mapbox{margin-top:12px;height:230px;border-radius:22px;background:#E9E4DC;position:relative;overflow:hidden;border:1px solid var(--ln)}
+.mapbox .road{position:absolute;background:#fff;border-radius:3px}
+.mapbox .zone{position:absolute;left:46px;top:40px;width:150px;height:150px;border-radius:50%;background:rgba(21,128,61,.12);border:2px solid rgba(21,128,61,.5)}
+.mapbox .me{position:absolute;right:58px;top:72px;width:18px;height:18px;border-radius:50%;background:var(--pr);border:3px solid #fff;box-shadow:0 0 0 8px rgba(190,30,45,.18)}
+.mapbox .ofc{position:absolute;left:111px;top:105px;width:20px;height:20px;border-radius:6px;background:var(--ok);border:3px solid #fff}
+.mapbox .dist{position:absolute;left:140px;top:84px;font-size:12px;font-weight:700;background:#fff;padding:4px 8px;border-radius:999px;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.out-h{font-size:22px;letter-spacing:-.02em;margin-top:18px}
+.out-p{font-size:14.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.choice{margin-top:14px;display:grid;gap:8px}
+.choice>div{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}
+.choice>div.sel{border:2px solid var(--ink);padding:12px 13px}
+.choice b{font-size:14.5px;display:block}.choice small{font-size:12.5px;color:var(--mut)}
+.choice .rd{width:20px;height:20px;border-radius:50%;border:2px solid #A8A29E;flex:none}
+.choice .sel .rd{border:6px solid var(--ink)}
+.textlink{display:block;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink);margin-top:14px}
+
+/* lead / gm / ceo */
+.decide{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:18px;background:var(--ink);color:#fff}
+.decide .n{font-size:26px;font-weight:800;letter-spacing:-.03em;min-width:30px}
+.decide .m{flex:1;min-width:0}
+.decide b{font-size:14.5px;display:block}
+.decide small{font-size:12.5px;color:#C9C9CF}
+.decide small em{font-style:normal;color:#FCA5A5;font-weight:700}
+.decide .go{height:38px;padding:0 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:13.5px;display:flex;align-items:center}
+.dpanel{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.dpanel .hd2{display:flex;justify-content:space-between;align-items:baseline}
+.dpanel .hd2 b{font-size:16px}
+.dpanel .hd2 a{font-size:13px;font-weight:700;color:var(--pr)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dgrid div{border-radius:14px;padding:10px 12px;background:var(--mt)}
+.dgrid div b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.dgrid div span{font-size:12px;color:var(--mut);font-weight:600}
+.dgrid .hot{background:var(--dgs)}.dgrid .hot b{color:var(--dg)}
+.team{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.team .bar3{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:12px}
+.team .k{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mut)}
+.team .k span{display:flex;align-items:center;gap:6px}
+.team .k i{width:8px;height:8px;border-radius:2px}
+.team .k b{color:var(--ink)}
+.late{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.stack{display:flex}
+.stack span{width:28px;height:28px;border-radius:50%;border:2px solid var(--sf);margin-left:-8px;background:var(--mt) center 18%/200% no-repeat;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--mut)}
+.stack span:first-child{margin-left:0}
+.mini-hero{margin-top:10px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--sf);border:1px solid var(--ln)}
+.mini-hero .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--oks)}
+.mini-hero .m{flex:1}.mini-hero b{font-size:14.5px;display:block}.mini-hero small{font-size:12.5px;color:var(--mut)}
+.mini-hero .btn{height:38px;padding:0 14px;border-radius:12px;background:var(--pr);color:#fff;display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px}
+
+/* inbox triage */
+.tri{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:14px;font-weight:700}
+.tri .c{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--dgs);color:var(--dg)}
+.tri .c.ok{background:var(--oks);color:var(--ok)}
+.tri .sub{margin-left:auto;font-size:13px;font-weight:600;color:var(--pr)}
+.row2{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--sf)}
+.row2+.row2{border-top:1px solid var(--ln)}
+.lst{border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.row2 .m{flex:1;min-width:0}
+.row2 b{font-size:14.5px}
+.row2 small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.row2 .flag{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:700;color:var(--dg)}
+.row2 .age{font-size:12px;font-weight:700;color:var(--mut);flex:none;text-align:right}
+.row2 .age.old{color:var(--dg)}
+.cb{width:22px;height:22px;border-radius:7px;border:2px solid #A8A29E;flex:none;margin-top:2px;display:grid;place-items:center}
+.cb.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.bulk{position:absolute;left:12px;right:12px;bottom:28px;border-radius:20px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+.bulk .m{flex:1}.bulk b{font-size:14.5px;display:block}.bulk small{font-size:12px;color:#C9C9CF}
+.bulk a{height:44px;padding:0 16px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.amt2{font-size:14.5px;font-weight:800;flex:none;text-align:right}
+.amt2 small{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}
+.amt2 small.old{color:var(--dg)}
+.trailnote{margin-top:6px;font-size:12.5px;color:var(--ink);background:var(--mt);border-radius:10px;padding:8px 10px;line-height:1.45}
+
+/* reject sheet */
+.scrim{position:absolute;inset:0;background:rgba(12,10,9,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:26px 26px 0 0;padding:10px 20px 30px}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 14px}
+.sheet h3{font-size:19px;letter-spacing:-.02em}
+.sheet p{font-size:13.5px;color:var(--mut);margin-top:4px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.qchips span{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);display:flex;align-items:center;font-size:13px;font-weight:600}
+.qchips span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ta{margin-top:12px;min-height:84px;border-radius:14px;border:1.5px solid var(--ink);padding:12px 14px;font-size:14.5px;line-height:1.45}
+.ta small{display:block;text-align:right;font-size:12px;color:var(--mut);margin-top:6px}
+.sheet .btn-red{margin-top:14px;height:52px;border-radius:16px;background:var(--dg);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px}
+
+/* ceo */
+.exec{margin-top:44px;border-radius:24px;background:radial-gradient(120% 90% at 85% 0%,#D3283A 0%,var(--pr) 38%,var(--prd) 100%);color:#fff;padding:20px;position:relative;box-shadow:0 18px 32px -18px rgba(122,18,29,.7)}
+.exec .lbl{font-size:13.5px;color:#FBD5D8;font-weight:600}
+.exec .n{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:10px}
+.exec .n small{font-size:17px;font-weight:600;letter-spacing:0;color:#FBD5D8;margin-left:8px}
+.exec .od{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:700}
+.exec .two2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.exec .two2 div{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px;font-size:12.5px;color:#FBD5D8}
+.exec .two2 b{display:block;color:#fff;font-size:16px;margin-top:2px}
+.flowcard{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.flowcard .fr{display:flex;align-items:center;gap:10px;padding:10px 0}
+.flowcard .fr+.fr{border-top:1px solid var(--ln)}
+.flowcard .fr .t{width:30px;height:30px;border-radius:10px;background:var(--mt);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.flowcard .fr.me .t{background:var(--ink);color:#fff}
+.flowcard .fr .m{flex:1;font-size:14px}
+.flowcard .fr .m small{display:block;font-size:12px;color:var(--mut)}
+.flowcard .fr b{font-size:16px}
+.tabs3{grid-template-columns:repeat(3,1fr)!important}
+.tabs3 a{position:relative}
+.bdg{position:absolute;top:-4px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--prh);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--sf)}
+.confirm{position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:26px 26px 0 0;padding:10px 20px 30px}
+.confirm .grab{width:40px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 14px}
+.confirm h3{font-size:19px;letter-spacing:-.02em}
+.confirm .tot{font-size:34px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.confirm .ls{margin-top:12px;border:1px solid var(--ln);border-radius:16px}
+.confirm .ls div{display:flex;justify-content:space-between;padding:10px 14px;font-size:14px}
+.confirm .ls div+div{border-top:1px solid var(--ln)}
+.confirm .ls b{font-weight:700}
+.confirm p{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+.confirm .acts2{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:14px}
+.confirm .acts2 a{height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;gap:6px}
+.confirm .acts2 .no{border:1px solid var(--ln)}
+.confirm .acts2 .yes{background:var(--pr);color:#fff}
+
+/* prototipe */
+body{background:var(--page)}
+.app{display:grid;grid-template-columns:320px auto;gap:40px;justify-content:center;align-items:start;padding:32px 24px 48px;min-height:100vh}
+.ctl{position:sticky;top:24px;display:grid;gap:22px}
+.ctl h1{font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.ctl p{font-size:14px;color:var(--mut);line-height:1.55}
+.ctl h3{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.roles button,.jump button,.sim button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;text-align:left}
+.roles button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.roles button small{display:block;font-weight:500;font-size:11.5px;opacity:.75;margin-top:2px}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump button{padding:7px 10px;font-size:12.5px;border-radius:999px}
+.jump button.on{border-color:var(--pr);color:var(--pr)}
+.sim{display:grid;gap:6px}
+.sim button.on{background:var(--wns);border-color:#E9C46A}
+.note{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.note b{color:var(--ink)}
+button:focus-visible,[onclick]:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+[onclick]{cursor:pointer}
+.device .phone{transition:background .2s}
+.device .phone.camon{background:var(--cam);color:#fff}
+.device .phone.camon .sb{color:#fff}
+.scr{position:absolute;top:47px;left:0;right:0;bottom:0;overflow-y:auto;padding:0 20px 128px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.notabs{padding-bottom:110px}
+.scr.cam{padding:0}
+#foot{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+#foot>*{pointer-events:auto}
+#tabs{z-index:5}
+#tabs a{cursor:pointer}
+.ov{position:absolute;inset:0;z-index:20;display:none}
+.ov.is-open{display:block}
+.ov .scrim{animation:fade .2s ease-out}
+.ov .sheet,.ov .confirm{animation:up .28s cubic-bezier(.2,.8,.2,1);max-height:82%;overflow-y:auto}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+.toast{position:absolute;left:16px;right:16px;top:52px;z-index:30;background:var(--ink);color:#fff;border-radius:16px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;opacity:0;transform:translateY(-10px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast span{flex:1}
+.toast a{color:#FCA5A5;font-weight:700;padding:6px 8px}
+.pressable{transition:transform .1s}
+.pressable:active{transform:scale(.98)}
+.ring-anim{animation:ring 2.6s linear forwards}
+@keyframes ring{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
+.empty{text-align:center;padding:36px 12px;color:var(--mut);font-size:14px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.formcard{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:4px 16px 16px;margin-top:12px}
+.formcard .fld .in{background:var(--bg)}
+.flowline{display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--mt);font-size:13px;color:var(--mut)}
+.flowline b{color:var(--ink)}
+.annc{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.annc .ic{width:40px;height:40px;border-radius:12px;background:var(--ins);color:var(--in);display:grid;place-items:center;flex:none}
+.annc b{font-size:14.5px;display:block}.annc p{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.45}
+.msum{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:12px 6px;text-align:center}
+.msum b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.msum span{font-size:12px;color:var(--mut)}
+.disabled{opacity:.45;pointer-events:none}
+.kv{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;color:var(--mut)}
+.kv+.kv{border-top:1px solid var(--ln)}
+.kv b{color:var(--ink);font-weight:600;text-align:right}
+/* login */
+.lg-top{position:relative;padding:20px 24px 92px;color:#fff;background:radial-gradient(90% 70% at 100% 0%,rgba(190,30,45,.55) 0%,rgba(190,30,45,0) 60%),radial-gradient(70% 60% at 0% 100%,rgba(190,30,45,.25) 0%,rgba(190,30,45,0) 70%),#16120F;overflow:hidden}
+.lg-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.lg-brand i{width:36px;height:36px;border-radius:11px;background:var(--pr);display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -6px rgba(190,30,45,.9)}
+.lg-h{font-size:27px;line-height:1.18;letter-spacing:-.03em;margin-top:26px;max-width:290px;text-wrap:balance}
+.lg-prev{display:flex;align-items:center;gap:12px;margin-top:22px;width:262px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.lg-prev2{margin:10px 0 0 52px;width:252px;opacity:.8}
+.lg-prev b{font-size:14px;display:block}.lg-prev small{font-size:12px;color:#C9C3BE}
+.lg-ok{width:36px;height:36px;border-radius:11px;background:rgba(74,222,128,.16);color:#86EFAC;display:grid;place-items:center;flex:none}
+.lg-card{position:relative;margin-top:-64px;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:24px 20px 28px;min-height:520px}
+.lg-title{font-size:24px;letter-spacing:-.02em}
+.lg-sub{font-size:14.5px;color:var(--mut);margin-top:4px}
+.lg-foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:22px}
+.lg-foot a{color:var(--mut);text-decoration:underline}
+/* login varian */
+.lv{min-height:797px;display:flex;flex-direction:column;color:var(--ink)}
+.scr.bare{padding:0}
+.lv-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;position:relative}
+.lv-brand i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center}
+.lv-title{font-size:24px;letter-spacing:-.02em}
+.lv-sub{font-size:14.5px;color:var(--mut);margin-top:4px;margin-bottom:6px}
+.lv-btn{height:54px;border-radius:16px;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;margin-top:22px;box-shadow:0 10px 20px -12px rgba(122,18,29,.8)}
+.lv-alt{text-align:center;margin-top:16px;font-size:13px}
+.lv-alt a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.lv-foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:auto;padding:22px 0 30px}
+.lv-foot a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* A merah */
+.lvA{background:var(--bg)}
+.lvA-top{position:relative;overflow:hidden;color:#fff;padding:22px 24px 84px;background:radial-gradient(110% 90% at 100% 0%,#D9303F 0%,var(--pr) 45%,#7A121D 100%)}
+.lvA-top .lv-brand i{background:#fff;color:var(--pr)}
+.lvA-frame{position:absolute;right:-34px;top:40px;width:210px;height:210px}
+.lvA-greet{font-size:15px;color:#FBD5D8;margin-top:56px;position:relative}
+.lvA-h{font-size:34px;letter-spacing:-.035em;line-height:1.1;margin-top:6px;position:relative;max-width:240px}
+.lvA-card{position:relative;flex:1;display:flex;flex-direction:column;margin-top:-52px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 20px 0}
+
+/* B jam */
+.lvB{padding:22px 20px 0;min-height:797px}
+.lvB .lv-brand i{background:var(--pr);color:#fff}
+.lvBd{background:radial-gradient(90% 40% at 100% 8%,rgba(190,30,45,.28) 0%,rgba(190,30,45,0) 70%),#121011;color:#F4F4F5}
+.lvBd .lvB-clock span,.lvBd .fld small,.lvBd .lv-alt a,.lvBd .lv-foot{color:#A8A29E}
+.lvBd .lvB-h,.lvBd .fld label,.lvBd .linkrow{color:#E7E5E4}
+.lvBd .fld .in{background:#1F1B1C;border-color:#3A3436;color:#F4F4F5}
+.lvBd .fld .in.ph{color:#A8A29E}
+.lvBd .fld .in.focus{border-color:#F4F4F5;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.lvBd .linkrow a{color:#FF8589}
+.lvBd .chk i{background:#F4F4F5;color:#121011}
+.lvBd .lv-btn{background:#D6303F}
+.lvB-clock{position:relative;margin-top:34px;height:150px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.lvB-frame{position:absolute;right:-6px;top:-4px;width:150px;height:150px}
+.lvB-clock b{font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:1;position:relative}
+.lvB-clock span{font-size:15px;color:var(--mut);margin-top:6px;text-transform:capitalize;position:relative}
+.lvB-h{font-size:19px;letter-spacing:-.02em;line-height:1.35;font-weight:600;margin:18px 0 6px;max-width:320px;color:var(--ink)}
+
+/* C gelap */
+.lvC{background:radial-gradient(80% 45% at 50% 18%,rgba(190,30,45,.35) 0%,rgba(190,30,45,0) 70%),#121011;color:#F4F4F5;padding:0 20px;align-items:stretch}
+.lvC-mark{display:flex;justify-content:center;margin-top:74px}
+.lvC-mark span{width:84px;height:84px;border-radius:26px;background:var(--pr);display:grid;place-items:center;color:#fff;box-shadow:0 18px 40px -12px rgba(190,30,45,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.lvC-h{text-align:center;font-size:28px;letter-spacing:-.03em;margin-top:26px}
+.lvC-sub{text-align:center;font-size:14.5px;color:#A8A29E;margin:6px 0 10px}
+.lvC .fld label{color:#E7E5E4}
+.lvC .fld .in{background:#1F1B1C;border-color:#3A3436;color:#F4F4F5}
+.lvC .fld .in.ph{color:#A8A29E}
+.lvC .fld .in.focus{border-color:#F4F4F5;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.lvC .fld small,.lvC .lv-alt a,.lvC .lv-foot{color:#A8A29E}
+.lvC .linkrow{color:#E7E5E4}
+.lvC .linkrow a{color:#FF8589}
+.lvC .chk i{background:#F4F4F5;color:#121011}
+
+.vars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vars button:nth-child(n+4){grid-column:span 1}
+.vars button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:9px 10px;font-size:13px;font-weight:600}
+.vars button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:820px){.app{grid-template-columns:1fr;justify-items:center}.ctl{position:static;max-width:390px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="chl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="therm" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="camoff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/><path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="eyeoff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="tri" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="ctl">
+    <div>
+      <h1>Prototipe HRMS Mobile</h1>
+      <p style="margin-top:8px">Klik dan gulir seperti di HP. Ganti peran untuk melihat Beranda, menu, dan persetujuan masing-masing.</p>
+    </div>
+    <div><h3>Peran</h3><div class="roles" id="roles"></div></div>
+    <div><h3>Lompat ke layar</h3><div class="jump" id="jump"></div></div>
+    <div><h3>Varian login</h3><div class="vars" id="vars"></div></div>
+    <div><h3>Simulasi absen berikutnya</h3><div class="sim">
+      <button id="simOut" onclick="toggleSim('out')">Di luar area kantor</button>
+      <button id="simFail" onclick="toggleSim('fail')">Wajah gagal terbaca</button>
+      <button onclick="resetAll()">Atur ulang data contoh</button>
+    </div></div>
+    <div class="note" id="note"></div>
+  </aside>
+
+  <div class="device">
+    <div class="phone" id="handset">
+      <div class="sb"><span id="sbclock">07:52</span><span class="r">5G ▮</span></div>
+      <div class="scr" id="scr"></div>
+      <div id="foot"></div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="ov" id="ov"><div class="scrim" onclick="closeSheet()"></div><div id="ovc"></div></div>
+      <div class="toast" id="toast"><span id="toastMsg"></span><a id="toastAct"></a></div>
+      <div class="home-ind" id="hind"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PH = n => `../hrms-system-mobile/mockup/assets/photos/0${n}.webp`;
+const ic = (n, s = 20, st = '') => `<svg class="i" style="width:${s}px;height:${s}px;${st}"><use href="#${n}"/></svg>`;
+const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+
+const PEOPLE = {
+  karyawan: { name: 'Haryanto', call: 'Haryanto', job: 'Software Engineer · Engineering', photo: 1, label: 'Karyawan', sub: 'absen + pengajuan' },
+  lead: { name: 'Farhan Suryadicka', call: 'Farhan', job: 'R&D Leader · Technology', photo: 2, label: 'R&D Leader', sub: 'ke pusat tahap 1' },
+  gm: { name: 'Sari Oktavia', call: 'Sari', job: 'General Manager', photo: 4, label: 'Management / GM', sub: 'semua pengajuan lokal' },
+  ceo: { name: 'Ahmad Habibi', call: 'Pak Ahmad', job: 'Chief Executive Officer', photo: 3, label: 'CEO', sub: 'tanpa absen, tahap 3' },
+};
+
+let S;
+function fresh() {
+  return {
+    role: S ? S.role : 'karyawan', loginVar: S ? S.loginVar : 'B', loginDark: S ? S.loginDark : false, stack: [], params: {}, checked: false, checkIn: null, showPay: false,
+    pengTab: 'Cuti', rwFilter: 'Semua', month: 'Oktober 2026', timFilter: 'Telat', notifFilter: 'Semua', inboxTab: 'wait',
+    sim: { out: false, fail: false }, outReason: 'Dinas luar', klarType: null, pwOpen: false,
+    mine: [
+      { t: 'Cuti tahunan · 3 hari', d: '14–16 Des · menunggu GM', s: 'wn', st: 'Menunggu', k: 'Cuti', icon: 'plane' },
+      { t: 'Cuti tahunan · 2 hari', d: '8–9 Okt', s: 'ok', st: 'Disetujui', k: 'Cuti', icon: 'plane' },
+      { t: 'Cuti sakit · 1 hari', d: '9 Sep · surat dokter belum diunggah', s: 'dg', st: 'Ditolak', k: 'Cuti', icon: 'therm' },
+      { t: 'Izin datang terlambat', d: '20 Okt · ban bocor', s: 'ok', st: 'Disetujui', k: 'Izin', icon: 'clock' },
+      { t: 'Lembur 2,5 jam', d: 'Sabtu 19 Okt · rilis aplikasi', s: 'wn', st: 'Menunggu', k: 'Lembur', icon: 'clock' },
+      { t: 'Reimburse taksi', d: 'Rp 412.000 · 15 Okt', s: 'ok', st: 'Disetujui', k: 'Reimburse', icon: 'receipt' },
+    ],
+    notifs: [
+      { t: 'Cuti 14–16 Des disetujui Lead', p: 'Lanjut ke GM untuk tahap berikutnya.', time: '09:40', u: true, icon: 'check', c: 'ok', go: 'pengajuan', day: 'Hari ini' },
+      { t: 'Slip Oktober siap', p: 'Gaji bersih sudah ditransfer 25 Okt.', time: '08:02', u: true, icon: 'wallet', c: 'pr', go: 'slip', day: 'Hari ini' },
+      { t: 'Pengumuman: libur 25 Desember', p: 'Kantor tutup. Absen tidak diperlukan.', time: '16:15', u: false, icon: 'mega', c: 'in', go: null, day: 'Kemarin' },
+      { t: 'Lembur 2,5 jam tercatat', p: 'Menunggu persetujuan Management.', time: '18:30', u: false, icon: 'clock', c: 'wn', go: 'pengajuan', day: 'Kemarin' },
+    ],
+    central: [
+      { id: 'c1', title: 'Oscilloscope 2 kanal', who: 'Dimas Pratama', ini: 'DP', amt: 2309000, age: 3, file: 'penawaran-vendor.pdf', tier: 1, note: 'Untuk uji firmware UART dan SPI.' },
+      { id: 'c2', title: 'Lisensi CAD tim mekanik', who: 'Rizky Maulana', ini: 'RM', amt: 6200000, age: 4, file: 'quotation-cad.pdf', tier: 3, note: 'Perpanjangan 5 kursi, 1 tahun.' },
+      { id: 'c3', title: 'Server uji cadangan', who: 'Ahmad Fauzi', ini: 'AF', amt: 4800000, age: 1, file: 'spesifikasi-server.pdf', tier: 2, note: 'Pengganti server uji yang rusak.' },
+      { id: 'c4', title: 'Laptop uji QA', who: 'Mareta Aliana', ini: 'MA', amt: 14200000, age: 2, file: 'penawaran-laptop.pdf', tier: 3, note: '2 unit untuk uji performa aplikasi.' },
+      { id: 'c5', title: 'Sensor suhu 20 unit', who: 'Valleryan Virgil', ini: 'VV', amt: 2750000, age: 1, file: 'katalog-sensor.pdf', tier: 1, note: 'Prototipe sistem pemantauan gudang.' },
+    ],
+    local: [
+      { id: 'l1', who: 'Ahmad Fauzi', ini: 'AF', kind: 'Cuti', t: 'cuti sakit', d: '29–30 Nov · 1 hari kerja', age: 3, flag: 'Bentrok dengan 1 rekan Technology', detail: [['Tanggal', '29–30 Nov 2026'], ['Durasi', '1 hari kerja'], ['Surat dokter', 'Terlampir'], ['Rekan cuti', 'Valleryan V. (29 Nov)']] },
+      { id: 'l2', who: 'Rina Hapsari', ini: 'RH', kind: 'Lembur', t: 'lembur 6 jam', d: 'Sabtu 19 Okt · total bulan 38/40 j', age: 2, flag: 'Melewati batas 40 jam', detail: [['Tanggal', 'Sabtu, 19 Okt 2026'], ['Jam', '09:00–15:00 (6 jam)'], ['Bulan ini', '38 dari 40 jam'], ['Absen pulang', '15:08']] },
+      { id: 'l3', who: 'Putri Ayuningtyas', ini: 'PA', kind: 'Cuti', t: 'cuti tahunan', d: '28–29 Nov', age: 1, flag: 'Durasi 0 hari kerja, cek tanggal', detail: [['Tanggal', '28–29 Nov 2026'], ['Durasi', '0 hari kerja (akhir pekan)'], ['Sisa cuti', '12 dari 12']] },
+      { id: 's1', who: 'Dimas Pratama', ini: 'DP', kind: 'Cuti', t: 'cuti tahunan', d: '27–28 Nov · sisa 12 hari', age: 1, sel: true },
+      { id: 's2', who: 'Maya Anggraini', ini: 'MA', kind: 'Koreksi', t: 'koreksi absen', d: 'Pulang 17:02 → 18:30', age: 0, sel: true },
+      { id: 's3', who: 'Putri Ayuningtyas', ini: 'PA', kind: 'Reimburse', t: 'reimburse', d: 'Rp 412.000 · taksi klien · struk cocok', age: 0, sel: true, amt: 412000 },
+      { id: 's4', who: 'Bagas Pratomo', ini: 'BP', kind: 'Cuti', t: 'izin sakit', d: '22 Okt · surat dokter terlampir', age: 0, sel: true },
+      { id: 's5', who: 'Lina Marlina', ini: 'LM', kind: 'Reimburse', t: 'reimburse', d: 'Rp 1.480.000 · tiket kereta · struk cocok', age: 1, sel: false, amt: 1480000 },
+    ],
+    decided: [],
+    lastRemoved: null,
+  };
+}
+function centralFor(role) {
+  const tier = role === 'lead' ? 1 : role === 'gm' ? 2 : 3;
+  return S.central.filter(c => c.tier === tier);
+}
+
+/* --------- layar --------- */
+const R = {};
+const NOTE = {};
+
+/* login & web */
+NOTE.login = () => ({
+  A: '<b>Varian A · Merah.</b> Bagian atas warna produk dengan bingkai pindai wajah sebagai motif, salam sesuai jam, form di lembar terang. Paling berkarakter.',
+  B: '<b>Varian B · Jam</b> (dipilih). Tersedia tema terang dan gelap; di aplikasi mengikuti pengaturan tema HP. Jam besar seperti layar kunci, karena hal pertama yang dicari karyawan pagi hari adalah jam absen. Tombol merah.',
+  C: '<b>Varian C · Gelap.</b> Seluruh layar gelap, logo produk di tengah dengan cahaya merah lembut, kolom isian gelap. Cocok bila aplikasi sering dibuka pagi/malam.',
+})[S.loginVar] + '<br><br>Semua varian: hanya email + kata sandi, netral untuk semua perusahaan, tanpa foto karyawan.';
+const scanFrame = (c, o) => `<svg viewBox="0 0 120 120" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" style="opacity:${o}"><path d="M8 38V20a12 12 0 0 1 12-12h18"/><path d="M82 8h18a12 12 0 0 1 12 12v18"/><path d="M112 82v18a12 12 0 0 1-12 12H82"/><path d="M38 112H20a12 12 0 0 1-12-12V82"/><path d="M40 72s7 10 20 10 20-10 20-10" stroke-width="6"/><path d="M44 46h.5M76 46h.5" stroke-width="9"/></svg>`;
+const loginMail = () => (PEOPLE[S.role].call === 'Pak Ahmad' ? 'ahmad' : PEOPLE[S.role].call.toLowerCase()) + '@pti.co.id';
+const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; };
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const loginFields = dark => `
+  <div class="fld"><label>Email kantor</label><div class="in focus">${loginMail()}</div><small>Perusahaan Anda dikenali dari alamat email.</small></div>
+  <div class="fld"><label>Kata sandi</label><div class="in ph" style="justify-content:space-between">••••••••${ic('eye', 20, 'color:' + (dark ? '#A8A29E' : 'var(--mut)'))}</div></div>
+  <div class="linkrow"><span class="chk"><i>${ic('check', 14)}</i>Ingat saya</span><a onclick="toast('Tautan atur ulang dikirim ke email Anda')">Lupa sandi?</a></div>
+  <div class="lv-btn pressable" onclick="login()">Masuk</div>
+  <p class="lv-alt"><a onclick="go('web')">Contoh: akun Kantor Pusat / admin</a></p>
+  <div class="lv-foot">Versi 0.1.2 · <a onclick="toast('Bahasa: Indonesia / English')">Bahasa Indonesia</a></div>`;
+R.login = () => {
+  const v = S.loginVar;
+  if (v === 'A') return { notabs: 1, cam: 1, b: `<div class="lv lvA">
+    <div class="lvA-top"><div class="lvA-frame">${scanFrame('#fff', .16)}</div>
+      <div class="lv-brand"><i>${ic('scan')}</i>HRMS</div>
+      <p class="lvA-greet">${greet()}</p><h1 class="lvA-h">Siap mulai hari ini?</h1></div>
+    <div class="lvA-card"><h2 class="lv-title">Masuk</h2><p class="lv-sub">Gunakan akun dari perusahaan Anda.</p>${loginFields(false)}</div></div>` };
+  if (v === 'B') return { notabs: 1, bare: !S.loginDark, cam: S.loginDark, b: `<div class="lv lvB${S.loginDark ? ' lvBd' : ''}">
+    <div class="lv-brand"><i>${ic('scan')}</i>HRMS</div>
+    <div class="lvB-clock"><div class="lvB-frame">${scanFrame('var(--pr)', .12)}</div><b>${nowHM()}</b><span>${new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>
+    <h1 class="lvB-h">${greet()}. Masuk untuk absen, cek slip, dan ajukan cuti.</h1>${loginFields(S.loginDark)}</div>` };
+  return { notabs: 1, cam: 1, b: `<div class="lv lvC">
+    <div class="lvC-mark"><span>${ic('scan', 34)}</span></div>
+    <h1 class="lvC-h">Masuk ke HRMS</h1><p class="lvC-sub">Gunakan akun dari perusahaan Anda.</p>${loginFields(true)}</div>` };
+};
+
+NOTE.web = '<b>Akun khusus web</b> (Kantor Pusat Taiwan, admin perusahaan) diarahkan ke versi web dengan alamat yang bisa disalin, bukan pesan galat 403.';
+R.web = () => ({ notabs: 1, b: `
+  <div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div></div>
+  <div class="webonly"><div class="gl">${ic('file')}</div><h2>Akun ini dipakai di web</h2>
+  <p>Akun Kantor Pusat dan admin perusahaan tidak absen, jadi tidak tersedia di aplikasi HP. Buka versi web untuk menyetujui dan mengelola data.</p>
+  <div class="url"><div><b>hr.perusahaan-anda.com</b><small>Alamat dari admin perusahaan</small></div><span onclick="toast('Alamat disalin')">Salin</span></div></div>`,
+  f: `<div class="two"><a class="p" onclick="toast('Membuka browser…')">Buka versi web</a><a class="g" onclick="back()">Masuk dengan akun lain</a></div>` });
+
+/* beranda */
+function heroAbsen(compact) {
+  const p = PEOPLE[S.role];
+  const cut = compact ? `bottom:84px;height:196px;width:150px;right:-8px` : '';
+  if (!S.checked) return `<div class="hero"><div class="cut" style="background-image:url(${PH(p.photo)});${cut}"></div>
+    <div class="st"><i style="background:#FBD5D8;box-shadow:0 0 0 3px rgba(251,213,216,.25)"></i>Belum absen hari ini</div>
+    <div class="big">08:00</div><div class="cap">jam masuk shift reguler</div>
+    ${compact ? '' : `<div class="shift"><div class="track"><b style="width:0"></b></div><div class="ticks"><span><b>08:00</b> mulai</span><span>pulang <b>17:00</b></span></div></div>`}
+    <div class="cta pressable" onclick="startAbsen()">${ic('scan')}Absen Masuk</div></div>`;
+  return `<div class="hero"><div class="cut" style="background-image:url(${PH(p.photo)});${cut}"></div>
+    <div class="st"><i></i>Masuk ${S.checkIn} · ${S.outCheck ? 'dinas luar' : 'tepat'}</div>
+    <div class="big">0<small>j</small>01<small>m</small></div><div class="cap">jam kerja hari ini</div>
+    ${compact ? '' : `<div class="shift"><div class="track"><b style="width:1%"></b><em style="left:1%"></em></div><div class="ticks"><span><b>08:00</b> mulai</span><span>pulang <b>17:00</b></span></div></div>`}
+    <div class="cta pressable" onclick="toast('Absen pulang dibuka setelah jam 17:00 di versi asli. Di prototipe: ' + 'gunakan Atur ulang data.')">${ic('out')}Absen Pulang</div></div>`;
+}
+const hdr = () => { const p = PEOPLE[S.role]; const un = S.notifs.some(n => n.u); return `<div class="hd">
+  <div class="av" style="background-image:url(${PH(p.photo)})" onclick="go('profil')" role="button" aria-label="Profil"></div>
+  <div class="t"><div class="d">Kamis, 22 Oktober</div><div class="n">Pagi, ${p.call}</div></div>
+  <div class="iconbtn" onclick="go('notif')" role="button" aria-label="Notifikasi">${ic('bell')}${un ? '<span class="dot"></span>' : ''}</div></div>`; };
+const statsBlock = () => `<div class="stats">
+  <div onclick="openPeng('Cuti')"><div class="v">8<small>hari</small></div><div class="l">Sisa cuti</div></div>
+  <div onclick="openPeng('Lembur')"><div class="v">2,5<small>jam</small></div><div class="l">Lembur</div></div>
+  <div onclick="go('slip')"><div class="v">Siap</div><div class="l">Slip Okt</div></div></div>`;
+const quickBlock = () => `<div class="quick">
+  <a onclick="go('form',{type:'Cuti tahunan'})"><span>${ic('plane')}</span>Cuti</a>
+  <a onclick="go('form',{type:'Lembur'})"><span>${ic('clock')}</span>Lembur</a>
+  <a onclick="go('form',{type:'Reimburse'})"><span>${ic('receipt')}</span>Reimburse</a>
+  ${S.role === 'lead' ? `<a onclick="go('form',{type:'Ke pusat'})"><span>${ic('nav')}</span>Ke pusat</a>` : `<a onclick="go('dokumen')"><span>${ic('folder')}</span>Dokumen</a>`}</div>`;
+const weekBlock = () => `<div class="sec"><h3>Minggu ini</h3><a onclick="tab('riwayat')">Riwayat</a></div>
+  <div class="week" onclick="tab('riwayat')"><div class="s-h">Sen<b>19</b><i></i></div><div class="s-t">Sel<b>20</b><i></i></div><div class="s-h">Rab<b>21</b><i></i></div>
+  <div class="now ${S.checked ? 's-h' : ''}">Kam<b>22</b><i></i></div><div>Jum<b>23</b><i></i></div><div>Sab<b>24</b><i></i></div><div>Min<b>25</b><i></i></div></div>`;
+const annBlock = () => `<div class="sec"><h3>Pengumuman</h3></div><div class="annc" onclick="openSheet(annSheet())"><span class="ic">${ic('mega')}</span><div><b>Libur 25 Desember</b><p>Kantor tutup. Absen tidak diperlukan pada hari itu.</p></div></div>`;
+const monthBlock = () => `<div class="sec"><h3>Ringkasan Oktober</h3><a onclick="tab('riwayat')">Lihat semua</a></div>
+  <div class="msum" onclick="tab('riwayat')"><div><b style="color:var(--ok)">14</b><span>Hadir</span></div><div><b style="color:var(--wn)">1</b><span>Telat</span></div><div><b style="color:var(--in)">2</b><span>Cuti</span></div><div><b>0</b><span>Alpa</span></div></div>`;
+const mineBlock = () => `<div class="sec"><h3>Pengajuan saya</h3><a onclick="tab('pengajuan')">Semua</a></div>
+  <div class="list req">${S.mine.slice(0, 3).map(reqRow).join('')}</div>`;
+const faceBlock = () => S.role === 'karyawan' ? `<div class="notice" onclick="toast('Membuka pendaftaran wajah…')"><svg class="i"><use href="#alert"/></svg><div class="t"><b>Wajah belum terdaftar</b>Daftarkan sekali agar absen bisa dipakai.</div>${ic('chr')}</div>` : '';
+
+function decideLead() {
+  const n = centralFor('lead').length;
+  if (!n) return '';
+  const old = Math.max(...centralFor('lead').map(c => c.age));
+  return `<div class="decide" onclick="tab('inbox')"><span class="n">${n}</span><div class="m"><b>Pengajuan ke pusat menunggu Anda</b><small>Tahap 1 · tertua <em>${old} hari</em></small></div><span class="go">Buka</span></div>`;
+}
+function gmPanel() {
+  const flagged = S.local.filter(l => l.flag).length, safe = S.local.filter(l => !l.flag).length, old = S.local.filter(l => l.age >= 2).length + centralFor('gm').length;
+  const total = S.local.length + centralFor('gm').length;
+  return `<div class="dpanel"><div class="hd2"><b>${total} menunggu keputusan</b><a onclick="tab('inbox')">Buka semua</a></div>
+    <div class="dgrid"><div class="hot" onclick="tab('inbox')"><b>${flagged}</b><span>Perlu dicek</span></div><div class="hot" onclick="tab('inbox')"><b>${old}</b><span>Lewat 2 hari</span></div><div onclick="tab('inbox')"><b>${safe}</b><span>Aman disetujui</span></div></div></div>`;
+}
+const teamBlock = () => `<div class="team" onclick="go('tim')"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Kantor hari ini</b><a style="font-size:13px;font-weight:700;color:var(--pr)">Detail</a></div>
+  <div class="bar3"><b style="flex:38;background:var(--ok)"></b><b style="flex:4;background:var(--wn)"></b><b style="flex:3;background:var(--in)"></b><b style="flex:3;background:#D6D3D1"></b></div>
+  <div class="k"><span><i style="background:var(--ok)"></i><b>38</b> hadir</span><span><i style="background:var(--wn)"></i><b>4</b> terlambat</span><span><i style="background:var(--in)"></i><b>3</b> cuti</span><span><i style="background:#D6D3D1"></i><b>3</b> belum</span></div>
+  <div class="late"><span class="stack"><span style="background-image:url(${PH(5)})"></span><span style="background-image:url(${PH(6)})"></span><span>+2</span></span>Sella, Azilzah, dan 2 lainnya terlambat</div>
+  <div class="late" style="border-top:0;padding-top:0;margin-top:8px"><span class="stack"><span>AF</span><span>LM</span><span>PA</span></span>Cuti · Ahmad, Lina, Putri</div></div>`;
+const LEAVES = [['Valleryan Virgil', 7, 'Cuti tahunan', 'sampai 24 Okt'], ['Mareta Aliana', 8, 'Cuti sakit', 'hari ini'], ['Ahmad Fauzi', 0, 'Izin', 'sampai 23 Okt']];
+const leaveRow = l => `<div class="li">${l[1] ? `<span class="av" style="width:40px;height:40px;background-image:url(${PH(l[1])})"></span>` : `<span class="ini">${l[0].split(' ').map(w => w[0]).join('')}</span>`}<div class="m"><b>${l[0]}</b><small>${l[2]} · ${l[3]}</small></div><span class="pill" style="background:var(--ins);color:var(--in)">${l[2] === 'Izin' ? 'Izin' : 'Cuti'}</span></div>`;
+const leavesBlock = () => `<div class="sec"><h3>Rekan cuti hari ini</h3><a onclick="go('rekan')">Lihat semua</a></div>
+  <div class="list">${LEAVES.slice(0, 2).map(leaveRow).join('')}<div class="li" onclick="go('rekan')" style="justify-content:center;font-size:13.5px;font-weight:600;color:var(--mut)">+${LEAVES.length - 2} lainnya</div></div>`;
+function leavesSheet() { return `<div class="sheet"><div class="grab"></div><h3>Rekan cuti hari ini</h3><p>${S.role === 'lead' ? 'Departemen Technology' : 'Departemen Anda'} · Kamis, 22 Okt</p><div class="list" style="margin-top:12px">${LEAVES.map(leaveRow).join('')}</div></div>`; }
+NOTE.rekan = '<b>Rekan cuti hari ini</b>: halaman penuh seperti "Kantor hari ini", tetapi hanya rekan satu departemen yang cuti atau izin. Tanpa data terlambat atau belum absen (itu khusus Management dan CEO).';
+R.rekan = () => { const f = S.rekanFilter || 'Semua', cuti = LEAVES.filter(l => l[2] !== 'Izin'), izin = LEAVES.filter(l => l[2] === 'Izin');
+  const list = f === 'Cuti' ? cuti : f === 'Izin' ? izin : LEAVES;
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Rekan cuti hari ini</h1></div>
+  <p style="font-size:13.5px;color:var(--mut);margin-top:6px">${S.role === 'lead' ? 'Departemen Technology' : 'Departemen Engineering'} · Kamis, 22 Oktober</p>
+  <div class="sum" style="margin-top:12px"><span><i class="s-c"></i><b>${cuti.length}</b>Cuti</span><span><i class="s-t"></i><b>${izin.length}</b>Izin</span><span><b>12</b>rekan lain hadir</span></div>
+  <div class="seg">${['Semua', 'Cuti', 'Izin'].map(k => `<a class="${f === k ? 'on' : ''}" onclick="S.rekanFilter='${k}';render()">${k} ${k === 'Semua' ? LEAVES.length : k === 'Cuti' ? cuti.length : izin.length}</a>`).join('')}</div>
+  <div class="list">${list.map(leaveRow).join('') || '<div class="empty"><b>Semua rekan hadir hari ini</b>Tidak ada yang cuti atau izin.</div>'}</div>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:10px;padding:0 4px">Hanya menampilkan cuti dan izin yang sudah disetujui.</p>` }; };
+const ceoCount = () => `<div class="sec"><h3>Kehadiran hari ini</h3><span style="font-size:12.5px;color:var(--mut)">48 karyawan</span></div>
+  <div class="msum"><div><b style="color:var(--ok)">38</b><span>Hadir</span></div><div><b style="color:var(--wn)">4</b><span>Terlambat</span></div><div><b style="color:var(--in)">3</b><span>Cuti/izin</span></div><div><b>3</b><span>Belum</span></div></div>`;
+
+NOTE.home = () => ({
+  karyawan: '<b>Beranda karyawan.</b> Foto cutout tetap. Ketuk tombol absen untuk mencoba alur GPS → liveness kedip/senyum → hasil. Angka cuti, lembur, slip, menu cepat, minggu ini, dan pengajuan saya bisa diketuk.',
+  lead: '<b>Beranda R&amp;D Leader.</b> Sama dengan karyawan, ditambah satu baris "ke pusat menunggu Anda" di bawah hero. Tanpa kartu tim. Menu cepat punya "Ke pusat".',
+  gm: '<b>Beranda GM.</b> Hero absen dipendekkan. Panel keputusan memecah antrean: perlu dicek, lewat 2 hari, aman disetujui. "Kantor hari ini" membuka daftar terlambat/belum/cuti.',
+  ceo: '<b>Beranda CEO.</b> Tanpa absen, tanpa tombol scan. Hero berisi keputusan dengan foto; alur ke pusat per tahap bisa diketuk. <b>Kantor hari ini</b> lengkap seperti GM (angka, nama terlambat, cuti). Tab: Beranda, Inbox, Gaji.',
+})[S.role];
+R.home = () => {
+  if (S.role === 'ceo') return { b: ceoHome() };
+  if (S.role === 'gm') return { b: hdr() + heroAbsen(true) + gmPanel() + teamBlock() + statsBlock() + quickBlock() + weekBlock() + annBlock() + mineBlock() };
+  return { b: hdr() + heroAbsen(false) + (S.role === 'lead' ? decideLead() : '') + faceBlock() + statsBlock() + quickBlock() + weekBlock() + leavesBlock() + annBlock() + monthBlock() + mineBlock() };
+};
+function ceoHome() {
+  const p = PEOPLE.ceo, list = centralFor('ceo');
+  const total = list.reduce((a, c) => a + c.amt, 0), old = list.length ? Math.max(...list.map(c => c.age)) : 0, late = list.filter(c => c.age > 2).length;
+  return hdr() + `<div class="exec"><div class="cut" style="background-image:url(${PH(p.photo)});bottom:118px"></div>
+    <div class="lbl">Menunggu otorisasi Anda</div><div class="n">${list.length}<small>ke pusat</small></div>
+    ${late ? `<div class="od">${ic('clock', 14)}${late} lewat 2 hari</div>` : '<div class="od">Semua dalam batas waktu</div>'}
+    <div class="two2"><div>Total nilai<b>${list.length ? 'Rp ' + (total / 1e6).toFixed(1).replace('.', ',') + ' jt' : '-'}</b></div><div>Terlama<b>${old ? old + ' hari' : '-'}</b></div></div>
+    <div class="cta pressable" onclick="tab('inbox')">${list.length ? 'Tinjau dan putuskan' : 'Lihat riwayat keputusan'}</div></div>
+    <div class="flowcard"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Alur ke pusat</b><span style="font-size:12.5px;color:var(--mut)">bulan ini</span></div>
+    ${[['1', 'R&amp;D Leader', 'sedang ditinjau', 3], ['2', 'GM', 'sedang ditinjau', 2], ['3', 'Anda', 'menunggu keputusan', list.length], ['4', 'Kantor Pusat Taiwan', 'sudah Anda setujui', 7 + S.decided.length]].map((r, i) =>
+      `<div class="fr ${i === 2 ? 'me' : ''}" onclick="${i === 2 ? "tab('inbox')" : i === 3 ? "S.inboxTab='done';tab('inbox')" : "toast('Tahap ini dipantau dari web')"}"><span class="t">${r[0]}</span><div class="m">${r[1]}<small>${r[2]}</small></div><b>${r[3]}</b>${ic('chr', 20, 'color:var(--mut)')}</div>`).join('')}</div>
+    <div class="quick" style="grid-template-columns:repeat(3,1fr)">
+      <a onclick="tab('gaji')"><span>${ic('wallet')}</span>Slip gaji</a><a onclick="go('dokumen')"><span>${ic('folder')}</span>Dokumen</a><a onclick="S.inboxTab='done';tab('inbox')"><span>${ic('check')}</span>Keputusan</a></div>` + teamBlock() + annBlock();
+}
+function annSheet() { return `<div class="sheet"><div class="grab"></div><h3>Libur 25 Desember</h3><p>Dari Management · 21 Okt</p><p style="color:var(--ink);font-size:14.5px;line-height:1.6;margin-top:14px">Kantor tutup pada Kamis, 25 Desember 2026. Absen tidak diperlukan. Karyawan yang bertugas piket menghubungi GM untuk jadwal lembur.</p><div class="btn-full" style="position:static;margin-top:18px" onclick="closeSheet()">Mengerti</div></div>`; }
+
+/* absen */
+NOTE['absen-gps'] = '<b>GPS dulu, kamera belakangan.</b> Kamera baru menyala setelah lokasi terkunci (sesuai perubahan kode hari ini). Gunakan panel Simulasi untuk mencoba "di luar area".';
+R['absen-gps'] = () => ({ cam: 1, notabs: 1, b: `
+  <div class="camtop"><div class="iconbtn" onclick="tab('home')">${ic('x')}</div><h2>Absen Masuk</h2><div style="width:44px"></div></div>
+  <div class="center"><div class="loc">${ic('nav', 16)}Mengunci lokasi · akurasi 38 m</div></div>
+  <div class="frame off"><div><div class="pulse">${ic('pin')}</div><p>Membaca lokasi GPS…</p><small>Kamera menyala setelah lokasi terkunci</small></div></div>
+  <div class="dock"><h3>Mencari titik lokasi</h3><p>Tetap di tempat terbuka sebentar. Biasanya kurang dari 5 detik.</p><div class="steps"><div class="cur"><i></i>Lokasi</div><div><i></i>Wajah</div><div><i></i>Kirim</div></div></div>`,
+  after: () => later(1800, () => replace(S.sim.out && !S.outCheck ? 'absen-out' : 'absen-live')) });
+
+NOTE['absen-live'] = '<b>Liveness tanpa hitung mundur.</b> Server memilih kedip atau senyum; instruksi langsung tampil, cincin hijau mengikuti progres, lalu foto terkirim otomatis.';
+R['absen-live'] = () => {
+  const smile = (S.gesture ??= Math.random() < .5 ? 'smile' : 'blink') === 'smile';
+  const label = smile ? 'Tersenyum' : 'Kedipkan mata', icon = smile ? 'smile' : 'eye';
+  return { cam: 1, notabs: 1, b: `
+  <div class="camtop"><div class="iconbtn" onclick="tab('home')">${ic('x')}</div><h2>Absen Masuk</h2><div style="width:44px"></div></div>
+  <div class="center"><div class="loc ok">${ic('pin', 16)}${S.outCheck ? 'Dinas luar · 380 m' : 'Kantor Pusat PTI · 42 m'}</div></div>
+  <div style="position:relative;width:300px;margin:34px auto 0">
+    <div class="prompt"><span class="badge">${ic(icon)}${label}</span></div>
+    <div class="frame live" style="margin-top:0;background-image:url(${PH(PEOPLE[S.role].photo)})"></div>
+    <svg class="ring" viewBox="0 0 320 400" style="width:320px;height:400px"><ellipse cx="160" cy="200" rx="155" ry="195" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="5"/>
+    <ellipse class="ring-anim" cx="160" cy="200" rx="155" ry="195" fill="none" stroke="#4ADE80" stroke-width="5" stroke-linecap="round" pathLength="100"/></svg></div>
+  <div class="dock"><h3><span class="gesture">${ic(icon)}</span>${label}</h3><p>${smile ? 'Senyum lebar sampai terbaca.' : 'Pejamkan lalu buka kedua mata.'} Foto diambil otomatis setelah gerakan terbaca.</p>
+  <div class="steps"><div class="done"><i></i>Lokasi</div><div class="cur"><i></i>Wajah</div><div><i></i>Kirim</div></div></div>`,
+  after: () => later(2700, () => { S.gesture = null; if (S.sim.fail) { S.sim.fail = false; syncSim(); replace('absen-fail'); } else { S.checked = true; S.checkIn = '07:53'; replace('absen-ok'); } }) };
+};
+NOTE['absen-out'] = '<b>Luar area: satu aksi utama.</b> Pilih alasan, lalu satu tombol. "Perbarui GPS" hanya tautan teks.';
+R['absen-out'] = () => ({ notabs: 1, b: `
+  <div class="back"><div class="iconbtn" onclick="tab('home')">${ic('x')}</div><h1>Absen Masuk</h1></div>
+  <div class="mapbox"><div class="road" style="left:0;right:0;top:150px;height:10px"></div><div class="road" style="left:230px;top:0;bottom:0;width:10px"></div><div class="zone"></div><div class="ofc"></div><div class="me"></div><div class="dist">380 m</div></div>
+  <h2 class="out-h">Anda di luar area kantor</h2><p class="out-p">380 m dari Kantor Pusat PTI, batasnya 100 m. Pilih alasan agar absen tetap tercatat dan ditinjau.</p>
+  <div class="choice">${['Dinas luar|Tugas di lokasi klien atau vendor', 'Izin datang terlambat|Masih dalam perjalanan ke kantor'].map(x => { const [a, b] = x.split('|'); return `<div class="${S.outReason === a ? 'sel' : ''}" onclick="S.outReason='${a}';render()"><span class="rd"></span><div><b>${a}</b><small>${b}</small></div></div>`; }).join('')}</div>
+  <span class="textlink" onclick="replace('absen-gps')">Lokasi salah? Perbarui GPS</span>`,
+  f: `<div class="two"><a class="p" onclick="S.outCheck=true;replace('absen-live')">Lanjut absen ${S.outReason.toLowerCase()}</a></div>` });
+NOTE['absen-ok'] = '<b>Hasil sukses.</b> Jam absen jadi angka terbesar, tiga fakta pendek tanpa skor.';
+R['absen-ok'] = () => ({ notabs: 1, b: `<div class="res"><div class="ph" style="background-image:url(${PH(PEOPLE[S.role].photo)})"><i style="background:var(--ok)">${ic('check')}</i></div>
+  <h2>Absen masuk tercatat</h2><div class="time">${S.checkIn}</div><p>Kamis, 22 Oktober 2026 · ${S.outCheck ? 'dinas luar, ditinjau' : 'tepat waktu'}</p>
+  <div class="facts"><div class="r">Lokasi<b>${S.outCheck ? 'Dinas luar · 380 m' : 'Kantor Pusat PTI · 42 m'}</b></div><div class="r">Verifikasi wajah<b style="color:var(--ok)">Cocok</b></div><div class="r">Gerakan<b>Terbaca</b></div></div></div>`,
+  f: `<div class="two"><a class="p" onclick="tab('home')">Kembali ke Beranda</a></div>` });
+NOTE['absen-fail'] = '<b>Gagal tanpa angka skor.</b> Tiga saran yang bisa dilakukan, hitungan percobaan, lalu Coba lagi atau Ajukan klarifikasi.';
+R['absen-fail'] = () => ({ notabs: 1, b: `<div class="res"><div class="ph" style="background-image:url(${PH(PEOPLE[S.role].photo)});filter:grayscale(.6)"><i style="background:var(--dg)">${ic('x')}</i></div>
+  <h2>Wajah belum terbaca jelas</h2><p>Absen belum tercatat. Biasanya karena cahaya atau posisi wajah; coba sekali lagi.</p>
+  <div class="facts" style="padding:4px 0"><div class="tips" style="margin:0;padding:12px 16px;gap:12px"><div>${ic('check', 18)}Hadap cahaya, jangan membelakangi jendela</div><div>${ic('check', 18)}Lepas masker atau kacamata gelap</div><div>${ic('check', 18)}Pegang HP sejajar mata</div></div></div>
+  <p style="margin-top:14px;font-size:13px">Gagal 1 kali. Setelah 3 kali, ajukan klarifikasi agar HR meninjau.</p></div>`,
+  f: `<div class="two"><a class="p" onclick="replace('absen-gps')">${ic('retry')}Coba lagi</a><a class="g" onclick="replace('klarifikasi')">${ic('msg')}Ajukan klarifikasi</a></div>` });
+NOTE.klarifikasi = '<b>Klarifikasi tanpa pilihan otomatis.</b> Tombol Kirim menyebut apa yang kurang sampai jenis dipilih.';
+R.klarifikasi = () => ({ notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Klarifikasi absen</h1></div>
+  <p style="font-size:14px;color:var(--mut);margin-top:12px;line-height:1.5">Jelaskan kendala absen 22 Okt. Management akan meninjau dan memutuskan status kehadiran.</p>
+  <div class="choice" style="margin-top:16px">${['Wajah tidak terbaca', 'Lupa absen', 'Kendala teknis / jaringan'].map(t => `<div class="${S.klarType === t ? 'sel' : ''}" onclick="S.klarType='${t}';render()"><span class="rd"></span><div><b>${t}</b></div></div>`).join('')}</div>
+  <div class="fld"><label>Penjelasan</label><div class="ta" style="border-color:#CFC8C2">Sudah 3 kali scan di lobi, cahaya dari belakang.<small>48/500</small></div></div>`,
+  f: `<div class="two"><a class="p ${S.klarType ? '' : 'disabled'}" onclick="S.klarType=null;toast('Klarifikasi terkirim ke Management');tab('home')">${S.klarType ? 'Kirim klarifikasi' : 'Pilih jenis kendala dulu'}</a></div>` });
+
+/* riwayat */
+const ROWS = [['22', 'Kam', '07:53 → belum pulang', 'Kantor Pusat PTI', 'ok', 'Tepat'], ['21', 'Rab', '07:48 → 17:06', 'Kantor Pusat PTI', 'ok', 'Tepat'], ['20', 'Sel', '08:14 → 17:22', 'Telat 14 menit', 'wn', 'Telat'], ['19', 'Sen', '07:55 → 17:01', 'Kantor Pusat PTI', 'ok', 'Tepat'], ['16', 'Kam', '07:59 → 17:30', 'Dinas luar · PT Sinar', 'in', 'Luar kantor'], ['15', 'Rab', '07:50 → 17:04', 'Kantor Pusat PTI', 'ok', 'Tepat'], ['9', 'Kam', 'Cuti tahunan', 'Disetujui GM', 'cu', 'Cuti'], ['8', 'Rab', 'Cuti tahunan', 'Disetujui GM', 'cu', 'Cuti']];
+NOTE.riwayat = '<b>Kalender dengan titik warna</b>, ringkasan satu baris, filter yang bisa digeser. Ketuk baris untuk detail hari.';
+R.riwayat = () => {
+  const f = S.rwFilter, rows = ROWS.filter(r => f === 'Semua' || r[5] === f || (f === 'Telat' && r[5] === 'Telat'));
+  const cnt = k => ROWS.filter(r => r[5] === k).length;
+  const dots = { 1: 'h', 2: 'h', 5: 'h', 6: 'h', 7: 'h', 8: 'c', 9: 'c', 12: 'h', 13: 'h', 14: 'h', 15: 'h', 16: 'h', 19: 'h', 20: 't', 21: 'h', 22: S.checked ? 'h' : '' };
+  let cal = '<div></div><div></div><div></div>';
+  for (let d = 1; d <= 31; d++) { const wk = (d + 2) % 7; const mut = wk === 5 || wk === 6; cal += `<div class="c ${mut ? 'mut' : ''} ${d === 22 ? 'sel' : ''}">${d}<i class="${dots[d] ? 's-' + dots[d] : ''}"></i></div>`; }
+  return { b: `<div class="title"><h1>Kehadiran</h1><div class="iconbtn" onclick="toast('Rekap Oktober diunduh (PDF)')">${ic('dl')}</div></div>
+  <div class="month"><div class="iconbtn" onclick="S.month='September 2026';render()">${ic('chl')}</div><b>${S.month}</b><div class="iconbtn" onclick="S.month='Oktober 2026';render()">${ic('chr')}</div></div>
+  <div class="sum"><span><i class="s-h"></i><b>14</b>Hadir</span><span><i class="s-t"></i><b>1</b>Telat</span><span><i class="s-c"></i><b>2</b>Cuti</span><span><b>0</b>Alpa</span></div>
+  <div class="cal"><div class="g"><div class="w">Sen</div><div class="w">Sel</div><div class="w">Rab</div><div class="w">Kam</div><div class="w">Jum</div><div class="w we">Sab</div><div class="w we">Min</div>${cal}</div></div>
+  <div class="seg" style="overflow-x:auto;scrollbar-width:none">${['Semua', 'Telat', 'Luar kantor', 'Cuti'].map(k => `<a class="${f === k ? 'on' : ''}" onclick="S.rwFilter='${k}';render()">${k} ${k === 'Semua' ? ROWS.length : cnt(k)}</a>`).join('')}</div>
+  <div class="list">${rows.map(r => `<div class="li" onclick="openSheet(daySheet(${JSON.stringify(r).replace(/"/g, '&quot;')}))"><div class="dt"><b>${r[0]}</b><small>${r[1]}</small></div><div class="m"><b>${r[2]}</b><small>${r[3]}</small></div><span class="pill ${r[4] === 'cu' || r[4] === 'in' ? 'ok' : r[4]}" ${r[4] === 'cu' || r[4] === 'in' ? 'style="background:var(--ins);color:var(--in)"' : ''}>${r[5]}</span></div>`).join('') || '<div class="empty"><b>Tidak ada data</b>Tidak ada hari dengan status ini.</div>'}</div>` };
+};
+function daySheet(r) { return `<div class="sheet"><div class="grab"></div><h3>${r[1]}, ${r[0]} Oktober</h3><p>${r[5]}</p>
+  <div style="margin-top:12px">${[['Masuk', r[2].split(' → ')[0] || '-'], ['Pulang', r[2].split(' → ')[1] || '-'], ['Lokasi', r[3]], ['Verifikasi wajah', 'Cocok']].map(k => `<div class="kv">${k[0]}<b>${k[1]}</b></div>`).join('')}</div>
+  <div class="two" style="position:static;margin-top:16px"><a class="g" onclick="closeSheet();go('klarifikasi')">Ada yang salah? Ajukan klarifikasi</a></div></div>`; }
+
+/* pengajuan */
+function reqRow(m) { const c = { wn: 'var(--wns);color:var(--wn)', ok: 'var(--oks);color:var(--ok)', dg: 'var(--dgs);color:var(--dg)' }[m.s];
+  return `<div class="li" onclick="openSheet(reqSheet(${S.mine.indexOf(m)}))"><span class="ic" style="background:${c}">${ic(m.icon)}</span><div class="m"><b>${m.t}</b><small>${m.d}</small></div><span class="pill ${m.s}">${m.st}</span></div>`; }
+function reqSheet(i) { const m = S.mine[i]; return `<div class="sheet"><div class="grab"></div><h3>${m.t}</h3><p>${m.d}</p>
+  <div style="margin-top:12px"><div class="kv">Status<b>${m.st}</b></div><div class="kv">Diputuskan oleh<b>${m.k === 'Ke pusat' ? 'Leader → GM → CEO → Taiwan' : 'General Manager / Management'}</b></div><div class="kv">Diajukan<b>${m.k === 'Cuti' ? '20 Okt 2026' : '19 Okt 2026'}</b></div></div>
+  ${m.s === 'wn' ? `<div class="two" style="position:static;margin-top:16px"><a class="g" onclick="S.mine.splice(${i},1);closeSheet();toast('Pengajuan dibatalkan');render()">Batalkan pengajuan</a></div>` : ''}</div>`; }
+NOTE.pengajuan = '<b>Saldo cuti kartu putih</b>, ikon per jenis, tahap persetujuan tidak terpotong. Tombol Ajukan membuka pilihan jenis. Ketuk baris untuk detail.';
+R.pengajuan = () => {
+  const t = S.pengTab, list = S.mine.filter(m => m.k === t || (t === 'Reimburse' && m.k === 'Ke pusat'));
+  const top = t === 'Cuti' ? `<div class="bal"><div class="top"><div><div style="font-size:13px;color:var(--mut);margin-bottom:6px">Sisa cuti tahunan 2026</div><div class="v">8<small>dari 12 hari</small></div></div><div class="k">Hangus<br><b style="color:var(--ink)">31 Des</b></div></div>
+    <div class="bar"><b style="width:25%"></b><i style="width:8.33%"></i></div><div class="legend"><span><i style="background:var(--pr)"></i>Terpakai 3</span><span><i style="background:#F0A3AA"></i>Menunggu 1</span><span><i style="background:var(--mt);border:1px solid var(--ln)"></i>Sisa 8</span></div></div>`
+    : t === 'Lembur' ? `<div class="bal"><div class="top"><div><div style="font-size:13px;color:var(--mut);margin-bottom:6px">Lembur Oktober</div><div class="v">2,5<small>dari 40 jam</small></div></div><div class="k">Batas<br><b style="color:var(--ink)">40 jam/bulan</b></div></div><div class="bar"><b style="width:6%"></b></div></div>` : '';
+  return { b: `<div class="title"><h1>Pengajuan</h1><div class="btn-s pressable" onclick="openSheet(typeSheet())">${ic('plus')}Ajukan</div></div>
+  <div class="tabsel">${['Cuti', 'Izin', 'Lembur', 'Reimburse'].map(k => `<a class="${t === k ? 'on' : ''}" onclick="S.pengTab='${k}';render()">${k}</a>`).join('')}</div>
+  ${top}<div class="sec"><h3>Riwayat ${t.toLowerCase()}</h3></div>
+  <div class="list req">${list.map(reqRow).join('') || `<div class="empty"><b>Belum ada pengajuan ${t.toLowerCase()}</b>Ketuk Ajukan untuk membuat yang pertama.</div>`}</div>` };
+};
+function typeSheet() { const types = [['plane', 'Cuti tahunan', 'Sisa 8 hari'], ['therm', 'Cuti sakit', 'Lampirkan surat dokter'], ['clock', 'Izin', 'Datang terlambat atau pulang awal'], ['clock', 'Lembur', 'Batas 40 jam per bulan'], ['receipt', 'Reimburse', 'Foto struk'], ['nav', 'Ke pusat', 'Pembelian lewat Kantor Pusat Taiwan']];
+  return `<div class="sheet"><div class="grab"></div><h3>Ajukan apa?</h3><div class="list" style="margin-top:12px">${types.map(x => `<div class="li" onclick="closeSheet();go('form',{type:'${x[1]}'})"><span class="slip-ic">${ic(x[0])}</span><div class="m"><b>${x[1]}</b><small>${x[2]}</small></div>${ic('chr', 20, 'color:var(--mut)')}</div>`).join('')}</div></div>`; }
+NOTE.form = '<b>Satu pola form untuk semua jenis.</b> Alur persetujuan ditulis di bawah: 1 keputusan GM/Management, atau 4 tahap untuk ke pusat.';
+R.form = () => { const ty = S.params.type || 'Cuti tahunan', pusat = ty === 'Ke pusat', money = ty === 'Reimburse' || pusat, sakit = ty === 'Cuti sakit', lembur = ty === 'Lembur';
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>${ty}</h1></div>
+  <div class="formcard">
+    ${money ? `<div class="fld"><label>${pusat ? 'Barang / keperluan' : 'Keperluan'}</label><div class="in">${pusat ? 'Logic analyzer 16 kanal' : 'Taksi ke kantor klien'}</div></div><div class="fld"><label>Nominal</label><div class="in">${pusat ? 'Rp 3.150.000' : 'Rp 186.000'}</div></div>`
+      : `<div class="fld"><label>${lembur ? 'Tanggal' : 'Tanggal mulai – selesai'}</label><div class="in">${lembur ? 'Sabtu, 26 Okt 2026' : sakit ? '22 Okt 2026 · 1 hari kerja' : ty === 'Izin' ? 'Kamis, 22 Okt 2026 · datang 10:00' : '14 – 16 Des 2026 · 3 hari kerja'}</div>${ty === 'Cuti tahunan' ? '<small>Sisa setelah ini: 5 hari</small>' : ''}</div>`}
+    ${lembur ? `<div class="fld"><label>Jam</label><div class="in">09:00 – 13:00 · 4 jam</div><small>Bulan ini 2,5 dari 40 jam</small></div>` : ''}
+    <div class="fld"><label>Alasan</label><div class="in" style="height:auto;min-height:72px;align-items:flex-start;padding:12px 14px">${pusat ? 'Debug bus I2C pada board kontrol motor.' : lembur ? 'Rilis aplikasi versi 2.4.' : sakit ? 'Demam, istirahat sesuai surat dokter.' : ty === 'Izin' ? 'Mengurus perpanjangan SIM.' : 'Acara keluarga di Yogyakarta.'}</div></div>
+    ${sakit || money ? `<div class="fld"><label>${sakit ? 'Surat dokter' : pusat ? 'Penawaran vendor' : 'Foto struk'}</label><div class="att" style="margin-top:0">${ic('clip', 20, 'color:var(--mut)')}<div><b>${sakit ? 'surat-dokter.jpg' : pusat ? 'penawaran.pdf' : 'struk-taksi.jpg'}</b><small>Ketuk untuk ganti</small></div></div></div>` : ''}
+  </div>
+  <div class="flowline">${ic(pusat ? 'nav' : 'check', 18)}<span>${pusat ? 'Diputuskan berurutan: <b>R&amp;D Leader → GM → CEO → Kantor Pusat Taiwan</b>' : 'Diputuskan oleh <b>General Manager / Management</b> dalam satu langkah'}</span></div>`,
+  f: `<div class="btn-full pressable" onclick="submitForm('${ty}')">Kirim pengajuan</div>` }; };
+function submitForm(ty) { const map = { 'Cuti tahunan': ['Cuti', 'plane', 'Cuti tahunan · 3 hari', '14–16 Des · menunggu GM'], 'Cuti sakit': ['Cuti', 'therm', 'Cuti sakit · 1 hari', 'Hari ini · menunggu GM'], 'Izin': ['Izin', 'clock', 'Izin datang terlambat', 'Hari ini · menunggu GM'], 'Lembur': ['Lembur', 'clock', 'Lembur 4 jam', 'Sabtu 26 Okt · menunggu GM'], 'Reimburse': ['Reimburse', 'receipt', 'Reimburse taksi', 'Rp 186.000 · menunggu GM'], 'Ke pusat': ['Ke pusat', 'nav', 'Ke pusat · logic analyzer', 'Rp 3.150.000 · menunggu Leader'] }[ty];
+  S.mine.unshift({ k: map[0], icon: map[1], t: map[2], d: map[3], s: 'wn', st: 'Menunggu' }); S.pengTab = map[0] === 'Ke pusat' ? 'Reimburse' : map[0];
+  toast('Pengajuan terkirim'); S.stack = []; show('pengajuan'); }
+
+/* gaji */
+NOTE.gaji = '<b>Nominal tersembunyi</b> sampai diketuk "Tampilkan". Tanggal bayar dan rekening menggantikan grafik satu batang.';
+R.gaji = () => { const sh = S.showPay; return { b: `<div class="title"><h1>Penggajian</h1></div>
+  <div class="pay"><div class="top"><div><div class="lbl">Gaji bersih diterima</div><div class="mo">Oktober 2026</div></div><div class="eyebtn" onclick="S.showPay=!S.showPay;render()">${ic(sh ? 'eyeoff' : 'eye', 16)}${sh ? 'Sembunyikan' : 'Tampilkan'}</div></div>
+  <div class="amt">${sh ? 'Rp 8.600.000' : 'Rp <span>•••••••</span>'}</div>
+  <div class="meta"><span class="paid">${ic('check', 14)}Dibayar</span>25 Okt 2026 · BCA •••• 4821</div>
+  <div class="split"><div>Pendapatan<b>${sh ? '9.212.500' : '•••••'}</b></div><div>Potongan<b>${sh ? '612.500' : '•••••'}</b></div></div></div>
+  <div class="sec"><h3>Slip gaji</h3><a onclick="toast('Rekap tahunan 2026 diunduh')">Unduh tahunan</a></div>
+  <div class="list">${['Oktober 2026|25 Okt', 'September 2026|25 Sep', 'Agustus 2026|25 Agu', 'Juli 2026|25 Jul'].map(x => { const [a, b] = x.split('|'); return `<div class="li" onclick="go('slip',{m:'${a}'})"><span class="slip-ic">${ic('file')}</span><div class="m"><b>${a}</b><small>Dibayar ${b}</small></div>${ic('chr', 20, 'color:var(--mut)')}</div>`; }).join('')}</div>` }; };
+NOTE.slip = '<b>Slip detail</b>: satu angka bersih, tabel pendapatan dan potongan dengan total di judul. Tombol unduh menempel di bawah.';
+R.slip = () => ({ notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Slip ${S.params.m || 'Oktober 2026'}</h1></div>
+  <div class="net"><small>Gaji bersih</small><b>Rp 8.600.000</b><span class="paid">${ic('check', 14)}Dibayar 25 Okt</span></div>
+  <div class="tbl"><h4>Pendapatan <span>Rp 9.212.500</span></h4><div class="r">Gaji pokok<b>7.500.000</b></div><div class="r">Tunjangan jabatan<b>1.000.000</b></div><div class="r">Tunjangan transport<b>412.500</b></div><div class="r">Lembur 2,5 jam<b>300.000</b></div>
+  <div class="sep"></div><h4>Potongan <span style="color:var(--dg)">Rp 612.500</span></h4><div class="r neg">BPJS Kesehatan<b>−75.000</b></div><div class="r neg">BPJS Ketenagakerjaan<b>−150.000</b></div><div class="r neg">PPh 21<b>−387.500</b></div></div>
+  <p style="font-size:12.5px;color:var(--mut);margin-top:10px;padding:0 4px">Rincian komponen contoh ilustrasi.</p>`,
+  f: `<div class="btn-full pressable" onclick="toast('Slip PDF diunduh')">${ic('dl')}Unduh PDF</div>` });
+
+/* notifikasi, profil, dokumen */
+NOTE.notif = '<b>Dikelompokkan per hari</b>, ikon warna per jenis, titik merah untuk yang belum dibaca. Ketuk untuk membuka sumbernya.';
+R.notif = () => { const f = S.notifFilter, list = S.notifs.filter(n => f === 'Semua' || n.u), un = S.notifs.filter(n => n.u).length;
+  const col = c => ({ ok: 'var(--oks);color:var(--ok)', pr: 'var(--prs);color:var(--pr)', in: 'var(--ins);color:var(--in)', wn: 'var(--wns);color:var(--wn)' })[c];
+  const grp = d => { const l = list.filter(n => n.day === d); return l.length ? `<div class="grp">${d}</div><div class="list">${l.map(n => `<div class="nt ${n.u ? 'unread' : ''}" onclick="readNotif(${S.notifs.indexOf(n)})"><span class="ic" style="background:${col(n.c)}">${ic(n.icon)}</span><div class="m"><b>${n.t}</b><p>${n.p}</p></div><time>${n.time}</time></div>`).join('')}</div>` : ''; };
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1 style="flex:1">Notifikasi</h1><a style="font-size:13px;font-weight:600;color:var(--pr)" onclick="S.notifs.forEach(n=>n.u=false);render()">Tandai dibaca</a></div>
+  <div class="seg"><a class="${f === 'Semua' ? 'on' : ''}" onclick="S.notifFilter='Semua';render()">Semua</a><a class="${f !== 'Semua' ? 'on' : ''}" onclick="S.notifFilter='Belum';render()">Belum dibaca ${un}</a></div>
+  ${grp('Hari ini') + grp('Kemarin') || '<div class="empty"><b>Semua sudah dibaca</b>Notifikasi baru akan muncul di sini.</div>'}` }; };
+function readNotif(i) { const n = S.notifs[i]; n.u = false; if (n.go === 'pengajuan') { S.pengTab = 'Cuti'; tab('pengajuan'); } else if (n.go) go(n.go); else openSheet(annSheet()); }
+NOTE.profil = '<b>Profil kartu putih</b>, status wajah satu baris, data kosong diberi aksi langsung. Keluar membawa kembali ke layar login.';
+R.profil = () => { const p = PEOPLE[S.role]; const face = S.role === 'karyawan' ? `<div class="facestat" style="background:var(--wns);color:#7A4A06">${ic('alert')}<div>Wajah belum terdaftar<small style="color:#7A4A06">Ketuk untuk mendaftar, sekitar 1 menit</small></div></div>` : S.role === 'ceo' ? '' : `<div class="facestat">${ic('shield')}<div>Wajah terdaftar<small>Diperbarui 3 Mar 2023</small></div></div>`;
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Profil</h1></div>
+  <div class="prof"><div class="ph" style="background-image:url(${PH(p.photo)})"></div><div><b>${p.name}</b><small>${p.job}</small><span class="nik">NIK PTI-02${p.photo}1</span></div></div>
+  <div onclick="toast('Membuka pendaftaran wajah…')">${face}</div>
+  <div class="lbl2">Data pribadi <a onclick="toast('Form ubah data dibuka')">Ubah</a></div>
+  <div class="rows"><div class="r">${ic('mail')}<span class="k">Email</span><span class="v">${p.call.replace('Pak ', '').toLowerCase()}@pti.co.id</span></div><div class="r">${ic('phone')}<span class="k">Telepon</span><span class="v">0812 3456 7890</span></div><div class="r" onclick="toast('Form alamat dibuka')">${ic('pin')}<span class="k">Alamat</span><span class="v empty">Isi sekarang</span></div></div>
+  <div class="lbl2">Akun</div>
+  <div class="rows"><div class="r" onclick="openSheet(pwSheet())">${ic('key')}<span class="k">Ganti kata sandi</span>${ic('chr')}</div><div class="r" onclick="go('dokumen')">${ic('folder')}<span class="k">Dokumen saya</span>${ic('chr')}</div><div class="r" style="color:var(--pr)" onclick="logout()">${ic('out', 20, 'color:var(--pr)')}<span class="k">Keluar</span></div></div>` }; };
+function pwSheet() { return `<div class="sheet"><div class="grab"></div><h3>Ganti kata sandi</h3><p>Minimal 8 karakter, campuran huruf dan angka.</p>
+  <div class="fld"><label>Kata sandi sekarang</label><div class="in">••••••••</div></div><div class="fld"><label>Kata sandi baru</label><div class="in focus">••••••••••</div></div>
+  <div class="btn-full" style="position:static;margin-top:16px" onclick="closeSheet();toast('Kata sandi diperbarui')">Simpan</div></div>`; }
+NOTE.dokumen = '<b>Dokumen</b> dengan jenis dan tanggal; ketuk untuk membuka.';
+R.dokumen = () => ({ notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Dokumen</h1></div>
+  <div class="list" style="margin-top:14px">${[['Kontrak kerja', 'PDF · 3 Mar 2023'], ['SK kenaikan jabatan', 'PDF · 1 Jan 2026'], ['Bukti potong PPh 21 2025', 'PDF · 31 Jan 2026'], ['Kartu BPJS Kesehatan', 'JPG · 10 Mar 2023']].map(d => `<div class="li" onclick="toast('Membuka ${d[0]}…')"><span class="slip-ic">${ic('file')}</span><div class="m"><b>${d[0]}</b><small>${d[1]}</small></div>${ic('dl', 20, 'color:var(--mut)')}</div>`).join('')}</div>` });
+
+/* tim (GM) */
+const TEAM = [['Sella Rahmadaniah', 'Marketing', 'masuk 08:42', '+42 m', 5, 'Telat'], ['Azilzah Nur Zanafa', 'Finance', 'masuk 08:19 · izin terlambat', '+19 m', 6, 'Telat'], ['Valleryan Virgil', 'Technology', 'masuk 08:11 · dinas luar', '+11 m', 7, 'Telat'], ['Mareta Aliana', 'Technology', 'masuk 08:06', '+6 m', 8, 'Telat'], ['Dimas Pratama', 'Technology', 'belum absen', '-', 0, 'Belum'], ['Rina Hapsari', 'Marketing', 'belum absen', '-', 0, 'Belum'], ['Bagas Pratomo', 'Finance', 'belum absen', '-', 0, 'Belum'], ['Ahmad Fauzi', 'Technology', 'cuti sakit s.d. 30 Nov', '', 0, 'Cuti'], ['Lina Marlina', 'HR', 'cuti tahunan s.d. 24 Okt', '', 0, 'Cuti'], ['Putri Ayuningtyas', 'Marketing', 'izin', '', 0, 'Cuti']];
+NOTE.tim = '<b>Kantor hari ini</b>: filter Telat, Belum, Cuti dengan alasan. Untuk Management dan CEO (data nyata seluruh kantor).';
+R.tim = () => { const f = S.timFilter, list = TEAM.filter(t => t[5] === f);
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Kantor hari ini</h1></div>
+  <div class="sum" style="margin-top:14px"><span><i class="s-h"></i><b>38</b>Hadir</span><span><i class="s-t"></i><b>4</b>Telat</span><span><i class="s-c"></i><b>3</b>Cuti</span><span><b>3</b>Belum</span></div>
+  <div class="seg">${['Telat', 'Belum', 'Cuti'].map(k => `<a class="${f === k ? 'on' : ''}" onclick="S.timFilter='${k}';render()">${k} ${TEAM.filter(t => t[5] === k).length}</a>`).join('')}</div>
+  <div class="list">${list.map(t => `<div class="li" onclick="toast('Riwayat ${t[0].split(' ')[0]} bulan ini dibuka')">${t[4] ? `<span class="av" style="width:40px;height:40px;background-image:url(${PH(t[4])})"></span>` : `<span class="ini">${t[0].split(' ').map(w => w[0]).slice(0, 2).join('')}</span>`}<div class="m"><b>${t[0]}</b><small>${t[1]} · ${t[2]}</small></div>${t[3] ? `<span class="pill ${t[3] === '-' ? 'dg' : 'wn'}">${t[3] === '-' ? 'Belum' : t[3]}</span>` : ''}</div>`).join('')}</div>` }; };
+
+/* inbox */
+NOTE.inbox = () => ({
+  lead: '<b>Inbox Leader</b>: hanya pengajuan ke pusat tahap 1, urut terlama, dengan nominal dan umur.',
+  gm: '<b>Inbox GM</b>: "Perlu dicek" harus dibuka dulu. "Aman disetujui" bisa dipilih banyak lalu satu tombol dengan ringkasan. Batalkan tersedia 5 detik.',
+  ceo: '<b>Inbox CEO</b>: baris berisi nominal, umur, dan persetujuan sebelumnya. Pilih banyak lalu konfirmasi dengan total rupiah.',
+  karyawan: '',
+})[S.role];
+R.inbox = () => {
+  if (S.role === 'gm') return gmInbox();
+  const list = centralFor(S.role), ceo = S.role === 'ceo';
+  const tabs = ceo ? `<div class="seg"><a class="${S.inboxTab === 'wait' ? 'on' : ''}" onclick="S.inboxTab='wait';render()">Menunggu ${list.length}</a><a class="${S.inboxTab === 'done' ? 'on' : ''}" onclick="S.inboxTab='done';render()">Sudah diputuskan ${S.decided.length + 7}</a></div>` : '';
+  if (ceo && S.inboxTab === 'done') return { b: `<div class="title"><h1>Inbox</h1></div>${tabs}<div class="list" style="margin-top:12px">${[...S.decided, { title: 'Laptop uji QA', who: 'Rizky', amt: 14200000, ok: true }, { title: 'Sensor suhu 20 unit', who: 'Mareta', amt: 2750000, ok: true }].map(d => `<div class="li"><div class="m"><b>${d.title}</b><small>${d.who} · diteruskan ke Taiwan</small></div><div class="amt2">${rp(d.amt)}<small style="color:var(--ok)">${d.rej ? 'Ditolak' : 'Disetujui'}</small></div></div>`).join('')}</div>` };
+  const sel = list.filter(c => c.sel);
+  const rows = list.sort((a, b) => b.age - a.age).map(c => `<div class="row2">${ceo ? `<span class="cb ${c.sel ? 'on' : ''}" onclick="event.stopPropagation();c_toggle('${c.id}')">${c.sel ? ic('check', 14) : ''}</span>` : `<span class="ini">${c.ini}</span>`}
+    <div class="m" onclick="go('detail',{id:'${c.id}'})"><b>${c.title}</b><small>${c.who.split(' ')[0]} · ${ceo ? 'disetujui Leader &amp; GM' : S.role === 'gm' ? 'disetujui Leader' : 'tahap Anda'}</small></div>
+    <div class="amt2" onclick="go('detail',{id:'${c.id}'})">${'Rp ' + (c.amt / 1e6).toFixed(1).replace('.', ',') + ' jt'}<small class="${c.age > 2 ? 'old' : ''}">${c.age} hari</small></div></div>`).join('');
+  return { b: `<div class="${ceo ? 'title' : 'back'}">${ceo ? '' : `<div class="iconbtn" onclick="back()">${ic('chl')}</div>`}<h1>${ceo ? 'Inbox' : 'Ke pusat · tahap 1'}</h1></div>${tabs}
+    ${list.length ? `<div class="lst" style="margin-top:12px">${rows}</div>` : `<div class="empty"><b>Semua sudah diputuskan</b>Tidak ada pengajuan yang menunggu Anda.</div>`}`,
+    notabs: !ceo,
+    f: ceo && sel.length ? `<div class="bulk" style="bottom:100px"><div class="m"><b>${sel.length} terpilih</b><small>Total ${rp(sel.reduce((a, c) => a + c.amt, 0))}</small></div><a onclick="openSheet(ceoConfirm())">${ic('check', 18)}Setujui</a></div>` : '' };
+};
+function c_toggle(id) { const c = S.central.find(x => x.id === id); c.sel = !c.sel; render(); }
+function ceoConfirm() { const sel = centralFor('ceo').filter(c => c.sel), tot = sel.reduce((a, c) => a + c.amt, 0);
+  return `<div class="confirm"><div class="grab"></div><h3>Setujui ${sel.length} pengajuan?</h3><div class="tot">${rp(tot)}</div>
+  <div class="ls">${sel.map(c => `<div>${c.title}<b>${rp(c.amt)}</b></div>`).join('')}</div>
+  <p>Setelah disetujui, ${sel.length > 1 ? 'semuanya' : 'pengajuan ini'} diteruskan ke Kantor Pusat Taiwan. Anda bisa membatalkan dalam 5 detik.</p>
+  <div class="acts2"><a class="no" onclick="closeSheet()">Batal</a><a class="yes" onclick="ceoApprove()">${ic('check', 18)}Setujui ${sel.length}</a></div></div>`; }
+function ceoApprove() { const sel = centralFor('ceo').filter(c => c.sel); sel.forEach(c => { c.tier = 4; c.sel = false; S.decided.unshift(c); }); closeSheet(); render(); paintTabs();
+  toast(`${sel.length} pengajuan disetujui`, 'Batalkan', () => { sel.forEach(c => { c.tier = 3; S.decided.splice(S.decided.indexOf(c), 1); }); render(); paintTabs(); }); }
+function gmInbox() {
+  const flagged = S.local.filter(l => l.flag).sort((a, b) => b.age - a.age), safe = S.local.filter(l => !l.flag).sort((a, b) => b.age - a.age), cen = centralFor('gm'), sel = safe.filter(l => l.sel);
+  const age = a => a === 0 ? 'Hari ini' : a + ' hari';
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Persetujuan</h1></div>
+  <div class="tri">Perlu dicek <span class="c">${flagged.length}</span><span class="sub">Terlama dulu</span></div>
+  <div class="lst">${flagged.map(l => `<div class="row2" onclick="go('dlocal',{id:'${l.id}'})"><span class="ini">${l.ini}</span><div class="m"><b>${l.who.split(' ')[0]} · ${l.t}</b><small>${l.d}</small><span class="flag">${ic('tri', 14)}${l.flag}</span></div><span class="age ${l.age >= 2 ? 'old' : ''}">${age(l.age)}</span></div>`).join('') || '<div class="empty">Tidak ada yang perlu dicek.</div>'}</div>
+  ${cen.length ? `<div class="tri">Ke pusat · tahap Anda <span class="c">${cen.length}</span></div><div class="lst">${cen.map(c => `<div class="row2" onclick="go('detail',{id:'${c.id}'})"><span class="ini">${c.ini}</span><div class="m"><b>${c.title}</b><small>${c.who.split(' ')[0]} · disetujui Leader</small></div><div class="amt2">${'Rp ' + (c.amt / 1e6).toFixed(1).replace('.', ',') + ' jt'}<small class="${c.age > 2 ? 'old' : ''}">${c.age} hari</small></div></div>`).join('')}</div>` : ''}
+  <div class="tri">Aman disetujui <span class="c ok">${safe.length}</span><span class="sub" onclick="const all=S.local.filter(l=>!l.flag);const v=!all.every(l=>l.sel);all.forEach(l=>l.sel=v);render()">${safe.length && safe.every(l => l.sel) ? 'Batal pilih' : 'Pilih semua'}</span></div>
+  <div class="lst">${safe.map(l => `<div class="row2" onclick="l_toggle('${l.id}')"><span class="cb ${l.sel ? 'on' : ''}">${l.sel ? ic('check', 14) : ''}</span><div class="m"><b>${l.who.split(' ')[0]} · ${l.t}</b><small>${l.d}</small></div><span class="age">${age(l.age)}</span></div>`).join('') || '<div class="empty">Tidak ada.</div>'}</div>`,
+  f: sel.length ? `<div class="bulk"><div class="m"><b>${sel.length} terpilih</b><small>${summ(sel)}</small></div><a onclick="gmBulk()">${ic('check', 18)}Setujui</a></div>` : '' };
+}
+function summ(sel) { const by = {}; sel.forEach(l => by[l.kind] = (by[l.kind] || 0) + 1); const amt = sel.reduce((a, l) => a + (l.amt || 0), 0); return Object.entries(by).map(([k, v]) => `${k.toLowerCase()} ${v}`).join(' · ') + (amt ? ` · ${rp(amt)}` : ''); }
+function l_toggle(id) { const l = S.local.find(x => x.id === id); l.sel = !l.sel; render(); }
+function gmBulk() { const sel = S.local.filter(l => !l.flag && l.sel); S.local = S.local.filter(l => !sel.includes(l)); render();
+  toast(`${sel.length} pengajuan disetujui`, 'Batalkan', () => { S.local.push(...sel); render(); }); }
+NOTE.detail = '<b>Detail ke pusat</b>: nominal, lampiran, catatan tiap tahap sebelumnya, siapa setelah Anda. Tolak lewat lembar bawah dengan alasan cepat.';
+R.detail = () => { const c = S.central.find(x => x.id === S.params.id) || S.central[0]; const my = S.role === 'lead' ? 1 : S.role === 'gm' ? 2 : 3;
+  const steps = [['R&amp;D Leader', 'Farhan S.', '"Spesifikasi sesuai kebutuhan uji."'], ['GM', 'Sari O.', '"Anggaran Q4 tersedia."'], ['CEO', 'Ahmad H.', ''], ['Kantor Pusat Taiwan', '', '']];
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1>Ke pusat · tahap ${my}</h1></div>
+  <div class="card" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center"><span class="ini">${c.ini}</span><div style="flex:1"><b style="font-size:15px">${c.who}</b><small style="display:block;font-size:12.5px;color:var(--mut)">Technology · ${c.age} hari lalu</small></div></div>
+  <div style="font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:12px">${rp(c.amt)}</div><div style="font-size:14px;color:var(--mut);margin-top:2px">${c.title}. ${c.note}</div>
+  <div class="att" onclick="toast('Membuka ${c.file}…')"><div class="th">${ic('file')}</div><div><b>${c.file}</b><small>Lampiran · ketuk untuk membuka</small></div></div></div>
+  <div class="card"><h4>Tahap persetujuan</h4><div class="vstep">${steps.map((s, i) => { const n = i + 1; const cls = n < my ? 'd' : n === my ? 'me' : '';
+    return `<div class="s ${cls}"><span class="k">${n < my ? ic('check', 14) : n}</span><div><b>${n === my ? 'Anda · ' + s[0] : s[0]}</b><small>${n < my ? s[1] + ' · setuju' : n === my ? 'Menunggu keputusan Anda' : n === 4 ? 'Diputuskan di web' : 'Setelah Anda'}</small>${n < my && s[2] ? `<div class="trailnote">${s[2]}</div>` : ''}</div></div>`; }).join('')}</div></div>`,
+  f: `<div class="bottombar"><a class="no" onclick="openSheet(rejSheet('${c.id}'))">${ic('x')}Tolak</a><a class="yes" onclick="approveCentral('${c.id}')">${ic('check')}${my < 3 ? 'Setujui &amp; teruskan' : 'Setujui'}</a></div>` }; };
+function approveCentral(id) { const c = S.central.find(x => x.id === id); const was = c.tier; c.tier = was + 1; if (was === 3) S.decided.unshift(c); back(); paintTabs();
+  toast('Disetujui, diteruskan ke ' + ['', 'GM', 'CEO', 'Kantor Pusat Taiwan'][was], 'Batalkan', () => { c.tier = was; if (was === 3) S.decided.shift(); render(); paintTabs(); }); }
+let rejPick = 'Spesifikasi kurang';
+function rejSheet(id) { const c = S.central.find(x => x.id === id) || S.local.find(x => x.id === id);
+  return `<div class="sheet"><div class="grab"></div><h3>Tolak pengajuan ini?</h3><p>Alasan dikirim ke ${c.who.split(' ')[0]}.${c.title ? ' Alur berhenti di tahap Anda.' : ''}</p>
+  <div class="qchips">${['Spesifikasi kurang', 'Anggaran', 'Tanggal bentrok', 'Lainnya'].map(q => `<span class="${rejPick === q ? 'on' : ''}" onclick="rejPick='${q}';openSheet(rejSheet('${id}'))">${q}</span>`).join('')}</div>
+  <div class="ta">Mohon lengkapi data pendukung lalu ajukan ulang.<small>48/500</small></div>
+  <div class="btn-red" onclick="reject('${id}')">Tolak pengajuan</div></div>`; }
+function reject(id) { const c = S.central.find(x => x.id === id); if (c) { c.tier = 9; if (S.role === 'ceo') S.decided.unshift(Object.assign(c, { rej: true })); } else S.local = S.local.filter(l => l.id !== id);
+  closeSheet(); back(); paintTabs(); toast('Pengajuan ditolak, alasan terkirim'); }
+NOTE.dlocal = '<b>Detail pengajuan yang perlu dicek</b>: peringatan di atas, data pendukung, dan keputusan di bawah. Catatan untuk karyawan tersedia.';
+R.dlocal = () => { const l = S.local.find(x => x.id === S.params.id) || S.local[0];
+  return { notabs: 1, b: `<div class="back"><div class="iconbtn" onclick="back()">${ic('chl')}</div><h1 style="text-transform:capitalize">${l.t}</h1></div>
+  <div class="card" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center"><span class="ini">${l.ini}</span><div><b style="font-size:15px">${l.who}</b><small style="display:block;font-size:12.5px;color:var(--mut)">Diajukan ${l.age} hari lalu</small></div></div>
+  ${l.flag ? `<div class="notice" style="background:var(--dgs);color:var(--dg);margin-top:14px">${ic('tri')}<div class="t" style="color:var(--dg)"><b style="color:var(--dg)">${l.flag}</b>Periksa sebelum memutuskan.</div></div>` : ''}
+  <div style="margin-top:8px">${(l.detail || []).map(k => `<div class="kv">${k[0]}<b>${k[1]}</b></div>`).join('')}</div></div>
+  <div class="fld"><label>Catatan untuk ${l.who.split(' ')[0]} (opsional)</label><div class="in ph">Tulis catatan…</div></div>`,
+  f: `<div class="bottombar"><a class="no" onclick="openSheet(rejSheet('${l.id}'))">${ic('x')}Tolak</a><a class="yes" onclick="S.local=S.local.filter(x=>x.id!=='${l.id}');back();toast('Disetujui')">${ic('check')}Setujui</a></div>` }; };
+
+/* --------- navigasi --------- */
+const TABROOT = { home: 1, riwayat: 1, pengajuan: 1, gaji: 1, inbox: 1 };
+let timers = [];
+function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+function show(id) {
+  timers.forEach(clearTimeout); timers = [];
+  S.cur = id; const r = R[id](); const phone = document.getElementById("handset"); const scr = document.getElementById('scr');
+  const notabs = r.notabs || (id === 'inbox' && S.role !== 'ceo');
+  scr.className = 'scr' + (notabs ? ' notabs' : '') + (r.cam ? ' cam' : r.bare ? ' bare' : '');
+  scr.innerHTML = r.b; document.getElementById('foot').innerHTML = r.f || '';
+  phone.classList.toggle('camon', !!r.cam); phone.classList.toggle('notabs', !!notabs);
+  document.getElementById('tabs').style.display = notabs ? 'none' : '';
+  document.getElementById('hind').style.background = r.cam && !(S.cur === 'login' && S.loginVar === 'A') ? '#fff' : '';
+  if (!S._keepScroll) scr.scrollTop = 0; S._keepScroll = false;
+  paintTabs(); paintSide(); if (r.after) r.after();
+}
+function render() { S._keepScroll = true; const top = document.getElementById('scr').scrollTop; show(S.cur); document.getElementById('scr').scrollTop = top; }
+function go(id, params) { S.stack.push({ id: S.cur, params: S.params }); S.params = params || {}; show(id); }
+function replace(id) { show(id); }
+function back() { const p = S.stack.pop(); if (!p) return tab('home'); S.params = p.params; show(p.id); }
+function tab(id) { S.stack = []; S.params = {}; closeSheet(); show(id); }
+function login() { S.stack = []; show('home'); }
+function logout() { S.stack = []; show('login'); }
+function startAbsen() { S.outCheck = false; go('absen-gps'); }
+function openPeng(t) { S.pengTab = t; tab('pengajuan'); }
+function openSheet(html) { document.getElementById('ovc').innerHTML = html; document.getElementById('ov').classList.add('is-open'); }
+function closeSheet() { document.getElementById('ov').classList.remove('is-open'); }
+let toastT;
+function toast(msg, act, fn) { const t = document.getElementById('toast'); document.getElementById('toastMsg').textContent = msg; const a = document.getElementById('toastAct');
+  a.textContent = act || ''; a.style.display = act ? '' : 'none'; a.onclick = () => { t.classList.remove('show'); fn && fn(); };
+  t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), act ? 5000 : 2400); }
+function paintTabs() {
+  const ceo = S.role === 'ceo', cur = S.cur, nav = document.getElementById('tabs');
+  const badge = ceo ? centralFor('ceo').length : 0;
+  const t = (id, icn, l) => `<a class="${cur === id ? 'on' : ''}" onclick="tab('${id}')">${ic(icn)}${l}${id === 'inbox' && badge ? `<span class="bdg">${badge}</span>` : ''}</a>`;
+  nav.className = 'tabs' + (ceo ? ' tabs3' : '');
+  nav.innerHTML = ceo ? t('home', 'home', 'Beranda') + t('inbox', 'inbox', 'Inbox') + t('gaji', 'wallet', 'Gaji')
+    : t('home', 'home', 'Beranda') + t('riwayat', 'cal', 'Riwayat') + `<a class="scan" onclick="startAbsen()" aria-label="Absen"><span>${ic('scan')}</span></a>` + t('pengajuan', 'file', 'Ajukan') + t('gaji', 'wallet', 'Gaji');
+}
+const JUMP = {
+  karyawan: [['login', 'Login'], ['home', 'Beranda'], ['absen-gps', 'Absen'], ['absen-out', 'Luar area'], ['absen-fail', 'Gagal wajah'], ['riwayat', 'Riwayat'], ['pengajuan', 'Pengajuan'], ['form', 'Form'], ['gaji', 'Gaji'], ['slip', 'Slip'], ['notif', 'Notifikasi'], ['profil', 'Profil'], ['dokumen', 'Dokumen'], ['rekan', 'Rekan cuti'], ['klarifikasi', 'Klarifikasi'], ['web', 'Akun web']],
+  lead: [['home', 'Beranda'], ['rekan', 'Rekan cuti'], ['inbox', 'Inbox ke pusat'], ['detail', 'Detail tahap 1'], ['absen-gps', 'Absen'], ['pengajuan', 'Pengajuan'], ['form', 'Form ke pusat'], ['gaji', 'Gaji'], ['profil', 'Profil']],
+  gm: [['home', 'Beranda'], ['inbox', 'Persetujuan'], ['dlocal', 'Detail perlu dicek'], ['detail', 'Ke pusat tahap 2'], ['tim', 'Kantor hari ini'], ['absen-gps', 'Absen'], ['pengajuan', 'Pengajuan'], ['gaji', 'Gaji']],
+  ceo: [['home', 'Beranda'], ['inbox', 'Inbox'], ['tim', 'Kantor hari ini'], ['detail', 'Detail tahap 3'], ['gaji', 'Gaji'], ['slip', 'Slip'], ['dokumen', 'Dokumen'], ['notif', 'Notifikasi'], ['profil', 'Profil']],
+};
+function jump(id) { const p = { form: { type: S.role === 'lead' ? 'Ke pusat' : 'Cuti tahunan' }, detail: { id: (centralFor(S.role)[0] || S.central[0]).id }, dlocal: { id: (S.local.find(l => l.flag) || S.local[0]).id } }[id];
+  if (TABROOT[id]) return tab(id); S.stack = [{ id: 'home', params: {} }]; S.params = p || {}; closeSheet(); show(id); }
+function paintSide() {
+  document.getElementById('roles').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<button class="${S.role === k ? 'on' : ''}" onclick="setRole('${k}')">${p.label}<small>${p.name} · ${p.sub}</small></button>`).join('');
+  document.getElementById('jump').innerHTML = JUMP[S.role].map(([id, l]) => `<button class="${S.cur === id ? 'on' : ''}" onclick="jump('${id}')">${l}</button>`).join('');
+  document.getElementById('vars').innerHTML = [['A', 'Merah'], ['B', 'Jam'], ['C', 'Gelap']].map(([k, l]) => `<button class="${S.loginVar === k ? 'on' : ''}" onclick="S.loginVar='${k}';S.stack=[];show('login')">${k} · ${l}</button>`).join('')
+    + (S.loginVar === 'B' ? [[false, 'Terang'], [true, 'Gelap']].map(([d, l]) => `<button class="${S.loginDark === d ? 'on' : ''}" onclick="S.loginDark=${d};S.stack=[];show('login')">Tema ${l}</button>`).join('') : '');
+  const n = NOTE[S.cur]; document.getElementById('note').innerHTML = (typeof n === 'function' ? n() : n) || '';
+  document.getElementById('simOut').parentElement.parentElement.style.display = S.role === 'ceo' ? 'none' : '';
+}
+function setRole(r) { S.role = r; S.inboxTab = 'wait'; S.checked = false; tab('home'); }
+function toggleSim(k) { S.sim[k] = !S.sim[k]; syncSim(); }
+function syncSim() { document.getElementById('simOut').classList.toggle('on', S.sim.out); document.getElementById('simFail').classList.toggle('on', S.sim.fail);
+  }
+function resetAll() { const r = S.role; S = fresh(); S.role = r; syncSim(); tab('home'); toast('Data contoh diatur ulang'); }
+setInterval(() => { const d = new Date(); document.getElementById("sbclock").textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+S = fresh(); S.cur = 'login'; show('login');
+</script>
+</body>
+</html>
