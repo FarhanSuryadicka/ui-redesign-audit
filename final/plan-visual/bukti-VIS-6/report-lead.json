@@ -1,0 +1,57 @@
+{
+ "lead": {
+  "pages": [
+   {
+    "url": "/dashboard",
+    "status": 200,
+    "title": "Beranda · HRMS",
+    "h1": "Beranda",
+    "height": 1140
+   },
+   {
+    "url": "/approvals",
+    "status": 200,
+    "title": "Persetujuan · HRMS",
+    "h1": "Persetujuan",
+    "height": 848
+   },
+   {
+    "url": "/attendances",
+    "status": 200,
+    "title": "Kehadiran tim · HRMS",
+    "h1": "Kehadiran tim",
+    "height": 899
+   },
+   {
+    "url": "/employees",
+    "status": 200,
+    "title": "Anggota tim · HRMS",
+    "h1": "Anggota tim",
+    "height": 800
+   },
+   {
+    "url": "/reimbursements",
+    "status": 200,
+    "title": "Pengajuan ke pusat · HRMS",
+    "h1": "Pengajuan ke pusat",
+    "height": 918
+   },
+   {
+    "url": "/shared-files",
+    "status": 200,
+    "title": "Dokumen · HRMS",
+    "h1": "Dokumen",
+    "height": 800
+   },
+   {
+    "url": "/settings/account",
+    "status": 200,
+    "title": "Akun saya · HRMS",
+    "h1": "Akun saya",
+    "height": 2988
+   }
+  ],
+  "errs": [],
+  "overflow375": []
+ }
+}

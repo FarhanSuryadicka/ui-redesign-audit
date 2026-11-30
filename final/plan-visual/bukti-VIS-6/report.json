@@ -1,0 +1,426 @@
+{
+    "report-admin": {
+        "admin": {
+            "pages": [
+                {
+                    "url": "\/dashboard",
+                    "status": 200,
+                    "title": "Beranda · HRMS",
+                    "h1": "Beranda",
+                    "height": 800
+                },
+                {
+                    "url": "\/users",
+                    "status": 200,
+                    "title": "Pengguna · HRMS",
+                    "h1": "Pengguna",
+                    "height": 1288
+                },
+                {
+                    "url": "\/audit-logs",
+                    "status": 200,
+                    "title": "Audit trail · HRMS",
+                    "h1": "Audit trail",
+                    "height": 2207
+                },
+                {
+                    "url": "\/face-enrollments",
+                    "status": 200,
+                    "title": "Pendaftaran wajah · HRMS",
+                    "h1": "Pendaftaran wajah",
+                    "height": 869
+                },
+                {
+                    "url": "\/departments",
+                    "status": 200,
+                    "title": "Struktur organisasi · HRMS",
+                    "h1": "Struktur organisasi",
+                    "height": 800
+                },
+                {
+                    "url": "\/teams",
+                    "status": 200,
+                    "title": "Tim · HRMS",
+                    "h1": "Tim",
+                    "height": 800
+                },
+                {
+                    "url": "\/positions",
+                    "status": 200,
+                    "title": "Manajemen Posisi & Jabatan · HRMS",
+                    "h1": "Manajemen Posisi & Jabatan",
+                    "height": 969
+                },
+                {
+                    "url": "\/attendances",
+                    "status": 200,
+                    "title": "Kehadiran · HRMS",
+                    "h1": "Kehadiran",
+                    "height": 1569
+                },
+                {
+                    "url": "\/announcements",
+                    "status": 200,
+                    "title": "Pengumuman · HRMS",
+                    "h1": "Pengumuman",
+                    "height": 800
+                },
+                {
+                    "url": "\/shared-files",
+                    "status": 200,
+                    "title": "Dokumen · HRMS",
+                    "h1": "Dokumen",
+                    "height": 800
+                },
+                {
+                    "url": "\/settings",
+                    "status": 200,
+                    "title": "Pengaturan · HRMS",
+                    "h1": "Pengaturan",
+                    "height": 1570
+                },
+                {
+                    "url": "\/settings\/account",
+                    "status": 200,
+                    "title": "Akun saya · HRMS",
+                    "h1": "Akun saya",
+                    "height": 2367
+                }
+            ],
+            "errs": [],
+            "overflow375": []
+        }
+    },
+    "report-gm": {
+        "gm": {
+            "pages": [
+                {
+                    "url": "\/dashboard",
+                    "status": 200,
+                    "title": "Beranda · HRMS",
+                    "h1": "Beranda",
+                    "height": 1178
+                },
+                {
+                    "url": "\/approvals",
+                    "status": 200,
+                    "title": "Persetujuan · HRMS",
+                    "h1": "Persetujuan",
+                    "height": 800
+                },
+                {
+                    "url": "\/attendances",
+                    "status": 200,
+                    "title": "Kehadiran · HRMS",
+                    "h1": "Kehadiran",
+                    "height": 1569
+                },
+                {
+                    "url": "\/leave-requests",
+                    "status": 200,
+                    "title": "Cuti & izin · HRMS",
+                    "h1": "Cuti & izin",
+                    "height": 1197
+                },
+                {
+                    "url": "\/overtimes",
+                    "status": 200,
+                    "title": "Lembur · HRMS",
+                    "h1": "Lembur",
+                    "height": 800
+                },
+                {
+                    "url": "\/employees",
+                    "status": 200,
+                    "title": "Karyawan · HRMS",
+                    "h1": "Karyawan",
+                    "height": 1199
+                },
+                {
+                    "url": "\/employees\/create",
+                    "status": 200,
+                    "title": "Tambah Karyawan · Perusahaan · HRMS",
+                    "h1": "Tambah Karyawan · Perusahaan",
+                    "height": 983
+                },
+                {
+                    "url": "\/employees\/import",
+                    "status": 200,
+                    "title": "Import \/ Input Massal Karyawan · HRMS",
+                    "h1": "Import \/ Input Massal Karyawan",
+                    "height": 800
+                },
+                {
+                    "url": "\/employees\/resigned",
+                    "status": 200,
+                    "title": "Direktori Karyawan Resign · HRMS",
+                    "h1": "Direktori Karyawan Resign",
+                    "height": 800
+                },
+                {
+                    "url": "\/face-enrollments",
+                    "status": 200,
+                    "title": "Pendaftaran wajah · HRMS",
+                    "h1": "Pendaftaran wajah",
+                    "height": 869
+                },
+                {
+                    "url": "\/departments",
+                    "status": 200,
+                    "title": "Struktur organisasi · HRMS",
+                    "h1": "Struktur organisasi",
+                    "height": 800
+                },
+                {
+                    "url": "\/teams",
+                    "status": 200,
+                    "title": "Tim · HRMS",
+                    "h1": "Tim",
+                    "height": 800
+                },
+                {
+                    "url": "\/positions",
+                    "status": 200,
+                    "title": "Manajemen Posisi & Jabatan · HRMS",
+                    "h1": "Manajemen Posisi & Jabatan",
+                    "height": 969
+                },
+                {
+                    "url": "\/reimbursements",
+                    "status": 200,
+                    "title": "Reimburse & ke pusat · HRMS",
+                    "h1": "Reimburse & ke pusat",
+                    "height": 800
+                },
+                {
+                    "url": "\/payrolls",
+                    "status": 200,
+                    "title": "Penggajian · HRMS",
+                    "h1": "Penggajian",
+                    "height": 2336
+                },
+                {
+                    "url": "\/payrolls\/history",
+                    "status": 200,
+                    "title": "Riwayat Payroll · HRMS",
+                    "h1": "Riwayat Payroll",
+                    "height": 983
+                },
+                {
+                    "url": "\/payrolls\/components",
+                    "status": 200,
+                    "title": "Komponen Gaji · HRMS",
+                    "h1": "Komponen Gaji",
+                    "height": 869
+                },
+                {
+                    "url": "\/payrolls\/department-summary",
+                    "status": 200,
+                    "title": "Ringkasan Departemen · Penggajian · HRMS",
+                    "h1": "Ringkasan Departemen · Penggajian",
+                    "height": 800
+                },
+                {
+                    "url": "\/payrolls\/evaluation",
+                    "status": 200,
+                    "title": "Evaluasi pra-finalisasi payroll · HRMS",
+                    "h1": "Evaluasi pra-finalisasi payroll",
+                    "height": 1198
+                },
+                {
+                    "url": "\/reports",
+                    "status": 200,
+                    "title": "Laporan · HRMS",
+                    "h1": "Laporan",
+                    "height": 1177
+                },
+                {
+                    "url": "\/reports\/turnover",
+                    "status": 200,
+                    "title": "Laporan Turnover Karyawan · HRMS",
+                    "h1": "Laporan Turnover Karyawan",
+                    "height": 1897
+                },
+                {
+                    "url": "\/reports\/payrolls",
+                    "status": 200,
+                    "title": "Laporan Penggajian (Payroll) · HRMS",
+                    "h1": "Laporan Penggajian (Payroll)",
+                    "height": 1041
+                },
+                {
+                    "url": "\/reports\/reimbursements",
+                    "status": 200,
+                    "title": "Laporan Reimbursement · HRMS",
+                    "h1": "Laporan Reimbursement",
+                    "height": 1373
+                },
+                {
+                    "url": "\/announcements",
+                    "status": 200,
+                    "title": "Pengumuman · HRMS",
+                    "h1": "Pengumuman",
+                    "height": 800
+                },
+                {
+                    "url": "\/shared-files",
+                    "status": 200,
+                    "title": "Dokumen · HRMS",
+                    "h1": "Dokumen",
+                    "height": 800
+                },
+                {
+                    "url": "\/settings\/account",
+                    "status": 200,
+                    "title": "Akun saya · HRMS",
+                    "h1": "Akun saya",
+                    "height": 2988
+                }
+            ],
+            "errs": [],
+            "overflow375": []
+        }
+    },
+    "report-lead": {
+        "lead": {
+            "pages": [
+                {
+                    "url": "\/dashboard",
+                    "status": 200,
+                    "title": "Beranda · HRMS",
+                    "h1": "Beranda",
+                    "height": 1140
+                },
+                {
+                    "url": "\/approvals",
+                    "status": 200,
+                    "title": "Persetujuan · HRMS",
+                    "h1": "Persetujuan",
+                    "height": 848
+                },
+                {
+                    "url": "\/attendances",
+                    "status": 200,
+                    "title": "Kehadiran tim · HRMS",
+                    "h1": "Kehadiran tim",
+                    "height": 899
+                },
+                {
+                    "url": "\/employees",
+                    "status": 200,
+                    "title": "Anggota tim · HRMS",
+                    "h1": "Anggota tim",
+                    "height": 800
+                },
+                {
+                    "url": "\/reimbursements",
+                    "status": 200,
+                    "title": "Pengajuan ke pusat · HRMS",
+                    "h1": "Pengajuan ke pusat",
+                    "height": 918
+                },
+                {
+                    "url": "\/shared-files",
+                    "status": 200,
+                    "title": "Dokumen · HRMS",
+                    "h1": "Dokumen",
+                    "height": 800
+                },
+                {
+                    "url": "\/settings\/account",
+                    "status": 200,
+                    "title": "Akun saya · HRMS",
+                    "h1": "Akun saya",
+                    "height": 2988
+                }
+            ],
+            "errs": [],
+            "overflow375": []
+        }
+    },
+    "report-tw": {
+        "tw": {
+            "pages": [
+                {
+                    "url": "\/dashboard",
+                    "status": 200,
+                    "title": "Beranda · HRMS",
+                    "h1": "Beranda",
+                    "height": 800
+                },
+                {
+                    "url": "\/approvals",
+                    "status": 200,
+                    "title": "Persetujuan · HRMS",
+                    "h1": "Persetujuan",
+                    "height": 924
+                },
+                {
+                    "url": "\/attendances\/recap",
+                    "status": 200,
+                    "title": "Kehadiran · HRMS",
+                    "h1": "Kehadiran",
+                    "height": 1740
+                },
+                {
+                    "url": "\/employees",
+                    "status": 200,
+                    "title": "Karyawan · HRMS",
+                    "h1": "Karyawan",
+                    "height": 1240
+                },
+                {
+                    "url": "\/payrolls",
+                    "status": 200,
+                    "title": "Penggajian · HRMS",
+                    "h1": "Penggajian",
+                    "height": 2377
+                },
+                {
+                    "url": "\/reimbursements",
+                    "status": 200,
+                    "title": "Pengajuan ke pusat · HRMS",
+                    "h1": "Pengajuan ke pusat",
+                    "height": 918
+                },
+                {
+                    "url": "\/reports",
+                    "status": 200,
+                    "title": "Laporan · HRMS",
+                    "h1": "Laporan",
+                    "height": 1127
+                },
+                {
+                    "url": "\/reports\/attendances",
+                    "status": 200,
+                    "title": "Laporan Absensi Bulanan · HRMS",
+                    "h1": "Laporan Absensi Bulanan",
+                    "height": 2100
+                },
+                {
+                    "url": "\/reports\/payrolls",
+                    "status": 200,
+                    "title": "Laporan Penggajian (Payroll) · HRMS",
+                    "h1": "Laporan Penggajian (Payroll)",
+                    "height": 1031
+                },
+                {
+                    "url": "\/reports\/reimbursements",
+                    "status": 200,
+                    "title": "Laporan Reimbursement · HRMS",
+                    "h1": "Laporan Reimbursement",
+                    "height": 1414
+                },
+                {
+                    "url": "\/settings\/account",
+                    "status": 200,
+                    "title": "Akun saya · HRMS",
+                    "h1": "Akun saya",
+                    "height": 2493
+                }
+            ],
+            "errs": [],
+            "overflow375": []
+        }
+    }
+}

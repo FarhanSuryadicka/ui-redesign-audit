@@ -1,0 +1,85 @@
+{
+ "tw": {
+  "pages": [
+   {
+    "url": "/dashboard",
+    "status": 200,
+    "title": "Beranda · HRMS",
+    "h1": "Beranda",
+    "height": 800
+   },
+   {
+    "url": "/approvals",
+    "status": 200,
+    "title": "Persetujuan · HRMS",
+    "h1": "Persetujuan",
+    "height": 924
+   },
+   {
+    "url": "/attendances/recap",
+    "status": 200,
+    "title": "Kehadiran · HRMS",
+    "h1": "Kehadiran",
+    "height": 1740
+   },
+   {
+    "url": "/employees",
+    "status": 200,
+    "title": "Karyawan · HRMS",
+    "h1": "Karyawan",
+    "height": 1240
+   },
+   {
+    "url": "/payrolls",
+    "status": 200,
+    "title": "Penggajian · HRMS",
+    "h1": "Penggajian",
+    "height": 2377
+   },
+   {
+    "url": "/reimbursements",
+    "status": 200,
+    "title": "Pengajuan ke pusat · HRMS",
+    "h1": "Pengajuan ke pusat",
+    "height": 918
+   },
+   {
+    "url": "/reports",
+    "status": 200,
+    "title": "Laporan · HRMS",
+    "h1": "Laporan",
+    "height": 1127
+   },
+   {
+    "url": "/reports/attendances",
+    "status": 200,
+    "title": "Laporan Absensi Bulanan · HRMS",
+    "h1": "Laporan Absensi Bulanan",
+    "height": 2100
+   },
+   {
+    "url": "/reports/payrolls",
+    "status": 200,
+    "title": "Laporan Penggajian (Payroll) · HRMS",
+    "h1": "Laporan Penggajian (Payroll)",
+    "height": 1031
+   },
+   {
+    "url": "/reports/reimbursements",
+    "status": 200,
+    "title": "Laporan Reimbursement · HRMS",
+    "h1": "Laporan Reimbursement",
+    "height": 1414
+   },
+   {
+    "url": "/settings/account",
+    "status": 200,
+    "title": "Akun saya · HRMS",
+    "h1": "Akun saya",
+    "height": 2493
+   }
+  ],
+  "errs": [],
+  "overflow375": []
+ }
+}

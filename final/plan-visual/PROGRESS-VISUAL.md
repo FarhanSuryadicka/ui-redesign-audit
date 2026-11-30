@@ -155,3 +155,27 @@ VIS-5: SELESAI 2026-11-30 22:03 — commit d8b2531..2337065
 - DATA BELUM ADA: "Jenis hari · tarif 2×" lembur, "Dibayar bersama" reimburse, "Dibutuhkan" ke pusat (diganti "Nomor"), nama pemutus langkah berikutnya.
 - Uji manual sisa: keyboard J/K/A di layar sentuh tidak relevan; cek tombol "Setujui semua lembur" di data nyata; cek NT$ bila kurs bulan berjalan sudah diisi.
 - Bukti: `bukti-vis5/` (pasangan 4 peran × inbox/rb × terang/gelap, detail 375, modal tolak, riwayat, flow.json).
+\nVIS-6: SEDANG 2026-12-01 01:45\n
+
+VIS-6: SELESAI 2026-12-01 02:06 — commit e8d8e97..fced97f
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Susun ulang `attendances/index.blade.php` + `AttendanceController` | selesai | e8d8e97, b30fedd | `AttendanceManagementTest` (9/9) | Kepala seg Harian/Rekap bulanan/Koreksi (n) + Ekspor; kartu komposisi 4 warna `--st-*` + rata-rata minggu ini; filter `.fbar` tanpa tombol Filter; tabel semua 18 karyawan aktif termasuk Belum absen & Cuti/izin; tombol Tinjau/Ingatkan; hapus kolom Shift & Wajah |
+| 2. Susun ulang rekap Taiwan (`attendances/recap.blade.php` + `AttendanceRecapController`) | selesai | b071541 | `AttendanceRecapTest`, `TaiwanAttendanceFinalRecapTest` (9/9) | Kepala `Kehadiran` + pill `Baca saja` + seg bulan terkunci; banner kuning Management; strip 4 sel; kartu `Kehadiran per departemen` (`.hbar`); tabel tanpa jam/lokasi/ekspor |
+| 3. Susun ulang `leave_requests/index.blade.php` | selesai | 2e286fa | `LeaveManagementTest` (12/12) | Hapus 4 kartu pastel; kartu `Minggu ini` Sen–Jum (`.week5`) + tautan `Kalender bulan ini`; seg Menunggu/Disetujui/Ditolak/Semua + cari + jenis; tombol `Putuskan` ke `approvals.index?open=leave_<id>` |
+| 4. Susun ulang `overtimes/index.blade.php` + `OvertimeController` | selesai | a2e0ee6, b30fedd | `OvertimeManagementTest` (15/15) | Kepala Ekspor saja (hapus Tambah pengajuan); strip 4 sel (Total jam, Estimasi biaya, Menunggu, Mendekati batas); hapus banner Integrasi; 2 kolom `.ot-grid` (tabel + `Jam lembur per orang` batas 40 jam) |
+| 5. Hapus submenu sidebar terkait & 375px | selesai | f59f268 | `SidebarSubmenuTest`, `SidebarLeaveOvertimeMenuTest`, `RoleSplitNavigationTest` (12/12) | Hapus submenu `absensi` & `cuti` di `sidebar.blade.php` untuk Admin & GM; `.fbar` & `.ot-grid` responsif |
+| 6. Perbarui test & tambah test baru | selesai | fafe88f, fced97f | 1607 tests (1605 passed, 1 skipped lama, 1 pra-ada tgl 1 `AttendanceReviewQueueTest:116`) | Tambah `test_daily_attendance_shows_all_active_employees_including_not_checked_in`; `pint` passed, `check-translations.php` 0 missing (6890), `npm run build` passed, `phpstan` 1 error lama (`ApprovalApiController.php:177`) |
+| 7. Audit visual (`pair.cjs`) | selesai | — | visual 4 peran | Bukti di `bukti-VIS-6/` (`gm`, `admin`, `lead`, `tw` light/dark + `report.json`) |
+- Test yang diubah:
+  - `TaiwanAttendanceFinalRecapTest::test_taiwan_sees_only_locked_recap_without_daily_times_locations_or_notes`: `% Kehadiran` → `Kehadiran per departemen` + `Kehadiran`.
+  - `OvertimeManagementTest::test_management_can_view_overtime_index_and_detail`: `btn-approve`/`btn-reject` di index → `Putuskan` + `open=overtime_<id>`.
+  - `AttendanceDateRangeFilterTest::test_filter_single_day_range`: `assertDontSee('Budi Santoso')` → `assertSee('Tepat waktu')` + `assertSee('Belum absen')` (semua karyawan aktif tampil per tanggal).
+  - `EnterpriseOverhaulRegressionTest::test_leave_and_reimbursement_actions_use_sweetalert_confirm_without_custom_reject_modal`: `leaveIndex` cek `Putuskan` + `open=leave_<id>`.
+  - `GlobalCssAndLayoutFixTest`: `Maks. 40 jam/bulan` → `batas 40 jam per orang per bulan`; `wk7`/`Kalender cuti tim minggu ini` → `week5`/`Minggu ini`.
+  - `P27TimeManagementModuleTest`: `Hari`/`Saldo sebelum → sesudah` → `Durasi`/`Saldo`; `Total bulan ini / 40 j`/`Batalkan` → `Total bulan ini`/`Putuskan`; `Shift`/`Wajah`/`Cuti / izin`/`0,85` → `Shift Reguler`/`Cuti, sakit, izin`/`Tepat waktu`/`Bukti`.
+  - `LayoutIconCssFixTest::test_overtime_index_renders_valid_status_tone`: cek `Putuskan` & tidak ada `st wr`.
+- Test baru: `AttendanceManagementTest::test_daily_attendance_shows_all_active_employees_including_not_checked_in`.
+- Catatan fitur: tombol `+ Tambah pengajuan` lembur dihapus dari kepala `overtimes/index.blade.php` mengikuti prototipe (route `overtimes.create` tetap ada).
+- Catatan pra-ada: `AttendanceReviewQueueTest::test_review_filter_displays_queue_and_kpi_on_web` gagal pada tanggal 1 bulan (`now()->subDay()` jatuh di bulan lalu sementara default KPI `startOfMonth()..endOfMonth()`).
+- Bukti: `bukti-VIS-6/` (pasangan `gm`, `admin`, `lead`, `tw` terang/gelap + `report.json`).

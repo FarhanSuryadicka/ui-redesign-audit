@@ -51,6 +51,6 @@ Tiga halaman waktu sesuai `PAGES.att` (`prototipe-web.html:893-932`), `PAGES['tw
 - Test baru: Kehadiran tanggal X menampilkan baris untuk karyawan yang belum absen; rekap Taiwan dengan bulan terkunci menampilkan strip + tabel tanpa jam.
 
 ## Cek lulus
-- [ ] `pair.cjs` att (GM, Admin, Lead, Taiwan), leave, ot (terang/gelap, 1280/375).
-- [ ] Jumlah baris tabel Kehadiran = headcount; angka sama dengan Beranda.
-- [ ] Gate hijau.
+- [x] `pair.cjs` att (GM, Admin, Lead, Taiwan), leave, ot (terang/gelap, 1280/375).
+- [x] Jumlah baris tabel Kehadiran = headcount; angka sama dengan Beranda.
+- [x] Gate hijau (`pint`, `check-translations.php`, `npm run build`, `phpstan` hanya 1 error lama `ApprovalApiController.php:177`; `php artisan test` 1607 test: 1605 lulus, 1 skip lama, 1 gagal pra-ada tanggal 1 bulan di `AttendanceReviewQueueTest::test_review_filter_displays_queue_and_kpi_on_web`).
