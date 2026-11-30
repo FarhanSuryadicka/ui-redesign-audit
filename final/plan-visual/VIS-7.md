@@ -42,6 +42,6 @@ Sesuai `PAGES.emp` (`prototipe-web.html:993-1009`), `PAGES.face` (:1010-1014), `
 - Test baru: Admin dan GM melihat baris pendaftaran wajah yang sama dengan nama pelaku; Admin tidak melihat rentang gaji di Jabatan.
 
 ## Cek lulus
-- [ ] `pair.cjs` emp (GM, Lead, CEO, Taiwan), face (Admin, GM), org (Admin, GM) terang/gelap, 1280/375.
-- [ ] Tidak ada halaman yang kehilangan jalan masuk setelah submenu dihapus.
-- [ ] Gate hijau.
+- [x] `pair.cjs` emp (GM, Lead, CEO, Taiwan), face (Admin, GM), org (Admin, GM) terang/gelap, 1280/375.
+- [x] Tidak ada halaman yang kehilangan jalan masuk setelah submenu dihapus.
+- [x] Gate hijau.

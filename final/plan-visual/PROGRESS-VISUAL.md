@@ -179,3 +179,25 @@ VIS-6: SELESAI 2026-12-01 02:06 — commit e8d8e97..fced97f
 - Catatan fitur: tombol `+ Tambah pengajuan` lembur dihapus dari kepala `overtimes/index.blade.php` mengikuti prototipe (route `overtimes.create` tetap ada).
 - Catatan pra-ada: `AttendanceReviewQueueTest::test_review_filter_displays_queue_and_kpi_on_web` gagal pada tanggal 1 bulan (`now()->subDay()` jatuh di bulan lalu sementara default KPI `startOfMonth()..endOfMonth()`).
 - Bukti: `bukti-VIS-6/` (pasangan `gm`, `admin`, `lead`, `tw` terang/gelap + `report.json`).
+
+VIS-7: SEDANG 2026-12-01 05:46
+VIS-7: SELESAI 2026-12-01 06:05 — commit c8a61fa..22e76ad
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Susun ulang Karyawan, Wajah, Struktur & Jabatan | selesai | c8a61fa, 485345a, 32438db | `EmployeeManagementTest` (12/12), `FaceEnrollment*` (22/22), `Department*`/`Position*` (64/64) | Karyawan: dropdown Tambah (Isi formulir/Unggah Excel), seg Aktif/Resign, chip dept/wajah/kontrak, kolom Kepala departemen (`head_employee_id`), hapus Shift & Status akun, paginasi 25, kolom pilih massal tersembunyi sampai dipilih; Wajah: satu daftar semua karyawan aktif (belum daftar → menunggu → disetujui), banner kuning, hapus 5 kartu angka; Struktur: kartu dept 2 kolom, seg Departemen/Jabatan, Jabatan tanpa rentang gaji untuk Admin |
+| 2. Hapus submenu sidebar & cek 375px | selesai | e40f2ae | `SidebarSubmenuTest`, `RoleSplitNavigationTest` (10/10) | Hapus `data-nx="karyawan"` & `data-nx="organisasi"` di `sidebar.blade.php`; `.org-grid` 1 kolom di ≤760px |
+| 3. Test, terjemahan, gate, & audit visual | selesai | 90c6933, 69c98c8, 22e76ad | 1609 tests (1607 passed, 1 skipped lama, 1 pra-ada tgl 1 `AttendanceReviewQueueTest:116`) | `pint` passed, `check-translations.php` 0 missing (6912), `npm run build` passed, `phpstan` 1 error lama (`ApprovalApiController.php:177`); `bukti-VIS-7/` semua `errs=0 ov375=0` |
+- Test yang diubah:
+  - `EmployeeManagementTest::test_zero_count_filter_chips_are_hidden_unless_active`: `Kontrak 0` → `Divisi Kosong 0` (chip departemen).
+  - `DepartmentAndAutomaticEmployeeIdTest::test_1_department_list_displays_all_columns_and_counts`: `1 orang`/`Aktif` → `orang` + `Kepala: Belum ditunjuk`.
+  - `P26HrManagementModuleTest::test_department_and_position_management_with_all_fields`: hapus `assertSee('Gedung R&D Lt. 3')` dari `departments.index`.
+  - `SidebarSubmenuTest`: hapus `data-nx="organisasi"` & `aria-expanded="true"` pada `departments.index`; `Pendaftaran Wajah` → `Pendaftaran wajah`.
+  - `PositionManagementTest::test_sidebar_renders_position_link_for_hr_roles_and_page_stays_reachable`: cek `departments.index` di sidebar & `positions.index` di halaman `departments.index`.
+  - `EmployeeDeletionTest::test_super_admin_sees_delete_button_with_confirmation_attributes_in_index_and_detail`: `action-link-danger` → `Hapus`.
+  - `LocalizationTest::test_face_enrollment_page_renders_localized_headers`: `Total Enrollments`/`Total Pendaftaran` → `One list for Admin and Management.`/`Satu daftar untuk Admin dan Management.`.
+  - `P15WebI18nAndLabelsTest::test_employees_index_renders_indonesian_labels`: `Baca saja (Monitoring Eksekutif)` → `pantau saja`.
+- Test baru: `FaceEnrollmentUnenrolledTest::test_company_admin_and_gm_see_same_face_enrollment_list_with_actor_name`, `PositionManagementTest::test_company_admin_does_not_see_salary_range_on_positions_index`.
+- DATA BELUM ADA: kolom atasan langsung di `employees` (diganti `Kepala departemen` dari `head_employee_id`), skor `Anti-spoof` di `employee_faces` (ditampilkan `—`).
+- Bukti: `bukti-VIS-7/` (`gm/lead/ceo/tw-emp`, `admin/gm-face`, `admin/gm-org` terang/gelap + `report.json`).
+
+VIS-8: SEDANG 2026-12-01 06:05
