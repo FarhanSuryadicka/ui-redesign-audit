@@ -163,3 +163,47 @@ TITIK CEK — perlu review pemilik
 4. Login kembali sebagai **Admin Perusahaan**:
    - Buka **Pendaftaran wajah**, pastikan aksi Management tadi tercatat dengan nama pelaku.
 5. Periksa tampilan Terang & Gelap pada `1280px` dan `375px` untuk Beranda + Sidebar ketiga peran, bandingkan dengan `ui-redesign-audit/prototipe-web.html`.
+
+
+PERAN-3: SEDANG 2026-11-30 11:23
+
+PERAN-3: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-30 11:37 — commit eb45092..5a3d4a7
+
+### Ringkasan Gate & Lingkungan
+- `git log`: `eb45092..5a3d4a7` (4 commit di `main`, belum di-push sesuai aturan).
+- `./vendor/bin/pint --test`: lulus (`passed`).
+- `./vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: 1 error pra-ada di `app/Http/Controllers/Api/ApprovalApiController.php:177` (`Access to an undefined property App\Models\Reimbursement::$total.`), 0 error baru.
+- `php scripts/check-translations.php lang/en.json app resources/views`: `Kalimat diterjemahkan: 6863, tanpa terjemahan: 0`.
+- `npm run build`: lulus (`built in 1.18s`).
+- `php artisan test --compact`: `tests: 1587, passed: 1586, skipped: 1` (1 skip bawaan ekstensi `zip` di Windows).
+- Alasan status `UJI MANUAL TERTUNDA`: `.env` dan SQLite lokal belum dikonfigurasi di mesin ini (`NO_ENV`), sehingga pemeriksaan visual browser langsung (Terang/Gelap 1280 px & 375 px) belum dijalankan.
+
+### Tabel Tugas
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Totals & ringkasan payroll (IDR + NTD) dan tombol "Per departemen" | Selesai | `eb45092` | `TaiwanPayrollReadOnlyTest` | `PayrollNtdConverter::forTotals()` dipakai di `PayrollController` (`index`, `departmentSummary`) dan `PayrollPeriodShowController::show`; tombol `Per departemen` dibuka untuk Taiwan |
+| 2. Rincian per karyawan & slip dengan rekening tersamar | Selesai | `eb45092` | `TaiwanPayrollReadOnlyTest` | `payrolls.show` & `payrolls.slip` menampilkan nominal per karyawan + NTD dan rekening tersamar `••••` |
+| 3. Sapu tombol/form aksi payroll dengan izin `manage` | Selesai | `eb45092` | `TaiwanPayrollReadOnlyTest` | `payrolls/evaluation.blade.php` (`finalize`, `Koreksi`, `evaluation.decide`) & `payrolls/history.blade.php` (`history.export`) dibungkus izin; `components.blade.php`, `index.blade.php`, `period-show.blade.php`, `show.blade.php`, `slip.blade.php` sudah terjaga |
+| 4. Kehadiran Taiwan hanya rekap bulanan terkunci (`attendances.recap`) + Beranda | Selesai | `2691c98` | `TaiwanAttendanceFinalRecapTest`, `AttendanceManagementTest`, `CodeReviewFixesTest` | Middleware `ForbidReadOnlyViewer` memblokir semua rute kehadiran selain `attendances.recap` (403); `recap` dibatasi ke bulan terkunci tanpa jam/lokasi/foto/catatan/ekspor; sidebar Taiwan ke `attendances.recap`; `TaiwanDashboardService` & `_taiwan.blade.php` pakai bulan terkunci terbaru |
+| 5. Test `TaiwanPayrollReadOnlyTest`, `TaiwanAttendanceFinalRecapTest`, `lang/en.json`, dan pembaruan test lama | Selesai | `7bb4fd9`, `5a3d4a7` | 1586 passed, 1 skipped | 6 test baru + pembaruan 2 test lama sesuai aturan baru |
+
+### Daftar Tombol / Form yang Dibungkus Izin (`file:baris`)
+- `resources/views/payrolls/index.blade.php:55-64`: `payrolls.components` tetap di dalam `@unless (auth()->user()->isReadOnlyViewer())`; `payrolls.department-summary` dikeluarkan agar tampil untuk Taiwan.
+- `resources/views/payrolls/evaluation.blade.php:11-26`: form `payrolls.period.finalize` dan tombol `Finalisasi (... tersisa)` dibungkus `@can('manage', \App\Models\Payroll::class)`.
+- `resources/views/payrolls/evaluation.blade.php:210-239`: tombol `Koreksi` dan form `payrolls.evaluation.decide` (`Tandai benar`) dibungkus `@can('manage', \App\Models\Payroll::class)`.
+- `resources/views/payrolls/history.blade.php:47-51`: tombol `payrolls.history.export` (`Ekspor riwayat karyawan`) ditambahkan syarat `$canExport && $employeeHistory`.
+- `resources/views/attendances/recap.blade.php:37-50`: tautan `Daftar Absensi` (`attendances.index`), `Unduh Detail Harian`, dan `Unduh Excel` disembunyikan untuk `isReadOnlyViewer()`; tombol `Kunci Rekap` & `Buka Kunci` tetap khusus `super_admin` / `manager_hrd`.
+
+### Daftar Test yang Diubah / Ditambah (`Sebelum → Sesudah`)
+1. `tests/Feature/TaiwanPayrollReadOnlyTest.php` (**baru**, 3 test): verifikasi Taiwan 200 di `index`, `history`, `department-summary`, `period.show`, `show`, `slip` dengan IDR+NTD dan rekening tersamar `••••`; tanpa `<form>`/tombol mutasi; 403 di semua rute mutasi/ekspor/bank-file/recap.
+2. `tests/Feature/TaiwanAttendanceFinalRecapTest.php` (**baru**, 3 test): verifikasi Taiwan 403 di `attendances.index`, `export`, `evaluation`, `matrix`, `recap.export`, `recap.detail-export`, `corrections.index`, `show`, dan POST mutasi; 200 di `attendances.recap` (keadaan kosong bila belum ada bulan terkunci, dan hanya bulan terkunci tanpa jam/lokasi/catatan/ekspor saat ada bulan terkunci).
+3. `tests/Feature/AttendanceManagementTest.php::test_taiwan_account_can_view_attendance_read_only_and_cannot_mutate` → `test_taiwan_account_can_only_view_final_recap_and_cannot_access_daily_or_mutate`: dulu memeriksa Taiwan 200 di `attendances.index` dan `attendances.show` → sekarang menegaskan 403 di keduanya dan 200 di `attendances.recap`.
+4. `tests/Feature/CodeReviewFixesTest.php::test_read_only_taiwan_account_cannot_decide_attendance`: dulu memeriksa Taiwan 200 di `attendances.show` → sekarang menegaskan 403 di `attendances.show`.
+
+### Daftar Uji Manual untuk Pemilik (setelah setup runtime)
+1. Login sebagai **Taiwan Account** (`taiwan@demo.local`):
+   - Menu **Payroll**: buka `/payrolls`, klik **Per departemen** (`/payrolls/department-summary`), buka periode (`/payrolls/period/{ym}`), buka detail karyawan (`/payrolls/{id}`), dan buka slip (`/payrolls/{id}/slip`). Pastikan nominal IDR + NTD tampil, nomor rekening tersamar (`••••`), dan tidak ada tombol aksi/ekspor/Finalisasi/Kunci/Tandai dibayar.
+   - Menu **Absensi** di sidebar mengarah ke `/attendances/recap`: bila belum ada bulan terkunci, tampil `"Belum ada bulan yang dikunci"`. Setelah Management mengunci 1 bulan, pilihan bulan hanya menampilkan bulan terkunci tersebut dengan catatan `"Hanya bulan yang sudah dikunci Management. <Nama · tanggal>"`, tanpa jam masuk/keluar, lokasi, foto, atau tombol ekspor.
+   - Buka URL langsung `/attendances`, `/attendances/evaluation`, `/attendances/matrix`, `/attendances/recap/export` → harus **403**.
+   - Beranda Taiwan: KPI **Kehadiran rata-rata** menampilkan persentase dan label bulan terkunci terbaru (bukan `Bulan berjalan`).
+2. Periksa tampilan Terang & Gelap pada `1280px` dan `375px` untuk halaman Payroll dan Rekap Kehadiran Taiwan, bandingkan dengan `ui-redesign-audit/prototipe-web.html`.

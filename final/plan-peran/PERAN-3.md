@@ -46,11 +46,11 @@ Peran lain tidak berubah.
    - Kehadiran: Taiwan → 403 `attendances.index`, `attendances.export`, `attendances.evaluation`, `attendances.matrix`, POST adjust/finalize/lock/unlock; → 200 `attendances.recap` untuk bulan terkunci; bulan tidak terkunci tidak muncul di pilihan dan datanya tidak dikirim; HTML rekap tidak memuat jam masuk, lokasi, atau catatan karyawan.
 
 ## Cek lulus
-- [ ] Taiwan melihat rincian per orang dan total (IDR + NTD) di daftar, periode, ringkasan departemen.
-- [ ] Tidak ada tombol aksi yang tampil untuk Taiwan; semua aksi 403 di server.
-- [ ] Kehadiran Taiwan hanya rekap bulan terkunci; absen harian dan detailnya 403.
-- [ ] Test baru lulus; gate hijau.
-- [ ] Screenshot halaman payroll dan kehadiran sebagai Taiwan Terang/Gelap 1280 dan 375 px, atau "KODE SELESAI - UJI MANUAL TERTUNDA" dengan daftar uji.
+- [x] Taiwan melihat rincian per orang dan total (IDR + NTD) di daftar, periode, ringkasan departemen.
+- [x] Tidak ada tombol aksi yang tampil untuk Taiwan; semua aksi 403 di server.
+- [x] Kehadiran Taiwan hanya rekap bulan terkunci; absen harian dan detailnya 403.
+- [x] Test baru lulus; gate hijau.
+- [ ] Screenshot halaman payroll dan kehadiran sebagai Taiwan Terang/Gelap 1280 dan 375 px, atau "KODE SELESAI - UJI MANUAL TERTUNDA" dengan daftar uji. (`KODE SELESAI - UJI MANUAL TERTUNDA`)
 
 ## Laporan akhir
 Format PROMPT-MASTER-PERAN LANGKAH 5, ditambah daftar tombol yang dibungkus izin (file:baris).
