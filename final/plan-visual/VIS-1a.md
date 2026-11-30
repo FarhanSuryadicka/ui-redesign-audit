@@ -52,6 +52,6 @@ Tugas:
 3. Test: untuk GM, Lead, CEO, Taiwan dengan data campuran, badge sidebar = angka tombol Beranda = total di layar Persetujuan.
 
 ## Cek lulus
-- [ ] Test baru B1, B2, B3 gagal sebelum dan lulus sesudah perbaikan.
-- [ ] Runtime (data VIS-0): GM badge sidebar = tombol Beranda = layar Persetujuan; Lead dan CEO melihat tombol keputusan pada langkahnya; angka hadir Beranda = Kehadiran dan jumlahnya = headcount.
-- [ ] Gate hijau.
+- [x] Test baru B1, B2, B3 gagal sebelum dan lulus sesudah perbaikan.
+- [x] Runtime (data VIS-0): GM badge sidebar = tombol Beranda = layar Persetujuan; Lead dan CEO melihat tombol keputusan pada langkahnya; angka hadir Beranda = Kehadiran dan jumlahnya = headcount.
+- [x] Gate hijau.

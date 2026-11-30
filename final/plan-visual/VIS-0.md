@@ -28,7 +28,7 @@ Setiap fase berikutnya membandingkan angka di layar. Data demo saat ini membuat 
 3. Simpan `report-web.json` dan gambar beranda 7 peran (`<peran>-home-light.png` dari `pair.cjs`) di `plan-visual/bukti-vis0/` untuk acuan fase berikutnya.
 
 ## Cek lulus
-- [ ] `alat/README.md` bisa diikuti dari nol tanpa langkah tambahan.
-- [ ] Login 7 akun berhasil; tab peran `/users` (Admin) menunjukkan jumlah per peran yang benar.
-- [ ] Beranda GM: "Kehadiran minggu ini" berisi batang yang bervariasi; Penggajian November > Rp 0 dengan BPJS/PPh21 > Rp 0.
-- [ ] Repo web tetap bersih (`git status`), tidak ada `.env`.
+- [x] `alat/README.md` bisa diikuti dari nol tanpa langkah tambahan.
+- [x] Login 7 akun berhasil; tab peran `/users` (Admin) menunjukkan jumlah per peran yang benar.
+- [x] Beranda GM: "Kehadiran minggu ini" berisi batang yang bervariasi; Penggajian November > Rp 0 dengan BPJS/PPh21 > Rp 0.
+- [x] Repo web tetap bersih (`git status`), tidak ada `.env`.

@@ -5,9 +5,10 @@ require $base.'/vendor/autoload.php';
 $app = require $base.'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
-use App\Models\{Company, Department, Position, Employee, User, Role, Attendance, LeaveRequest, LeaveQuota, Overtime, Reimbursement, ReimbursementItem, ApprovalDecision, Payroll, Announcement, UserNotification, EmployeeFace};
+use App\Models\{Company, Department, Position, Employee, User, Role, Attendance, AttendancePeriodLock, LeaveRequest, LeaveQuota, Overtime, Reimbursement, ReimbursementItem, ApprovalDecision, Payroll, PayrollDetail, EmployeeSalary, Announcement, UserNotification, EmployeeFace, SharedFile, SharedFileVersion};
+use App\Services\{AttendancePeriodLockService, PayrollService};
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\{Hash, Storage};
 
 Carbon::setTestNow('2026-11-26 08:20:00');
 $today = Carbon::parse('2026-11-26');
@@ -59,7 +60,16 @@ foreach ($people as $i => [$k, $name, $email, $d, $p, $r, $ph]) {
     }
 }
 
-// Riwayat absen Haryanto bulan November (kecuali hari ini) + semua orang hari ini.
+User::where('email', 'admin@aranustech.co.id')->update(['company_id' => $cid]);
+$U['tw'] = User::updateOrCreate(['email' => 'taiwan@demo.local'], [
+    'company_id' => $cid, 'name' => 'Chen Wei', 'password' => $pw, 'role_id' => $role['taiwan_account'], 'employee_id' => null, 'status' => 'active',
+]);
+
+Department::withoutGlobalScopes()->where('id', $dept['Technology'])->update(['head_employee_id' => $E['far']->id]);
+Department::withoutGlobalScopes()->where('id', $dept['Management'])->update(['head_employee_id' => $E['ahm']->id]);
+Department::withoutGlobalScopes()->whereIn('id', array_filter([$dept['Operational'] ?? null, $dept['Marketting'] ?? null]))->update(['head_employee_id' => null]);
+
+// Riwayat absen hari kerja 2-25 Nov untuk semua karyawan aktif (sesuai cuti disetujui) + hari ini.
 $att = function ($k, $date, $in, $out = null, $late = 0, $extra = []) use ($E, $cid) {
     Attendance::create(array_merge([
         'company_id' => $cid, 'employee_id' => $E[$k]->id, 'attendance_date' => $date, 'type' => 'check-in',
@@ -69,16 +79,33 @@ $att = function ($k, $date, $in, $out = null, $late = 0, $extra = []) use ($E, $
     ], $extra));
 };
 Attendance::query()->delete();
+$approvedLeaves = [
+    'har' => ['2026-11-17', '2026-11-18'],
+    'val' => ['2026-11-25', '2026-11-26', '2026-11-27'],
+    'mar' => ['2026-11-26'],
+    'fau' => ['2026-11-26'],
+];
 $d = Carbon::parse('2026-11-02');
-$plan = ['2026-11-10' => [8, 14], '2026-11-17' => [9, 0, 'leave'], '2026-11-18' => [9, 0, 'leave'], '2026-11-20' => [8, 0, 'out']];
 while ($d->lt($today)) {
     if (! $d->isWeekend()) {
         $ds = $d->toDateString();
-        $p = $plan[$ds] ?? null;
-        if (($p[2] ?? null) !== 'leave') {
-            $late = $ds === '2026-11-10' ? 14 : 0;
-            $in = $late ? '09:14' : sprintf('08:%02d', 40 + ($d->day % 15));
-            $att('har', $ds, $in, sprintf('17:%02d', ($d->day * 7) % 30), $late, ($p[2] ?? null) === 'out' ? ['location_status' => 'outside_office', 'outside_office_confirmed' => 1, 'office_distance_meters' => 380, 'notes' => 'Dinas luar · PT Sinar'] : []);
+        foreach ($people as $i => [$k]) {
+            if (in_array($ds, $approvedLeaves[$k] ?? [], true)) {
+                continue;
+            }
+            if ($k === 'har' && $ds === '2026-11-20') {
+                $att('har', $ds, '08:45', '17:12', 0, ['location_status' => 'outside_office', 'outside_office_confirmed' => 1, 'office_distance_meters' => 380, 'notes' => 'Dinas luar · PT Sinar']);
+                continue;
+            }
+            if ($k === 'har' && $ds === '2026-11-10') {
+                $att('har', $ds, '09:14', '17:18', 14);
+                continue;
+            }
+            $offset = ($i * 7 + $d->day * 3) % 41; // 08:40..09:20
+            $late = $offset > 20 ? $offset - 20 : 0;
+            $in = $late > 0 ? sprintf('09:%02d', $late) : sprintf('08:%02d', 40 + $offset);
+            $out = sprintf('17:%02d', ($d->day * 7 + $i * 5) % 30);
+            $att($k, $ds, $in, $out, $late);
         }
     }
     $d->addDay();
@@ -142,10 +169,81 @@ $dec($c4, 1, 'far', null, 40); $dec($c4, 2, 'sar', null, 26);
 $c6 = $rb('nur', 'central_request', 'Monitor 27 inci', 3400000, 'pending_taiwan', ['current_tier' => 4, 'ceo_approved_by' => $U['ahm']->id, 'ceo_approved_at' => Carbon::now()->subDays(3)], 9);
 $dec($c6, 1, 'far', null, 200); $dec($c6, 2, 'sar', null, 150); $dec($c6, 3, 'ahm', null, 72);
 
-// Slip gaji Haryanto
+// Komponen gaji & Payroll (Agu-Okt Haryanto paid + Nov 2026 semua karyawan lewat PayrollService)
+PayrollDetail::query()->delete();
 Payroll::query()->delete();
+EmployeeSalary::query()->delete();
+
+$salaryMap = [
+    'ahm' => [22000000, 4000000], 'sar' => [16000000, 2500000], 'far' => [13500000, 2000000],
+    'har' => [9200000, 1350000], 'dim' => [9000000, 1200000], 'riz' => [8800000, 1200000],
+    'fau' => [8800000, 1200000], 'mar' => [8500000, 1100000], 'val' => [9000000, 1200000],
+    'nur' => [8500000, 1100000], 'rin' => [6500000, 800000], 'bag' => [6500000, 800000],
+    'azi' => [6200000, 750000], 'yog' => [6200000, 750000], 'put' => [6800000, 900000],
+    'may' => [6600000, 850000], 'lin' => [6600000, 850000], 'sel' => [6600000, 850000],
+];
+foreach ($E as $k => $emp) {
+    [$basic, $allow] = $salaryMap[$k] ?? [7000000, 900000];
+    EmployeeSalary::create([
+        'employee_id' => $emp->id, 'basic_salary' => $basic, 'fixed_allowance' => $allow,
+        'variable_allowance' => 0, 'fixed_deduction' => 0, 'effective_date' => '2026-01-01',
+        'notes' => 'Gaji standar audit', 'created_by' => $U['sar']->id,
+    ]);
+}
 foreach ([[10, '2026-10-25 09:00:00'], [9, '2026-09-25 09:00:00'], [8, '2026-08-25 09:00:00']] as [$m, $paid]) {
     Payroll::create(['company_id' => $cid, 'employee_id' => $E['har']->id, 'period_month' => $m, 'period_year' => 2026, 'basic_salary' => 9200000, 'total_allowance' => 1350000, 'total_deduction' => 482000, 'net_salary' => 10068000, 'status' => 'paid', 'generated_at' => $paid, 'paid_at' => $paid, 'working_days' => 22, 'absent_days' => 0]);
+}
+$payrollService = app(PayrollService::class);
+foreach ($E as $k => $emp) {
+    $sal = $emp->getSalaryForPeriod(11, 2026);
+    $basic = (float) $sal->basic_salary;
+    $bpjsTk = $payrollService->calculateBpjsTk($basic, true, $cid, '2026-11-01');
+    $bpjsKes = $payrollService->calculateBpjsKes($basic, true, $cid, '2026-11-01');
+    $pph21 = round($basic * 0.02, 0);
+    $payrollService->processPayroll([
+        'employee_id' => $emp->id,
+        'period_month' => 11,
+        'period_year' => 2026,
+        'basic_salary' => $basic,
+        'allowances' => [
+            ['name' => 'Tunjangan Jabatan', 'amount' => (float) $sal->fixed_allowance],
+        ],
+        'deductions' => [
+            ['name' => 'BPJS Ketenagakerjaan (2%)', 'amount' => $bpjsTk],
+            ['name' => 'BPJS Kesehatan (1%)', 'amount' => $bpjsKes],
+            ['name' => 'Potongan PPh21', 'amount' => $pph21],
+        ],
+        'status' => 'generated',
+    ], $U['sar']);
+}
+
+// Kunci rekap absen Oktober untuk layar Taiwan
+AttendancePeriodLock::withoutGlobalScopes()->where('company_id', $cid)->where('period', '2026-10')->delete();
+app(AttendancePeriodLockService::class)->lock('2026-10', $U['sar']);
+
+// 3 berkas di shared_files
+SharedFileVersion::query()->delete();
+SharedFile::query()->delete();
+$docs = [
+    ['Panduan Karyawan 2026.pdf', 'policy', 'Tata tertib, jam kerja, dan etika perusahaan.', 'shared_files/panduan-karyawan-2026.pdf'],
+    ['Kebijakan Cuti & Lembur.pdf', 'hr', 'Prosedur pengajuan cuti tahunan, sakit, dan lembur.', 'shared_files/kebijakan-cuti-lembur.pdf'],
+    ['SOP Pengajuan ke Pusat.pdf', 'sop', 'Alur persetujuan berjenjang Lead, GM, CEO, dan Taiwan.', 'shared_files/sop-pengajuan-pusat.pdf'],
+];
+foreach ($docs as [$docName, $cat, $desc, $path]) {
+    $dummy = "%PDF-1.4\n% Dummy audit file: $docName\n";
+    Storage::disk('local')->put($path, $dummy);
+    $sf = SharedFile::create([
+        'company_id' => $cid, 'employee_id' => $E['sar']->id, 'name' => $docName,
+        'category' => $cat, 'description' => $desc, 'mime_type' => 'application/pdf',
+        'size' => strlen($dummy), 'storage_path' => $path, 'owner_name' => 'Sari Oktavia',
+        'uploaded_by' => $U['sar']->id, 'sync_status' => 'synced', 'access_scope' => 'all',
+        'current_version' => 1,
+    ]);
+    SharedFileVersion::create([
+        'company_id' => $cid, 'shared_file_id' => $sf->id, 'version' => 1,
+        'storage_path' => $path, 'size' => strlen($dummy), 'mime_type' => 'application/pdf',
+        'uploaded_by' => $U['sar']->id, 'note' => 'Versi awal audit',
+    ]);
 }
 
 // Pengumuman & notifikasi
