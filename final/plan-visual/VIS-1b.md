@@ -47,10 +47,10 @@ Tugas: tampilkan scrollbar tipis (token warna) atau bayangan tepi bawah saat bis
 Tugas: ambil nama shift dan jam dari service; test teks mengikuti setting.
 
 ## Cek lulus
-- [ ] Test baru untuk B4–B7, B10, B12 gagal sebelum dan lulus sesudah perbaikan.
-- [ ] Runtime (data VIS-0): GM badge sidebar = tombol Beranda = layar Persetujuan; Lead dan CEO melihat tombol keputusan pada langkahnya; angka hadir Beranda = Kehadiran dan jumlahnya = headcount; rekap November tanpa alpa setelah 26 Nov; grafik payroll 6 batang urut naik.
-- [ ] B9 dicek ulang dengan data VIS-0; bila masih salah, catat sebagai bug dan perbaiki di fase ini.
-- [ ] Gate hijau.
+- [x] Test baru untuk B4–B7, B10, B12 gagal sebelum dan lulus sesudah perbaikan.
+- [x] Runtime (data VIS-0): GM badge sidebar = tombol Beranda = layar Persetujuan; Lead dan CEO melihat tombol keputusan pada langkahnya; angka hadir Beranda = Kehadiran dan jumlahnya = headcount; rekap November tanpa alpa setelah 26 Nov; grafik payroll 6 batang urut naik.
+- [x] B9 dicek ulang dengan data VIS-0; bila masih salah, catat sebagai bug dan perbaiki di fase ini.
+- [x] Gate hijau.
 
 ## Uji manual pemilik (✔ titik cek)
 1. Login GM: bandingkan badge "Persetujuan" di sidebar, tombol di Beranda, dan jumlah di layar Persetujuan.
