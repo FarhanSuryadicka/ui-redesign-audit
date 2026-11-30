@@ -55,14 +55,14 @@ ATURAN TEST
 
 LANGKAH 4 — PERIKSA (wajib untuk semua fase kecuali VIS-0)
 1. Gate hijau, seluruh suite hijau.
-2. Jalankan aplikasi dengan alat di `alat/README.md` (tanpa `.env` di repo). Screenshot setiap layar yang disentuh untuk peran terkait, Terang dan Gelap, 1280 px dan 375 px; buat gambar berdampingan dengan prototipe (`pair.cjs`). Simpan di luar repo.
+2. Jalankan aplikasi dengan alat di `alat/README.md` (tanpa `.env` di repo). Screenshot setiap layar yang disentuh untuk peran terkait, Terang dan Gelap, 1280 px dan 375 px; buat gambar berdampingan dengan prototipe (`pair.cjs`). Simpan di luar repo, lalu **salin gambar berdampingan + `report.json` ke `plan-visual/bukti-<FASE>/`** (mis. `bukti-VIS-6/`) sebelum folder kerja dihapus. Fase tanpa folder bukti dianggap belum diuji visual.
 3. Bandingkan dan isi "Cek lulus" di VIS-<n>.md. Selisih yang sengaja dibiarkan (keputusan pemilik / DATA BELUM ADA) ditulis dengan alasannya.
    Tidak bisa menjalankan aplikasi → status "KODE SELESAI - UJI MANUAL TERTUNDA" dan tulis daftar uji manual.
 
 LANGKAH 5 — CATAT & BERHENTI
 1. Tambahkan baris di PROGRESS-VISUAL.md: "<FASE>: SELESAI <tanggal jam> — commit <hash pertama>..<hash terakhir>" (atau "KODE SELESAI - UJI MANUAL TERTUNDA" / "BELUM SELESAI: <alasan>"), lalu laporan: tabel `Tugas | status | commit | test | catatan`, daftar test yang diubah, butir ⏸ yang dilewati, DATA BELUM ADA, dan daftar uji manual.
 2. Fase bertanda ✔ di README → tambahkan "TITIK CEK — perlu review pemilik".
-3. Bersihkan: matikan server, hapus folder kerja, `git status` bersih.
+3. Bersihkan: pastikan `plan-visual/bukti-<FASE>/` sudah berisi gambar, lalu matikan server, hapus folder kerja, `git status` bersih.
 4. Sesi punya fase kedua dan syarat ATURAN SESI DUA FASE terpenuhi → lanjut ke fase kedua (mulai LANGKAH 1 butir 4). Sesi selesai (atau berhenti lebih awal) → tulis "Sesi <n> selesai: <fase-fase>. Buka percakapan baru dan tempel prompt yang sama untuk sesi berikutnya." lalu BERHENTI.
 
 BERHENTI LEBIH AWAL (tulis "BERHENTI: <alasan>" di PROGRESS-VISUAL.md) jika:
