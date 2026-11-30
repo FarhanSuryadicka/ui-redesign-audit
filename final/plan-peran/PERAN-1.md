@@ -84,12 +84,12 @@ Khusus `employees/show.blade.php`: pastikan blok gaji/komponen gaji/rekening han
 - Test lama yang mengkodekan aturan lama → ubah sesuai ATURAN TEST di PROMPT-MASTER. Kandidat: `CompanyAdminEmployeeManagementTest`, `EmployeeDeletionTest`, `PayrollPeriodLockTest`, `FaceEnrollmentTest`, `DepartmentStructureTest`, `AuthorizationPolicyTest`, `MultiRoleAccessAndScopingTest`, `NavigationAndActionPermissionsTest`, `ApprovalInboxTest`, `EmployeeSensitiveRevealTest`, `PositionPolicy`-related tests. Jalankan seluruh suite untuk menemukan sisanya.
 
 ## Cek lulus
-- [ ] 2 izin baru ada di seeder, config, dan migrasi; `down()` teruji.
-- [ ] Semua baris tabel tugas 2 diterapkan atau dicatat "tidak cocok: <alasan>".
-- [ ] Management tidak bisa memberi peran Admin/Management lewat form karyawan (UI dan server).
-- [ ] Tabel sapu tugas 4 lengkap di laporan.
-- [ ] Test baru lulus; daftar test lama yang diubah tercatat (sebelum → sesudah); gate hijau.
-- [ ] Tidak ada perubahan di sidebar/beranda (itu PERAN-2) dan tidak ada perubahan mobile.
+- [x] 2 izin baru ada di seeder, config, dan migrasi; `down()` teruji. (`PermissionSeeder`, `config/role_defaults.php`, `RoleSeeder`, `2026_11_30_110000_split_company_admin_and_management_permissions.php`; teruji di `RoleSplitAccessTest` dan `RoleMatrixTest`)
+- [x] Semua baris tabel tugas 2 diterapkan atau dicatat "tidak cocok: <alasan>". (Semua baris diterapkan; catatan tambahan di `PROGRESS-PERAN.md` mengenai `teams.*` yang khusus `rd_leader` dan pembersihan `approval_settings` di migrasi/guard)
+- [x] Management tidak bisa memberi peran Admin/Management lewat form karyawan (UI dan server). (`StoreEmployeeRequest`, `UpdateEmployeeRequest`, `EmployeeAccountProvisioner`, `EmployeeWriter`, `employees/create`, `employees/edit`)
+- [x] Tabel sapu tugas 4 lengkap di laporan. (Dicatat lengkap di `PROGRESS-PERAN.md`)
+- [x] Test baru lulus; daftar test lama yang diubah tercatat (sebelum → sesudah); gate hijau. (`pint` lulus, `check-translations` 6895/0, `vite build` lulus, `phpstan` hanya 1 error pra-ada `ApprovalApiController.php:177`, PHPUnit 1581 tests / 1580 passed / 1 skipped [Windows zip])
+- [x] Tidak ada perubahan di sidebar/beranda (itu PERAN-2) dan tidak ada perubahan mobile. (Terkonfirmasi; `UJI MANUAL TERTUNDA` karena runtime `.env` lokal belum dikonfigurasi pada mesin ini)
 
 ## Laporan akhir
 Format PROMPT-MASTER-PERAN LANGKAH 5, ditambah tabel sapu tugas 4.
