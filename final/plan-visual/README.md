@@ -12,7 +12,7 @@ Web dijalankan lokal (SQLite, data demo, jam palsu Kamis 26 Nov 2026 08:20). Set
 - `alat/`: skrip untuk mengulang audit (lihat `alat/README.md`).
 
 Ringkasan selisih (detail per halaman ada di setiap VIS-n):
-1. **Bug data**: stepper ke pusat hijau semua untuk Lead/CEO/GM dan tombol keputusan hilang; badge persetujuan berbeda di 3 tempat; angka hadir berbeda antara Beranda dan Kehadiran; rekap bulanan menghitung hari depan sebagai alpa; cuti 0 hari bisa diajukan; grafik payroll 6 bulan transparan; notifikasi salah penerima. Lihat VIS-1.
+1. **Bug data**: stepper ke pusat hijau semua untuk Lead/CEO/GM dan tombol keputusan hilang; badge persetujuan berbeda di 3 tempat; angka hadir berbeda antara Beranda dan Kehadiran; rekap bulanan menghitung hari depan sebagai alpa; cuti 0 hari bisa diajukan; grafik payroll 6 bulan transparan; notifikasi salah penerima. Lihat VIS-1a dan VIS-1b.
 2. **Pola tampilan**: kartu angka pastel terpisah (prototipe: satu strip kartu), angka menempel satuan ("34jam"), terlalu banyak tombol setara, kolom kanan tabel terpotong, chip filter bernilai 0, empty state besar dengan tombol dobel, nama halaman beda antara menu, judul, dan breadcrumb.
 3. **Struktur halaman**: hampir setiap halaman punya susunan berbeda dari prototipe (beranda tanpa kartu hero keputusan, kehadiran hanya menampilkan yang sudah absen, wajah tanpa daftar lengkap, struktur organisasi berupa tabel kosong kolom, pengaturan bercampur formulir akun).
 
@@ -39,21 +39,24 @@ Pemilik memilih rekomendasi untuk kelima butir. Butir bertanda ⏸ di dokumen fa
 ## Urutan fase
 Kerjakan berurutan. Jangan push sebelum VIS-10 selesai dan pemilik setuju.
 
-Satu percakapan agen mengerjakan **satu sesi = 2 fase berurutan** (lihat PROMPT-MASTER-VISUAL.md). Setiap sesi berakhir di titik cek ✔ bila ada, jadi pemilik cukup mereview 6 kali.
+Satu percakapan agen = **satu sesi** (lihat PROMPT-MASTER-VISUAL.md). Disusun untuk model eksekutor kelas menengah (Gemini 4 Hydrogen medium): dua fase digabung hanya bila keduanya kecil/sedang; fase besar (L) dikerjakan sendirian. Semua sesi **berurutan, tidak paralel**: hampir setiap fase mengubah sidebar, `lang/en.json`, dan test navigasi yang sama, dan prompt mewajibkan `git status` bersih di `main`.
 
-| Sesi | Fase | Berakhir di titik cek |
-|---|---|---|
-| 1 | VIS-0 + VIS-1 | ✔ pemilik cek angka |
-| 2 | VIS-2 + VIS-3 | ✔ demo sidebar |
-| 3 | VIS-4a + VIS-4b | ✔ demo beranda 7 peran |
-| 4 | VIS-5 + VIS-6 | — (dua fase besar; boleh berhenti setelah VIS-5 bila konteks menipis) |
-| 5 | VIS-7 + VIS-8 | — |
-| 6 | VIS-9 + VIS-10 | ✔ serah terima |
+| Sesi | Fase | Isi singkat | Berakhir di titik cek |
+|---|---|---|---|
+| 1 | VIS-0 + VIS-1a | Data demo + bug persetujuan & angka | — |
+| 2 | VIS-1b | Bug sisa (rekap, cuti, payroll, notifikasi, pengaturan, sidebar, jam) | ✔ pemilik cek angka |
+| 3 | VIS-2 + VIS-3 | Pola bersama + sidebar/topbar | ✔ demo sidebar |
+| 4 | VIS-4a + VIS-4b | Beranda 7 peran | ✔ demo beranda |
+| 5 | VIS-5 | Persetujuan + Reimburse & ke pusat (L) | — |
+| 6 | VIS-6 | Kehadiran, Cuti, Lembur (L) | — |
+| 7 | VIS-7 + VIS-8 | Karyawan/Wajah/Struktur + Penggajian/Laporan | — |
+| 8 | VIS-9 + VIS-10 | Halaman admin/super + QA total | ✔ serah terima |
 
 | Fase | File | Isi | Ukuran | Titik cek |
 |---|---|---|---|---|
 | VIS-0 | `VIS-0.md` | Data demo yang jujur (seed) + alat screenshot siap dipakai | S | — |
-| VIS-1 | `VIS-1.md` | Bug data & fungsi dari audit (12 butir) + test | L | ✔ pemilik cek angka |
+| VIS-1a | `VIS-1a.md` | Bug B1–B3: status ke pusat, angka hadir, jumlah persetujuan + test | M | — |
+| VIS-1b | `VIS-1b.md` | Bug B4–B12: rekap, cuti 0 hari, payroll, notifikasi, kartu pengaturan, sidebar, jam masuk + test | M | ✔ pemilik cek angka |
 | VIS-2 | `VIS-2.md` | Pola bersama: strip KPI, angka+satuan, tabel, tombol, empty state, chip 0, istilah, nama halaman | M | — |
 | VIS-3 | `VIS-3.md` | Bingkai aplikasi: sidebar per peran, topbar, blok bawah sidebar | M | ✔ demo sidebar semua peran |
 | VIS-4a | `VIS-4a.md` | Beranda Management (GM) dan R&D Leader | M | — |

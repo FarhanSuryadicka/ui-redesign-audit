@@ -1,6 +1,6 @@
 # Fase VIS-2 — Pola tampilan bersama
 
-> Repo: **web**. Ukuran: M. Prasyarat: VIS-1 selesai.
+> Repo: **web**. Ukuran: M. Prasyarat: VIS-1b selesai.
 > Aturan kerja: `PROMPT-MASTER-VISUAL.md`.
 
 ## Tujuan

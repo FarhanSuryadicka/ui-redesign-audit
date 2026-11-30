@@ -4,11 +4,11 @@
 > Aturan kerja: `PROMPT-MASTER-VISUAL.md`. Bukti: `bukti/gm-inbox-light.png`, `bukti/{lead,ceo,tw}-inbox-light.png`, `bukti/gm-rb-light.png`, `bukti/{lead,ceo,tw}-rb-light.png`.
 
 ## Tujuan
-Layar Persetujuan dan Reimburse & ke pusat sesuai `PAGES.inbox` (`prototipe-web.html:832-`, `detail()` setelahnya) dan `PAGES.rb` (:1045-1064). Logika status ke pusat sudah benar setelah VIS-1 B1; fase ini menyusun tampilannya.
+Layar Persetujuan dan Reimburse & ke pusat sesuai `PAGES.inbox` (`prototipe-web.html:832-`, `detail()` setelahnya) dan `PAGES.rb` (:1045-1064). Logika status ke pusat sudah benar setelah VIS-1a B1; fase ini menyusun tampilannya.
 
 ## Fakta kode (diverifikasi 30 Nov 2026)
 - Persetujuan: `resources/views/approvals/index.blade.php` (848 baris; daftar `:~90-145`, detail `:148-245`, kaki tombol `:245-270`, JS pilih item `:330-760`, modal tolak ke pusat `:817`). Data `app/Services/ApprovalInboxQuery.php` (`paginate` `:48`, `summaryForUser` `:128`, `findDetail` `:200`, pemetaan baris `:~500-640`). Route `approvals.index`, `approvals.history`, `approvals.batch_overtimes` (`routes/web.php:159-164`); URL setujui/tolak per item `approve_url`/`reject_url`.
-- Sekarang (GM): judul "Inbox persetujuan", seg Menunggu/Selesai + tombol "Setujui semua lembur (2)" + "Aturan persetujuan" di kepala; tab jenis Semua/Cuti/Lembur/Reimburse/Ke pusat terpotong ("K…"); item 4 baris dengan "Pemutus: GM / Management" diulang; detail: stepper 3 langkah (VIS-1 B1), 3–4 sel info, Alasan, "Kalender tim" (sering kosong), kaki: catatan opsional + Tolak + **Setujui hijau**.
+- Sekarang (GM): judul "Inbox persetujuan", seg Menunggu/Selesai + tombol "Setujui semua lembur (2)" + "Aturan persetujuan" di kepala; tab jenis Semua/Cuti/Lembur/Reimburse/Ke pusat terpotong ("K…"); item 4 baris dengan "Pemutus: GM / Management" diulang; detail: stepper 3 langkah (VIS-1a B1), 3–4 sel info, Alasan, "Kalender tim" (sering kosong), kaki: catatan opsional + Tolak + **Setujui hijau**.
 - Reimburse: `resources/views/reimbursements/index.blade.php` (436 baris). Sekarang: judul "Reimburse & Pengajuan Pusat", 3 tombol kepala (Pratinjau Form Pusat A4, Ekspor, Inbox Persetujuan), tab Semua/Reimburse/Pengajuan ke pusat (Taiwan), ringkasan 4 angka, 3 dropdown + tombol "Semua", chip status bernilai 0, tabel: Pengaju, Kategori, Nominal (+NT$), Bukti selalu "0 file", Posisi (jabatan), Prioritas selalu "Normal"; **tidak ada kolom status/langkah dan aksi yang terlihat** di 1280 px.
 
 ## Target

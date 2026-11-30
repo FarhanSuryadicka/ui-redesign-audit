@@ -11,12 +11,12 @@ Mengulang audit 30 Nov dengan alat yang sama dan membuktikan web sudah sesuai pr
 2. Simpan hasil ke `plan-visual/bukti-akhir/` (gambar `-light` dan `-dark`, `report-web.json`).
 3. Periksa setiap pasangan. Isi tabel di `plan-visual/HASIL-AKHIR.md`: `Peran | Menu | Sesuai? | Selisih | Alasan (keputusan pemilik / DATA BELUM ADA / bug) | Tindak lanjut`.
 4. Periksa otomatis dari `report-web.json`: semua tautan sidebar 200, `overflow375` kosong, tidak ada `pageerror`.
-5. Cek ulang 12 bug VIS-1 di runtime (daftar uji manual VIS-1).
+5. Cek ulang 12 bug VIS-1a/VIS-1b di runtime (daftar uji manual VIS-1b).
 6. Perbaiki selisih kecil (≤ 30 menit per butir, tanpa mengubah susunan); sisanya dicatat sebagai tindak lanjut.
-7. Kontras: cek tombol utama gelap dan teks abu di kartu (catatan lama: tombol utama gelap 3,9:1) dengan alat kontras yang ada di repo atau skill antislop-human; perbaiki lewat token.
+7. Kontras: cek tombol utama gelap dan teks abu di kartu (catatan lama: tombol utama gelap 3,9:1) terhadap WCAG AA (teks biasa ≥ 4,5:1, teks besar ≥ 3:1), mis. hitung dari nilai token di `clean-ui.css`; perbaiki lewat token.
 
 ## Cek lulus
 - [ ] `HASIL-AKHIR.md` lengkap untuk 7 peran.
 - [ ] Semua tautan sidebar 200, tidak ada geser horizontal di 375 px, tidak ada error JS.
-- [ ] 12 bug VIS-1 tidak muncul lagi.
+- [ ] 12 bug VIS-1a/VIS-1b tidak muncul lagi.
 - [ ] Gate hijau, `git status` bersih, belum push (pemilik yang memutuskan).

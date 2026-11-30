@@ -10,7 +10,7 @@ Sidebar setiap peran sama dengan `ROLES[...].menu` di `prototipe-web.html:531-57
 ## Fakta kode (diverifikasi 30 Nov 2026)
 File utama: `resources/views/components/sidebar.blade.php` (812 baris).
 - Variabel peran `:2-12`; `$isManagement = $isCeo || $isGm` `:9` → CEO dan GM berbagi satu blok.
-- Hitungan badge inline `:14-64` (diganti sumber tunggal di VIS-1 B3).
+- Hitungan badge inline `:14-64` (diganti sumber tunggal di VIS-1a B3).
 - Kepala: `<x-product-mark>` (baris "HRMS") + blok tenant `.ws` (`:~100-115`) → dua blok merek; prototipe hanya satu blok tenant (logo + nama + "HRMS").
 - Item Persetujuan `:137-146` label `navigation.inbox` ("Inbox").
 - Super admin `:151-189`: kelompok "Manajemen Tenant & SaaS", "Akses & Keamanan Global", "Sistem & Integrasi"; label "Perusahaan & Klien", "Paket & Kuota", "Manajemen Pengguna", "Audit Trail Sistem", "Integrasi Gateway & API"; beranda "Dashboard Platform".
@@ -38,7 +38,7 @@ Submenu: prototipe tidak memakai submenu. Halaman turunan (Rekap bulanan, Evalua
 
 ## Tugas
 1. Pisahkan blok CEO dari GM (`$isManagement`) agar menu CEO sesuai tabel; jangan mengubah izin (Departemen/Tim/Jabatan tetap bisa dibuka lewat URL bila diizinkan, hanya tidak di menu CEO).
-2. Ubah kelompok, urutan, dan label semua peran sesuai tabel. Badge dari sumber tunggal VIS-1 B3; badge jumlah (Pengguna, Karyawan, Perusahaan) dari controller/composer, bukan query di Blade.
+2. Ubah kelompok, urutan, dan label semua peran sesuai tabel. Badge dari sumber tunggal VIS-1a B3; badge jumlah (Pengguna, Karyawan, Perusahaan) dari controller/composer, bukan query di Blade.
 3. Kepala sidebar: satu blok tenant (logo/inisial, nama perusahaan, sub "HRMS"); hapus baris `<x-product-mark>` di sidebar (tetap dipakai di halaman login).
 4. Blok bawah: hapus "Akun Saya" dan "Notifikasi" dari sidebar; kartu pengguna menjadi tautan ke `settings.account` dengan chevron; tombol keluar pindah ke halaman Akun saya dan menu kartu pengguna (tetap satu klik + konfirmasi bila sudah ada). Notifikasi tetap di ikon lonceng topbar (sudah ada).
 5. Admin: submenu Pengaturan (7 item) dihapus; hub `settings.index` sudah memuat semua tautan.

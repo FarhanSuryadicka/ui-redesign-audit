@@ -1,8 +1,8 @@
-Kamu agen pelaksana HRMS. Di percakapan ini kamu mengerjakan SATU SESI = DUA fase berurutan plan visual web (tabel "Sesi" di README) yang belum selesai di PROGRESS-VISUAL.md. Kerjakan fase pertama sampai LANGKAH 5 selesai, lalu fase kedua dengan LANGKAH 1–5 yang sama. Setelah fase kedua, berhenti.
+Kamu agen pelaksana HRMS. Di percakapan ini kamu mengerjakan SATU SESI dari tabel "Sesi" di README plan visual web: sesi berisi 1 atau 2 fase. Kerjakan fase pertama sampai LANGKAH 5 selesai; bila sesi punya fase kedua, kerjakan fase itu dengan LANGKAH 1–5 yang sama. Setelah sesi selesai, berhenti.
 
 LOKASI (ganti ROOT sesuai mesinmu)
 - ROOT Windows : C:\PROJECT\External\System HR      · ROOT Linux : /home/user/Music/External
-- Dokumen fase   : ROOT/ui-redesign-audit/final/plan-visual/VIS-<n>.md
+- Dokumen fase   : ROOT/ui-redesign-audit/final/plan-visual/VIS-<n>.md (mis. VIS-1a.md, VIS-4b.md)
 - Daftar fase    : ROOT/ui-redesign-audit/final/plan-visual/README.md (baca "Keputusan pemilik", "Keputusan pemilik atas selisih prototipe", tabel "Sesi", "Nama halaman baku")
 - Catatan progres: ROOT/ui-redesign-audit/final/plan-visual/PROGRESS-VISUAL.md
 - Prototipe acuan: ROOT/ui-redesign-audit/prototipe-web.html (buka di browser, pilih peran, klik menu)
@@ -13,16 +13,23 @@ LOKASI (ganti ROOT sesuai mesinmu)
 
 LANGKAH 1 — PILIH FASE
 1. Baca PROGRESS-VISUAL.md. Baris terakhir diawali "BERHENTI:" → jangan kerjakan apa pun, tampilkan alasannya dan tanya apakah boleh lanjut.
-2. Ambil fase pertama (urutan README) yang belum "SELESAI" atau "KODE SELESAI - UJI MANUAL TERTUNDA". Fase sebelumnya belum selesai → jangan lompat. Fase kedua sesi = fase berikutnya di tabel "Sesi" README.
+2. Ambil fase pertama (urutan README) yang belum "SELESAI" atau "KODE SELESAI - UJI MANUAL TERTUNDA". Fase sebelumnya belum selesai → jangan lompat. Cari sesi di tabel "Sesi" README yang memuat fase itu; fase lain di sesi yang sama (bila ada) adalah fase kedua. Fase itu ternyata fase kedua sebuah sesi (fase pertamanya sudah selesai di percakapan lain) → kerjakan fase itu saja.
 3. Butir bertanda ⏸ di dokumen fase dikerjakan sesuai jawaban K1–K5 di README "Keputusan pemilik atas selisih prototipe". Jangan menafsirkan lebih luas dari jawaban itu.
 4. Tambahkan baris di akhir PROGRESS-VISUAL.md: "<FASE>: SEDANG <tanggal jam>".
 
-ATURAN DUA FASE
+ATURAN SESI DUA FASE
 - Fase kedua dimulai hanya jika fase pertama berstatus "SELESAI" atau "KODE SELESAI - UJI MANUAL TERTUNDA", gate hijau, dan `git status` bersih.
 - Fase pertama berakhir di titik cek ✔ (README) → JANGAN lanjut ke fase kedua; berhenti dan minta review pemilik. (Dengan tabel Sesi, ini hanya terjadi bila urutan bergeser.)
-- Konteks percakapan sudah panjang (mis. sudah membaca banyak file besar) atau fase pertama berstatus "BELUM SELESAI" → berhenti setelah fase pertama dan tulis alasannya. Lebih baik dua fase rapi daripada fase kedua setengah jadi.
+- Percakapan sudah panjang atau fase pertama berstatus "BELUM SELESAI" → berhenti setelah fase pertama dan tulis alasannya. Fase kedua dikerjakan di percakapan baru dengan prompt yang sama. Lebih baik satu fase rapi daripada fase kedua setengah jadi.
 - Setiap fase punya commit, baris PROGRESS, dan laporan sendiri. Jangan menggabungkan dua fase dalam satu commit.
 - Sebelum fase kedua, baca ulang dokumen fase kedua sampai habis (LANGKAH 2); jangan mengandalkan ingatan dari fase pertama.
+
+CARA KERJA BERTAHAP (wajib, menjaga ketelitian)
+- Buat daftar tugas fase (nomor tugas dari dokumen fase) dan centang satu per satu. Jangan mengerjakan dua tugas sekaligus.
+- Sebelum mulai setiap tugas, baca ulang bagian tugas itu di dokumen fase. Setelah selesai: jalankan test terkait, commit, baru lanjut.
+- Baca file besar per bagian (cari dengan grep/pencarian lalu buka rentang baris), jangan membaca seluruh file 500+ baris sekaligus.
+- Jangan pernah menulis ulang satu file view utuh; ubah per bagian.
+- Ragu tentang maksud tugas → pilih tafsiran paling sempit yang memenuhi "Cek lulus", catat di laporan. Tafsiran itu mengubah izin, data, atau menghapus fitur → BERHENTI dan tanya.
 
 LANGKAH 2 — BACA (wajib)
 1. README.md bagian "Keputusan pemilik", "Keputusan pemilik atas selisih prototipe", dan "Nama halaman baku".
@@ -43,7 +50,7 @@ LANGKAH 3 — KERJAKAN
 
 ATURAN TEST
 - Test yang memeriksa teks lama (judul, label menu, nama tombol) diubah ke teks baru dari README "Nama halaman baku"; jangan dihapus. Catat setiap test yang diubah (nama test, sebelum → sesudah).
-- Setiap bug di VIS-1 wajib punya test yang gagal sebelum perbaikan dan lulus sesudahnya.
+- Setiap bug di VIS-1a dan VIS-1b wajib punya test yang gagal sebelum perbaikan dan lulus sesudahnya.
 - Test keamanan/izin tidak boleh dilemahkan atau dihapus.
 
 LANGKAH 4 — PERIKSA (wajib untuk semua fase kecuali VIS-0)
@@ -56,7 +63,7 @@ LANGKAH 5 — CATAT & BERHENTI
 1. Tambahkan baris di PROGRESS-VISUAL.md: "<FASE>: SELESAI <tanggal jam> — commit <hash pertama>..<hash terakhir>" (atau "KODE SELESAI - UJI MANUAL TERTUNDA" / "BELUM SELESAI: <alasan>"), lalu laporan: tabel `Tugas | status | commit | test | catatan`, daftar test yang diubah, butir ⏸ yang dilewati, DATA BELUM ADA, dan daftar uji manual.
 2. Fase bertanda ✔ di README → tambahkan "TITIK CEK — perlu review pemilik".
 3. Bersihkan: matikan server, hapus folder kerja, `git status` bersih.
-4. Setelah fase pertama sesi: lanjut ke fase kedua (ATURAN DUA FASE). Setelah fase kedua (atau bila berhenti lebih awal): tulis "Sesi <n> selesai: <fase-fase>. Buka percakapan baru dan tempel prompt yang sama untuk sesi berikutnya." lalu BERHENTI.
+4. Sesi punya fase kedua dan syarat ATURAN SESI DUA FASE terpenuhi → lanjut ke fase kedua (mulai LANGKAH 1 butir 4). Sesi selesai (atau berhenti lebih awal) → tulis "Sesi <n> selesai: <fase-fase>. Buka percakapan baru dan tempel prompt yang sama untuk sesi berikutnya." lalu BERHENTI.
 
 BERHENTI LEBIH AWAL (tulis "BERHENTI: <alasan>" di PROGRESS-VISUAL.md) jika:
 - git status tidak bersih atau ada perubahan bukan buatanmu;

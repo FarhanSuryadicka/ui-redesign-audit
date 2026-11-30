@@ -15,10 +15,10 @@ Beranda GM dan Lead menjawab "apa yang harus saya putuskan sekarang" di atas, la
 
 ## Target susunan
 **GM** (prototipe :730-734):
-1. Kepala: "Selamat pagi, <nama depan>" · sub "<hari, tanggal> · <nama shift> <jam masuk – pulang>" (dari service, VIS-1 B12). Aksi: Unduh ringkasan (sekunder) + Tambah karyawan (utama, bila `can('manage', Employee)`; buka pilihan "Isi formulir" / "Unggah Excel" seperti `addEmp()` :813 memakai route `employees.create` / `employees.import`).
-2. Hero merah "Menunggu keputusan Anda": jumlah total (sumber tunggal VIS-1 B3), "· n lewat 2 hari" bila ada, chip per jenis (cuti & izin, lembur, reimburse, ke pusat) yang membuka Persetujuan dengan filter, tombol "Mulai putuskan" ke pengajuan terlama, teks "Terlama: <nama> · <jenis> · <umur>". Antrean kosong → hero tenang (`.hero.calm` :124) "Antrean kosong · Semua pengajuan sudah diputuskan" + "Lihat riwayat".
+1. Kepala: "Selamat pagi, <nama depan>" · sub "<hari, tanggal> · <nama shift> <jam masuk – pulang>" (dari service, VIS-1b B12). Aksi: Unduh ringkasan (sekunder) + Tambah karyawan (utama, bila `can('manage', Employee)`; buka pilihan "Isi formulir" / "Unggah Excel" seperti `addEmp()` :813 memakai route `employees.create` / `employees.import`).
+2. Hero merah "Menunggu keputusan Anda": jumlah total (sumber tunggal VIS-1a B3), "· n lewat 2 hari" bila ada, chip per jenis (cuti & izin, lembur, reimburse, ke pusat) yang membuka Persetujuan dengan filter, tombol "Mulai putuskan" ke pengajuan terlama, teks "Terlama: <nama> · <jenis> · <umur>". Antrean kosong → hero tenang (`.hero.calm` :124) "Antrean kosong · Semua pengajuan sudah diputuskan" + "Lihat riwayat".
 3. Strip angka (VIS-2) 4 sel: Hadir tepat waktu n/total + shift; Terlambat + rata-rata menit; Cuti, sakit, izin + rincian; Belum absen + "Lewat <jam> · Kirim pengingat" (route `dashboard.remind-absent` sudah ada, `routes/web.php:138-140`, dipakai `dashboard.blade.php:114`).
-4. Dua kolom: **Antrean keputusan** (5 teratas: ikon jenis, nama · jenis, tanggal, umur, tombol Tolak + Setujui memakai `reject_url`/`approve_url` yang sudah ada; Tolak wajib alasan dengan modal yang sama seperti layar Persetujuan) + **Belum hadir hari ini** (belum absen + cuti/sakit/izin, pill status; angka = jumlah baris, VIS-1 B2).
+4. Dua kolom: **Antrean keputusan** (5 teratas: ikon jenis, nama · jenis, tanggal, umur, tombol Tolak + Setujui memakai `reject_url`/`approve_url` yang sudah ada; Tolak wajib alasan dengan modal yang sama seperti layar Persetujuan) + **Belum hadir hari ini** (belum absen + cuti/sakit/izin, pill status; angka = jumlah baris, VIS-1a B2).
 5. Dua kolom: **Kehadiran 2 minggu** (batang bertumpuk tepat waktu/terlambat/tidak masuk per hari kerja dari `attendance_trend_14d`, hari ini ditebalkan, tautan Rekap bulanan) + **Payroll <bulan>** ringkas: stepper horizontal 4 kolom (Tarik data / Hitung / Finalisasi / Slip & rekap) seperti `.steps` prototipe, pill "Perlu finalisasi"/"Final", "Total gaji bersih <bulan>", "Dibanding <bulan lalu>", tautan Buka.
 6. Hapus dari beranda GM: kartu pastel, "Perlu tindakan" grid, "Ulang tahun bulan ini", "Kontrak habis bulan ini", "Pengumuman" (tidak ada di prototipe). Data kontrak habis tetap tersedia di halaman Karyawan (chip "Kontrak ≤30 hari" bila > 0).
 
@@ -33,7 +33,7 @@ Beranda GM dan Lead menjawab "apa yang harus saya putuskan sekarang" di atas, la
 
 ## Tugas
 1. Pindahkan isi GM dan Lead ke partial `dashboard/_gm.blade.php` dan `dashboard/_lead.blade.php` (pemilihan di `dashboard.blade.php:32-40`), agar `dashboard.blade.php` tidak lagi bercabang per peran di dalam.
-2. Siapkan data baru di controller/`DashboardRolePayloadService` (bukan di view): antrean 5 teratas + jenis per hitungan, pengajuan terlama, belum hadir (VIS-1 B2), tren 14 hari bertumpuk, ringkasan payroll (total bersih bulan ini dan bulan lalu dari data yang ada), pengajuan tim lewat Lead, cuti tim minggu ini.
+2. Siapkan data baru di controller/`DashboardRolePayloadService` (bukan di view): antrean 5 teratas + jenis per hitungan, pengajuan terlama, belum hadir (VIS-1a B2), tren 14 hari bertumpuk, ringkasan payroll (total bersih bulan ini dan bulan lalu dari data yang ada), pengajuan tim lewat Lead, cuti tim minggu ini.
 3. Komponen bersama baru (dipakai lagi di VIS-4b/VIS-5): `x-ui.hero` (merah + tenang), `x-ui.steps` (stepper horizontal), `x-ui.stacked-bars`. Gaya dari `prototipe-web.html:122-130` dan `.steps`, warna hanya token.
 4. 375 px: hero satu kolom (tombol di bawah), strip angka 2×2, dua kolom jadi satu.
 

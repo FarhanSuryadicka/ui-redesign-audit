@@ -4,7 +4,7 @@
 > Aturan kerja: `PROMPT-MASTER-VISUAL.md`. Bukti: `bukti/gm-att-light.png`, `bukti/admin-att-light.png`, `bukti/lead-att-light.png`, `bukti/tw-att-light.png`, `bukti/gm-leave-light.png`, `bukti/gm-ot-light.png`.
 
 ## Tujuan
-Tiga halaman waktu sesuai `PAGES.att` (`prototipe-web.html:893-932`), `PAGES['tw:att']` (:933-954), `PAGES.leave` (:955-981), `PAGES.ot` (:982-992). Angka sudah satu definisi setelah VIS-1 B2.
+Tiga halaman waktu sesuai `PAGES.att` (`prototipe-web.html:893-932`), `PAGES['tw:att']` (:933-954), `PAGES.leave` (:955-981), `PAGES.ot` (:982-992). Angka sudah satu definisi setelah VIS-1a B2.
 
 ## Fakta kode (diverifikasi 30 Nov 2026)
 - Kehadiran: `resources/views/attendances/index.blade.php` (362 baris; kepala `:~10-30` dengan Rekap Bulanan, Evaluasi Keterlambatan Presensi, Ekspor CSV; tabel `:255-300`, jam `:296`). Controller `app/Http/Controllers/AttendanceController.php` (filter status `:829-880`). Sekarang: judul "Kehadiran harian", navigasi tanggal ←/→, 5 kartu pastel, form Dari/Sampai tanggal + Cari + Departemen + tombol **Filter**, chip Semua/Hadir/Toleransi/Telat/Izin Telat 0/WFH 0/Belum absen; tabel hanya karyawan yang sudah absen (7 dari 18) dengan kolom Shift (selalu "Shift Reguler 09:00-17:00"), Jam masuk, Jam keluar, Telat, Wajah ("—"), Status, Lokasi, Aksi "Detail".
