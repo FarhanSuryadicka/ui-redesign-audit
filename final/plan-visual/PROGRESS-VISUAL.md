@@ -1,0 +1,1 @@
+<!-- Catatan progres plan visual web. Agen menambah baris "<FASE>: SEDANG|SELESAI|KODE SELESAI - UJI MANUAL TERTUNDA|BELUM SELESAI|BERHENTI <tanggal jam> — ..." lalu laporannya. Baris hanya ditambah di akhir file. Belum ada fase dikerjakan. Audit dasar: 30 Nov 2026, repo web main @ 5a3d4a7. -->
