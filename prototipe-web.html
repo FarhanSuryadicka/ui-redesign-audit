@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe HRMS Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3F1; --sf:#FFFFFF; --sf2:#FBFAF9; --mt:#EFEDEB; --ink:#18181B; --mut:#52525B; --fnt:#71717A; --ln:#E7E3E0; --ln2:#D6D1CD;
+  --pr:#BE1E2D; --prh:#A3192A; --prd:#7A121D; --prs:#FCEBEC; --prt:#9F1B28;
+  --ok:#15803D; --oks:#E7F6EC; --wn:#A16207; --wns:#FEF6DC; --dg:#B3400C; --dgs:#FDECE4; --in:#3730A3; --ins:#ECEBFB;
+  --page:#E9E5E1; --chrome:#DAD5D0; --side:#FFFFFF; --shadow:0 30px 60px -28px rgba(40,20,20,.35);
+  --bar-ok:#15803D; --bar-wn:#D49A1A; --bar-no:#D6D1CD;
+}
+body.dark{
+  --bg:#0E0E10; --sf:#18181B; --sf2:#141416; --mt:#26262B; --ink:#F4F4F5; --mut:#A1A1AA; --fnt:#8B8B93; --ln:#2A2A30; --ln2:#3A3A42;
+  --pr:#E5484D; --prh:#F0595E; --prd:#8E1622; --prs:#2A1416; --prt:#F2777B;
+  --ok:#4ADE80; --oks:#10291A; --wn:#FACC15; --wns:#2A2210; --dg:#FB923C; --dgs:#2C1A10; --in:#A5B4FC; --ins:#1C1C33;
+  --page:#050506; --chrome:#222227; --side:#141416; --shadow:0 30px 60px -28px rgba(0,0,0,.8);
+  --bar-ok:#22A355; --bar-wn:#C9961C; --bar-no:#3A3A42;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--pr);color:#fff}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:15px;height:15px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* panel kontrol prototipe */
+.ctl{max-width:1640px;margin:0 auto;padding:22px 24px 16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ctl h1{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.ctl p{font-size:13px;color:var(--mut);margin-top:3px;max-width:360px}
+.roles{display:flex;gap:6px;flex-wrap:wrap}
+.roles button{border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:8px 12px;text-align:left;font-size:13.5px;font-weight:700;min-width:132px}
+.roles button small{display:block;font-weight:500;font-size:11.5px;color:var(--fnt);margin-top:1px}
+.roles button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.roles button.on small{color:var(--bg);opacity:.7}
+.ctl .r2{margin-left:auto;display:flex;gap:8px;align-items:center}
+.toggle{display:flex;gap:3px;padding:3px;border-radius:999px;background:var(--sf);border:1px solid var(--ln)}
+.toggle button{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mut)}
+.toggle button.on{background:var(--ink);color:var(--bg)}
+.pbtn{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+
+/* jendela browser */
+.stage{max-width:1640px;margin:0 auto;padding:0 24px 40px}
+.win{border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow),0 0 0 1px var(--chrome)}
+.win>.bar{height:36px;background:var(--chrome);display:flex;align-items:center;gap:8px;padding:0 14px}
+.win>.bar i{width:11px;height:11px;border-radius:50%;background:var(--ln2)}
+.win>.bar span{margin-left:16px;flex:0 1 460px;height:22px;border-radius:6px;background:var(--bg);font-size:12px;color:var(--fnt);display:flex;align-items:center;padding:0 10px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);height:max(720px,calc(100vh - 150px));position:relative}
+
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--ln);display:flex;flex-direction:column;padding:16px 12px;gap:2px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
+.brand .lg{width:32px;height:32px;border-radius:10px;background:var(--pr);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.brand b{font-size:14.5px;letter-spacing:-.01em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.brand small{font-size:12px;color:var(--mut)}
+.srch{display:flex;align-items:center;gap:8px;height:36px;border-radius:10px;background:var(--mt);padding:0 10px;color:var(--fnt);font-size:13px;margin-bottom:8px;flex:none}
+.srch kbd{margin-left:auto;font:600 11px 'Plus Jakarta Sans';color:var(--fnt);border:1px solid var(--ln2);border-radius:5px;padding:1px 5px}
+.grp{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fnt);padding:12px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 10px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--mut);white-space:nowrap;width:100%;text-align:left;flex:none}
+.nav:hover{background:var(--mt);color:var(--ink)}
+.nav.on{background:var(--prs);color:var(--prt);font-weight:700}
+.nav .n{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--pr);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+.nav .c{margin-left:auto;font-size:12px;color:var(--fnt)}
+.side .sp{flex:1;min-height:12px}
+.me{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--ln);margin-top:8px;flex:none;text-align:left;width:100%}
+.me .t{flex:1;min-width:0}
+.me b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{font-size:11.5px;color:var(--mut)}
+
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;flex:none;background:var(--mt);color:var(--mut)}
+.av.lg{width:44px;height:44px;font-size:14px}
+.av.a1{background:#F4E3D7;color:#7A3E12}.av.a2{background:#E0E7F6;color:#27408B}.av.a3{background:#E3F1E6;color:#1E5B32}.av.a4{background:#F6E1E6;color:#8A1F3A}.av.a5{background:#ECE6F6;color:#4C2D8A}
+body.dark .av.a1{background:#3A2618;color:#F2C9A8}body.dark .av.a2{background:#1D2740;color:#B5C6F2}body.dark .av.a3{background:#173022;color:#A7DDB7}body.dark .av.a4{background:#3A1822;color:#F2B5C4}body.dark .av.a5{background:#2A2040;color:#CDB8F2}
+
+/* area utama */
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.top{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--ln);background:var(--sf)}
+.crumb{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.crumb b{color:var(--ink);font-weight:600}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--ln);background:var(--sf);color:var(--ink);position:relative}
+.ib .dot{position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--pr);border:2px solid var(--sf)}
+.lang{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;font-size:12px;font-weight:700}
+.lang span{padding:8px 10px;color:var(--fnt)}.lang span.on{background:var(--ink);color:var(--bg)}
+.ro{display:flex;align-items:center;gap:10px;min-height:38px;padding:0 28px;background:var(--ins);color:var(--in);font-size:13px;font-weight:600;flex:none}
+.body{padding:24px 28px 40px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+
+/* kepala halaman */
+.ph{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ph h1{font-size:24px;letter-spacing:-.025em;line-height:1.15}
+.ph p{font-size:13.5px;color:var(--mut);margin-top:4px}
+.ph .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{height:38px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;border:1px solid var(--ln);background:var(--sf);color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:var(--ln2)}
+.btn.p{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn.p:hover{background:var(--prh)}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:9px}
+.btn.dg{color:var(--dg);border-color:color-mix(in srgb,var(--dg) 40%,var(--ln))}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--mt);gap:2px;flex:none}
+.seg button{padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button em{font-style:normal;color:var(--fnt);margin-left:5px;font-weight:600}
+
+/* kartu */
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;min-width:0}
+.card>.h{display:flex;align-items:center;gap:10px;padding:16px 18px 0}
+.card>.h h3{font-size:15px;letter-spacing:-.01em}
+.card>.h .ct{font-size:13px;color:var(--fnt);font-weight:600}
+.card>.h .lk{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--prt)}
+.card>.b{padding:14px 18px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.g2e{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* hero keputusan */
+.hero{border-radius:20px;background:radial-gradient(120% 140% at 90% 0%,#D3283A 0%,#BE1E2D 40%,#7A121D 100%);color:#fff;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;box-shadow:0 18px 32px -22px rgba(122,18,29,.8)}
+body.dark .hero{background:radial-gradient(120% 140% at 90% 0%,#B3202F 0%,#8E1622 45%,#4A0B12 100%)}
+.hero.calm{background:var(--sf);color:var(--ink);border:1px solid var(--ln);box-shadow:none}
+.hero .k{font-size:13px;font-weight:600;color:#FBD5D8;display:flex;align-items:center;gap:8px}
+.hero.calm .k{color:var(--ok)}
+.hero .big{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.hero .big small{font-size:17px;font-weight:600;letter-spacing:-.01em;opacity:.85;margin-left:8px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .chips button{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:12.5px;font-weight:600;color:#fff}
+.hero .chips button b{font-weight:800}
+.hero .chips button:first-child{background:#fff;color:#9F1B28}
+.hero .go{height:44px;padding:0 18px;border-radius:12px;background:#fff;color:#9F1B28;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.hero.calm .go{background:var(--mt);color:var(--ink)}
+.hero .side2{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hero .side2 small{font-size:12px;color:#FBD5D8}
+.hero.calm .side2 small{color:var(--fnt)}
+
+/* statistik netral */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+.stats.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats>div{padding:14px 18px 15px;min-width:0}
+.stats>div+div{border-left:1px solid var(--ln)}
+.stats .l{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:7px}
+.stats .l i{width:8px;height:8px;border-radius:50%}
+.stats .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1.1}
+.stats .v small{font-size:14px;font-weight:600;color:var(--fnt);margin-left:4px;letter-spacing:0}
+.stats .s{font-size:12px;color:var(--fnt);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats .s b{color:var(--ink);font-weight:600}
+.stats .s button{color:var(--prt);font-weight:600;font-size:12px}
+
+.comp{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:var(--mut);align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.legend b{color:var(--ink)}
+
+/* daftar */
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;min-width:0}
+.row+.row{border-top:1px solid var(--ln)}
+.row .t{flex:1;min-width:0}
+.row .t b{font-size:13.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{font-size:12.5px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.row .amt{font-size:13.5px;font-weight:700;white-space:nowrap}
+.row .ag{font-size:12px;color:var(--fnt);white-space:nowrap}
+.row.click{cursor:pointer}
+.tile{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--mt);color:var(--mut);font-size:12px;font-weight:800}
+.tile.r{background:var(--prs);color:var(--prt)}.tile.w{background:var(--wns);color:var(--wn)}.tile.g{background:var(--oks);color:var(--ok)}.tile.b{background:var(--ins);color:var(--in)}
+.emptyrow{font-size:13px;color:var(--fnt);padding:14px 0;display:flex;gap:10px;align-items:center}
+
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.wn{background:var(--wns);color:var(--wn)}.pill.dg{background:var(--dgs);color:var(--dg)}.pill.in{background:var(--ins);color:var(--in)}.pill.nt{background:var(--mt);color:var(--mut)}.pill.pr{background:var(--prs);color:var(--prt)}
+
+/* tabel */
+.tw{overflow:auto;border-radius:0 0 16px 16px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fnt);padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;background:var(--sf2);position:sticky;top:0;z-index:1}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:middle;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl td.c,.tbl th.c{text-align:center}
+.tbl .who{display:flex;align-items:center;gap:10px}
+.tbl .who b{font-weight:600;display:block;font-size:13px}
+.tbl .who small{color:var(--fnt);font-size:12px}
+.tbl .mut{color:var(--fnt)}
+.tbl td.act,.tbl th.act{width:1%;text-align:right;position:sticky;right:0;background:var(--sf)}
+.tbl th.act{background:var(--sf2);z-index:2}
+.tbl tr.hl td{background:var(--prs)}
+.tbl .sub{display:block;font-size:12px;color:var(--fnt);margin-top:1px}
+.tbl tbody tr:hover td{background:var(--sf2)}
+.dots{width:30px;height:30px;border-radius:8px;display:inline-grid;place-items:center;color:var(--mut)}
+.dots:hover{background:var(--mt)}
+
+.fbar{display:flex;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.inp{height:36px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);display:flex;align-items:center;gap:8px;padding:0 11px;font-size:13px;color:var(--fnt);white-space:nowrap}
+.inp.w{flex:0 1 260px}
+.inp b{color:var(--ink);font-weight:600}
+.inp input{border:0;background:none;font:inherit;color:var(--ink);outline:none;width:100%}
+.fchip{height:30px;border-radius:999px;border:1px dashed var(--ln2);padding:0 11px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.fchip.on{border-style:solid;border-color:var(--ink);color:var(--ink)}
+.ml{margin-left:auto}
+
+/* grafik */
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:6px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.chart .st{width:100%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;gap:2px;height:100%}
+.chart .c small{font-size:11.5px;color:var(--fnt);white-space:nowrap}
+.chart .c.today small{color:var(--ink);font-weight:700}
+.hbar{display:flex;align-items:center;gap:12px;padding:8px 0}
+.hbar span{width:110px;font-size:13px;color:var(--mut);flex:none}
+.hbar .tr{flex:1;height:8px;border-radius:4px;background:var(--mt);overflow:hidden}
+.hbar .tr i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.hbar b{width:110px;text-align:right;font-size:13px;flex:none}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps div{border-top:3px solid var(--ln);padding-top:10px}
+.steps div.done{border-color:var(--ok)}.steps div.now{border-color:var(--pr)}
+.steps b{font-size:13px;display:block}
+.steps small{font-size:12px;color:var(--fnt)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0;color:var(--mut);align-items:center}
+.kv b{color:var(--ink);text-align:right}
+.kv+.kv{border-top:1px solid var(--ln)}
+
+/* inbox */
+.split{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px;flex:1;min-height:520px}
+.qlist{display:flex;flex-direction:column;overflow:hidden}
+.qscroll{overflow:auto;flex:1}
+.qitem{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--ln);align-items:flex-start;cursor:pointer;width:100%;text-align:left}
+.qitem:hover{background:var(--sf2)}
+.qitem.on{background:var(--prs);box-shadow:inset 3px 0 0 var(--pr)}
+.qitem .t{flex:1;min-width:0}
+.qitem .l1{display:flex;gap:8px;align-items:baseline}
+.qitem .l1 b{font-size:13.5px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem .l1 span{font-size:12px;color:var(--fnt);white-space:nowrap}
+.qitem .l2{font-size:12.5px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qitem .l3{display:flex;gap:6px;margin-top:7px;align-items:center;flex-wrap:wrap}
+.detail{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.dhead{padding:18px 20px 0;display:flex;gap:14px;align-items:center}
+.dhead .tt{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.dhead .st{font-size:13px;color:var(--mut);margin-top:2px}
+.dbody{padding:16px 20px;display:flex;flex-direction:column;gap:16px;flex:1;overflow:auto}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.dl>div{background:var(--sf);padding:11px 14px}
+.dl small{font-size:12px;color:var(--fnt);display:block}
+.dl b{font-size:14px;margin-top:2px;display:block}
+.dl .dual{font-size:12px;color:var(--fnt);margin-top:2px}
+.lbl2{font-size:13px;font-weight:700;margin-bottom:8px}
+.tl{display:flex;flex-direction:column}
+.tl>div{display:grid;grid-template-columns:22px 1fr auto;gap:10px;padding-bottom:14px;position:relative}
+.tl>div::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--ln)}
+.tl>div:last-child::before{display:none}
+.tl i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mt);color:var(--fnt);font-style:normal;font-size:11px;font-weight:800}
+.tl i.d{background:var(--oks);color:var(--ok)}.tl i.n{background:var(--pr);color:#fff}
+.tl b{font-size:13.5px;display:block}.tl small{font-size:12.5px;color:var(--mut)}
+.tl em{font-style:normal;font-size:12px;color:var(--fnt)}
+.foot{display:flex;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--ln);background:var(--sf2);border-radius:0 0 16px 16px;flex:none}
+.foot .hint{font-size:12.5px;color:var(--fnt)}
+.foot .hint b{color:var(--ink)}
+.note{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;background:var(--wns);color:var(--wn);font-size:13px;line-height:1.45}
+.note b{color:var(--ink)}
+.note.in{background:var(--ins);color:var(--in)}
+.note.ok{background:var(--oks);color:var(--ok)}
+.note button{color:inherit;font-weight:700;text-decoration:underline;font-size:13px}
+.blank{flex:1;display:grid;place-items:center;align-content:center;text-align:center;color:var(--fnt);font-size:13.5px;padding:40px;gap:4px}
+.blank b{display:block;color:var(--ink);font-size:15px;margin-top:6px}
+
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.week>div{border:1px solid var(--ln);border-radius:12px;padding:9px 10px;min-height:96px;background:var(--sf2)}
+.week>div.today{border-color:var(--pr);background:var(--sf)}
+.week .d{font-size:12px;color:var(--fnt);font-weight:600}
+.week .d b{color:var(--ink);font-size:14px;margin-left:4px}
+.week .e{margin-top:6px;font-size:12px;font-weight:600;border-radius:7px;padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week .e.c{background:var(--ins);color:var(--in)}.week .e.s{background:var(--dgs);color:var(--dg)}.week .e.l{background:var(--wns);color:var(--wn)}
+
+.check{display:flex;gap:12px;align-items:center;padding:12px 0}
+.check+.check{border-top:1px solid var(--ln)}
+.check .cb{width:22px;height:22px;border-radius:50%;border:2px solid var(--ln2);display:grid;place-items:center;flex:none}
+.check .cb.d{background:var(--ok);border-color:var(--ok);color:#fff}
+.check .t{flex:1}
+.check b{font-size:13.5px;display:block}.check small{font-size:12.5px;color:var(--mut)}
+.check.done b{color:var(--mut)}
+.prog{height:6px;border-radius:3px;background:var(--mt);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:3px}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub button{display:flex;gap:12px;padding:14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);text-align:left;align-items:flex-start}
+.hub button:hover{border-color:var(--ln2)}
+.hub b{font-size:14px;display:block}
+.hub small{font-size:12.5px;color:var(--mut);line-height:1.4;display:block;margin-top:2px}
+.hub .st2{font-size:12px;font-weight:600;margin-top:6px;display:block}
+.hgrp{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fnt);margin:6px 0 -4px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.fld label{font-size:12.5px;font-weight:700;display:block;margin-bottom:6px}
+.fld .inp{width:100%}
+.fld small{font-size:12px;color:var(--fnt);display:block;margin-top:5px}
+.map{height:280px;border-radius:12px;border:1px solid var(--ln);position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 38px,var(--ln) 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,var(--ln) 38px 39px),var(--sf2)}
+.map .zone{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(190,30,45,.12);border:2px solid var(--pr)}
+.map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:var(--pr)}
+.ck{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;background:var(--oks);color:var(--ok)}
+.ck.no{background:transparent;color:var(--ln2);font-weight:700}
+.reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reports button{border:1px solid var(--ln);border-radius:14px;background:var(--sf);padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.reports button:hover{border-color:var(--ln2)}
+.reports .big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.reports b{font-size:14px}
+.reports small{font-size:12.5px;color:var(--mut);line-height:1.4}
+
+/* overlay */
+.ov{position:absolute;inset:0;background:rgba(10,8,8,.38);display:none;align-items:center;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.modal{width:460px;max-width:calc(100% - 40px);background:var(--sf);border-radius:18px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.modal h3{font-size:17px;letter-spacing:-.01em}
+.modal p{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.modal textarea{width:100%;min-height:90px;margin-top:12px;border:1px solid var(--ln);border-radius:12px;background:var(--sf2);padding:10px 12px;font:inherit;font-size:13.5px;color:var(--ink);resize:vertical;outline:none}
+.modal textarea:focus{border-color:var(--pr)}
+.modal .qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.modal .qs button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--ln);font-size:12px;font-weight:600;color:var(--mut)}
+.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.2s;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;display:flex;gap:14px;align-items:center;z-index:30;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--bg);opacity:.85;text-decoration:underline;font-weight:700}
+
+/* audit */
+.audit{max-width:1640px;margin:0 auto;padding:8px 24px 64px;display:none}
+.audit.on{display:block}
+.audit .ah{max-width:820px;margin-bottom:18px}
+.audit .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pr)}
+.audit h2{font-size:24px;letter-spacing:-.02em;margin-top:6px}
+.audit .ah p{font-size:14.5px;color:var(--mut);line-height:1.6;margin-top:8px}
+.acols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.acols ol{padding-left:20px;display:grid;gap:9px}
+.acols li{font-size:13.5px;line-height:1.5;color:var(--mut)}
+.acols li b{color:var(--ink);font-weight:600}
+.acols .h .pill{margin-left:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="chr" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="chl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="nav" viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="therm" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="camoff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/><path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/><path d="M14.12 14.12A3 3 0 1 1 9.88 9.88"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="eyeoff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="tri" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+
+
+  <symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+
+  <symbol id="timer" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17V11"/><path d="M13 17V7"/><path d="M18 17v-4"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+  <symbol id="chd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+
+</svg>
+
+<header class="ctl">
+  <div><h1>Prototipe HRMS Web</h1><p>Pilih peran, klik menu, dan coba putuskan pengajuan. Data contoh: Kamis 26 November 2026, 18 karyawan.</p></div>
+  <div class="roles" id="roles"></div>
+  <div class="r2">
+    <button class="pbtn" id="auditBtn" onclick="toggleAudit()">Temuan audit</button>
+    <button class="pbtn" onclick="resetAll()">Atur ulang data</button>
+    <div class="toggle"><button class="on" onclick="setTheme(false)">Terang</button><button onclick="setTheme(true)">Gelap</button></div>
+  </div>
+</header>
+
+<section class="audit" id="audit">
+  <div class="ah"><div class="k">Audit web · 29 Nov 2026</div><h2>119 halaman, 6 peran: apa yang salah sekarang</h2><p>Dari screenshot aplikasi web yang berjalan dengan data demo. Kolom kiri adalah bug data atau fungsi yang perlu diperbaiki di kode, apa pun desainnya. Kolom kanan adalah masalah tampilan yang dijawab prototipe ini.</p></div>
+  <div class="acols">
+    <div class="card"><div class="h"><h3>Bug data & fungsi</h3><span class="pill dg">Perbaiki dulu</span></div><div class="b"><ol>
+      <li><b>Persetujuan ke pusat untuk Lead & CEO</b>: semua langkah centang hijau padahal masih menunggu, tombol Setujui/Tolak tidak tampil, teks "GM atau Asisten GM boleh memutuskan" muncul untuk semua peran.</li>
+      <li><b>Angka hadir beda antar halaman</b>: Beranda GM 13/18, Kehadiran 11/18, kartu Kehadiran berjumlah 21 dari 18 orang. Lead: "Tidak masuk 4" tapi daftar berisi 3.</li>
+      <li><b>Badge inbox tidak sama</b>: sidebar 8, tombol "Buka Inbox · 9"; reimburse "Menunggu 8" vs inbox CEO 2.</li>
+      <li><b>Rekap bulanan menghitung hari yang belum lewat sebagai alpa</b> (Alpa 342 di bulan berjalan).</li>
+      <li><b>Cuti "0 hari"</b> bisa diajukan untuk tanggal akhir pekan, saldo "12 → 12".</li>
+      <li><b>Payroll</b>: BPJS dan PPh21 Rp 0 padahal potongan Rp 482.000; laporan CEO menulis tunjangan & potongan Rp 0; grafik 6 bulan hanya 1 batang; "Dibayar" tapi tombol finalisasi aktif.</li>
+      <li><b>Notifikasi salah sasaran</b>: super admin menerima cuti/lembur tenant; Taiwan menerima reimburse yang belum sampai pusat.</li>
+      <li><b>Taiwan (baca saja)</b> masih melihat tombol Simpan, Slip gaji, Lihat periode, dan rincian gaji per orang.</li>
+      <li>Grafik "Kehadiran minggu ini" datar, "Tren kehadiran" CEO kosong, "Kehadiran rata-rata 8,5%".</li>
+    </ol></div></div>
+    <div class="card"><div class="h"><h3>Tampilan & alur</h3><span class="pill wn">Dijawab prototipe</span></div><div class="b"><ol>
+      <li><b>Kolom kanan tabel terpotong</b> tanpa tanda bisa digulung (cuti, lembur, reimburse, pengguna, laporan).</li>
+      <li><b>Terlalu banyak tombol setara</b>: 3 aksi per baris karyawan, 15 tombol merah "Proses / Buat Payroll", 3 – 5 tombol di kepala halaman.</li>
+      <li><b>Kartu statistik pastel acak</b>, kartu kelima jatuh sendirian, angka menempel satuan ("34jam", "216Hari").</li>
+      <li><b>Ruang kosong besar</b>: "Kesehatan konfigurasi" admin kosong 330 px, empty state 250 – 350 px dengan tombol dobel.</li>
+      <li><b>Nama tidak seragam</b> antara judul, menu, dan breadcrumb.</li>
+      <li><b>Istilah mentah & Inggris</b>: Late, Permanent, Paid, annual, Reimbursement Request, User #2, MAIL_HOST, kode modul.</li>
+      <li>Kolom selalu kosong (Kepala, Lokasi, Level, WIFI, IP, Bukti 0 file) dan chip filter bernilai 0.</li>
+      <li>Pengaturan mencampur hub dengan formulir akun; pilihan bahasa muncul 2 kali.</li>
+      <li>Super admin: akses cepat dobel (pil + kartu) yang isinya sama dengan sidebar.</li>
+    </ol></div></div>
+  </div>
+</section>
+
+<div class="stage" id="stage">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span id="url">hrms.app</span></div>
+    <div class="app">
+      <aside class="side" id="side"></aside>
+      <div class="main"><div id="ro"></div><div class="top" id="top"></div><div class="body" id="body"></div></div>
+      <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+      <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastAct"></button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= utilitas ================= */
+const I = (id, c = '') => `<svg class="i ${c}"><use href="#${id}"/></svg>`;
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const jt = n => 'Rp ' + (n / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' jt';
+const nt = n => 'NT$ ' + Math.round(n / 505).toLocaleString('id-ID');
+const pill = (k, t) => `<span class="pill ${k}">${t}</span>`;
+const av = (p, lg) => `<span class="av a${p.c} ${lg ? 'lg' : ''}">${p.ini}</span>`;
+const esc = s => s.replace(/'/g, "\\'");
+const btn = (t, on = '', cls = '', ic = '', dis) => `<button class="btn ${cls}" ${dis ? 'disabled' : `onclick="${on}"`}>${ic ? I(ic, 's') : ''}${t}</button>`;
+const ph = (title, sub, acts = '') => `<div class="ph"><div><h1>${title}</h1><p>${sub}</p></div><div class="acts">${acts}</div></div>`;
+const card = (title, body, o = {}) => `<div class="card"><div class="h"><h3>${title}</h3>${o.ct != null ? `<span class="ct">${o.ct}</span>` : ''}${o.extra || ''}${o.link ? `<button class="lk" onclick="${o.link[1]}">${o.link[0]}</button>` : ''}</div><div class="b ${o.cls || ''}">${body}</div></div>`;
+const stats = (items, cls = '') => `<div class="stats ${cls}">${items.map(([l, v, s, dot]) => `<div><div class="l">${dot ? `<i style="background:${dot}"></i>` : ''}${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`).join('')}</div>`;
+const seg = (opts, cur, fn) => `<div class="seg">${opts.map(([k, l, n]) => `<button class="${k === cur ? 'on' : ''}" onclick="${fn.startsWith('F:') ? `setF('${fn.slice(2)}','${k}')` : `${fn}('${k}')`}">${l}${n != null ? `<em>${n}</em>` : ''}</button>`).join('')}</div>`;
+const table = (cols, rows, o = {}) => `<div class="tw" ${o.h ? `style="max-height:${o.h}px"` : ''}><table class="tbl"><thead><tr>${cols.map(c => { const [t, k] = Array.isArray(c) ? c : [c, '']; return `<th class="${k}">${t}</th>`; }).join('')}</tr></thead><tbody>${rows.join('') || `<tr><td colspan="${cols.length}" class="mut" style="padding:18px 12px">Tidak ada data untuk filter ini.</td></tr>`}</tbody></table></div>`;
+const who = (p, sub) => `<div class="who">${av(p)}<div><b>${p.name}</b>${sub === '' ? '' : `<small>${sub ?? p.dept}</small>`}</div></div>`;
+const more = `<button class="dots" onclick="toast('Menu baris: ubah, riwayat, nonaktifkan')" aria-label="Aksi lain">${I('more', 's')}</button>`;
+
+/* ================= data contoh ================= */
+const P = {};
+[
+  ['har', 'Haryanto', 'Technology', 'Software Engineer', 3, 9.2e6],
+  ['far', 'Farhan Suryadicka', 'Technology', 'R&D Software Engineering Leader', 3, 14.5e6],
+  ['sar', 'Sari Oktavia', 'Management', 'General Manager', 4, 22e6],
+  ['ahm', 'Ahmad Habibi', 'Management', 'Chief Executive Officer', 5, 35e6],
+  ['dim', 'Dimas Pratama', 'Technology', 'Embedded System Engineer', 3, 9.8e6],
+  ['riz', 'Rizky Maulana', 'Technology', 'Software Engineer', 2, 9e6],
+  ['fau', 'Ahmad Fauzi', 'Technology', 'Software Engineer', 1, 9.1e6],
+  ['mar', 'Mareta Aliana', 'Technology', 'QA Engineer', 4, 8.6e6],
+  ['val', 'Valleryan Virgil', 'Technology', 'Embedded System Engineer', 2, 9.4e6],
+  ['rin', 'Rina Hapsari', 'Operational', 'Teknisi', 1, 6.2e6],
+  ['put', 'Putri Ayuningtyas', 'Marketing', 'Content Creator', 5, 6.8e6],
+  ['may', 'Maya Anggraini', 'Marketing', 'Staf Marketing', 3, 7.1e6],
+  ['bag', 'Bagas Pratomo', 'Operational', 'Teknisi', 2, 6.2e6],
+  ['lin', 'Lina Marlina', 'Marketing', 'Staf Marketing', 4, 7e6],
+  ['sel', 'Sella Anjani', 'Marketing', 'Staf Marketing', 4, 6.9e6],
+  ['azi', 'Azilzah Putri', 'Operational', 'Teknisi', 1, 6.1e6],
+  ['yog', 'Yoga Saputra', 'Operational', 'Teknisi', 2, 6.3e6],
+  ['nur', 'Nurul Hidayah', 'Technology', 'Software Engineer', 5, 8.9e6],
+].forEach(([k, name, dept, pos, c, sal], i) => {
+  P[k] = { k, name, dept, pos, c, sal, ini: name.split(' ').map(w => w[0]).slice(0, 2).join(''), nik: 'PTI-' + String(21 + i).padStart(3, '0'), email: k + '@pti.co.id' };
+});
+// status hari ini: [status, jam masuk, jarak m, menit telat, catatan, perlu ditinjau]
+const TODAY = {
+  far: ['ok', '07:51', 22], sar: ['ok', '07:46', 12], dim: ['ok', '07:55', 31], riz: ['ok', '07:58', 18], rin: ['ok', '07:42', 40], put: ['ok', '07:59', 27],
+  may: ['ok', '07:50', 33], bag: ['ok', '07:57', 15], lin: ['ok', '07:57', 29], nur: ['ok', '07:53', 21],
+  sel: ['late', '08:42', 38, 42, 'Ban motor bocor'], azi: ['late', '08:18', 51, 18, 'Antar anak sekolah'], yog: ['late', '08:14', 380, 14, 'Kunjungan gudang', true],
+  val: ['cuti', null, null, 0, 'sampai Jum 27 Nov'], mar: ['sakit', null, null, 0, 'surat dokter terlampir'], fau: ['izin', null, null, 0, 'urusan keluarga'],
+  har: ['none'], ahm: ['none'],
+};
+const ST = { ok: ['ok', 'Tepat waktu'], late: ['wn', 'Terlambat'], cuti: ['in', 'Cuti'], sakit: ['dg', 'Sakit'], izin: ['wn', 'Izin'], none: ['nt', 'Belum absen'] };
+const STAGES = { lead: ['R&D Leader', 'far'], gm: ['General Manager', 'sar'], ceo: ['CEO', 'ahm'], taiwan: ['Kantor pusat Taiwan', null] };
+const ORDER = ['lead', 'gm', 'ceo', 'taiwan'];
+const SHORT = { lead: 'Lead', gm: 'GM', ceo: 'CEO', taiwan: 'Taiwan' };
+
+function seed() {
+  return {
+    payStage: 'prep', // prep (Management menyiapkan) | done (final, slip & rekap)
+    items: [
+      { id: 'L1', kind: 'leave', who: 'fau', type: 'Sakit', dates: '30 Nov – 1 Des', dur: '2 hari kerja', age: '3 hari', old: true, reason: 'Rawat jalan setelah operasi kecil. Surat dokter terlampir.', att: 'surat-dokter.pdf', saldo: 'Tidak dipotong', stage: 'gm', sub: 'Senin 23 Nov 09:12' },
+      { id: 'L2', kind: 'leave', who: 'bag', type: 'Sakit', dates: 'Jum 27 Nov', dur: '1 hari kerja', age: '1 jam', reason: 'Demam sejak semalam, surat dokter menyusul besok.', saldo: 'Tidak dipotong', stage: 'gm', sub: 'hari ini 07:20' },
+      { id: 'L3', kind: 'leave', who: 'sel', type: 'Izin terlambat', dates: 'Jum 27 Nov', dur: 'tiba 10:00', age: '20 mnt', reason: 'Mengantar orang tua kontrol ke rumah sakit pagi hari.', saldo: 'Tidak dipotong', stage: 'gm', sub: 'hari ini 08:00' },
+      { id: 'L4', kind: 'leave', who: 'put', type: 'Cuti tahunan', dates: 'Sen 30 Nov', dur: '1 hari kerja', age: '1 hari', reason: 'Ke luar kota, acara keluarga.', saldo: '12 → 11 hari', stage: 'gm', sub: 'Rabu 25 Nov 16:40' },
+      { id: 'L5', kind: 'leave', who: 'dim', type: 'Cuti tahunan', dates: '3 – 4 Des', dur: '2 hari kerja', age: '1 hari', reason: 'Pernikahan saudara di Palembang.', saldo: '12 → 10 hari', stage: 'gm', sub: 'Rabu 25 Nov 10:05' },
+      { id: 'O1', kind: 'ot', who: 'rin', type: 'Lembur', dates: 'Sab 21 Nov · 09:00 – 15:00', dur: '6 jam', age: '2 hari', reason: 'Instalasi panel listrik di gudang baru.', saldo: '38 / 40 jam', warn: 'Hampir batas 40 jam', stage: 'gm', sub: 'Selasa 24 Nov 08:30' },
+      { id: 'O2', kind: 'ot', who: 'har', type: 'Lembur', dates: 'Sab 21 Nov · 09:00 – 11:30', dur: '2,5 jam', age: '5 hari', reason: 'Rilis aplikasi versi 2.4.', saldo: '4,5 / 40 jam', stage: 'gm', sub: 'Sabtu 21 Nov 12:10' },
+      { id: 'R1', kind: 'rb', who: 'put', type: 'Reimburse', title: 'Taksi ke klien', amt: 412000, dates: 'Rab 25 Nov', dur: rp(412000), age: '1 hari', reason: 'Taksi pulang pergi presentasi ke klien.', att: 'struk-taksi.jpg', stage: 'gm', sub: 'Rabu 25 Nov 18:20' },
+      { id: 'R2', kind: 'rb', who: 'lin', type: 'Reimburse', title: 'Tiket kereta pameran', amt: 1480000, dates: 'Sen 23 Nov', dur: rp(1480000), age: '2 hari', reason: 'Tiket kereta pulang pergi pameran di Jakarta.', att: 'e-tiket.pdf', stage: 'gm', sub: 'Selasa 24 Nov 09:00' },
+      { id: 'C1', kind: 'central', who: 'dim', title: 'Oscilloscope 2 kanal', amt: 2309000, cat: 'Peralatan', reason: 'Uji firmware UART dan SPI untuk produk sensor.', att: 'penawaran.pdf', stage: 'lead', notes: {}, age: '3 hari', sub: 'Senin 23 Nov', need: 'Sebelum 10 Des' },
+      { id: 'C5', kind: 'central', who: 'val', title: 'Sensor suhu 20 unit', amt: 2750000, cat: 'Komponen', reason: 'Prototipe pemantauan suhu gudang.', att: 'rincian-sensor.xlsx', stage: 'lead', notes: {}, age: '1 hari', sub: 'Rabu 25 Nov', need: 'Sebelum 4 Des' },
+      { id: 'C3', kind: 'central', who: 'fau', title: 'Server uji cadangan', amt: 4800000, cat: 'Peralatan', reason: 'Server uji lama rusak, rilis Januari butuh lingkungan uji.', att: 'spesifikasi.pdf', stage: 'gm', notes: { lead: ['24 Nov', 'Server lama rusak, perlu segera.'] }, age: '1 hari', sub: 'Selasa 24 Nov', need: 'Sebelum 7 Des' },
+      { id: 'C2', kind: 'central', who: 'riz', title: 'Lisensi CAD 5 kursi, 1 tahun', amt: 6200000, cat: 'Perangkat lunak', reason: 'Lisensi lama habis 1 Desember; dipakai 5 orang.', att: 'penawaran-cad.pdf', stage: 'ceo', notes: { lead: ['22 Nov', ''], gm: ['23 Nov', 'Anggaran tersedia.'] }, age: '3 hari', sub: 'Minggu 22 Nov', need: 'Sebelum 1 Des' },
+      { id: 'C4', kind: 'central', who: 'mar', title: 'Laptop uji QA, 2 unit', amt: 14200000, cat: 'Peralatan', reason: 'Pengujian aplikasi di dua perangkat sekaligus untuk rilis Januari. Laptop QA lama rusak engsel dan baterai.', att: 'penawaran-laptop.pdf', stage: 'ceo', notes: { lead: ['24 Nov', ''], gm: ['25 Nov', 'Anggaran Q4 tersedia.'] }, age: '1 hari', sub: 'Selasa 24 Nov', need: 'Sebelum 15 Des' },
+      { id: 'C6', kind: 'central', who: 'nur', title: 'Monitor 27 inci', amt: 3400000, cat: 'Peralatan', reason: 'Monitor kedua untuk pengembangan UI.', att: 'penawaran-monitor.pdf', stage: 'taiwan', notes: { lead: ['17 Nov', ''], gm: ['18 Nov', ''], ceo: ['23 Nov', 'Setuju.'] }, age: '3 hari', sub: 'Senin 16 Nov', need: 'Tidak mendesak' },
+    ],
+    history: [],
+  };
+}
+let D = seed();
+
+/* ================= peran & menu ================= */
+const ROLES = {
+  super: { label: 'Super admin', desc: 'Penyedia platform', me: { name: 'Super Admin', ini: 'SA', c: 1 }, title: 'Super admin', tenant: ['HR', 'HRMS Platform', 'Penyedia layanan'],
+    menu: [[null, [['home', 'home', 'Beranda']]], ['Tenant', [['tenants', 'building', 'Perusahaan', null, 3], ['plans', 'wallet', 'Paket & kuota']]], ['Akses', [['users', 'users', 'Pengguna', null, 22], ['roles', 'shield', 'Peran & izin'], ['audit', 'file', 'Audit trail']]], ['Sistem', [['status', 'pulse', 'Status layanan'], ['integ', 'plug', 'Integrasi']]]],
+    bottom: [['psettings', 'gear', 'Pengaturan platform']] },
+  admin: { label: 'Admin perusahaan', desc: 'Kontrol sistem', me: { name: 'Admin Perusahaan', ini: 'AP', c: 2 }, title: 'Admin perusahaan',
+    menu: [[null, [['home', 'home', 'Beranda']]], ['Akses', [['users', 'users', 'Pengguna', null, 20], ['roles', 'shield', 'Peran & izin'], ['audit', 'file', 'Audit trail']]], ['Sistem', [['face', 'scan', 'Pendaftaran wajah'], ['org', 'building', 'Struktur organisasi'], ['att', 'clock', 'Kehadiran']]], ['Lainnya', [['ann', 'mega', 'Pengumuman'], ['docs', 'folder', 'Dokumen']]]],
+    bottom: [['settings', 'gear', 'Pengaturan']] },
+  gm: { label: 'Management', desc: 'Sari Oktavia · GM', me: P.sar, title: 'General Manager', approver: 'gm',
+    menu: [[null, [['home', 'home', 'Beranda'], ['inbox', 'inbox', 'Persetujuan', 'q']]], ['Tim', [['att', 'clock', 'Kehadiran'], ['leave', 'cal', 'Cuti & izin'], ['ot', 'timer', 'Lembur']]], ['Data', [['emp', 'users', 'Karyawan', null, 18], ['face', 'scan', 'Pendaftaran wajah'], ['org', 'building', 'Struktur organisasi']]], ['Keuangan', [['rb', 'receipt', 'Reimburse & ke pusat'], ['pay', 'wallet', 'Penggajian', 'p']]], ['Lainnya', [['rep', 'chart', 'Laporan'], ['ann', 'mega', 'Pengumuman'], ['docs', 'folder', 'Dokumen']]]],
+    bottom: [] },
+  lead: { label: 'R&D Leader', desc: 'Farhan · tim Technology', me: P.far, title: 'R&D Leader', approver: 'lead',
+    menu: [[null, [['home', 'home', 'Beranda'], ['inbox', 'inbox', 'Persetujuan', 'q']]], ['Tim Technology', [['att', 'clock', 'Kehadiran tim'], ['emp', 'users', 'Anggota tim', null, 8], ['leave', 'cal', 'Cuti tim']]], ['Pengajuan', [['rb', 'receipt', 'Pengajuan ke pusat']]], ['Lainnya', [['docs', 'folder', 'Dokumen']]]],
+    bottom: [] },
+  ceo: { label: 'CEO', desc: 'Ahmad Habibi', me: P.ahm, title: 'CEO', approver: 'ceo',
+    menu: [[null, [['home', 'home', 'Beranda'], ['inbox', 'inbox', 'Persetujuan', 'q']]], ['Pantau', [['emp', 'users', 'Karyawan', null, 18], ['rb', 'receipt', 'Pengajuan ke pusat'], ['pay', 'wallet', 'Biaya gaji'],['rep', 'chart', 'Laporan']]]],
+    bottom: [] },
+  tw: { label: 'Taiwan Account', desc: 'Kantor pusat · baca saja', me: { name: 'Chen Wei', ini: 'CW', c: 5 }, title: 'Kantor pusat Taiwan', approver: 'taiwan',
+    menu: [[null, [['home', 'home', 'Beranda'], ['inbox', 'inbox', 'Persetujuan', 'q']]], ['Pantau', [['att', 'clock', 'Kehadiran'], ['emp', 'users', 'Karyawan', null, 18], ['pay', 'wallet', 'Penggajian'], ['rb', 'receipt', 'Pengajuan ke pusat'], ['rep', 'chart', 'Laporan']]]],
+    bottom: [] },
+  emp: { label: 'Karyawan', desc: 'Jika login di web', me: P.dim, title: 'Karyawan',
+    menu: [[null, [['home', 'phone', 'Aplikasi mobile'], ['account', 'user', 'Akun saya']]]],
+    bottom: [] },
+};
+
+let R = 'gm', PG = 'home', SEL = {}, F = {};
+const queue = (role = R) => { const st = ROLES[role].approver; return st ? D.items.filter(x => x.stage === st) : []; };
+const team = (role = R) => role === 'lead' ? Object.values(P).filter(p => p.dept === 'Technology') : Object.values(P);
+const isOff = p => ['cuti', 'sakit', 'izin', 'none'].includes(TODAY[p.k][0]);
+
+/* ================= kerangka ================= */
+function renderRoles() {
+  document.getElementById('roles').innerHTML = Object.entries(ROLES).map(([k, r]) => `<button class="${k === R ? 'on' : ''}" onclick="setRole('${k}')">${r.label}<small>${r.desc}</small></button>`).join('');
+}
+function renderSide() {
+  const r = ROLES[R], t = r.tenant || ['PT', 'Perseverance Technology Indonesia', 'HRMS'];
+  let h = `<div class="brand"><span class="lg">${t[0]}</span><div><b>${t[1]}</b><small>${t[2]}</small></div></div><div class="srch">${I('search', 's')}Cari<kbd>Ctrl K</kbd></div>`;
+  for (const [g, items] of r.menu) {
+    if (g) h += `<div class="grp">${g}</div>`;
+    for (const [id, ic, label, n, c] of items) {
+      const badge = n === 'q' ? queue().length : n === 'p' ? (D.payStage === 'prep' ? 1 : 0) : n;
+      h += `<button class="nav ${PG === id ? 'on' : ''}" onclick="go('${id}')">${I(ic)}${label}${badge ? `<span class="n">${badge}</span>` : ''}${c ? `<span class="c">${c}</span>` : ''}</button>`;
+    }
+  }
+  h += `<div class="sp"></div>`;
+  for (const [id, ic, label] of r.bottom) h += `<button class="nav ${PG === id || PG.startsWith('set-') && id === 'settings' ? 'on' : ''}" onclick="go('${id}')">${I(ic)}${label}</button>`;
+  h += `<button class="me" onclick="go('account')">${av(r.me)}<div class="t"><b>${r.me.name}</b><small>${r.title}</small></div>${I('chr', 's')}</button>`;
+  document.getElementById('side').innerHTML = h;
+}
+const TITLES = { home: 'Beranda', inbox: 'Persetujuan', att: 'Kehadiran', leave: 'Cuti & izin', ot: 'Lembur', emp: 'Karyawan', rb: 'Reimburse & ke pusat', pay: 'Penggajian', rep: 'Laporan', ann: 'Pengumuman', docs: 'Dokumen', face: 'Pendaftaran wajah', org: 'Struktur organisasi', settings: 'Pengaturan', 'set-office': 'Lokasi kantor', 'set-flow': 'Alur persetujuan', tenants: 'Perusahaan', plans: 'Paket & kuota', users: 'Pengguna', roles: 'Peran & izin', audit: 'Audit trail', status: 'Status layanan', integ: 'Integrasi', psettings: 'Pengaturan platform', notif: 'Notifikasi', account: 'Akun saya' };
+function navLabel(id) { for (const [, items] of ROLES[R].menu) for (const it of items) if (it[0] === id) return it[2]; return TITLES[id]; }
+function renderTop() {
+  const crumbs = PG.startsWith('set-') ? ['Pengaturan', TITLES[PG]] : [navLabel(PG)];
+  document.getElementById('top').innerHTML = `<div class="crumb">${I('panel', 's')}${crumbs.map((c, i) => i < crumbs.length - 1 ? `<button onclick="go('settings')">${c}</button><span>/</span>` : `<b>${c}</b>`).join(' ')}</div>
+    <div class="r"><div class="lang"><span class="on">ID</span><span>EN</span></div><button class="ib" onclick="setTheme(!document.body.classList.contains('dark'))" aria-label="Ganti tema">${I('moon', 's')}</button><button class="ib" onclick="go('notif')" aria-label="Notifikasi">${I('bell', 's')}<i class="dot"></i></button></div>`;
+  document.getElementById('url').textContent = 'hrms.app/' + (PG === 'home' ? 'beranda' : PG);
+  document.getElementById('ro').innerHTML = R === 'ceo' ? `<div class="ro">${I('eye', 's')}Pantau saja · kecuali keputusan pengajuan ke pusat yang menunggu CEO</div>` : R === 'tw' ? `<div class="ro">${I('eye', 's')}Baca saja · kecuali langkah 4 pengajuan ke pusat</div>` : '';
+}
+function render() {
+  renderRoles(); renderSide(); renderTop();
+  const fn = PAGES[R + ':' + PG] || PAGES[PG];
+  document.getElementById('body').innerHTML = fn ? fn() : `<div class="blank">Halaman ini tidak tersedia untuk peran ${ROLES[R].label}.</div>`;
+}
+function go(pg) { PG = pg; render(); document.getElementById('body').scrollTop = 0; }
+function setRole(r) { R = r; PG = 'home'; SEL = {}; F = {}; render(); }
+
+/* ================= aksi persetujuan ================= */
+function approve(id) {
+  const it = D.items.find(x => x.id === id); if (!it) return;
+  const snap = JSON.stringify(D), me = ROLES[R].approver;
+  if (it.kind === 'central') {
+    it.notes[me] = ['26 Nov', ''];
+    const nx = ORDER[ORDER.indexOf(it.stage) + 1];
+    if (!nx) { it.stage = 'done'; it.result = 'ok'; D.history.unshift({ ...it, decided: 'Baru saja', by: R }); toast(`${it.title} disetujui kantor pusat, pengajuan selesai`, () => { D = JSON.parse(snap); render(); }); render(); return; }
+    it.stage = nx;
+    D.history.unshift({ ...it, result: 'ok', decided: 'Baru saja', by: R });
+    toast(nx === 'taiwan' ? `${it.title} diteruskan ke kantor pusat Taiwan` : `Disetujui, diteruskan ke ${STAGES[nx][0]}`, () => { D = JSON.parse(snap); render(); });
+  } else {
+    it.stage = 'done'; it.result = 'ok';
+    D.history.unshift({ ...it, decided: 'Baru saja', by: R });
+    toast(`${it.type} ${P[it.who].name} disetujui`, () => { D = JSON.parse(snap); render(); });
+  }
+  render();
+}
+function askReject(id) {
+  const it = D.items.find(x => x.id === id);
+  const label = it.kind === 'central' || it.kind === 'rb' ? it.title : `${it.type.toLowerCase()} ${P[it.who].name}`;
+  openModal(`<h3>Tolak ${label}?</h3><p>Alasan wajib diisi dan dikirim ke ${P[it.who].name}.</p>
+    <textarea id="why" placeholder="Tulis alasan singkat"></textarea>
+    <div class="qs">${['Lampiran kurang', 'Tanggal bentrok dengan jadwal tim', 'Anggaran belum tersedia', 'Ajukan ulang dengan rincian'].map(q => `<button onclick="document.getElementById('why').value='${q}'">${q}</button>`).join('')}</div>
+    <div class="acts">${btn('Batal', 'closeModal()')}${btn('Tolak pengajuan', `reject('${id}')`, 'p')}</div>`);
+  setTimeout(() => document.getElementById('why').focus(), 30);
+}
+function reject(id) {
+  const w = document.getElementById('why'), why = w.value.trim();
+  if (!why) { w.style.borderColor = 'var(--dg)'; w.placeholder = 'Alasan wajib diisi'; return; }
+  const it = D.items.find(x => x.id === id), snap = JSON.stringify(D);
+  closeModal();
+  it.stage = 'done'; it.result = 'no'; it.why = why;
+  D.history.unshift({ ...it, decided: 'Baru saja', by: R });
+  toast('Ditolak, pengaju mendapat pemberitahuan', () => { D = JSON.parse(snap); render(); });
+  render();
+}
+
+/* ================= overlay ================= */
+function openModal(h) { document.getElementById('modal').innerHTML = h; document.getElementById('ov').classList.add('on'); }
+function closeModal() { document.getElementById('ov').classList.remove('on'); }
+document.getElementById('ov').addEventListener('click', e => { if (e.target.id === 'ov') closeModal(); });
+let tt;
+function toast(msg, undo) {
+  const t = document.getElementById('toast'), a = document.getElementById('toastAct');
+  document.getElementById('toastMsg').textContent = msg;
+  a.style.display = undo ? '' : 'none'; a.textContent = 'Batalkan';
+  a.onclick = () => { t.classList.remove('on'); undo && undo(); };
+  t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 5000);
+}
+
+/* ================= komponen bersama ================= */
+function kindTile(it) {
+  if (it.kind === 'central') return `<span class="tile b">${I('receipt', 's')}</span>`;
+  if (it.kind === 'rb') return `<span class="tile">${I('receipt', 's')}</span>`;
+  if (it.kind === 'ot') return `<span class="tile w">${I('timer', 's')}</span>`;
+  if (it.type === 'Sakit') return `<span class="tile r">${I('therm', 's')}</span>`;
+  if (it.type === 'Izin terlambat') return `<span class="tile r">${I('clock', 's')}</span>`;
+  return `<span class="tile r">${I('cal', 's')}</span>`;
+}
+const quick = it => it.kind === 'leave' || (it.kind === 'ot' && !it.warn);
+function qRow(it) {
+  const p = P[it.who];
+  const t = it.kind === 'central' ? it.title : it.kind === 'rb' ? `${p.name} · ${it.title}` : `${p.name} · ${it.type}${it.type === 'Izin terlambat' ? '' : ' ' + it.dur.replace(' kerja', '')}`;
+  const prev = it.kind === 'central' && it.stage !== 'lead' ? ` · disetujui ${SHORT[ORDER[ORDER.indexOf(it.stage) - 1]]}` : '';
+  const s = it.kind === 'central' ? `${p.name} · ${it.cat}${prev}` : it.kind === 'rb' ? it.dates : `${it.dates}${it.type === 'Izin terlambat' ? ' · ' + it.dur : ''}`;
+  const right = it.amt ? `<span class="amt">${jt(it.amt)}</span>` : `<span class="ag">${it.age}</span>`;
+  const acts = quick(it) ? `${btn('Tolak', `event.stopPropagation();askReject('${it.id}')`, 'sm')}${btn('Setujui', `event.stopPropagation();approve('${it.id}')`, 'sm p')}` : btn(it.kind === 'central' ? 'Tinjau' : 'Detail', `event.stopPropagation();openItem('${it.id}')`, 'sm');
+  return `<div class="row click" onclick="openItem('${it.id}')">${kindTile(it)}<div class="t"><b>${t}</b><small>${s}</small></div>${right}${acts}</div>`;
+}
+function openItem(id) { SEL.inbox = id; F.itab = 'wait'; F.inbox = 'all'; go('inbox'); }
+function stackedChart(data, max) {
+  return `<div class="chart">${data.map(([lbl, ok, late, no, today]) => `<div class="c ${today ? 'today' : ''}"><div class="st"><i style="height:${ok / max * 100}%;background:var(--bar-ok)"></i><i style="height:${late / max * 100}%;background:var(--bar-wn)"></i><i style="height:${no / max * 100}%;background:var(--bar-no)"></i></div><small>${lbl}</small></div>`).join('')}</div>
+  <div class="legend"><span><i style="background:var(--bar-ok)"></i>Tepat waktu</span><span><i style="background:var(--bar-wn)"></i>Terlambat</span><span><i style="background:var(--bar-no)"></i>Tidak masuk</span><span class="ml">Skala 0 – ${max}${max === 100 ? '%' : ' orang'}</span></div>`;
+}
+function todayCounts(list) {
+  const c = { ok: 0, late: 0, off: 0, none: 0 };
+  list.forEach(p => { const s = TODAY[p.k][0]; if (s === 'ok') c.ok++; else if (s === 'late') c.late++; else if (s === 'none') c.none++; else c.off++; });
+  return c;
+}
+function attStats(list) {
+  const c = todayCounts(list), n = list.length, lates = list.filter(p => TODAY[p.k][0] === 'late');
+  const avg = lates.length ? Math.round(lates.reduce((a, p) => a + TODAY[p.k][3], 0) / lates.length) : 0;
+  const off = list.filter(p => ['cuti', 'sakit', 'izin'].includes(TODAY[p.k][0]));
+  const offTxt = ['cuti', 'sakit', 'izin'].map(k => [k, off.filter(p => TODAY[p.k][0] === k).length]).filter(x => x[1]).map(([k, v]) => `${v} ${k}`).join(' · ') || 'Semua masuk';
+  return stats([
+    ['Hadir tepat waktu', `${c.ok}<small>/ ${n}</small>`, 'Shift Reguler 08:00 – 17:00', 'var(--ok)'],
+    ['Terlambat', c.late, c.late ? `Rata-rata <b>${avg} menit</b>` : 'Tidak ada', 'var(--bar-wn)'],
+    ['Cuti, sakit, izin', c.off, offTxt, 'var(--in)'],
+    ['Belum absen', c.none, c.none ? `Lewat 08:00 · <button onclick="toast('Pengingat dikirim ke ${c.none} orang')">Kirim pengingat</button>` : 'Semua sudah absen', 'var(--dg)'],
+  ]);
+}
+function absentList(list) {
+  return list.filter(isOff).map(p => {
+    const [s, , , , note] = TODAY[p.k];
+    return `<div class="row">${av(p)}<div class="t"><b>${p.name}</b><small>${p.dept} · ${note || 'belum ada kabar'}</small></div>${pill(ST[s][0], ST[s][1])}</div>`;
+  }).join('') || `<div class="emptyrow">${I('check', 's')}Semua sudah hadir.</div>`;
+}
+function weekStrip(teamOnly) {
+  const ev = d => [
+    d >= 25 && d <= 27 ? '<div class="e c">Valleryan · cuti</div>' : '',
+    d === 26 ? '<div class="e s">Mareta · sakit</div><div class="e l">Ahmad F. · izin</div>' : '',
+    d === 27 && !teamOnly ? '<div class="e l">Sella · tiba 10:00</div><div class="e s">Bagas · sakit</div>' : '',
+  ].join('');
+  return `<div class="week">${[['Sen', 23], ['Sel', 24], ['Rab', 25], ['Kam', 26], ['Jum', 27]].map(([n, d]) => `<div class="${d === 26 ? 'today' : ''}"><div class="d">${n}<b>${d}</b>${d === 26 ? ' · hari ini' : ''}</div>${ev(d)}</div>`).join('')}</div>`;
+}
+function centralPipeline(hi) {
+  return `<div class="steps">${ORDER.map(s => { const xs = D.items.filter(x => x.kind === 'central' && x.stage === s); return `<div class="${s === hi ? 'now' : ''}"><b>${STAGES[s][0]}</b><small>${xs.length} pengajuan${xs.length ? ' · ' + jt(xs.reduce((a, x) => a + x.amt, 0)) : ''}</small></div>`; }).join('')}</div>`;
+}
+const calmHero = (k, t, extra = '') => `<div class="hero calm"><div><div class="k">${I('check', 's')}${k}</div><div class="big" style="font-size:26px">${t}</div></div><div class="side2">${extra}</div></div>`;
+
+/* ================= gaji ================= */
+const allow = p => Math.round(p.sal * .15 / 1000) * 1000;
+const otPay = p => p.k === 'rin' ? 1440000 : p.k === 'har' ? 370000 : 0;
+const ded = p => Math.round(p.sal * .04 / 1000) * 1000 + Math.round(p.sal * (p.sal > 15e6 ? .1 : .03) / 1000) * 1000;
+const net = p => p.sal + allow(p) + otPay(p) - ded(p);
+const payTotal = () => Object.values(P).reduce((a, p) => a + net(p), 0);
+
+/* ================= halaman ================= */
+const PAGES = {};
+
+/* ---- Beranda: Management ---- */
+PAGES['gm:home'] = () => {
+  const q = queue(), list = team();
+  const by = k => q.filter(x => k === x.kind).length;
+  const oldest = q.find(x => x.old);
+  const hero = q.length ? `<div class="hero"><div><div class="k">${I('inbox', 's')}Menunggu keputusan Anda</div>
+      <div class="big">${q.length}<small>pengajuan${oldest ? ' · 1 lewat 2 hari' : ''}</small></div>
+      <div class="chips">${[['leave', 'cuti & izin'], ['ot', 'lembur'], ['rb', 'reimburse'], ['central', 'ke pusat']].filter(([k]) => by(k)).map(([k, l]) => `<button onclick="F.inbox='${k === 'rb' || k === 'central' ? 'money' : k}';F.itab='wait';go('inbox')"><b>${by(k)}</b> ${l}</button>`).join('')}</div></div>
+      <div class="side2"><button class="go" onclick="openItem('${(oldest || q[0]).id}')">Mulai putuskan ${I('chr', 's')}</button>${oldest ? `<small>Terlama: ${P[oldest.who].name} · ${oldest.type.toLowerCase()} · ${oldest.age}</small>` : ''}</div></div>`
+    : calmHero('Antrean kosong', 'Semua pengajuan sudah diputuskan', `<button class="go" onclick="F.itab='hist';go('inbox')">Lihat riwayat</button>`);
+  const payCard = card('Payroll November', `<div class="steps"><div class="done"><b>Tarik data</b><small>Cut-off 25 Nov</small></div><div class="${D.payStage === 'prep' ? 'now' : 'done'}"><b>Hitung</b><small>18 / 18</small></div><div class="${D.payStage === 'done' ? 'done' : ''}"><b>Finalisasi</b><small>${D.payStage === 'done' ? 'Selesai' : 'Oleh Anda'}</small></div><div class="${D.payStage === 'done' ? 'done' : ''}"><b>Slip & rekap</b><small>25 Des</small></div></div>
+    <div class="kv" style="margin-top:14px"><span>Total gaji bersih November</span><b>${rp(payTotal())}</b></div><div class="kv"><span>Dibanding Oktober</span><b>naik 1,8%</b></div>`, { extra: D.payStage === 'prep' ? pill('wn', 'Perlu finalisasi') : pill('ok', 'Final'), link: ['Buka', "go('pay')"] });
+  return ph('Selamat pagi, Sari', 'Kamis, 26 November 2026 · Shift Reguler 08:00 – 17:00', btn('Unduh ringkasan', "toast('Ringkasan PDF diunduh')", '', 'dl') + btn('Tambah karyawan', 'addEmp()', 'p', 'plus'))
+    + hero + attStats(list)
+    + `<div class="grid g2">${card('Antrean keputusan', q.slice(0, 5).map(qRow).join('') || '<div class="emptyrow">Tidak ada yang menunggu.</div>', { ct: q.length, link: ['Buka semua', "F.itab='wait';go('inbox')"], cls: 'list' })}
+      ${card('Belum hadir hari ini', absentList(list), { ct: list.filter(isOff).length, link: ['Lihat kehadiran', "go('att')"], cls: 'list' })}</div>
+      <div class="grid g2">${card('Kehadiran 2 minggu', stackedChart([['Kam 12', 15, 1, 2], ['Jum 13', 14, 2, 2], ['Sen 16', 16, 1, 1], ['Sel 17', 13, 2, 3], ['Rab 18', 14, 1, 3], ['Kam 19', 16, 1, 1], ['Jum 20', 15, 2, 1], ['Sen 23', 16, 1, 1], ['Sel 24', 15, 2, 1], ['Rab 25', 14, 2, 2], ['Kam 26', 10, 3, 5, 1]], 18), { link: ['Rekap bulanan', "F.att='rekap';go('att')"] })}${payCard}</div>`;
+};
+
+/* ---- Beranda: R&D Leader ---- */
+PAGES['lead:home'] = () => {
+  const q = queue(), list = team();
+  const mine = D.items.filter(x => x.kind === 'central' && P[x.who].dept === 'Technology' && x.stage !== 'lead');
+  const hero = q.length ? `<div class="hero"><div><div class="k">${I('receipt', 's')}Pengajuan ke pusat menunggu Anda · langkah 1 dari 4</div>
+      <div class="big">${q.length}<small>pengajuan · ${jt(q.reduce((a, x) => a + x.amt, 0))}</small></div>
+      <div class="chips">${q.map(x => `<button onclick="openItem('${x.id}')">${x.title} · <b>${jt(x.amt)}</b></button>`).join('')}</div></div>
+      <div class="side2"><button class="go" onclick="openItem('${q[0].id}')">Tinjau ${I('chr', 's')}</button><small>Setelah Anda, diteruskan ke GM</small></div></div>`
+    : calmHero('Antrean kosong', 'Tidak ada pengajuan ke pusat yang menunggu');
+  return ph('Selamat pagi, Farhan', 'Kamis, 26 November 2026 · Tim Technology · 8 orang', btn('Ajukan ke pusat', "toast('Formulir pengajuan ke pusat dibuka')", 'p', 'plus'))
+    + hero + attStats(list)
+    + `<div class="grid g2">${card('Belum hadir hari ini', absentList(list), { ct: list.filter(isOff).length, link: ['Kehadiran tim', "go('att')"], cls: 'list' })}
+      ${card('Pengajuan tim yang sudah lewat Anda', mine.map(x => `<div class="row click" onclick="go('rb')">${kindTile(x)}<div class="t"><b>${x.title}</b><small>${P[x.who].name} · ${jt(x.amt)}</small></div>${pill(x.stage === 'done' ? (x.result === 'no' ? 'dg' : 'ok') : 'wn', x.stage === 'done' ? (x.result === 'no' ? 'Ditolak' : 'Selesai') : 'Di ' + SHORT[x.stage])}</div>`).join('') || '<div class="emptyrow">Belum ada.</div>', { ct: mine.length, link: ['Semua', "go('rb')"], cls: 'list' })}</div>
+      ${card('Cuti tim minggu ini', weekStrip(true), { ct: '23 – 27 Nov', link: ['Cuti tim', "go('leave')"] })}
+      <div class="note in">${I('eye', 's')}<div>Cuti, izin, dan lembur anggota tim diputuskan GM. Anda melihat statusnya di <button onclick="go('leave')">Cuti tim</button>.</div></div>`;
+};
+
+/* ---- Beranda: CEO ---- */
+PAGES['ceo:home'] = () => {
+  const q = queue();
+  const hero = q.length ? `<div class="hero"><div><div class="k">${I('receipt', 's')}Pengajuan ke pusat menunggu Anda · langkah 3 dari 4</div>
+      <div class="big">${jt(q.reduce((a, x) => a + x.amt, 0))}<small>${q.length} pengajuan · berikutnya Taiwan</small></div>
+      <div class="chips">${q.map(x => `<button onclick="openItem('${x.id}')">${x.title} · <b>${jt(x.amt)}</b></button>`).join('')}</div></div>
+      <div class="side2"><button class="go" onclick="openItem('${q[0].id}')">Tinjau ${I('chr', 's')}</button><small>Sudah disetujui Lead dan GM</small></div></div>`
+    : calmHero('Tidak ada yang menunggu', 'Semua pengajuan ke pusat sudah Anda putuskan');
+  return ph('Selamat pagi, Ahmad', 'Perseverance Technology Indonesia · Kamis, 26 November 2026', seg([['m', 'Bulan ini'], ['q', 'Kuartal'], ['y', 'Tahun']], F.ceoP || 'm', 'F:ceoP') + btn('Cetak', "toast('Ringkasan siap dicetak')", '', 'dl'))
+    + hero + stats([
+      ['Kehadiran rata-rata', '91%', 'Oktober 93% · <b>turun 2 poin</b>'],
+      ['Karyawan aktif', '18', 'Tidak ada yang masuk atau keluar'],
+      ['Biaya gaji November', jt(payTotal()), D.payStage === 'done' ? 'Final · slip terbit 25 Des' : 'Disiapkan Management'],
+      ['Lembur bulan ini', '34<small>jam</small>', 'Estimasi Rp 1,8 jt · 2 orang'],
+    ])
+    + `<div class="grid g2">${card('Kehadiran per minggu', stackedChart([['Minggu 1', 85, 7, 8], ['Minggu 2', 88, 5, 7], ['Minggu 3', 84, 8, 8], ['Minggu 4', 80, 10, 10, 1]], 100), { link: ['Laporan', "go('rep')"] })}
+      ${card('Orang per departemen', [['Technology', 8], ['Operational', 4], ['Marketing', 4], ['Management', 2]].map(([n, v]) => `<div class="hbar"><span>${n}</span><div class="tr"><i style="width:${v / 8 * 100}%"></i></div><b>${v} orang</b></div>`).join(''))}</div>
+      ${card('Posisi pengajuan ke pusat', centralPipeline('ceo'), { link: ['Semua pengajuan', "go('rb')"] })}`;
+};
+function setF(key, v) { F[key] = v; render(); }
+
+/* ---- Beranda: Taiwan Account ---- */
+PAGES['tw:home'] = () => {
+  const q = queue();
+  const hero = q.length ? `<div class="hero"><div><div class="k">${I('receipt', 's')}Pengajuan ke pusat menunggu Anda · langkah 4 dari 4</div>
+      <div class="big">${nt(q.reduce((a, x) => a + x.amt, 0))}<small>${q.length} pengajuan · ${jt(q.reduce((a, x) => a + x.amt, 0))}</small></div>
+      <div class="chips">${q.map(x => `<button onclick="openItem('${x.id}')">${x.title} · <b>${nt(x.amt)}</b></button>`).join('')}</div></div>
+      <div class="side2"><button class="go" onclick="openItem('${q[0].id}')">Tinjau ${I('chr', 's')}</button><small>Sudah disetujui Lead, GM, dan CEO</small></div></div>`
+    : calmHero('Tidak ada yang menunggu', 'Semua pengajuan ke pusat sudah Anda putuskan');
+  return ph('Selamat pagi, Chen Wei', 'Perseverance Technology Indonesia · Kamis, 26 November 2026', btn('Unduh ringkasan', "toast('Ringkasan PDF diunduh')", '', 'dl'))
+    + hero + stats([
+      ['Karyawan aktif', '18', '4 departemen'],
+      ['Kehadiran rata-rata', finalRekap().avg + '%', 'Oktober · final'],
+      ['Gaji bersih November', jt(payTotal()), nt(payTotal()) + ' · ' + (D.payStage === 'done' ? 'final' : 'disiapkan Management')],
+      ['Pengajuan ke pusat', D.items.filter(x => x.kind === 'central').length, 'Bulan ini, semua langkah'],
+    ])
+    + `<div class="grid g2">${card('Posisi pengajuan ke pusat', centralPipeline('taiwan'), { link: ['Semua pengajuan', "go('rb')"] })}
+      ${card('Gaji bersih per departemen', ['Technology', 'Management', 'Marketing', 'Operational'].map(d => { const v = Object.values(P).filter(p => p.dept === d).reduce((a, p) => a + net(p), 0); return `<div class="hbar"><span>${d}</span><div class="tr"><i style="width:${v / 90e6 * 100}%"></i></div><b>${jt(v)}</b></div>`; }).join(''), { link: ['Penggajian', "go('pay')"] })}</div>`;
+};
+
+/* ---- Karyawan membuka web: diarahkan ke aplikasi mobile ---- */
+PAGES['emp:home'] = () => `<div class="card" style="max-width:640px;margin:40px auto 0"><div class="b" style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:28px">
+    <span class="tile r" style="width:52px;height:52px">${I('phone')}</span>
+    <h1 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0">Gunakan aplikasi HRMS di ponsel Anda</h1>
+    <p style="margin:0;color:var(--mut);font-size:14px;line-height:1.55">Akun Anda terdaftar sebagai karyawan. Absensi, pengajuan cuti, lembur, reimburse, dan slip gaji ada di aplikasi mobile. Portal web hanya dipakai Admin perusahaan dan Management.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">${btn('Ke Akun saya', "go('account')")}${btn('Aplikasi mobile', "toast('Halaman unduh aplikasi dibuka')", '', 'phone')}${btn('Keluar', "toast('Keluar dari akun')", 'dg', 'out')}</div>
+  </div></div>`;
+
+/* ---- Beranda: Admin perusahaan ---- */
+PAGES['admin:home'] = () => {
+  const c = todayCounts(team()), running = D.items.filter(x => !['done', 'taiwan'].includes(x.stage)).length;
+  const checks = [['Lokasi kantor & radius absen', 'Kantor Pusat · 100 m', 1], ['Jam kerja', 'Shift Reguler 08:00 – 17:00', 1], ['Kuota cuti 2026', '12 hari · 18 karyawan', 1], ['Hari libur 2026', '20 hari dari SKB 3 menteri', 1], ['Akun login', '20 akun aktif · 2 belum verifikasi 2 langkah', 0, 'Lihat', "go('users')"],['Alur persetujuan', 'Lokal: GM · ke pusat: 4 langkah', 1], ['Pendaftaran wajah', '1 karyawan belum daftar: Ahmad Habibi', 0, 'Ingatkan', "toast('Pengingat dikirim ke Ahmad Habibi')"], ['NPWP perusahaan', 'Wajib untuk bukti potong PPh21', 0, 'Isi', "go('settings')"]];
+  return ph('Selamat pagi', 'Perseverance Technology Indonesia · 18 karyawan aktif', btn('Pengaturan', "go('settings')", '', 'gear') + btn('Undang pengguna', "toast('Formulir undangan dibuka')", 'p', 'plus'))
+    + `<div class="grid g2">
+    ${card('Persiapan sistem', `<div class="prog"><i style="width:63%"></i></div><div style="margin-top:6px">${checks.map(([t, s, d, a, on]) => `<div class="check ${d ? 'done' : ''}"><span class="cb ${d ? 'd' : ''}">${d ? I('check', 's') : ''}</span><div class="t"><b>${t}</b><small>${s}</small></div>${a ? btn(a, on, 'sm') : ''}</div>`).join('')}</div>`, { ct: '5 dari 8 selesai' })}
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      ${stats([['Hadir hari ini', `${c.ok + c.late}<small>/ 18</small>`, `${c.late} terlambat · ${c.none} belum absen`], ['Pengajuan berjalan', running, 'Diputuskan GM, Lead, dan CEO']], 'c2')}
+      ${card('Aktivitas terbaru', [['g', 'check', 'Sari menyetujui cuti Valleryan', '25 – 27 Nov · 3 hari kerja', '08:22'], ['', 'user', 'Sari menambah Nurul Hidayah', 'Akun login terkirim ke email Nurul', 'Kemarin'], ['b', 'scan', 'Sari mendaftarkan wajah Dimas Pratama', 'Kemiripan 0,82', 'Kemarin'], ['', 'gear', 'Anda mengubah radius kantor', '80 m → 100 m', '24 Nov'], ['', 'shield', 'Anda mengaktifkan verifikasi 2 langkah', 'Wajib untuk Management dan CEO', '24 Nov']].map(([k, ic, t, s, a]) => `<div class="row"><span class="tile ${k}">${I(ic, 's')}</span><div class="t"><b>${t}</b><small>${s}</small></div><span class="ag">${a}</span></div>`).join(''), { link: ['Audit trail', "toast('Audit trail perusahaan dibuka')"], cls: 'list' })}
+    </div></div>`;
+};
+function addEmp() { openModal(`<h3>Tambah karyawan</h3><p>Isi formulir untuk satu orang, atau unggah Excel untuk banyak karyawan sekaligus.</p><div class="acts">${btn('Unggah Excel', "closeModal();toast('Template import diunduh')")}${btn('Isi formulir', "closeModal();toast('Formulir karyawan baru dibuka')", 'p')}</div>`); }
+
+/* ---- Beranda: Super admin ---- */
+PAGES['super:home'] = () => ph('Platform', '3 tenant · 22 pengguna', seg([['7', '7 hari'], ['30', '30 hari'], ['12', '12 bulan']], F.sp || '30', 'F:sp') + btn('Tambah tenant', "toast('Wizard tenant baru dibuka')", 'p', 'plus'))
+  + `<div class="note ok">${I('check', 's')}<div><b>Semua layanan normal.</b> Web, API mobile, pengenalan wajah, notifikasi push. Diperiksa 08:20. <button onclick="go('status')">Status layanan</button></div></div>`
+  + stats([['Tenant aktif', '2', '1 masa percobaan'], ['Pengguna aktif 30 hari', '19<small>/ 22</small>', 'Web 4 · mobile 17'], ['Absen tercatat', '412', '30 hari terakhir'], ['Mendekati kuota', '0', 'Ambang 80% kursi']])
+  + tenantTable();
+const TENANTS = [
+  ['PT', 'r', 'Perseverance Technology Indonesia', 'Sejak Mar 2023', 'pti.co.id', 'Internal', 18, 1000, '398 absen · 31 pengajuan', 'ok', 'Aktif'],
+  ['AT', 'b', 'Aranus Technology', 'Sejak Agu 2026', 'aranustech.co.id', 'Bisnis', 4, 10, '14 absen · 2 pengajuan', 'ok', 'Aktif'],
+  ['MS', 'w', 'Maju Sejahtera', 'Daftar 20 Nov', 'majusejahtera.id', 'Percobaan · sisa 24 hari', 0, 25, 'Belum ada', 'wn', 'Percobaan'],
+];
+function tenantTable() {
+  const f = F.ten || 'all';
+  const rows = TENANTS.filter(t => f === 'all' || (f === 'ok' ? t[10] === 'Aktif' : t[10] === 'Percobaan')).map(t => `<tr><td><div class="who"><span class="tile ${t[1]}" style="width:32px;height:32px">${t[0]}</span><div><b>${t[2]}</b><small>${t[3]}</small></div></div></td><td>${t[4]}</td><td>${t[5]}</td><td><div style="display:flex;align-items:center;gap:10px"><div class="prog" style="width:90px"><i style="width:${Math.max(t[6] / t[7] * 100, 1)}%;background:var(--ink)"></i></div>${t[6]} / ${t[7].toLocaleString('id-ID')}</div></td><td class="${t[6] ? '' : 'mut'}">${t[8]}</td><td>${pill(t[9], t[10])}</td><td class="act">${t[10] === 'Percobaan' ? btn('Hubungi', "toast('Email ke admin Maju Sejahtera')", 'sm') : more}</td></tr>`);
+  return `<div class="card"><div class="fbar">${seg([['all', 'Semua', 3], ['ok', 'Aktif', 2], ['trial', 'Percobaan', 1]], f, 'F:ten')}<span class="inp w ml">${I('search', 's')}Cari tenant atau domain</span></div>${table(['Perusahaan', 'Domain email', 'Paket', 'Kursi', 'Aktivitas 30 hari', 'Status', ['', 'act']], rows)}</div>`;
+}
+
+/* ---- Persetujuan ---- */
+PAGES.inbox = () => {
+  const me = ROLES[R].approver;
+  if (!me) return '';
+  const tab = F.itab || 'wait';
+  const all = queue();
+  let q = all;
+  const kinds = R === 'gm' ? [['all', 'Semua', all.length], ['leave', 'Cuti & izin', all.filter(x => x.kind === 'leave').length], ['ot', 'Lembur', all.filter(x => x.kind === 'ot').length], ['money', 'Uang', all.filter(x => x.kind === 'rb' || x.kind === 'central').length]] : null;
+  const fk = F.inbox || 'all';
+  if (kinds && fk !== 'all') q = q.filter(x => fk === 'money' ? ['rb', 'central'].includes(x.kind) : x.kind === fk);
+  const hist = D.history.filter(x => x.by === R).concat(R === 'gm' ? [{ kind: 'leave', type: 'Cuti tahunan', who: 'val', dates: '25 – 27 Nov', dur: '3 hari kerja', result: 'ok', decided: '20 Nov 09:00' }, { kind: 'central', title: 'Monitor 27 inci', who: 'nur', amt: 3400000, cat: 'Peralatan', result: 'ok', decided: '18 Nov 10:15' }] : R === 'ceo' ? [{ kind: 'central', title: 'Monitor 27 inci', who: 'nur', amt: 3400000, cat: 'Peralatan', result: 'ok', decided: '23 Nov 14:02' }] : [{ kind: 'central', title: 'Lisensi CAD 5 kursi, 1 tahun', who: 'riz', amt: 6200000, cat: 'Perangkat lunak', result: 'ok', decided: '22 Nov 11:30' }, { kind: 'central', title: 'Monitor 27 inci', who: 'nur', amt: 3400000, cat: 'Peralatan', result: 'ok', decided: '17 Nov 16:45' }]);
+  const sub = { gm: 'cuti, izin, lembur, reimburse, dan langkah 2 pengajuan ke pusat', lead: 'langkah 1 dari 4 pengajuan ke pusat tim Technology', ceo: 'langkah 3 dari 4 pengajuan ke pusat', tw: 'langkah 4 dari 4 pengajuan ke pusat' }[R];
+  const head = ph('Persetujuan', `${all.length} menunggu Anda · ${sub}`, seg([['wait', 'Menunggu', all.length], ['hist', 'Riwayat', hist.length]], tab, 'F:itab'));
+  if (tab === 'hist') {
+    return head + `<div class="card">${table(['Pengajuan', 'Pengaju', ['Nilai / durasi', 'r'], 'Keputusan Anda', 'Waktu'], hist.map(x => `<tr><td><b>${x.kind === 'central' || x.kind === 'rb' ? x.title : x.type}</b><span class="sub">${x.kind === 'central' ? 'Ke pusat · ' + x.cat : x.dates}</span></td><td>${who(P[x.who])}</td><td class="r">${x.amt ? rp(x.amt) : x.dur}</td><td>${x.result === 'no' ? pill('dg', 'Ditolak') + `<span class="sub">${x.why}</span>` : pill('ok', x.kind === 'central' ? 'Disetujui & diteruskan' : 'Disetujui')}</td><td class="mut">${x.decided}</td></tr>`))}</div>`;
+  }
+  if (!q.find(x => x.id === SEL.inbox)) SEL.inbox = q[0] && q[0].id;
+  const it = q.find(x => x.id === SEL.inbox);
+  const items = q.map(x => {
+    const p = P[x.who];
+    const l2 = x.kind === 'central' ? `${p.name} · ${x.cat} · ${jt(x.amt)}` : x.kind === 'rb' ? `Reimburse · ${x.title} · ${rp(x.amt)}` : `${x.type} · ${x.dates} · ${x.dur}`;
+    const tags = [x.old ? pill('dg', 'Lewat 2 hari') : '', x.warn ? pill('wn', x.warn) : '', x.kind === 'central' && x.stage !== 'lead' ? pill('ok', `Lolos ${ORDER.slice(0, ORDER.indexOf(x.stage)).map(s => SHORT[s]).join(', ')}`) : ''].join('');
+    return `<button class="qitem ${x.id === SEL.inbox ? 'on' : ''}" onclick="SEL.inbox='${x.id}';render()">${av(p)}<div class="t"><div class="l1"><b>${x.kind === 'central' ? x.title : p.name}</b><span>${x.age}</span></div><div class="l2">${l2}</div>${tags ? `<div class="l3">${tags}</div>` : ''}</div></button>`;
+  }).join('');
+  return head + `<div class="split">
+    <div class="card qlist">${kinds ? `<div style="padding:12px 14px;border-bottom:1px solid var(--ln)">${seg(kinds, fk, 'F:inbox')}</div>` : ''}<div class="qscroll">${items || `<div class="blank">${I('check')}<b>Kosong</b>Tidak ada pengajuan di kategori ini.</div>`}</div></div>
+    <div class="card detail">${it ? detail(it) : `<div class="blank">${I('check')}<b>Semua sudah diputuskan</b>Pengajuan baru akan muncul di sini.</div>`}</div></div>`;
+};
+function detail(it) {
+  const p = P[it.who];
+  if (it.kind === 'central') {
+    const idx = ORDER.indexOf(it.stage), nx = ORDER[idx + 1];
+    const steps = ORDER.map((s, i) => {
+      const [label, pk] = STAGES[s], name = pk ? P[pk].name : 'Chen Wei';
+      if (i < idx) { const n = it.notes[s] || ['', '']; return `<div><i class="d">${I('check', 's')}</i><span><b>${label}</b><small>${name} · ${n[1] ? `"${n[1]}"` : 'disetujui tanpa catatan'}</small></span><em>${n[0]}</em></div>`; }
+      if (i === idx) return `<div><i class="n">${i + 1}</i><span><b>${label}</b><small>${name} · Anda</small></span><em>sekarang</em></div>`;
+      return `<div><i>${i + 1}</i><span><b>${label}</b><small>${name}</small></span><em>berikutnya</em></div>`;
+    }).join('');
+    return `<div class="dhead">${av(p, 1)}<div style="flex:1;min-width:0"><div class="tt">${it.title}</div><div class="st">RB-2611-${it.id.slice(1).padStart(3, '0')} · ${p.name} · ${p.dept} · diajukan ${it.sub}</div></div>${pill('wn', `Menunggu Anda · langkah ${idx + 1} dari 4`)}</div>
+      <div class="dbody">
+        <div class="dl"><div><small>Total</small><b>${rp(it.amt)}</b><div class="dual">${nt(it.amt)} · kurs Rp 505</div></div><div><small>Kategori</small><b>${it.cat}</b></div><div><small>Dibutuhkan</small><b>${it.need}</b></div></div>
+        <div><div class="lbl2">Tujuan</div><div style="font-size:14px;line-height:1.55">${it.reason}</div></div>
+        <div><div class="lbl2">Alur persetujuan</div><div class="tl">${steps}</div></div>
+        <div>${btn(it.att, "toast('Lampiran dibuka')", 'sm', 'clip')}</div>
+      </div>
+      <div class="foot"><span class="hint">${nx ? `Setelah Anda setujui, diteruskan ke ${STAGES[nx][0]}.` : 'Langkah terakhir. Setelah disetujui, pengajuan selesai dan pengaju diberi tahu.'}</span><span class="ml"></span>${btn('Tolak…', `askReject('${it.id}')`)}${btn(nx ? 'Setujui & teruskan' : 'Setujui', `approve('${it.id}')`, 'p', 'check')}</div>`;
+  }
+  const facts = it.kind === 'leave'
+    ? [['Tanggal', it.dates], [it.type === 'Izin terlambat' ? 'Perkiraan tiba' : 'Durasi', it.dur], ['Saldo cuti tahunan', it.saldo], ['Rekan tidak masuk di tanggal sama', it.who === 'dim' ? 'Tidak ada' : it.dates.includes('27') ? 'Valleryan (cuti)' : 'Tidak ada'], ['Izin & sakit tahun ini', it.who === 'fau' ? '2 kali · 3 hari' : '1 kali · 1 hari'], ['Lampiran', it.att ? `<span style="color:var(--prt)">${it.att}</span>` : 'Tidak ada']]
+    : it.kind === 'ot' ? [['Tanggal & jam', it.dates], ['Durasi', it.dur], ['Total lembur bulan ini', it.saldo], ['Jenis hari', 'Hari libur · tarif 2×'], ['Estimasi upah lembur', it.who === 'rin' ? rp(458000) : rp(267000)], ['Absen hari itu', it.who === 'rin' ? 'Masuk 08:57 · pulang 15:06' : 'Masuk 08:55 · pulang 11:41']]
+      : [['Tanggal belanja', it.dates], ['Nominal', rp(it.amt)], ['Kategori', it.title.includes('Taksi') ? 'Transportasi' : 'Perjalanan dinas'], ['Bukti', `<span style="color:var(--prt)">${it.att}</span>`], ['Reimburse tahun ini', it.who === 'put' ? rp(1240000) : rp(2960000)], ['Dibayar bersama', 'Gaji Desember']];
+  return `<div class="dhead">${av(p, 1)}<div style="flex:1;min-width:0"><div class="tt">${it.kind === 'rb' ? it.title : it.type} · ${it.dur}</div><div class="st">${p.name} · ${p.pos} · ${p.dept} · diajukan ${it.sub}</div></div>${pill('wn', 'Menunggu Anda')}</div>
+    <div class="dbody">
+      ${it.warn ? `<div class="note">${I('alert', 's')}<div><b>${it.warn}.</b> Bila disetujui, total lembur ${p.name} bulan ini ${it.saldo}.</div></div>` : ''}
+      <div class="dl">${facts.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+      <div><div class="lbl2">Alasan</div><div style="font-size:14px;line-height:1.55">${it.reason}</div></div>
+      <div><div class="lbl2">Alur persetujuan</div><div class="tl"><div><i class="d">${I('check', 's')}</i><span><b>Diajukan</b><small>${p.name}</small></span><em>${it.sub}</em></div><div><i class="n">2</i><span><b>General Manager</b><small>Sari Oktavia · Anda · satu langkah, langsung final</small></span><em>sekarang</em></div></div></div>
+    </div>
+    <div class="foot"><span class="hint">Tekan <b>A</b> setujui · <b>R</b> tolak · <b>J/K</b> pindah</span><span class="ml"></span>${btn('Tolak…', `askReject('${it.id}')`)}${btn('Setujui', `approve('${it.id}')`, 'p', 'check')}</div>`;
+}
+
+/* ---- Kehadiran ---- */
+PAGES.att = () => {
+  const list = team(), mode = F.att || 'day', isLead = R === 'lead';
+  const head = ph(isLead ? 'Kehadiran tim' : 'Kehadiran', isLead ? 'Tim Technology · Kamis, 26 November 2026' : 'Kamis, 26 November 2026 · Shift Reguler 08:00 – 17:00',
+    seg([['day', 'Harian'], ['rekap', 'Rekap bulanan']].concat(R === 'admin' || R === 'gm' ? [['kor', 'Koreksi', 1]] : []), mode, 'F:att') + btn('Ekspor', "toast('Ekspor Excel diunduh')", '', 'dl'));
+  if (mode === 'rekap') return head + rekap(list);
+  if (mode === 'kor') return head + `<div class="card">${table(['Karyawan', 'Tanggal', 'Diminta', 'Alasan', 'Status', ['', 'act']], [`<tr><td>${who(P.bag)}</td><td>Rab 25 Nov</td><td>Absen pulang 17:05</td><td class="mut">Lupa absen pulang, HP mati</td><td>${pill('wn', 'Menunggu · GM')}</td><td class="act">${R === 'gm' ? btn('Setujui', "toast('Koreksi absen Bagas disetujui')", 'sm p') : more}</td></tr>`])}</div>`;
+  const c = todayCounts(list), n = list.length, fk = F.attf || 'all';
+  const match = p => { const s = TODAY[p.k][0]; return fk === 'all' || (fk === 'late' && s === 'late') || (fk === 'off' && ['cuti', 'sakit', 'izin'].includes(s)) || (fk === 'none' && s === 'none') || (fk === 'rev' && TODAY[p.k][5]); };
+  const order = { late: 0, none: 1, ok: 2, cuti: 3, sakit: 3, izin: 3 };
+  const rows = list.filter(match).sort((a, b) => order[TODAY[a.k][0]] - order[TODAY[b.k][0]]).map(p => {
+    const [s, tin, dist, late, note, rev] = TODAY[p.k];
+    const pl = s === 'late' ? pill('wn', `Terlambat ${late} mnt`) : pill(ST[s][0], ST[s][1]);
+    const loc = tin ? (rev ? `<span style="color:var(--dg);font-weight:600">Luar radius · ${dist} m</span>` : `Kantor · ${dist} m`) : '<span class="mut">—</span>';
+    const tail = rev && !isLead ? btn('Tinjau', `toast('Absen ${p.name} ditandai sah: tugas ke gudang')`, 'sm') : s === 'none' ? btn('Ingatkan', `toast('Pengingat dikirim ke ${p.name}')`, 'sm') : `<span class="mut">${note || ''}</span>`;
+    return `<tr class="${rev ? 'hl' : ''}"><td>${who(p)}</td><td>${pl}</td><td>${tin || '<span class="mut">—</span>'}</td><td class="mut">—</td><td>${loc}</td><td>${tin ? I('smile', 's') + ' ' + I('pin', 's') : '<span class="mut">—</span>'}</td><td>${tail}</td><td class="act">${more}</td></tr>`;
+  });
+  const chips = [['all', 'Semua', n], ['late', 'Terlambat', c.late], ['off', 'Cuti, sakit, izin', c.off], ['none', 'Belum absen', c.none], ['rev', 'Perlu ditinjau', list.filter(p => TODAY[p.k][5]).length]].filter(x => x[0] === 'all' || x[2]);
+  return head + `<div class="card"><div class="b">
+      <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:26px;font-weight:800;letter-spacing:-.03em">${c.ok + c.late}<small style="font-size:14px;color:var(--fnt);font-weight:600"> / ${n} hadir</small></span><span style="font-size:13px;color:var(--mut)">${Math.round((c.ok + c.late) / n * 100)}% · rata-rata minggu ini 89%</span></div>
+      <div class="comp"><i style="flex:${c.ok};background:var(--bar-ok)"></i><i style="flex:${c.late};background:var(--bar-wn)"></i><i style="flex:${c.off};background:var(--in)"></i><i style="flex:${c.none};background:var(--dg)"></i></div>
+      <div class="legend"><span><i style="background:var(--bar-ok)"></i>Tepat waktu <b>${c.ok}</b></span><span><i style="background:var(--bar-wn)"></i>Terlambat <b>${c.late}</b></span><span><i style="background:var(--in)"></i>Cuti, sakit, izin <b>${c.off}</b></span><span><i style="background:var(--dg)"></i>Belum absen <b>${c.none}</b></span></div>
+    </div></div>
+    <div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari nama atau NIK</span><span class="inp">${I('cal', 's')}<b>26 Nov 2026</b></span>${isLead ? '' : `<span class="inp">Semua departemen ${I('chd', 's')}</span>`}
+      ${chips.map(([k, l, v]) => `<button class="fchip ${fk === k ? 'on' : ''}" onclick="setF('attf','${k}')">${l} ${v}</button>`).join('')}</div>
+      ${table(['Karyawan', 'Status', 'Masuk', 'Pulang', 'Lokasi', 'Bukti', 'Catatan', ['', 'act']], rows)}</div>`;
+};
+/* ---- Kehadiran untuk Taiwan: hanya rekap bulanan yang sudah dikunci (final) ---- */
+const FINAL_MONTHS = [['2026-10', 'Oktober 2026', 22, 'Dikunci Sari Oktavia · 3 Nov 2026'], ['2026-09', 'September 2026', 21, 'Dikunci Sari Oktavia · 2 Okt 2026']];
+function finalRekap(key) {
+  const [, label, days, lockedBy] = FINAL_MONTHS.find(x => x[0] === key) || FINAL_MONTHS[0], oct = key !== '2026-09';
+  const list = Object.values(P);
+  const data = list.map((p, i) => {
+    const cuti = (i * 7 + (oct ? 1 : 3)) % 9 === 0 ? 2 : (i + (oct ? 0 : 2)) % 6 === 0 ? 1 : 0;
+    const sick = (i + (oct ? 3 : 1)) % 7 === 0 ? 1 : 0, alpa = (i + (oct ? 4 : 0)) % 13 === 0 ? 1 : 0;
+    const late = (i * 3 + (oct ? 1 : 2)) % 5, hadir = days - cuti - sick - alpa;
+    return { p, cuti, sick, alpa, late, hadir, pct: Math.round(hadir / days * 100) };
+  });
+  const sum = k => data.reduce((a, x) => a + x[k], 0);
+  return { key: oct ? '2026-10' : '2026-09', label, days, lockedBy, data, sum, avg: Math.round(sum('hadir') / (days * list.length) * 100) };
+}
+PAGES['tw:att'] = () => {
+  const { key, label, days, lockedBy, data, sum, avg } = finalRekap(F.twm), list = Object.values(P);
+  const dash = v => v || '<span class="mut">—</span>';
+  const depts = ['Technology', 'Operational', 'Marketing', 'Management'].map(d => { const xs = data.filter(x => x.p.dept === d); return [d, Math.round(xs.reduce((a, x) => a + x.hadir, 0) / (days * xs.length) * 100)]; });
+  return ph('Kehadiran', `Rekap final ${label} · ${days} hari kerja`, pill('in', 'Baca saja') + seg(FINAL_MONTHS.map(x => [x[0], x[1].split(' ')[0]]), key, 'F:twm'))
+    + `<div class="note">${I('eye', 's')}<div><b>Hanya bulan yang sudah dikunci Management.</b> ${lockedBy}. November 2026 masih berjalan dan muncul di sini setelah dikunci.</div></div>`
+    + stats([['Kehadiran rata-rata', avg + '%', label], ['Terlambat', sum('late') + '<small>kali</small>', 'Seluruh karyawan'], ['Cuti, sakit, izin', sum('cuti') + sum('sick') + '<small>hari</small>', 'Disetujui Management'], ['Alpa', sum('alpa') + '<small>hari</small>', 'Tanpa keterangan']])
+    + card('Kehadiran per departemen', depts.map(([d, v]) => `<div class="hbar"><span>${d}</span><div class="tr"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join(''))
+    + `<div class="card">${table(['Karyawan', ['Hadir', 'r'], ['Terlambat', 'r'], ['Cuti', 'r'], ['Sakit / izin', 'r'], ['Alpa', 'r'], ['Kehadiran', 'r']], data.map(x => `<tr><td>${who(x.p)}</td><td class="r">${x.hadir}</td><td class="r">${dash(x.late)}</td><td class="r">${dash(x.cuti)}</td><td class="r">${dash(x.sick)}</td><td class="r">${dash(x.alpa)}</td><td class="r"><b>${x.pct}%</b></td></tr>`), { h: 520 })}</div>`;
+};
+function rekap(list) {
+  const rows = list.map((p, i) => {
+    const s = TODAY[p.k][0], cuti = p.k === 'val' ? 3 : p.k === 'har' ? 2 : 0, sick = ['sakit', 'izin'].includes(s) ? 1 : 0, alpa = p.k === 'ahm' ? 1 : 0;
+    const hadir = 18 - cuti - sick - alpa - (s === 'none' ? 1 : 0), late = s === 'late' ? 2 + (i % 2) : i % 5 === 0 ? 1 : 0;
+    const dash = v => v || '<span class="mut">—</span>';
+    return `<tr><td>${who(p)}</td><td class="r">${hadir}</td><td class="r">${dash(late)}</td><td class="r">${dash(cuti)}</td><td class="r">${dash(sick)}</td><td class="r">${dash(alpa)}</td><td class="r"><b>${Math.round(hadir / 18 * 100)}%</b></td></tr>`;
+  });
+  return `<div class="note in">${I('eye', 's')}<div><b>1 – 26 November · 18 hari kerja sudah lewat.</b> Hari setelah hari ini tidak dihitung, jadi alpa hanya berisi hari yang benar-benar terlewat.</div></div>
+    <div class="card">${table(['Karyawan', ['Hadir', 'r'], ['Terlambat', 'r'], ['Cuti', 'r'], ['Sakit / izin', 'r'], ['Alpa', 'r'], ['Kehadiran', 'r']], rows, { h: 520 })}</div>`;
+}
+
+/* ---- Cuti & izin ---- */
+PAGES.leave = () => {
+  const isLead = R === 'lead', canDecide = R === 'gm', tab = F.lt || 'wait';
+  const inTeam = x => !isLead || P[x.who].dept === 'Technology';
+  const pend = D.items.filter(x => x.kind === 'leave' && x.stage === 'gm' && inTeam(x));
+  const done = D.history.filter(x => x.kind === 'leave').map(x => ({ ...x, res: x.result })).concat([
+    { who: 'val', type: 'Cuti tahunan', dates: '25 – 27 Nov', dur: '3 hari kerja', saldo: '12 → 9 hari', res: 'ok' },
+    { who: 'mar', type: 'Sakit', dates: 'Kam 26 Nov', dur: '1 hari kerja', res: 'ok' },
+    { who: 'fau', type: 'Izin', dates: 'Kam 26 Nov', dur: '1 hari kerja', res: 'ok' },
+    { who: 'har', type: 'Cuti tahunan', dates: '17 – 18 Nov', dur: '2 hari kerja', saldo: '12 → 10 hari', res: 'ok' },
+    { who: 'har', type: 'Sakit', dates: 'Rab 9 Sep', dur: '1 hari kerja', res: 'no', why: 'Surat dokter belum ada' },
+  ]).filter(inTeam);
+  const row = (x, st, act) => `<tr><td>${who(P[x.who])}</td><td>${x.type}</td><td>${x.dates}</td><td class="r"><b>${x.dur}</b></td><td>${x.saldo && x.saldo.includes('→') ? x.saldo : '<span class="mut">—</span>'}</td><td>${st}</td><td class="act">${act}</td></tr>`;
+  const rowsP = pend.map(x => row(x, pill('wn', 'Menunggu · GM'), canDecide ? btn('Putuskan', `openItem('${x.id}')`, 'sm p') : btn('Lihat', "toast('Detail pengajuan dibuka')", 'sm')));
+  const rowsD = done.filter(x => tab === 'all' || (tab === 'ok' ? x.res === 'ok' : x.res === 'no')).map(x => row(x, x.res === 'ok' ? pill('ok', 'Disetujui') : pill('dg', 'Ditolak') + `<span class="sub">${x.why}</span>`, btn('Lihat', "toast('Detail pengajuan dibuka')", 'sm')));
+  const acts = R === 'gm' ? btn('Kuota cuti', "setF('lt','quota')") + btn('Ajukan atas nama', "toast('Formulir pengajuan atas nama karyawan dibuka')", 'p', 'plus') : '';
+  const head = ph(isLead ? 'Cuti tim' : 'Cuti & izin', isLead ? 'Tim Technology · diputuskan GM, Anda melihat statusnya' : `November 2026 · ${pend.length} menunggu`, acts);
+  if (tab === 'quota') return head + quotaTable();
+  return head + card('Minggu ini', weekStrip(isLead), { ct: '23 – 27 Nov', link: ['Kalender bulan ini', "toast('Kalender bulan penuh dibuka')"] })
+    + `<div class="card"><div class="fbar">${seg([['wait', 'Menunggu', pend.length], ['ok', 'Disetujui', done.filter(x => x.res === 'ok').length], ['no', 'Ditolak', done.filter(x => x.res === 'no').length], ['all', 'Semua', done.length]], tab === 'wait' || tab === 'ok' || tab === 'no' || tab === 'all' ? tab : 'wait', 'F:lt')}<span class="inp w ml">${I('search', 's')}Cari nama</span><span class="inp">Semua jenis ${I('chd', 's')}</span></div>
+    ${table(['Karyawan', 'Jenis', 'Tanggal', ['Durasi', 'r'], 'Saldo', 'Status', ['', 'act']], tab === 'wait' ? rowsP : rowsD)}</div>`;
+};
+function quotaTable() {
+  const rows = team().map(p => { const used = p.k === 'val' ? 3 : p.k === 'har' ? 2 : p.k === 'nur' ? 1 : 0, pend = p.k === 'dim' ? 2 : p.k === 'put' ? 1 : 0, carry = p.k === 'sar' ? 2 : 0; return `<tr><td>${who(p)}</td><td class="r">12</td><td class="r">${carry || '<span class="mut">—</span>'}</td><td class="r">${used || '<span class="mut">—</span>'}</td><td class="r">${pend || '<span class="mut">—</span>'}</td><td class="r"><b>${12 + carry - used} hari</b></td><td class="act">${R === 'admin' ? btn('Sesuaikan', `toast('Penyesuaian kuota ${p.name}')`, 'sm') : ''}</td></tr>`; });
+  return `<div class="note in">${I('cal', 's')}<div>Kuota 2026: 12 hari per karyawan · sisa hangus 31 Maret 2027 · carry-over maksimal 6 hari. <button onclick="setF('lt','wait')">Kembali ke pengajuan</button></div></div><div class="card">${table(['Karyawan', ['Kuota', 'r'], ['Carry-over', 'r'], ['Terpakai', 'r'], ['Menunggu', 'r'], ['Sisa', 'r'], ['', 'act']], rows, { h: 540 })}</div>`;
+}
+
+/* ---- Lembur ---- */
+PAGES.ot = () => {
+  const pend = D.items.filter(x => x.kind === 'ot' && x.stage === 'gm');
+  const rows = pend.map(x => `<tr><td>${who(P[x.who])}</td><td>${x.dates}</td><td class="r"><b>${x.dur}</b></td><td>${x.saldo}</td><td>${pill('wn', 'Menunggu · GM')}</td><td class="act">${R === 'gm' ? btn('Putuskan', `openItem('${x.id}')`, 'sm p') : more}</td></tr>`)
+    .concat([`<tr><td>${who(P.rin)}</td><td>Sab 14 Nov · 08:00 – 20:00</td><td class="r"><b>12 jam</b></td><td>32 / 40 jam</td><td>${pill('ok', 'Disetujui')}</td><td class="act">${more}</td></tr>`, `<tr><td>${who(P.har)}</td><td>Sab 7 Nov · 17:00 – 19:00</td><td class="r"><b>2 jam</b></td><td>2 / 40 jam</td><td>${pill('ok', 'Disetujui')}</td><td class="act">${more}</td></tr>`]);
+  return ph('Lembur', 'November 2026 · batas 40 jam per orang per bulan', btn('Ekspor', "toast('Ekspor Excel diunduh')", '', 'dl'))
+    + stats([['Total jam disetujui', '34 <small>jam</small>', '2 orang lembur bulan ini'], ['Estimasi biaya', jt(1810000), 'Dibayar bersama gaji Desember'], ['Menunggu', pend.length, 'Diputuskan GM'], ['Mendekati batas', '1 <small>orang</small>', 'Rina Hapsari · 38 / 40 jam']])
+    + `<div class="grid g2"><div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari nama</span></div>${table(['Karyawan', 'Tanggal', ['Durasi', 'r'], 'Total bulan ini', 'Status', ['', 'act']], rows)}</div>
+      ${card('Jam lembur per orang', [['Rina Hapsari', 38], ['Haryanto', 4.5]].map(([n, v]) => `<div class="hbar"><span>${n}</span><div class="tr"><i style="width:${v / 40 * 100}%;background:${v > 36 ? 'var(--bar-wn)' : 'var(--ink)'}"></i></div><b>${String(v).replace('.', ',')} / 40 jam</b></div>`).join('') + '<div class="legend">Termasuk yang menunggu persetujuan.</div>')}</div>`;
+};
+
+/* ---- Karyawan ---- */
+PAGES.emp = () => {
+  const list = team(), edit = R === 'gm', tab = F.et || 'all';
+  const depts = [...new Set(list.map(p => p.dept))];
+  const rows = list.filter(p => tab === 'all' || p.dept === tab).map(p => {
+    const boss = p.k === 'ahm' ? '<span class="mut">—</span>' : p.dept === 'Technology' && p.k !== 'far' ? 'Farhan Suryadicka' : p.k === 'sar' || p.k === 'far' ? (p.k === 'sar' ? 'Ahmad Habibi' : 'Sari Oktavia') : 'Sari Oktavia';
+    return `<tr><td>${who(p, p.email)}</td><td class="mut">${p.nik}</td><td>${p.dept}<span class="sub">${p.pos}</span></td><td>${boss}</td><td>Tetap</td><td>${p.k === 'ahm' ? pill('wn', 'Belum daftar') : pill('ok', 'Terdaftar')}</td><td class="act">${edit ? more : btn('Profil', `toast('Profil ${p.name}')`, 'sm')}</td></tr>`;
+  });
+  const acts = btn('Ekspor', "toast('Ekspor Excel diunduh')", '', 'dl') + (edit ? btn('Tambah karyawan', 'addEmp()', 'p', 'plus') : '');
+  return ph(R === 'lead' ? 'Anggota tim' : 'Karyawan', R === 'lead' ? 'Tim Technology · 8 orang' : `18 aktif${edit ? ' · 1 belum daftar wajah' : ' · pantau saja'}`, acts)
+    + `<div class="card"><div class="fbar">${edit ? seg([['act', 'Aktif', 18], ['res', 'Resign', 0]], 'act', 'noop') : ''}<span class="inp w">${I('search', 's')}Cari nama, NIK, email</span>
+      ${depts.length > 1 ? [['all', 'Semua']].concat(depts.map(d => [d, d])).map(([k, l]) => `<button class="fchip ${tab === k ? 'on' : ''}" onclick="setF('et','${k}')">${l}${k !== 'all' ? ' ' + list.filter(p => p.dept === k).length : ''}</button>`).join('') : ''}
+      ${edit ? `<button class="fchip ml" style="color:var(--wn);border-color:var(--wn)" onclick="go('face')">${I('scan', 's')}Belum daftar wajah 1</button>` : ''}</div>
+      ${table(['Karyawan', 'NIK', 'Departemen · jabatan', 'Atasan', 'Status kerja', 'Wajah', ['', 'act']], rows, { h: 560 })}</div>`;
+};
+function noop() { toast('Tidak ada karyawan resign di data contoh ini'); }
+
+/* ---- Pendaftaran wajah ---- */
+PAGES.face = () => ph('Pendaftaran wajah', '17 terdaftar · 1 belum daftar · tidak ada yang menunggu tinjauan', btn('Kirim pengingat', "toast('Pengingat dikirim ke Ahmad Habibi')", 'p', 'bell'))
+  + `<div class="note">${I('scan', 's')}<div><b>Satu daftar untuk Admin dan Management.</b> Wajah yang didaftarkan atau dihapus salah satu peran langsung terlihat di peran lain, lengkap dengan nama pelakunya.</div></div>`
+  + `<div class="card">${table(['Karyawan', 'Status', ['Kemiripan', 'r'], ['Anti-spoof', 'r'], 'Didaftarkan', ['', 'act']], team().sort((a, b) => (a.k === 'ahm' ? -1 : 0) - (b.k === 'ahm' ? -1 : 0)).map((p, i) => p.k === 'ahm' ? `<tr class="hl"><td>${who(p)}</td><td>${pill('wn', 'Belum daftar')}</td><td class="r mut">—</td><td class="r mut">—</td><td class="mut">—</td><td class="act">${btn('Ingatkan', "toast('Pengingat dikirim')", 'sm')}</td></tr>` : `<tr><td>${who(p)}</td><td>${pill('ok', 'Disetujui')}</td><td class="r">0,${78 + i % 9}</td><td class="r">0,9${i % 9}</td><td class="mut">${3 + i % 20} Mar 2023<span class="sub">oleh ${i % 3 ? 'Sari Oktavia' : 'Admin Perusahaan'}</span></td><td class="act">${more}</td></tr>`), { h: 600 })}</div>`;
+
+/* ---- Struktur organisasi ---- */
+PAGES.org = () => {
+  const t = F.org || 'dept';
+  const head = ph('Struktur organisasi', '4 departemen · 9 jabatan', seg([['dept', 'Departemen'], ['pos', 'Jabatan']], t, 'F:org') + btn(t === 'dept' ? 'Tambah departemen' : 'Tambah jabatan', "toast('Formulir dibuka')", 'p', 'plus'));
+  if (t === 'pos') return head + `<div class="card">${table(['Jabatan', 'Departemen', ['Orang', 'r'], ['', 'act']], [['Chief Executive Officer', 'Management', 1], ['General Manager', 'Management', 1], ['R&D Software Engineering Leader', 'Technology', 1], ['Software Engineer', 'Technology', 4], ['Embedded System Engineer', 'Technology', 2], ['QA Engineer', 'Technology', 1], ['Teknisi', 'Operational', 4], ['Staf Marketing', 'Marketing', 3], ['Content Creator', 'Marketing', 1]].map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td class="r">${c}</td><td class="act">${more}</td></tr>`))}</div>`;
+  return head + `<div class="grid g2e">${[['Technology', 'Farhan Suryadicka', 8], ['Operational', 'Belum ditunjuk', 4], ['Marketing', 'Belum ditunjuk', 4], ['Management', 'Ahmad Habibi', 2]].map(([d, h, n]) => `<div class="card"><div class="b" style="display:flex;gap:14px;align-items:center"><span class="tile">${I('building', 's')}</span><div style="flex:1"><b style="font-size:15px">${d}</b><div style="font-size:12.5px;color:${h === 'Belum ditunjuk' ? 'var(--wn)' : 'var(--mut)'};margin-top:2px">Kepala: ${h}</div></div><b style="font-size:20px">${n}</b><span style="font-size:12.5px;color:var(--fnt)">orang</span>${more}</div></div>`).join('')}</div>`;
+};
+
+/* ---- Penggajian ---- */
+PAGES.pay = () => {
+  const s = D.payStage; // prep | done
+  if (R === 'ceo') {
+    return ph('Biaya gaji', 'Ringkasan per departemen · rincian per orang hanya untuk Management', btn('Unduh ringkasan', "toast('Ringkasan biaya gaji diunduh')", '', 'dl'))
+      + stats([['November', jt(payTotal()), s === 'done' ? 'Final · slip terbit 25 Des' : 'Masih disiapkan Management'], ['Oktober', jt(payTotal() / 1.018), 'Dibayar 25 Okt'], ['Rata-rata per orang', jt(payTotal() / 18), 'Gaji bersih']], 'c3')
+      + card('Per departemen · November', ['Technology', 'Management', 'Marketing', 'Operational'].map(d => { const v = Object.values(P).filter(p => p.dept === d).reduce((a, p) => a + net(p), 0); return `<div class="hbar"><span>${d}</span><div class="tr"><i style="width:${v / 90e6 * 100}%"></i></div><b>${jt(v)}</b></div>`; }).join(''));
+  }
+  const ro = R === 'tw';
+  const acts = ro ? pill('in', 'Baca saja') + btn('Per departemen', "toast('Ringkasan per departemen dibuka')", '', 'chart') : btn('Komponen gaji', "toast('Gaji pokok, tunjangan, BPJS, PPh21: 6 komponen aktif')", '', 'wallet') + (s === 'prep'
+    ? btn('Riwayat periode', "toast('Riwayat periode dibuka')") + btn('Finalisasi & terbitkan slip', "D.payStage='done';toast('Payroll November final, slip terbit 25 Des');render()", 'p', 'check')
+    : btn('File bank', "toast('File transfer bank diunduh')", '', 'dl') + btn('Unduh rekap', "toast('Rekap payroll November (Excel) diunduh')", 'p', 'dl'));
+  const now = s === 'prep' ? 1 : 3;
+  const steps = [['Tarik data', 'Cut-off 25 Nov'], ['Hitung & periksa', '18 / 18 karyawan'], ['Finalisasi', s === 'done' ? 'Oleh Sari Oktavia' : 'Management'], ['Slip & rekap', s === 'done' ? 'Rekap siap diunduh' : '25 Desember']].map(([t, sm], i) => `<div class="${i < now || s === 'done' ? 'done' : i === now ? 'now' : ''}"><b>${t}</b><small>${sm}</small></div>`).join('');
+  const rows = Object.values(P).map(p => `<tr><td>${who(p)}</td><td class="r">${rp(p.sal)}</td><td class="r">${rp(allow(p))}</td><td class="r">${otPay(p) ? rp(otPay(p)) : '<span class="mut">—</span>'}</td><td class="r">${rp(ded(p))}</td><td class="r"><b>${rp(net(p))}</b>${ro ? `<span class="sub">${nt(net(p))}</span>` : ''}</td><td class="act">${btn('Rincian', `toast('Rincian gaji ${p.name}${ro ? ' (baca saja)' : ''}')`, 'sm')}</td></tr>`);
+  return ph('Penggajian November 2026', 'Periode 26 Okt – 25 Nov · dibayar 25 Desember', acts)
+    + `<div class="card"><div class="b" style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center"><div class="steps">${steps}</div>
+      <div style="border-left:1px solid var(--ln);padding-left:24px"><div style="font-size:12.5px;color:var(--mut);font-weight:600">Total gaji bersih</div><div style="font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:4px">${rp(payTotal())}</div><div style="font-size:12px;color:var(--fnt);margin-top:3px">${ro ? nt(payTotal()) + ' · kurs Rp 505 · ' : ''}Oktober ${rp(payTotal() / 1.018)} · naik 1,8%</div></div></div></div>
+    ${ro ? `<div class="note">${I('eye', 's')}<div><b>Baca saja.</b> Rincian dan total gaji bisa dilihat; mengubah, finalisasi, dan unduh file bank hanya oleh Management. Nomor rekening disamarkan.</div></div>` : s === 'done' ? `<div class="note ok">${I('check', 's')}<div><b>Payroll November final.</b> Slip terbit ke karyawan 25 Desember. Rekap juga tersedia di Laporan → Penggajian.</div></div>` : `<div class="note ok">${I('check', 's')}<div><b>Pemeriksaan otomatis lolos.</b> Semua karyawan punya komponen gaji, BPJS dan PPh21 terhitung, lembur sesuai data absen.</div></div>`}
+    <div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari karyawan</span><span class="inp">Semua departemen ${I('chd', 's')}</span></div>${table(['Karyawan', ['Gaji pokok', 'r'], ['Tunjangan', 'r'], ['Lembur', 'r'], ['BPJS + PPh21', 'r'], ['Gaji bersih', 'r'], ['', 'act']], rows, { h: 460 })}</div>`;
+};
+
+/* ---- Reimburse & ke pusat ---- */
+PAGES.rb = () => {
+  const showLocal = R === 'gm' || R === 'admin';
+  const tab = F.rb || (showLocal ? 'local' : 'central');
+  let cen = D.items.filter(x => x.kind === 'central');
+  if (R === 'lead') cen = cen.filter(x => P[x.who].dept === 'Technology');
+  const mine = ROLES[R].approver;
+  const stageCell = x => x.stage === 'done' ? (x.result === 'no' ? pill('dg', 'Ditolak') : pill('ok', 'Disetujui')) : pill(x.stage === mine ? 'pr' : 'wn', x.stage === mine ? 'Menunggu Anda' : `Menunggu · ${SHORT[x.stage]}`);
+  const progress = x => `<div style="display:flex;gap:3px" title="Lead → GM → CEO → Taiwan">${ORDER.map((s, i) => `<i style="width:18px;height:6px;border-radius:3px;background:${x.stage === 'done' && x.result !== 'no' ? 'var(--ok)' : i < ORDER.indexOf(x.stage) ? 'var(--ok)' : i === ORDER.indexOf(x.stage) ? 'var(--pr)' : 'var(--ln2)'}"></i>`).join('')}</div>`;
+  const rowsC = cen.map(x => `<tr><td><b>${x.title}</b><span class="sub">RB-2611-${x.id.slice(1).padStart(3, '0')} · ${x.cat}</span></td><td>${who(P[x.who])}</td><td class="r"><b>${rp(x.amt)}</b><span class="sub">${nt(x.amt)}</span></td><td>${progress(x)}</td><td>${stageCell(x)}</td><td class="act">${x.stage === mine ? btn('Putuskan', `openItem('${x.id}')`, 'sm p') : btn('Lihat', "toast('Detail pengajuan dibuka')", 'sm')}</td></tr>`);
+  const loc = D.items.filter(x => x.kind === 'rb').concat([{ who: 'har', title: 'Taksi ke klien', amt: 412000, dates: 'Min 15 Nov', stage: 'done', result: 'ok', att: 'struk.jpg' }]);
+  const rowsL = loc.map(x => `<tr><td><b>${x.title}</b><span class="sub">${x.dates}</span></td><td>${who(P[x.who])}</td><td class="r"><b>${rp(x.amt)}</b></td><td>${I('clip', 's')} ${x.att}</td><td>${x.stage === 'done' ? pill(x.result === 'no' ? 'dg' : 'ok', x.result === 'no' ? 'Ditolak' : 'Disetujui') : pill('wn', 'Menunggu · GM')}</td><td class="act">${x.stage === 'gm' && R === 'gm' ? btn('Putuskan', `openItem('${x.id}')`, 'sm p') : btn('Lihat', "toast('Detail dibuka')", 'sm')}</td></tr>`);
+  const run = cen.filter(x => x.stage !== 'done');
+  const title = showLocal ? 'Reimburse & ke pusat' : 'Pengajuan ke pusat';
+  return ph(title, `Ke pusat: ${run.length} berjalan · ${jt(run.reduce((a, x) => a + x.amt, 0))} · alur R&D Leader → GM → CEO → Taiwan`, R === 'lead' ? btn('Ajukan ke pusat', "toast('Formulir pengajuan ke pusat dibuka')", 'p', 'plus') : btn('Ekspor', "toast('Ekspor Excel diunduh')", '', 'dl'))
+    + (R !== 'lead' ? card('Posisi pengajuan ke pusat', centralPipeline(mine)) : '')
+    + `<div class="card"><div class="fbar">${showLocal ? seg([['local', 'Reimburse', loc.filter(x => x.stage !== 'done').length], ['central', 'Ke pusat', run.length]], tab, 'F:rb') : ''}<span class="inp w ${showLocal ? 'ml' : ''}">${I('search', 's')}Cari judul atau nama</span></div>
+    ${tab === 'local' ? table(['Reimburse', 'Karyawan', ['Nominal', 'r'], 'Bukti', 'Status', ['', 'act']], rowsL) : table(['Pengajuan', 'Pengaju', ['Total', 'r'], 'Langkah', 'Status', ['', 'act']], rowsC)}</div>`;
+};
+
+/* ---- Laporan ---- */
+PAGES.rep = () => {
+  const items = [['Kehadiran', '91%', 'Rata-rata November · 18 hari kerja'], ['Cuti & izin', '14 hari', 'Dipakai November · 5 orang'], ['Lembur', '34 jam', jt(1810000) + ' · 2 orang'], ['Penggajian', jt(payTotal()), 'November'], ['Pengajuan ke pusat', jt(D.items.filter(x => x.kind === 'central').reduce((a, x) => a + x.amt, 0)), '6 pengajuan · 1 sampai Taiwan'], ['Turnover', '0%', '12 bulan terakhir · tidak ada yang keluar']];
+  return ph('Laporan', 'Periode November 2026', seg([['m', 'Bulan ini'], ['q', 'Kuartal'], ['y', 'Tahun']], F.repP || 'm', 'F:repP') + btn('Unduh semua', "toast('Paket laporan Excel diunduh')", '', 'dl'))
+    + `<div class="reports">${items.map(([t, v, s]) => `<button onclick="toast('Laporan ${t} dibuka')"><b>${t}</b><span class="big">${v}</span><small>${s}</small></button>`).join('')}</div>`
+    + card('Kehadiran per departemen · November', [['Technology', 92], ['Operational', 88], ['Marketing', 90], ['Management', 95]].map(([d, v]) => `<div class="hbar"><span>${d}</span><div class="tr"><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join(''));
+};
+
+/* ---- Pengumuman & dokumen ---- */
+PAGES.ann = () => ph('Pengumuman', '1 terbit · dibaca 14 dari 18 karyawan', btn('Buat pengumuman', "toast('Editor pengumuman dibuka')", 'p', 'plus'))
+  + `<div class="card">${table(['Judul', 'Penerima', 'Dibaca', 'Status', ['', 'act']], [`<tr><td><b>Libur 25 Desember</b><span class="sub">Kantor tutup. Absen tidak diperlukan.</span></td><td>Semua karyawan</td><td><div style="display:flex;align-items:center;gap:10px"><div class="prog" style="width:90px"><i style="width:78%"></i></div>14 / 18</div></td><td>${pill('ok', 'Terbit 25 Nov')}</td><td class="act">${more}</td></tr>`, `<tr><td><b>Jadwal medical check-up</b><span class="sub">Belum dikirim</span></td><td>Semua karyawan</td><td class="mut">—</td><td>${pill('nt', 'Draf')}</td><td class="act">${btn('Lanjutkan', "toast('Editor pengumuman dibuka')", 'sm')}</td></tr>`])}</div>`;
+PAGES.docs = () => ph('Dokumen', R === 'lead' ? 'Dokumen untuk tim Technology dan pimpinan' : '3 dokumen · 1,8 MB dari 1 GB', R === 'admin' || R === 'gm' ? btn('Unggah dokumen', "toast('Pilih file untuk diunggah')", 'p', 'plus') : '')
+  + `<div class="card">${table(['Nama', 'Dibagikan ke', 'Wajib dibaca', 'Diperbarui', ['', 'act']], [['Peraturan perusahaan 2026.pdf', 'Semua karyawan', '16 / 18 sudah'], ['SOP absen di luar kantor.pdf', 'Semua karyawan', '18 / 18 sudah'], ['Panduan pengajuan ke pusat.pdf', 'Lead, GM, CEO', '—']].map(([n, s, r]) => `<tr><td><div class="who"><span class="tile">${I('file', 's')}</span><b>${n}</b></div></td><td>${s}</td><td>${r}</td><td class="mut">12 Nov</td><td class="act">${btn('Buka', "toast('Dokumen dibuka')", 'sm')}</td></tr>`))}</div>`;
+
+/* ---- Pengaturan (admin) ---- */
+PAGES['admin:settings'] = () => {
+  const h = (ic, t, s, st, col, pg) => `<button onclick="${pg ? `go('${pg}')` : `toast('${t}: formulir mengikuti pola Lokasi kantor')`}"><span class="tile">${I(ic, 's')}</span><div><b>${t}</b><small>${s}</small><span class="st2" style="color:var(--${col})">${st}</span></div></button>`;
+  return ph('Pengaturan', 'Perseverance Technology Indonesia', `<span class="inp" style="width:260px">${I('search', 's')}Cari pengaturan</span>`)
+    + `<div class="hgrp">Perusahaan</div><div class="hub">${h('building', 'Profil perusahaan', 'Nama, logo, NPWP, alamat', 'NPWP belum diisi', 'wn')}${h('pin', 'Lokasi kantor', 'Titik dan radius absen', '1 lokasi · 100 m', 'ok', 'set-office')}${h('users', 'Pengguna & akses', 'Akun web, peran, undangan', '20 pengguna', 'fnt', 'users')}</div>
+    <div class="hgrp">Waktu & kehadiran</div><div class="hub">${h('clock', 'Jam kerja & lembur', 'Shift, toleransi, batas lembur', '08:00 – 17:00 · toleransi 10 mnt', 'ok')}${h('cal', 'Cuti & hari libur', 'Jenis cuti, kuota, libur nasional', '12 hari · 20 libur', 'ok')}${h('scan', 'Absen wajah', 'Ambang kemiripan, anti-spoof', 'Kemiripan 0,45', 'ok')}</div>
+    <div class="hgrp">Persetujuan & pengingat</div><div class="hub">${h('route', 'Alur persetujuan', 'Siapa memutuskan apa', 'Lokal: GM · ke pusat: 4 langkah', 'ok', 'set-flow')}${h('bell', 'Pengingat', 'Lupa absen, pengajuan tertunda', '3 aktif', 'ok')}</div>`;
+};
+PAGES['admin:set-office'] = () => ph('Lokasi kantor', 'Karyawan hanya bisa absen di dalam radius, kecuali tugas luar yang disetujui', btn('Batal', "go('settings')") + btn('Simpan', "toast('Lokasi kantor disimpan');go('settings')", 'p'))
+  + `<div class="grid g2"><div class="card"><div class="b"><div class="map"><div class="zone"></div><span class="pin">${I('pin')}</span></div></div></div>
+    <div class="card"><div class="b"><div class="form" style="grid-template-columns:1fr">
+      <div class="fld"><label>Nama lokasi</label><div class="inp"><input value="Kantor Pusat Bengkulu"></div></div>
+      <div class="fld"><label>Alamat</label><div class="inp"><input value="Jl. Merdeka No. 10, Bengkulu"></div><small>Titik peta mengikuti alamat; geser pin untuk menyesuaikan.</small></div>
+      <div class="fld"><label>Radius absen</label><div class="inp"><input value="100" style="width:60px"> meter</div><small>Disarankan 50 – 150 m. Terlalu kecil membuat GPS sering ditolak di dalam gedung.</small></div>
+      <div class="fld"><label>Koordinat</label><div class="inp"><b>-3,812857 · 102,287606</b></div></div>
+    </div></div></div></div>`;
+PAGES['admin:set-flow'] = () => ph('Alur persetujuan', 'Siapa memutuskan setiap jenis pengajuan', btn('Simpan', "toast('Alur persetujuan disimpan');go('settings')", 'p'))
+  + `<div class="card">${table(['Jenis pengajuan', ['Langkah', 'r'], 'Pemutus', 'Batas waktu', ['', 'act']], [['Cuti, sakit, izin', '1', 'General Manager · Asisten GM · Management', '2 hari kerja'], ['Izin terlambat', '1', 'General Manager · Asisten GM · Management', 'Sebelum jam masuk'], ['Lembur', '1', 'General Manager · Asisten GM · Management', '3 hari kerja'], ['Reimburse', '1', 'General Manager · Asisten GM · Management', '3 hari kerja'], ['Koreksi absen', '1', 'General Manager · Asisten GM · Management', '2 hari kerja'], ['Pengajuan ke pusat', '4', 'R&D Leader → GM → CEO → Kantor pusat Taiwan', '3 hari per langkah']].map(([a, b, c, d]) => `<tr><td><b>${a}</b></td><td class="r">${b}</td><td>${c}</td><td>${d}</td><td class="act">${btn('Ubah', "toast('Formulir alur dibuka')", 'sm')}</td></tr>`))}</div>`;
+
+/* ---- Admin perusahaan: akses ---- */
+PAGES['admin:users'] = () => ph('Pengguna', '20 akun · Perseverance Technology Indonesia', btn('Undang pengguna', "toast('Formulir undangan dibuka')", 'p', 'plus'))
+  + `<div class="note">${I('users', 's')}<div><b>Data karyawan dikelola Management.</b> Akun login dibuat otomatis saat Management menambah karyawan; di sini Anda mengatur peran, verifikasi, dan menonaktifkan akun.</div></div>`
+  + `<div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari nama atau email</span><span class="inp">Semua peran ${I('chd', 's')}</span></div>${table(['Pengguna', 'Peran', 'Verifikasi 2 langkah', 'Login terakhir', ['', 'act']], [[P.sar, 'Management', 1, 'Hari ini 07:46'], [P.far, 'R&D Leader', 1, 'Hari ini 07:51'], [P.ahm, 'CEO', 0, 'Kemarin 19:12'], [{ name: 'Admin Perusahaan', ini: 'AP', c: 2, email: 'admin@pti.co.id' }, 'Admin perusahaan', 1, 'Hari ini 08:01'], [{ name: 'Chen Wei', ini: 'CW', c: 5, email: 'chen.wei@pti-tw.com' }, 'Kantor pusat · baca saja', 1, '24 Nov']].concat(Object.values(P).filter(p => !['sar', 'far', 'ahm'].includes(p.k)).slice(0, 6).map((p, i) => [p, 'Karyawan · mobile', i !== 2, i ? 'Hari ini 07:' + (30 + i * 3) : 'Kemarin'])).map(([p, r, f, l]) => `<tr><td>${who(p, p.email)}</td><td>${r}</td><td>${f ? pill('ok', 'Aktif') : pill('wn', 'Belum')}</td><td class="mut">${l}</td><td class="act">${more}</td></tr>`))}</div>`;
+PAGES['admin:roles'] = () => PAGES['super:roles']();
+PAGES['admin:audit'] = () => ph('Audit trail', 'Semua perubahan di perusahaan Anda, 90 hari terakhir', btn('Ekspor', "toast('Ekspor CSV diunduh')", '', 'dl'))
+  + `<div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari pelaku atau objek</span><span class="inp">Semua aksi ${I('chd', 's')}</span></div>${table(['Waktu', 'Pelaku', 'Aksi', 'Objek'], [['Hari ini 08:22', P.sar, 'Menyetujui cuti', 'Valleryan Virgil · 25 – 27 Nov'], ['Hari ini 08:01', { name: 'Admin Perusahaan', ini: 'AP', c: 2 }, 'Masuk', 'Web · Chrome, Windows'], ['Kemarin', P.sar, 'Menambah karyawan', 'Nurul Hidayah'], ['Kemarin', P.sar, 'Mendaftarkan wajah', 'Dimas Pratama · kemiripan 0,82'], ['24 Nov', P.sar, 'Menghitung payroll', 'November · 18 karyawan'], ['24 Nov', { name: 'Admin Perusahaan', ini: 'AP', c: 2 }, 'Mengubah radius kantor', 'Kantor Pusat · 80 m → 100 m']].map(([t, p, a, o]) => `<tr><td class="mut">${t}</td><td>${who(p)}</td><td>${a}</td><td>${o}</td></tr>`))}</div>`;
+
+/* ---- Super admin ---- */
+PAGES['super:tenants'] = () => ph('Perusahaan', '3 tenant · 2 aktif · 1 percobaan', btn('Tambah tenant', "toast('Wizard tenant baru dibuka')", 'p', 'plus')) + tenantTable();
+PAGES['super:plans'] = () => ph('Paket & kuota', '3 paket aktif', btn('Tambah paket', "toast('Formulir paket dibuka')", 'p', 'plus'))
+  + `<div class="grid g3">${[['Percobaan', 'Gratis 30 hari', '25 kursi', 1], ['Bisnis', 'Rp 25.000 / kursi / bulan', '10 – 500 kursi', 1], ['Internal', 'Tanpa biaya', '1.000 kursi', 1]].map(([n, pr, k, t]) => `<div class="card"><div class="b" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><b style="font-size:16px">${n}</b><div style="font-size:20px;font-weight:800;letter-spacing:-.02em">${pr}</div><div style="font-size:13px;color:var(--mut)">${k} · dipakai ${t} tenant</div><div style="display:flex;flex-wrap:wrap;gap:6px">${['Absen wajah', 'Cuti & izin', 'Lembur', 'Penggajian', 'Reimburse', 'Laporan'].map(m => pill('nt', m)).join('')}</div>${btn('Ubah paket', "toast('Formulir paket dibuka')", 'sm')}</div></div>`).join('')}</div>`;
+PAGES['super:users'] = () => ph('Pengguna', '22 akun di 3 tenant', btn('Undang pengguna', "toast('Formulir undangan dibuka')", 'p', 'plus'))
+  + `<div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari nama atau email</span><span class="inp">Semua tenant ${I('chd', 's')}</span><span class="inp">Semua peran ${I('chd', 's')}</span></div>${table(['Pengguna', 'Tenant', 'Peran', 'Verifikasi 2 langkah', 'Login terakhir', ['', 'act']], [[P.sar, 'Perseverance', 'Management', 1, 'Hari ini 07:46'], [P.far, 'Perseverance', 'R&D Leader', 1, 'Hari ini 07:51'], [P.ahm, 'Perseverance', 'CEO', 0, 'Kemarin 19:12'], [{ name: 'Admin Perusahaan', ini: 'AP', c: 2, email: 'admin@pti.co.id' }, 'Perseverance', 'Admin perusahaan', 1, 'Hari ini 08:01'], [{ name: 'Chen Wei', ini: 'CW', c: 5, email: 'chen.wei@pti-tw.com' }, 'Perseverance', 'Kantor pusat · baca saja', 1, '24 Nov'], [{ name: 'Rani Wibowo', ini: 'RW', c: 1, email: 'rani@aranustech.co.id' }, 'Aranus Technology', 'Admin perusahaan', 0, '20 Nov']].map(([p, t, r, f, l]) => `<tr><td>${who(p, p.email)}</td><td>${t}</td><td>${r}</td><td>${f ? pill('ok', 'Aktif') : pill('wn', 'Belum')}</td><td class="mut">${l}</td><td class="act">${more}</td></tr>`))}</div>`;
+PAGES['super:roles'] = () => ph('Peran & izin', '7 peran · izin per modul', btn('Bandingkan peran', "toast('Perbandingan peran dibuka')"))
+  + `<div class="card">${table(['Izin', ['Admin perusahaan', 'c'], ['Management', 'c'], ['R&D Leader', 'c'], ['CEO', 'c'], ['Kantor pusat', 'c'], ['Karyawan', 'c']], [['Kelola akun login & peran', 1, 0, 0, 0, 0, 0], ['Ubah pengaturan perusahaan', 1, 0, 0, 0, 0, 0], ['Pendaftaran wajah (lihat & kelola)', 1, 1, 0, 0, 0, 0], ['Kelola data karyawan', 0, 1, 0, 0, 0, 0], ['Lihat data karyawan', 'nama & akun', 1, 'tim', 1, 1, 0], ['Putuskan cuti, izin, lembur, reimburse', 0, 1, 0, 0, 0, 0], ['Putuskan pengajuan ke pusat', 0, 'langkah 2', 'langkah 1', 'langkah 3', 'langkah 4', 0], ['Proses penggajian & rekap', 0, 1, 0, 0, 0, 0],['Lihat rincian & total gaji per orang', 0, 1, 0, 0, 'baca saja', 0], ['Lihat biaya gaji per departemen', 0, 1, 0, 1, 1, 0], ['Absen lewat aplikasi', 0, 1, 1, 1, 0, 1], ['Masuk portal web', 1, 1, 1, 1, 1, 'akun saja']].map(([n, ...v]) => `<tr><td><b>${n}</b></td>${v.map(x => `<td class="c">${x === 1 ? `<span class="ck">${I('check', 's')}</span>` : x === 0 ? '<span class="ck no">–</span>' : `<span style="font-size:12px;font-weight:600">${x}</span>`}</td>`).join('')}</tr>`))}</div>`;
+PAGES['super:audit'] = () => ph('Audit trail', 'Semua perubahan data lintas tenant, 90 hari terakhir', btn('Ekspor', "toast('Ekspor CSV diunduh')", '', 'dl'))
+  + `<div class="card"><div class="fbar"><span class="inp w">${I('search', 's')}Cari pelaku atau objek</span><span class="inp">Semua tenant ${I('chd', 's')}</span><span class="inp">Semua aksi ${I('chd', 's')}</span></div>${table(['Waktu', 'Pelaku', 'Aksi', 'Objek', 'Tenant'], [['Hari ini 08:22', P.sar, 'Menyetujui cuti', 'Valleryan Virgil · 25 – 27 Nov', 'Perseverance'], ['Hari ini 08:01', { name: 'Admin Perusahaan', ini: 'AP', c: 2 }, 'Masuk', 'Web · Chrome, Windows', 'Perseverance'], ['Kemarin', P.sar, 'Menambah karyawan', 'Nurul Hidayah', 'Perseverance'], ['24 Nov', { name: 'Super Admin', ini: 'SA', c: 1 }, 'Mengubah paket', 'Aranus Technology · Bisnis 10 kursi', 'Aranus'], ['20 Nov', { name: 'Super Admin', ini: 'SA', c: 1 }, 'Membuat tenant', 'Maju Sejahtera · percobaan', 'Maju Sejahtera']].map(([t, p, a, o, tn]) => `<tr><td class="mut">${t}</td><td>${who(p, '')}</td><td>${a}</td><td>${o}</td><td>${tn}</td></tr>`))}</div>`;
+PAGES['super:status'] = () => ph('Status layanan', 'Diperiksa otomatis tiap 5 menit · terakhir 08:20', btn('Periksa sekarang', "toast('Semua layanan normal')", '', 'retry'))
+  + `<div class="card">${table(['Layanan', 'Status', ['Waktu respons', 'r'], ['Aktif 30 hari', 'r']], [['Aplikasi web', '142 ms', '99,98%'], ['API aplikasi mobile', '188 ms', '99,97%'], ['Pengenalan wajah', '612 ms', '99,90%'], ['Notifikasi push', '95 ms', '100%'], ['Email keluar', 'Belum diatur', '—']].map(([n, l, u]) => `<tr><td><b>${n}</b></td><td>${u === '—' ? pill('wn', 'Perlu diatur') : pill('ok', 'Normal')}</td><td class="r">${l}</td><td class="r">${u}</td></tr>`))}</div>`;
+PAGES['super:integ'] = () => ph('Integrasi', 'Layanan pihak ketiga yang dipakai semua tenant', '')
+  + `<div class="grid g2e">${[['scan', 'Pengenalan wajah', 'Terhubung · ambang kemiripan 0,45', 'ok'], ['bell', 'Notifikasi push', 'Terhubung · 17 perangkat', 'ok'], ['mail', 'Email keluar', 'Server email belum diisi; undangan tidak terkirim', 'wn'], ['dl', 'Pembaruan aplikasi Android', 'Versi 2.4.0 · rilis 20 Nov', 'ok']].map(([ic, t, s, k]) => `<div class="card"><div class="b" style="display:flex;gap:14px;align-items:center"><span class="tile">${I(ic, 's')}</span><div style="flex:1;min-width:0"><b style="font-size:14.5px">${t}</b><div style="font-size:12.5px;color:var(--mut);margin-top:2px">${s}</div></div>${pill(k, k === 'ok' ? 'Aktif' : 'Perlu diatur')}${btn('Atur', "toast('Formulir integrasi dibuka')", 'sm')}</div></div>`).join('')}</div>`;
+PAGES['super:psettings'] = () => ph('Pengaturan platform', 'Identitas dan kebijakan untuk semua tenant', btn('Simpan', "toast('Pengaturan platform disimpan')", 'p'))
+  + card('Identitas', `<div class="form"><div class="fld"><label>Nama produk</label><div class="inp"><input value="HRMS"></div></div><div class="fld"><label>Email dukungan</label><div class="inp"><input placeholder="dukungan@perusahaan.com"></div><small>Ditampilkan di halaman Bantuan semua tenant.</small></div></div>`)
+  + card('Keamanan', `<div class="form"><div class="fld"><label>Verifikasi 2 langkah</label><div class="inp"><b>Wajib untuk admin dan peran yang melihat gaji</b></div></div><div class="fld"><label>Sesi web berakhir setelah</label><div class="inp"><input value="120" style="width:50px"> menit tidak aktif</div></div></div>`);
+
+/* ---- umum ---- */
+PAGES.notif = () => {
+  const n = { gm: [['inbox', 'Sakit Bagas Pratomo menunggu Anda', 'Jum 27 Nov · 1 hari kerja', '1 jam'], ['inbox', 'Izin terlambat Sella Anjani', 'Jum 27 Nov · tiba 10:00', '20 mnt'], ['wallet', 'Payroll November siap difinalisasi', '18 karyawan · ' + jt(payTotal()), 'Kemarin']], lead: [['inbox', 'Sensor suhu 20 unit menunggu Anda', 'Valleryan Virgil · ' + jt(2750000), '1 hari'], ['check', 'Server uji cadangan sampai di GM', 'Setelah Anda setujui 24 Nov', '2 hari']], ceo: [['inbox', 'Laptop uji QA menunggu Anda', 'Mareta Aliana · ' + jt(14200000), '1 hari'], ['inbox', 'Lisensi CAD menunggu Anda', 'Rizky Maulana · ' + jt(6200000), '3 hari']], admin: [['scan', 'Ahmad Habibi belum daftar wajah', 'Sejak bergabung', 'Hari ini'], ['wallet', 'Payroll November terkirim ke GM', 'Menunggu persetujuan Sari Oktavia', 'Kemarin']], super: [['building', 'Tenant baru: Maju Sejahtera', 'Masa percobaan 30 hari', '6 hari'], ['mail', 'Server email belum diatur', 'Email undangan tidak terkirim', '1 minggu']] }[R] || [];
+  return ph('Notifikasi', 'Hanya yang relevan untuk peran Anda', btn('Tandai semua dibaca', "toast('Semua ditandai dibaca')"))
+    + card('Terbaru', n.map(([ic, t, s, a]) => `<div class="row"><span class="tile r">${I(ic, 's')}</span><div class="t"><b>${t}</b><small>${s}</small></div><span class="ag">${a}</span></div>`).join(''), { cls: 'list' });
+};
+PAGES.account = () => ph('Akun saya', ROLES[R].me.name + ' · ' + ROLES[R].title, btn('Keluar', "toast('Keluar dari akun')", 'dg', 'out'))
+  + `<div class="grid g2e">${card('Profil', `<div class="form" style="grid-template-columns:1fr"><div class="fld"><label>Nama</label><div class="inp"><input value="${ROLES[R].me.name}"></div></div><div class="fld"><label>Bahasa tampilan</label><div class="inp"><b>Bahasa Indonesia</b><span class="ml">${I('chd', 's')}</span></div><small>Satu pilihan bahasa, berlaku di web dan email.</small></div><div>${btn('Simpan profil', "toast('Profil disimpan')", 'p')}</div></div>`)}
+    ${card('Keamanan', `<div class="kv"><span>Kata sandi</span><b>Diubah 12 Okt · <button onclick="toast('Formulir ganti kata sandi')" style="color:var(--prt);font-weight:700">Ganti</button></b></div><div class="kv"><span>Verifikasi 2 langkah</span><b>${R === 'ceo' ? pill('wn', 'Belum aktif') : pill('ok', 'Aktif')}</b></div><div class="kv"><span>Sesi aktif</span><b>2 perangkat</b></div><div class="kv"><span>Login terakhir</span><b>Hari ini 07:46 · Chrome, Windows</b></div>`)}</div>`;
+
+/* ================= tema, audit, reset ================= */
+function setTheme(dark) { document.body.classList.toggle('dark', dark); document.querySelectorAll('.toggle button').forEach((x, i) => x.classList.toggle('on', i === (dark ? 1 : 0))); }
+function toggleAudit() { const a = document.getElementById('audit'), on = !a.classList.contains('on'); a.classList.toggle('on', on); document.getElementById('stage').style.display = on ? 'none' : ''; document.getElementById('roles').style.visibility = on ? 'hidden' : ''; document.getElementById('auditBtn').textContent = on ? 'Kembali ke prototipe' : 'Temuan audit'; }
+function resetAll() { D = seed(); SEL = {}; F = {}; render(); toast('Data contoh dikembalikan'); }
+document.addEventListener('keydown', e => {
+  if (PG !== 'inbox' || (F.itab || 'wait') !== 'wait' || document.getElementById('ov').classList.contains('on') || ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  const q = queue(), i = q.findIndex(x => x.id === SEL.inbox);
+  if (e.key === 'a' && SEL.inbox) approve(SEL.inbox);
+  else if (e.key === 'r' && SEL.inbox) askReject(SEL.inbox);
+  else if (e.key === 'j' && q[i + 1]) { SEL.inbox = q[i + 1].id; render(); }
+  else if (e.key === 'k' && q[i - 1]) { SEL.inbox = q[i - 1].id; render(); }
+});
+render();
+</script>
+</body>
+</html>
