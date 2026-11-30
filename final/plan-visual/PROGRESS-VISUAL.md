@@ -201,3 +201,23 @@ VIS-7: SELESAI 2026-12-01 06:05 — commit c8a61fa..22e76ad
 - Bukti: `bukti-VIS-7/` (`gm/lead/ceo/tw-emp`, `admin/gm-face`, `admin/gm-org` terang/gelap + `report.json`).
 
 VIS-8: SEDANG 2026-12-01 06:05
+VIS-8: SELESAI 2026-12-01 06:31 — commit eb07174..bffaf72
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Susun ulang Penggajian (`payrolls/index.blade.php` + `PayrollController`) | selesai | eb07174, 94df310 | `PayrollManagementTest` (34/34), `PayrollPeriodLockTest`, `TaiwanPayrollReadOnlyTest`, `P28FinanceModuleTest`, `PayrollHistoryTest` | Kepala `Penggajian <bulan tahun>` + aksi sesuai tahap (Buat periode / Finalisasi & terbitkan slip / File bank + Unduh rekap / Taiwan Baca saja + Per departemen); kartu periode `x-ui.steps` 4 tahap + Total gaji bersih (+ NT$ Taiwan); catatan `.note` / `.note.ok` / `.note.wr`; tabel 25 baris dengan `Lembur`, `BPJS + PPh21`, `Belum ada komponen gaji · Atur`; grafik 6 bulan & kartu pastel tetap di `payrolls.history` |
+| 2. Susun ulang Laporan & Biaya gaji CEO (`reports/index.blade.php` + `reports/payrolls.blade.php` + `ReportController`) | selesai | 99f81bb, 94df310 | `ReportManagementTest`, `EnterpriseOverhaulRegressionTest`, `P29CompanyModuleEnhancementsTest`, `I18nLocalizationTest` (61/61) | Kepala `Laporan` + seg Bulan ini/Kuartal/Tahun + menu `…` (Jadwal laporan, Audit trail); 6 kartu ringkasan per modul + bar `Kehadiran per departemen`; hapus 4 kartu pastel & grafik keluar dari halaman utama; ⏸K4 CEO `reports.payrolls` tampilkan `Biaya gaji` + strip 3 sel + bar per departemen |
+| 3. Hapus submenu sidebar & cek 375px | selesai | 110073b | `SidebarSubmenuTest`, `RoleSplitNavigationTest` (10/10) | Hapus `data-nx="payroll"` (GM) & `data-nx="laporan"` (GM & Taiwan); `.pay-hero` & `.reports` responsif 375px (`ov375=0`) |
+| 4. Test baru, terjemahan, gate, & audit visual | selesai | 94df310, bffaf72 | 1611 tests (1609 passed, 1 skipped lama, 1 pra-ada tgl 1 `AttendanceReviewQueueTest:116`) | `pint` passed, `check-translations.php` 0 missing (6869), `npm run build` passed, `phpstan` 1 error lama (`ApprovalApiController.php:177`); `bukti-VIS-8/` semua `errs=0 ov375=0` |
+- Keputusan pemilik (⏸): K4 diterapkan — CEO `reports.payrolls` memakai judul `Biaya gaji`, strip 3 sel, dan bar per departemen tanpa tabel per orang.
+- Test yang diubah:
+  - `SidebarSubmenuTest::test_management_sees_account_link_without_settings_submenu`: cek `payrolls.index` di sidebar & `payrolls.components` di `payrolls.index`.
+  - `PayrollManagementTest`: perbarui 8 test lama (`BPJS Rp`/`PPh21 Rp` → kolom gabungan `BPJS + PPh21` + `viewData`, `Belum Diproses` → `Belum ada komponen gaji`, `Draft`/`Detail`/`Slip Gaji` → `Rincian`/`Finalisasi & terbitkan slip`, `Dibayar` → `Unduh rekap`, `Belum Dikonfigurasi` → `Belum ada komponen gaji`, `Dibayar` chart → `Oktober`).
+  - `EnterpriseOverhaulRegressionTest::test_reports_index_renders_clean_mockup_analytics_and_download_list`: cek 6 kartu modul baru & `Kehadiran per departemen`.
+  - `P29CompanyModuleEnhancementsTest::test_reports_index_contains_combined_report_and_schedule_card`: cek `reports.schedules.index` (`Jadwal laporan`) di `reports.index` & `reports.payroll-overtime` di `reports.payrolls`.
+  - `ReportManagementTest`: perbarui 3 test (`Laporan Absensi Bulanan` dll → 6 kartu modul + `Audit trail`; `test_reports_index_renders_download_link_for_stored_export_file` tidak lagi cek link unduhan di hub).
+  - `I18nLocalizationTest::test_reports_render_in_both_locales`: `Reports` → `Report`.
+  - `P28FinanceModuleTest::test_m05_index_renders_lihat_periode_and_tren_biaya`: `Lihat periode`/`Selisih vs bln lalu` → `Riwayat periode`/`7.500.000`.
+  - `PayrollHistoryTest::test_existing_payroll_pages_link_to_history_tab`: hapus cek sidebar `payrolls.history` di `payrolls.evaluation` & `payrolls.department-summary`.
+- Test baru: `PayrollManagementTest::test_gm_sees_finalize_before_final_and_recap_after_final`, `PayrollManagementTest::test_taiwan_sees_ntd_per_row_and_no_mutation_forms_on_payroll_index`.
+- DATA BELUM ADA: ekspor gabungan "Unduh semua" di `reports.index` (tombol tidak ditampilkan).
+- Bukti: `bukti-VIS-8/` (`gm/tw/ceo-pay`, `gm/ceo/tw-rep` terang/gelap + `report.json`).

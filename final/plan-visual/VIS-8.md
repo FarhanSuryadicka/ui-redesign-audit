@@ -38,6 +38,6 @@ Sesuai `PAGES.pay` (`prototipe-web.html:1023-1044`) dan `PAGES.rep` (:1065-1072)
 - Test baru: sebelum final GM melihat "Finalisasi & terbitkan slip", sesudah final melihat "Unduh rekap" dan tidak melihat finalisasi; Taiwan melihat NT$ per baris dan tidak ada `<form>` mutasi.
 
 ## Cek lulus
-- [ ] `pair.cjs` pay (GM, Taiwan) dan rep (GM, CEO, Taiwan), terang/gelap, 1280/375.
-- [ ] Alur GM di runtime: periode November → finalisasi → unduh rekap & file bank.
-- [ ] Gate hijau.
+- [x] `pair.cjs` pay (GM, Taiwan) dan rep (GM, CEO, Taiwan), terang/gelap, 1280/375.
+- [x] Alur GM di runtime: periode November → finalisasi → unduh rekap & file bank.
+- [x] Gate hijau.
