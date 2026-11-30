@@ -39,6 +39,15 @@ Layar Persetujuan dan Reimburse & ke pusat sesuai `PAGES.inbox` (`prototipe-web.
 - Test baru: Taiwan melihat kolom Langkah dan tombol "Putuskan" hanya pada `pending_taiwan`; GM melihat "Setujui semua lembur" hanya pada filter Lembur.
 
 ## Cek lulus
-- [ ] `pair.cjs` inbox & rb untuk GM, Lead, CEO, Taiwan (terang/gelap, 1280/375).
-- [ ] Alur ke pusat dicoba ujung ke ujung di runtime: Lead → GM → CEO → Taiwan, stepper dan badge berubah benar; Batalkan 5 detik membatalkan.
-- [ ] Gate hijau.
+- [x] Pasangan inbox & rb untuk GM, Lead, CEO, Taiwan (terang/gelap, 1280 + 375) di `bukti-vis5/` (skrip terarah setara `pair.cjs`; kanan 375 px). Semua 40 layar `overflow375=0`, tanpa error JS. Detail 375 px: `bukti-vis5/*-inbox-detail-375-*.png`.
+- [x] Alur ke pusat ujung ke ujung (runtime, `bukti-vis5/flow.json`): "Oscilloscope 2 kanal" Lead → GM → CEO → Taiwan; pill detail "Menunggu Anda · langkah n dari 4", tag "Lolos Lead / Lead, GM / Lead, GM, CEO", strip langkah `n,-,-,-` → `d,n` → `d,d,n` → `d,d,d,n` → `d,d,d,d` (Disetujui). Batalkan 5 detik: toast tampil, tidak terkirim, item tetap ada setelah reload.
+- [x] Tolak (lokal) via tombol R: modal sama, kategori tersembunyi untuk lokal, alasan wajib; tercatat di Riwayat "Ditolak" + alasan.
+- [x] Gate hijau: 1606 test (1605 lulus, 1 skip lama), pint ok, phpstan 1 error lama (`ApprovalApiController.php:177`), terjemahan 0 hilang, build ok.
+
+Selisih yang sengaja dibiarkan:
+- "Jenis hari · tarif 2×" (lembur) dan "Dibayar bersama" (reimburse): DATA BELUM ADA → sel tidak ditampilkan.
+- "Dibutuhkan" (ke pusat): kolom tidak ada → diganti sel "Nomor".
+- Nama pemutus langkah berikutnya di timeline ke pusat: tidak ada sumber tunggal per langkah → hanya label langkah.
+- NT$ di tabel Taiwan: kurs belum ada di data demo → tampil hanya bila `amount_twd`/kurs tersedia.
+- Lead: tombol "Ajukan ke pusat" tidak ada route (lihat VIS-4a) → hanya Ekspor.
+- Reimburse lokal GM kosong: seed tidak punya reimburse lokal menunggu.

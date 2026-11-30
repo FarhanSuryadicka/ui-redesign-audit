@@ -1,0 +1,171 @@
+{
+ "gm-inbox-1280-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "gm-inbox-ot-batch-visible": true,
+ "gm-rb-1280-light": {
+  "ov": 0,
+  "h1": "Reimburse & ke pusat"
+ },
+ "gm-light-1280-errs": [],
+ "gm-inbox-375-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "gm-inbox-detail-375-light": {
+  "ov": 0
+ },
+ "gm-rb-375-light": {
+  "ov": 0,
+  "h1": "Reimburse & ke pusat"
+ },
+ "gm-light-375-errs": [],
+ "gm-inbox-1280-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "gm-rb-1280-dark": {
+  "ov": 0,
+  "h1": "Reimburse & ke pusat"
+ },
+ "gm-dark-1280-errs": [],
+ "gm-inbox-375-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "gm-inbox-detail-375-dark": {
+  "ov": 0
+ },
+ "gm-rb-375-dark": {
+  "ov": 0,
+  "h1": "Reimburse & ke pusat"
+ },
+ "gm-dark-375-errs": [],
+ "lead-inbox-1280-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "lead-rb-1280-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "lead-light-1280-errs": [],
+ "lead-inbox-375-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "lead-inbox-detail-375-light": {
+  "ov": 0
+ },
+ "lead-rb-375-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "lead-light-375-errs": [],
+ "lead-inbox-1280-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "lead-rb-1280-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "lead-dark-1280-errs": [],
+ "lead-inbox-375-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "lead-inbox-detail-375-dark": {
+  "ov": 0
+ },
+ "lead-rb-375-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "lead-dark-375-errs": [],
+ "ceo-inbox-1280-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "ceo-rb-1280-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "ceo-light-1280-errs": [],
+ "ceo-inbox-375-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "ceo-inbox-detail-375-light": {
+  "ov": 0
+ },
+ "ceo-rb-375-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "ceo-light-375-errs": [],
+ "ceo-inbox-1280-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "ceo-rb-1280-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "ceo-dark-1280-errs": [],
+ "ceo-inbox-375-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "ceo-inbox-detail-375-dark": {
+  "ov": 0
+ },
+ "ceo-rb-375-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "ceo-dark-375-errs": [],
+ "tw-inbox-1280-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "tw-rb-1280-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "tw-light-1280-errs": [],
+ "tw-inbox-375-light": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "tw-inbox-detail-375-light": {
+  "ov": 0
+ },
+ "tw-rb-375-light": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "tw-light-375-errs": [],
+ "tw-inbox-1280-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "tw-rb-1280-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "tw-dark-1280-errs": [],
+ "tw-inbox-375-dark": {
+  "ov": 0,
+  "h1": "Persetujuan"
+ },
+ "tw-inbox-detail-375-dark": {
+  "ov": 0
+ },
+ "tw-rb-375-dark": {
+  "ov": 0,
+  "h1": "Pengajuan ke pusat"
+ },
+ "tw-dark-375-errs": []
+}

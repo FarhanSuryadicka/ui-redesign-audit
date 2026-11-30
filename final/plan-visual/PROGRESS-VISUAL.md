@@ -132,3 +132,26 @@ VIS-4b: SELESAI 2026-11-30 21:31 — commit 12b7657..56cacd4
   - `RouteAuthorizationMatrixTest`: tambah `dashboard` ke `OPEN_TO_EMPLOYEE`.
   - `NavigationAndActionPermissionsTest::test_employee_login_redirects_to_settings_account` & `test_logged_in_employee_error_pages_link_to_account_instead_of_dashboard`: redirect login ke `route('dashboard')`; uji 403 memakai `route('employees.index')`.
 - TITIK CEK — perlu review pemilik.
+VIS-5: SEDANG 2026-11-30 21:38
+
+VIS-5: SELESAI 2026-11-30 22:03 — commit d8b2531..2337065
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Susun ulang `approvals/index.blade.php` + data di controller | selesai | d8b2531, c3706eb, 92c4695, 3c40200 | `ApprovalInboxTest`, `ApprovalFlowSettingsTest`, `ReimbursementFourTierApprovalTest`, `EnterpriseOverhaulRegressionTest`, `ReimbursementManagementTest`, `P26HrManagementModuleTest` | Kepala "Persetujuan · n menunggu Anda · lingkup peran", seg Menunggu/Riwayat; seg jenis GM (Semua/Cuti & izin/Lembur/Uang/+Koreksi absen bila >0); item 2–3 baris + pill (Lewat n hari, Hampir/Melebihi batas lembur, Lolos …); detail dirender server per item (6 sel, Alasan/Tujuan, timeline); kaki: hint keyboard + Tolak… + Setujui merah / "Setujui & teruskan"; toast Batalkan 5 dtk (klien saja); modal Tolak sama lokal & pusat; Riwayat = tabel keputusan Anda (`approval_decisions`); "Setujui semua lembur" pindah ke daftar, tampil hanya filter Lembur; "Aturan persetujuan" dihapus dari kepala |
+| 2. Susun ulang `reimbursements/index.blade.php` | selesai | fc08181, 48c389b, 5759e0a | `P211TaiwanEnhancementsTest`, `ReimbursementManagementTest`, `GlobalCssAndLayoutFixTest` | Sub "Ke pusat: n berjalan · Rp · alur…", aksi Ekspor saja; kartu "Posisi pengajuan ke pusat" (`x-ui.steps`, tahap peran disorot); GM seg Reimburse/Ke pusat, Lead/CEO/Taiwan hanya ke pusat; kolom Langkah 4 strip + Status + Putuskan/Lihat; hapus Posisi/Prioritas/strip angka (termasuk "3,2 hari" palsu); filter satu baris |
+| 3. 375 px | selesai | 2337065 | visual | Daftar → detail layar penuh (`#mobileBackBtn`), kaki menempel bawah, overflow 0 |
+| Perbaikan bug | selesai | fc08181 | `test_taiwan_sees_steps_column_and_decide_button_only_on_pending_taiwan` | Tautan `?open=rb_<id>` dulu tidak dikenali (validator hanya `reimbursement_`) |
+- Gate: 1606 test (1605 lulus, 1 skip lama), pint ok, phpstan 1 error lama (`ApprovalApiController.php:177`), terjemahan 0 hilang, build ok. Gabungan `P26HrManagementModuleTest`+`ApprovalInboxTest` dalam satu perintah gagal "No query results for model Role" — sudah gagal sebelum fase ini (urutan seed antar file); suite penuh hijau.
+- Fakta kode tidak cocok: layar web dibangun `ApprovalController::index`, bukan `ApprovalInboxQuery::findDetail`; data tambahan disiapkan di controller.
+- Test yang diubah:
+  - `ApprovalInboxTest::test_leave_detail_shows_team_calendar_and_clash_warning`: `bentrok 2 orang` → `Rekan tidak masuk di tanggal sama` + nama rekan.
+  - `ApprovalFlowSettingsTest::test_pending_request_past_sla_is_marked_overdue` / `..._within_sla_is_not_marked_overdue`: `Lewat target` → pill `Lewat 1 hari` / tanpa pill `Lewat`.
+  - `ReimbursementFourTierApprovalTest::test_approvals_inbox_shows_decision_buttons_and_four_step_stepper_for_central_request`: `Lead/GM/CEO (Anda)`, `id="detailFoot"`, `data-is-open`, `Langkah n dari 4. Setelah Anda, diteruskan ke …` → `data-approve-form`, `Menunggu Anda · langkah n dari 4`, `Setelah Anda setujui, diteruskan ke General Manager/CEO/Kantor pusat Taiwan.`
+  - `ReimbursementManagementTest`: `Inbox Persetujuan` → `Persetujuan` (+ tidak ada `Inbox Persetujuan`); `Kotak Masuk Bersih` → `Semua sudah diputuskan`.
+  - `EnterpriseOverhaulRegressionTest::test_approvals_completed_status_renders_decision_note_and_mobile_back_button`: Riwayat kini dari `approval_decisions` → test membuat keputusan, cek `Keputusan Anda`/`Ditolak`/alasan; `mobileBackBtn` dicek di tab Menunggu.
+  - `P211TaiwanEnhancementsTest::test_f22_…`: `kurs acuan`, `Masih di tahap perusahaan`, `Rata-rata waktu putus`, `Prioritas`, `≈ NT$` → `Posisi pengajuan ke pusat`, `Dikirim ke pusat`, strip langkah; tidak ada Prioritas/Pratinjau Form/Inbox Persetujuan.
+- Test baru: `ApprovalInboxTest::test_batch_overtime_button_lives_in_list_and_shows_only_with_overtime_filter`, `P211TaiwanEnhancementsTest::test_taiwan_sees_steps_column_and_decide_button_only_on_pending_taiwan`.
+- Butir ⏸: tidak ada di VIS-5.
+- DATA BELUM ADA: "Jenis hari · tarif 2×" lembur, "Dibayar bersama" reimburse, "Dibutuhkan" ke pusat (diganti "Nomor"), nama pemutus langkah berikutnya.
+- Uji manual sisa: keyboard J/K/A di layar sentuh tidak relevan; cek tombol "Setujui semua lembur" di data nyata; cek NT$ bila kurs bulan berjalan sudah diisi.
+- Bukti: `bukti-vis5/` (pasangan 4 peran × inbox/rb × terang/gelap, detail 375, modal tolak, riwayat, flow.json).

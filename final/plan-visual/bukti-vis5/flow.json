@@ -1,0 +1,86 @@
+[
+ {
+  "role": "lead",
+  "before": {
+   "status": "Menunggu Anda",
+   "steps": "n,-,-,-",
+   "action": "Putuskan"
+  },
+  "pill": "Menunggu Anda · langkah 1 dari 4",
+  "tags": "",
+  "hint": "Setelah Anda setujui, diteruskan ke General Manager.",
+  "btn": "Setujui & teruskan",
+  "undo": {
+   "toastVisible": true,
+   "stillHere": true,
+   "presentAfterReload": true
+  },
+  "flash": "Anda sedang offline. Halaman akan dimuat ulang saat koneksi kembali.",
+  "after": {
+   "status": "Menunggu · GM",
+   "steps": "d,n,-,-",
+   "action": "Lihat"
+  },
+  "errs": []
+ },
+ {
+  "role": "gm",
+  "before": {
+   "status": "Menunggu Anda",
+   "steps": "d,n,-,-",
+   "action": "Putuskan"
+  },
+  "pill": "Menunggu Anda · langkah 2 dari 4",
+  "tags": "Lolos Lead",
+  "hint": "Setelah Anda setujui, diteruskan ke CEO.",
+  "btn": "Setujui & teruskan",
+  "undo": null,
+  "flash": "Anda sedang offline. Halaman akan dimuat ulang saat koneksi kembali.",
+  "after": {
+   "status": "Menunggu · CEO",
+   "steps": "d,d,n,-",
+   "action": "Lihat"
+  },
+  "errs": []
+ },
+ {
+  "role": "ceo",
+  "before": {
+   "status": "Menunggu Anda",
+   "steps": "d,d,n,-",
+   "action": "Putuskan"
+  },
+  "pill": "Menunggu Anda · langkah 3 dari 4",
+  "tags": "Lolos Lead, GM",
+  "hint": "Setelah Anda setujui, diteruskan ke Kantor pusat Taiwan.",
+  "btn": "Setujui & teruskan",
+  "undo": null,
+  "flash": "Anda sedang offline. Halaman akan dimuat ulang saat koneksi kembali.",
+  "after": {
+   "status": "Menunggu · Taiwan",
+   "steps": "d,d,d,n",
+   "action": "Lihat"
+  },
+  "errs": []
+ },
+ {
+  "role": "tw",
+  "before": {
+   "status": "Menunggu Anda",
+   "steps": "d,d,d,n",
+   "action": "Putuskan"
+  },
+  "pill": "Menunggu Anda · langkah 4 dari 4",
+  "tags": "Lolos Lead, GM, CEO",
+  "hint": "Langkah terakhir. Setelah disetujui, pengajuan selesai dan pengaju diberi tahu.",
+  "btn": "Setujui",
+  "undo": null,
+  "flash": "Anda sedang offline. Halaman akan dimuat ulang saat koneksi kembali.",
+  "after": {
+   "status": "Disetujui",
+   "steps": "d,d,d,d",
+   "action": "Lihat"
+  },
+  "errs": []
+ }
+]
