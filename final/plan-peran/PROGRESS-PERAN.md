@@ -112,3 +112,54 @@ PERAN-1: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-30 11:00 — commit 4a8615c.
 3. Login sebagai **Taiwan Account** (`taiwan@demo.local`) dan **R&D Leader** (`rdleader@demo.local`):
    - Pastikan `/face-enrollments` menghasilkan **403**.
 4. Cek tema Terang & Gelap pada `1280px` dan `375px` untuk halaman `/employees/create`, `/employees/{id}`, `/payrolls/period/{ym}` setelah PERAN-2 selesai.
+
+
+PERAN-2: SEDANG 2026-11-30 11:10
+
+PERAN-2: KODE SELESAI - UJI MANUAL TERTUNDA 2026-11-30 11:22 — commit 85a99de..6aafc94
+TITIK CEK — perlu review pemilik
+
+### Ringkasan Gate & Lingkungan
+- `git log`: `85a99de..6aafc94` (5 commit di `main`, belum di-push sesuai aturan).
+- `./vendor/bin/pint --test`: lulus (`passed`).
+- `./vendor/bin/phpstan analyse --memory-limit=2G --no-progress`: 1 error pra-ada di `app/Http/Controllers/Api/ApprovalApiController.php:177` (`Access to an undefined property App\Models\Reimbursement::$total.`), 0 error baru.
+- `php scripts/check-translations.php lang/en.json app resources/views`: `Kalimat diterjemahkan: 6838, tanpa terjemahan: 0`.
+- `npm run build`: lulus (`built in 1.01s`).
+- `php artisan test --compact`: `tests: 1581, passed: 1580, skipped: 1` (1 skip bawaan ekstensi `zip` di Windows).
+- Alasan status `UJI MANUAL TERTUNDA`: `.env` dan SQLite lokal belum dikonfigurasi di mesin ini (`NO_ENV`), sehingga pemeriksaan visual browser langsung (Terang/Gelap 1280 px & 375 px) belum dijalankan.
+
+### Tabel Tugas
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Sidebar per peran & izin (`sidebar.blade.php`) | Selesai | `85a99de` | `SidebarSubmenuTest`, `RoleSplitNavigationTest` | Admin hanya Akses/Sistem/Lainnya + Pengaturan; Management (`manager_hrd`) dapat Karyawan lengkap, Struktur organisasi, Dokumen, Pendaftaran wajah (`manage_face_enrollments`), Penggajian + badge `1` bila belum final; CEO/Super Admin/R&D Leader/Taiwan tidak berubah |
+| 2. Beranda Admin & Management (`_admin.blade.php`, `dashboard.blade.php`, `DashboardRolePayloadService`) | Selesai | `e276d12` | `AdminDashboardMetricsTest`, `DashboardRolePayloadTest`, `RoleSplitNavigationTest` | Kartu Payroll & tautan `approvals.index` dihapus dari `_admin`, diganti tombol `Undang pengguna`; beranda Management mendapat tombol `Tambah karyawan` & stepper 4 tahap Payroll (`Perlu finalisasi`/`Final`) + tombol `Buka periode` & `Unduh rekap` |
+| 3. Pengaturan, Pengguna, & Pendaftaran wajah | Selesai | `fd0014c` | `AuditP32DeviationsTest`, `WebMatrixStubAndSettingsFixTest` | Kartu `Komponen gaji`, `Pengaturan payroll`, dan `Kurs valuta` disembunyikan untuk Admin; catatan peran ditambahkan di `users/index.blade.php` & `face-enrollments/index.blade.php` (`reviewer` sudah tampil di tabel) |
+| 4. Hapus Bantuan & rapikan `portal-mobile-only` | Selesai | `c695420` | `NavigationAndActionPermissionsTest`, `P29CompanyModuleEnhancementsTest`, `RoleSplitNavigationTest` | Rute `/help`, `help/index.blade.php`, `HelpPageTest.php`, tautan sidebar/404/`SearchController`, teks bantuan di `auth/*.blade.php` & `portal-mobile-only.blade.php`, serta label teknis `403 · /...` dihapus |
+| 5. Test baru & pembaruan test lama + `lang/en.json` | Selesai | `6aafc94` | `RoleSplitNavigationTest` (4 test baru), 1580 passed | Seluruh tautan sidebar untuk `company_admin`, `manager_hrd`, dan `ceo` diverifikasi mengembalikan 200 |
+
+### Catatan Fakta Kode yang Berbeda / Temuan
+- `AdminDashboardService::metrics()` dan `ConfigHealthService::assess()` sudah tidak memuat nominal gaji maupun item komponen gaji, sehingga tidak perlu perubahan pada kedua service tersebut.
+- `DashboardRolePayloadService::payrollRing()` memanggil `PayrollPeriodLockService::stage()` yang sebelumnya mengembalikan `'current'` (`data`/`evaluation`/`finalized`/`locked`) tanpa kunci `'current_stage'`; ditambahkan pemetaan `'current_stage'`, `'is_final'`, dan `'period_ym'` di `DashboardRolePayloadService::payrollRing()`.
+
+### Daftar Test yang Diubah / Ditambah (`Sebelum → Sesudah`)
+1. `tests/Feature/RoleSplitNavigationTest.php` (**baru**, 4 test): verifikasi semua tautan sidebar untuk `company_admin`, `manager_hrd`, `ceo` mengembalikan 200; beranda Admin tanpa `Payroll` & ada `Undang pengguna`; beranda Management menampilkan `Tambah karyawan` + stepper Payroll (`Perlu finalisasi` → `Final` + `Unduh rekap`); `/help` 404 & sidebar tanpa `Bantuan`.
+2. `tests/Feature/HelpPageTest.php`: **dihapus** (fitur Bantuan dihapus atas keputusan pemilik).
+3. `tests/Feature/P29CompanyModuleEnhancementsTest.php::test_help_index_renders_support_contact_card` → `test_help_route_is_removed_and_returns_not_found`: memeriksa `GET /help` mengembalikan 404.
+4. `tests/Feature/NavigationAndActionPermissionsTest.php::test_logged_in_employee_error_pages_link_to_account_instead_of_dashboard`: mengganti `route('help')` yang sudah dihapus dengan `url('/help')` dan `assertDontSee('Pusat Bantuan')`.
+5. `tests/Feature/SidebarSubmenuTest.php::test_company_admin_sees_clean_ui_grouped_sidebar_with_submenus_and_real_counts` & `test_company_admin_retains_single_users_link_and_single_expanded_submenu`: diperbarui ke struktur sidebar baru Admin (`Akses`, `Sistem`, `Lainnya`, `data-nx="organisasi"`).
+6. `tests/Feature/AuditP35DeviationsTest.php::test_topbar_ctas_are_context_aware_for_company_admin_and_super_admin`: diperbarui agar memeriksa `company_admin` melihat CTA `Undang pengguna` (`users.invitations.index`) dan tidak melihat `employees.create`.
+7. `tests/Feature/LocalizationTest.php::test_navigation_renders_in_english_when_locale_is_en` & `test_navigation_renders_in_indonesian_when_locale_is_id`: diperbarui dari `Employees`/`Karyawan` & `Documents & Files`/`Dokumen & Berkas` ke menu Admin baru (`User`/`Pengguna`, `Organization structure`/`Struktur organisasi`).
+8. `tests/Feature/RbacAuthorizationTest.php::test_each_role_can_log_in_and_only_sees_its_navigation`: diperbarui untuk `manager_hrd` (`Karyawan` dan `Penggajian`, bukan `Direktori Karyawan`).
+
+### Daftar Uji Manual untuk Pemilik (TITIK CEK — Demo 3 Peran)
+1. Login sebagai **Admin Perusahaan** (`admin@aranustech.co.id` / `companyadmin@demo.local`):
+   - Menu sidebar hanya **Beranda**, **Akses** (Pengguna, Audit trail), **Sistem** (Pendaftaran wajah, Struktur organisasi, Kehadiran), **Lainnya** (Pengumuman, Dokumen), dan **Pengaturan** di bawah; tidak ada menu Bantuan.
+   - Buka setiap menu → tidak ada 403; tidak ada angka gaji di Beranda maupun Pengaturan.
+2. Login sebagai **Management / GM** (`hrd@demo.local`):
+   - Beranda menampilkan tombol **Tambah karyawan** dan kartu **Payroll `<bulan>`** dengan stepper 4 tahap.
+   - Tambah karyawan baru → akun login terbentuk sebagai `employee`; daftarkan/setujui wajah; siapkan payroll → Finalisasi → unduh Rekap dan File bank.
+3. Login sebagai **CEO**:
+   - Menu dan beranda sama seperti sebelum fase; KPI Biaya gaji mengikuti payroll yang baru difinalisasi.
+4. Login kembali sebagai **Admin Perusahaan**:
+   - Buka **Pendaftaran wajah**, pastikan aksi Management tadi tercatat dengan nama pelaku.
+5. Periksa tampilan Terang & Gelap pada `1280px` dan `375px` untuk Beranda + Sidebar ketiga peran, bandingkan dengan `ui-redesign-audit/prototipe-web.html`.

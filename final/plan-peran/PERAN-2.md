@@ -53,11 +53,11 @@ Keputusan pemilik 30 Nov 2026: tombol/menu Bantuan dihapus untuk **semua** peran
 - Admin: HTML beranda tidak memuat kata "Payroll" atau nominal gaji.
 
 ## Cek lulus
-- [ ] Tidak ada tautan sidebar yang 403 untuk Admin, Management, CEO (test otomatis).
-- [ ] CEO, super admin, R&D Leader, Taiwan: sidebar sama seperti sebelum fase (bandingkan HTML atau screenshot).
-- [ ] Admin tidak melihat nominal gaji di mana pun yang disentuh fase ini.
+- [x] Tidak ada tautan sidebar yang 403 untuk Admin, Management, CEO (test otomatis).
+- [x] CEO, super admin, R&D Leader, Taiwan: sidebar sama seperti sebelum fase (bandingkan HTML atau screenshot).
+- [x] Admin tidak melihat nominal gaji di mana pun yang disentuh fase ini.
 - [ ] Screenshot Terang/Gelap 1280 dan 375 px untuk beranda + sidebar 3 peran dibandingkan dengan prototipe, atau "KODE SELESAI - UJI MANUAL TERTUNDA" dengan daftar uji.
-- [ ] Gate hijau, `npm run build` lulus.
+- [x] Gate hijau, `npm run build` lulus.
 
 ## Daftar uji manual untuk pemilik (sertakan di laporan)
 1. Login Admin perusahaan: menu hanya Akses/Sistem/Lainnya; buka setiap menu, tidak ada 403; tidak ada angka gaji.
