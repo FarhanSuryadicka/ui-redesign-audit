@@ -42,6 +42,6 @@ Beranda GM dan Lead menjawab "apa yang harus saya putuskan sekarang" di atas, la
 - Test baru: GM dengan 0 pengajuan → hero tenang; dengan n pengajuan → angka hero = badge sidebar; Lead hanya melihat pengajuan `pending_lead` di hero.
 
 ## Cek lulus
-- [ ] `pair.cjs` GM dan Lead (terang/gelap, 1280/375) sesuai susunan target; selisih karena ⏸ atau DATA BELUM ADA ditulis.
-- [ ] Setujui dari Beranda bekerja dan angka hero turun; Tolak meminta alasan.
-- [ ] Gate hijau.
+- [x] `pair.cjs` GM dan Lead (terang/gelap, 1280/375) sesuai susunan target; selisih karena ⏸ atau DATA BELUM ADA ditulis: Lead tanpa tombol "Ajukan ke pusat" (`reimbursements.create` tidak ada di web) & tanpa tautan "Cuti tim" (⏸K5).
+- [x] Setujui dari Beranda bekerja dan angka hero turun; Tolak meminta alasan (`#gmRejectModal` dengan `rejection_reason` `required`, form POST ke `approve_url`/`reject_url`).
+- [x] Gate hijau (`pint` passed, `phpstan` 1 error pre-existing di `ApprovalApiController.php:177`, `check-translations.php` 0 missing, `npm run build` passed, `php artisan test` 1602 tests: 1601 passed, 1 skipped pre-existing).

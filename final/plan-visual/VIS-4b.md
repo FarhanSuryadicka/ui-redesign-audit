@@ -33,6 +33,6 @@
 - Test baru: Admin tanpa NPWP → ceklis NPWP belum selesai; CEO dengan 0 pengajuan `pending_ceo` → hero tenang; karyawan login web → mendarat di kartu aplikasi mobile.
 
 ## Cek lulus
-- [ ] `pair.cjs` 5 peran (terang/gelap, 1280/375) sesuai target; selisih ⏸/DATA BELUM ADA ditulis.
-- [ ] Tidak ada angka "Rp 0 −100%" ketika periode bulan ini belum dibuat: tampil "Belum dibuat" dengan tautan (GM) atau teks (CEO/Taiwan).
-- [ ] Gate hijau.
+- [x] `pair.cjs` 5 peran (terang/gelap, 1280/375) sesuai target; selisih ⏸/DATA BELUM ADA ditulis: ⏸K4 tautan "Biaya gaji" CEO menuju `reports.payrolls`; tidak ada duplikasi banner Taiwan.
+- [x] Tidak ada angka "Rp 0 −100%" ketika periode bulan ini belum dibuat: tampil "Belum dibuat" dengan teks "Disiapkan Management".
+- [x] Gate hijau (`pint` passed, `phpstan` 1 error pre-existing di `ApprovalApiController.php:177`, `check-translations.php` 0 missing, `npm run build` passed, `php artisan test` 1604 tests: 1603 passed, 1 skipped pre-existing).

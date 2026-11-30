@@ -94,3 +94,41 @@ VIS-3: SELESAI 2026-11-30 20:46 — commit badb93e..28aeb30
   - `ReimbursementManagementTest`: `Reimbursement` → `Reimburse &amp; ke pusat`.
 - Catatan gate: `pint` passed, `check-translations.php` 0 missing (6889 translated), `npm run build` passed, `php artisan test` 1599 tests (1598 passed, 1 skipped pre-existing), `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`, 0 error baru).
 - TITIK CEK — perlu review pemilik.
+
+
+VIS-4a: SEDANG 2026-11-30 20:47
+
+VIS-4a: SELESAI 2026-11-30 21:13 — commit 57734c8..b61a402
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Komponen `x-ui.hero`, `x-ui.steps`, `x-ui.stacked-bars` + CSS | selesai | 57734c8, b61a402 | `ButtonVariantTest`, visual 1280/375 | Gaya token `:root` (tanpa hex baru); `.steps-h` (horizontal 4 kolom), `.schart`, `.week5`, responsif 375px (`overflow375=0`) |
+| 2. Payload GM & Lead di `DashboardController` & `DashboardRolePayloadService` | selesai | 3e8c703, b61a402 | `DashboardRolePayloadTest`, `DashboardMetricsTest` | `queueSummary` (5 teratas + `oldest` + `by_type` + `approve_url`/`reject_url`), `stacked_trend_14d`, `leadPastTeamCentralRequests`, `leadWeekLeaves` |
+| 3. Partial `dashboard/_gm.blade.php` & `dashboard/_lead.blade.php` | selesai | aec56e9, c67a323 | `P26HrManagementModuleTest`, `RoleSplitNavigationTest`, `AttendanceTodayBreakdownTest` | `dashboard.blade.php` hanya pemilih partial; modal `#addEmpModal` & `#gmRejectModal` (wajib alasan); hapus kartu pastel/Perlu tindakan/Ulang tahun/Kontrak/Pengumuman |
+| 4. Test, gate, & audit visual (`pair.cjs`) | selesai | 631f923, c67a323 | 1602 tests (1601 passed, 1 skipped pre-existing) | `pint` passed, `check-translations.php` 0 missing (6928 translated), `npm run build` passed, `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`) |
+- Keputusan pemilik (⏸): K5 diterapkan — Beranda Lead tanpa tautan "Cuti tim" di kartu "Cuti tim minggu ini" & catatan `.note.in`.
+- Catatan route: `reimbursements.create` tidak ada di `routes/web.php`, jadi tombol "Ajukan ke pusat" di Beranda Lead tidak ditampilkan.
+- Test yang diubah:
+  - `P26HrManagementModuleTest::test_sdm_dashboard_renders_mockup_cards_and_payload`: ganti assertion kartu lama (`Perlu tindakan`, `Ulang tahun bulan ini`, `Kontrak habis bulan ini`) ke kartu baru (`Hadir tepat waktu`, `Antrean keputusan`, `Belum hadir hari ini`, `Kehadiran 2 minggu`, `Payroll`).
+  - `RoleSplitNavigationTest::test_management_dashboard_shows_add_employee_and_payroll_stepper`: `Hitung &amp; periksa` → `Hitung`, `Unduh rekap` → `Slip &amp; rekap` / `Selesai`.
+  - `AttendanceTodayBreakdownTest::test_dashboard_displays_shift_name_and_start_time_from_punctuality_service`: `Shift Pagi · lewat 09:30` → `Shift Pagi 09:30 – 17:30`.
+  - `DashboardMetricsTest`: `Rp 6,00<small>jt</small>` → `Rp 6.000.000`; `Cut-off payroll November: 25 Nov 2026.` → `Cut-off 25 Nov`; `test_dashboard_displays_contract_and_probation_alert_widget` cek `$dashboard['contract_alerts']` & `probation_alerts` di view data.
+
+VIS-4b: SEDANG 2026-11-30 21:13
+
+VIS-4b: SELESAI 2026-11-30 21:31 — commit 12b7657..56cacd4
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. `AuditLogPresenter` & payload service | selesai | 12b7657 | `AdminDashboardMetricsTest`, `DashboardRolePayloadTest` | `AuditLogPresenter::present()` kalimat ID/EN tanpa nama kolom mentah; `centralPipeline()`, `weeklyAttendanceStacked()`, `headcountChanges()`, `centralMonthCount()`; `ConfigHealthService` label 8 butir + `NPWP perusahaan`; `PlatformMetricsService::tenants_list` |
+| 2. Beranda CEO & Taiwan (`_ceo`, `_taiwan`) | selesai | 3739578, 072d665 | `DashboardRolePayloadTest`, `P211TaiwanEnhancementsTest` | Banner tipis, hero langkah 3/4, strip 4 sel, `x-ui.stacked-bars` mingguan, `.hbar`, `x-ui.steps` posisi ke pusat, `Belum dibuat` saat payroll Rp 0 (tanpa `Rp 0 −100%`), hapus banner ganda Taiwan |
+| 3. Beranda Admin & Super admin (`_admin`, `_platform`) | selesai | c0ebf12 | `P210SuperAdminEnhancementsTest`, `DashboardRolePayloadTest` | Persiapan sistem 8 ceklis + Aktivitas terbaru manusia; Super admin `Beranda`, `.note.ok` status layanan, strip 4 sel, tabel tenant dengan filter seg & pencarian |
+| 4. Beranda Karyawan (`_employee`) & redirect login | selesai | ed4242b | `P24AccountAndEmployeePortalTest`, `PortalAccessTest`, `RouteAuthorizationMatrixTest`, `NavigationAndActionPermissionsTest` | Kartu tunggal `Gunakan aplikasi HRMS di ponsel Anda`, `LoginController` arahkan ke `/dashboard`, hapus banner ganda di `settings/account.blade.php` |
+| 5. Test, gate, & audit visual (`pair.cjs`) 5 peran | selesai | 389a433, 072d665, 56cacd4 | 1604 tests (1603 passed, 1 skipped pre-existing) | `pint` passed, `check-translations.php` 0 missing (6892 translated), `npm run build` passed, `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`); semua 5 peran `overflow375=0` |
+- Keputusan pemilik (⏸): K4 — tautan `Biaya gaji` CEO menuju `reports.payrolls`.
+- Test yang diubah:
+  - `P210SuperAdminEnhancementsTest::test_super_admin_dashboard_shows_platform_kpis_and_actions`: `Kapasitas kursi`/`Matriks Izin` → `Pengguna aktif 30 hari`, `Absen tercatat`, `Mendekati kuota`, `Status layanan`.
+  - `P211TaiwanEnhancementsTest::test_f23_taiwan_dashboard_renders_cards_and_compact_ntd`: `Biaya gaji per departemen` → `Gaji bersih per departemen`, `Posisi pengajuan ke pusat`, `NT$`.
+  - `P24AccountAndEmployeePortalTest::test_account_page_renders_all_g18_g83_g84_elements`: cek kartu selamat datang di `route('dashboard')`, `settings.account` tanpa banner ganda.
+  - `PortalAccessTest::test_an_employee_cannot_browse_the_employee_directory` & `test_an_employee_still_manages_their_own_account`: keluarkan `dashboard` dari daftar 403 employee; cek kartu mobile di `dashboard`.
+  - `RouteAuthorizationMatrixTest`: tambah `dashboard` ke `OPEN_TO_EMPLOYEE`.
+  - `NavigationAndActionPermissionsTest::test_employee_login_redirects_to_settings_account` & `test_logged_in_employee_error_pages_link_to_account_instead_of_dashboard`: redirect login ke `route('dashboard')`; uji 403 memakai `route('employees.index')`.
+- TITIK CEK — perlu review pemilik.
