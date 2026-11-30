@@ -38,7 +38,7 @@ LANGKAH 2 — BACA (wajib)
 4. Ringkas ke saya 3–5 baris: apa yang akan diubah dan file mana.
 
 LANGKAH 3 — KERJAKAN
-1. `git status` repo web harus bersih dan berada di `main`. Tidak bersih → BERHENTI.
+1. `git status` repo web harus bersih dan berada di `dev`. Tidak bersih → BERHENTI.
 2. Ikuti "Tugas" berurutan. Patch bedah: hanya file yang dibutuhkan tugas, jangan merapikan kode lain.
 3. Jangan mengarang route, kolom, service, atau angka. Bila prototipe menampilkan data yang belum ada sumbernya di server, tulis "DATA BELUM ADA" di laporan dan tampilkan versi tanpa angka itu.
 4. Warna dan ukuran hanya dari token (01-token-desain.md, `resources/css/clean-ui.css :root`). Jangan menulis hex atau `style="color:..."` baru di view. Pakai komponen `resources/views/components/ui/*` dan pola dari VIS-2.
@@ -46,7 +46,7 @@ LANGKAH 3 — KERJAKAN
 6. Gate setelah tiap kelompok tugas:
    `./vendor/bin/pint --test` · `./vendor/bin/phpstan analyse --memory-limit=2G` · `php scripts/check-translations.php lang/en.json app resources/views` · `php artisan test` (subset terkait dulu, seluruh suite sebelum menutup fase) · `npm run build`.
    Kegagalan yang sudah ada sebelum kamu mulai: catat, bukan alasan melewati gate (jalankan suite di awal untuk tahu baseline).
-7. Commit kecil per kelompok tugas langsung ke `main`, Conventional Commits, bahasa Inggris. **Jangan menambah baris `Co-Authored-By` atau "Generated with".**
+7. Commit kecil per kelompok tugas langsung ke `dev`, Conventional Commits, bahasa Inggris. **Jangan menambah baris `Co-Authored-By` atau "Generated with".**
 
 ATURAN TEST
 - Test yang memeriksa teks lama (judul, label menu, nama tombol) diubah ke teks baru dari README "Nama halaman baku"; jangan dihapus. Catat setiap test yang diubah (nama test, sebelum → sesudah).
