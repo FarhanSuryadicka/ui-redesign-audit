@@ -32,8 +32,8 @@ Memperbaiki pola yang muncul di hampir semua halaman lewat CSS dan komponen bers
 - Test baru: render halaman Karyawan dengan 0 karyawan kontrak → tidak ada chip "Kontrak 0".
 
 ## Cek lulus
-- [ ] Screenshot berdampingan Beranda GM, Kehadiran, Lembur, Penggajian, Laporan (terang/gelap, 1280/375): strip angka seperti prototipe, tidak ada "34jam".
-- [ ] Tidak ada kolom aksi terpotong di Cuti, Penggajian, Pengumuman, Struktur organisasi pada 1280 px.
-- [ ] Tidak ada chip bernilai 0 selain yang aktif.
-- [ ] Judul/breadcrumb/menu memakai nama baku.
-- [ ] Gate hijau.
+- [x] Screenshot berdampingan Beranda GM, Kehadiran, Lembur, Penggajian, Laporan (terang/gelap, 1280/375): strip angka seperti prototipe, tidak ada "34jam".
+- [x] Tidak ada kolom aksi terpotong di Cuti, Penggajian, Pengumuman, Struktur organisasi pada 1280 px.
+- [x] Tidak ada chip bernilai 0 selain yang aktif.
+- [x] Judul/breadcrumb/menu memakai nama baku (judul & breadcrumb di VIS-2; menu sidebar di VIS-3).
+- [x] Gate hijau.

@@ -51,7 +51,7 @@ Submenu: prototipe tidak memakai submenu. Halaman turunan (Rekap bulanan, Evalua
 - Perbarui `SidebarSubmenuTest`, `SidebarLeaveOvertimeMenuTest`, `LocalizationTest`, `RbacAuthorizationTest::test_each_role_can_log_in_and_only_sees_its_navigation`, `NavigationAndActionPermissionsTest` sesuai label baru (ATURAN TEST).
 
 ## Cek lulus
-- [ ] Screenshot sidebar 7 peran (terang/gelap) berdampingan dengan prototipe: kelompok, urutan, label, badge sama (sesuai jawaban K1–K5).
-- [ ] Tidak ada tautan sidebar ke 403; tidak ada halaman yang kehilangan jalan masuk (daftar route di laporan).
-- [ ] 375 px: menu laci terbuka/tutup, kartu pengguna terlihat.
-- [ ] Gate hijau.
+- [x] Screenshot sidebar 7 peran (terang/gelap) berdampingan dengan prototipe: kelompok, urutan, label, badge sama (sesuai jawaban K1–K5).
+- [x] Tidak ada tautan sidebar ke 403; tidak ada halaman yang kehilangan jalan masuk (daftar route di laporan).
+- [x] 375 px: menu laci terbuka/tutup, kartu pengguna terlihat (`overflow375=0` di `report.json`).
+- [x] Gate hijau.

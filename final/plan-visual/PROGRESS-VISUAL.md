@@ -35,3 +35,62 @@ VIS-1b: SELESAI 2026-11-30 20:05 — commit 7e637e2..6b90b04
   - `MobileNotificationApiTest::setUp`: `Role` `'super_admin'` → `'manager_hrd'` (dengan `company_id`)
 - Catatan gate: `pint` passed, `check-translations.php` 0 missing (6897 translated), `npm run build` passed, `php artisan test` 1598 tests (1597 passed, 1 skipped pre-existing), `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`, 0 error baru).
 - TITIK CEK — perlu review pemilik.
+
+VIS-2: SEDANG 2026-11-30 20:07
+
+VIS-2: SELESAI 2026-11-30 20:32 — commit b00c672..dd3f251
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Strip angka (`.kpis`/`.kpi`) | selesai | b00c672 | visual (light/dark 1280/375) | Satu kartu berbingkai, garis pemisah, `.t1–t4` titik warna netral, `.ic-b` disembunyikan, auto `k2`/`k3`/`k5` via `:has()` |
+| 2. Angka + satuan | selesai | b00c672 | visual (CEO/OT/Report) | `.kpi .v small` beri `margin-left:4px`, `14px`, `--fnt` |
+| 3. Tabel scroll shadow & sticky action | selesai | b00c672 | visual (Cuti/Payroll/Pengumuman) | `.tbl-wrap` bayangan `background-attachment:local/scroll`; `.tbl th.act, td.act, td[data-actions]` sticky kanan `--sf` |
+| 4. Empty state compact & hapus dobel | selesai | 74ee911 | visual | Prop `compact` di `x-ui.empty` (padding 20px, ikon 40px); hapus tombol duplikat di `shared_files` & `announcements` |
+| 5. Sembunyikan chip bernilai 0 | selesai | 0d4c676 | `EmployeeManagementTest` (12/12) | Komponen `x-ui.filter-chip` dipakai di 6 halaman; chip 0 disembunyikan kecuali aktif/`alwaysShow` |
+| 6. Kepala halaman (`x-ui.page-header`) | selesai | — | — | `.mh` & `x-ui.page-header` sudah sesuai `.ph` (24px, sub-judul, aksi kanan); penerapan per halaman di VIS-4–VIS-9 |
+| 7. Nama halaman baku | selesai | 1ceeaae, fdb601a, dd3f251 | `I18nLocalizationTest`, `OvertimeManagementTest`, `ReportManagementTest`, `AttendanceManagementTest`, `LocalizationTest`, `SharedFileManagementTest`, `IntegrationsSettingsTest`, `GlobalCssAndLayoutFixTest` | `lang/id/*.php`, `lang/en/*.php`, `lang/en.json`, `h1`, `<title>`, breadcrumb memakai nama baku (termasuk `isRdLeader()` untuk Lead) |
+| 8. Istilah status, audit, ukuran berkas | selesai | 8b15e36 | `AuditLogDetailReadableTest`, `AuditLogLabelTest`, `PayrollHistoryTest`, `SharedFileFolderQuotaTest` (18/18) | `payrolls/history` pakai label terjemahan; `AuditLog::entityLabel()` tampilkan nama user; `shared_files` format ID (`dari`, `,`) |
+- Test yang diubah (nama halaman baku):
+  - `I18nLocalizationTest`: `Pengajuan & Monitoring Lembur` → `Lembur`, `Overtime Requests & Monitoring` → `Overtime`, `Dokumen & Berkas` → `Dokumen`, `Documents & Files` → `Documents`, `Laporan & Rekapitulasi` → `Laporan`, `Reports & Summary` → `Reports`, `Pengaturan Akun & Informasi Sistem` → `Pengaturan`, `Account Settings & System Info` → `Settings`, `System Audit Trail` → `Audit Trail`.
+  - `OvertimeManagementTest`: `Pengajuan & Monitoring Lembur` → `Lembur`.
+  - `ReportManagementTest`: `Pusat Laporan` → `Laporan`.
+  - `AttendanceManagementTest`: `Absensi Karyawan` → `Kehadiran`.
+  - `GlobalCssAndLayoutFixTest`: `Reimburse & Pengajuan Pusat` → `Reimburse & ke pusat`.
+  - `IntegrationsSettingsTest`: `Integrasi Sistem` → `Integrasi`, `System Integrations` → `Integrations`.
+  - `LocalizationTest`: `Documents & Files` → `Documents`, `Dokumen & Berkas` → `Dokumen`, `Employee Face Enrollment` → `Face Enrollment`, `Pendaftaran Wajah Karyawan` → `Pendaftaran wajah`.
+  - `SharedFileManagementTest`: `Dokumen & Berkas` → `Dokumen`.
+- Catatan gate: `pint` passed, `check-translations.php` 0 missing (6897 translated), `npm run build` passed, `php artisan test` 1599 tests (1598 passed, 1 skipped pre-existing), `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`, 0 error baru), audit visual `report.json` semua HTTP 200 & 0 overflow 375px.
+
+VIS-3: SEDANG 2026-11-30 20:32
+
+VIS-3: SELESAI 2026-11-30 20:46 — commit badb93e..28aeb30
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Pisah blok CEO dari GM | selesai | badb93e | `RoleSplitNavigationTest` | `$isCeo` dan `$isGm` terpisah; menu CEO hanya `Beranda`, `Persetujuan`, `Pantau` (`Karyawan`, `Pengajuan ke pusat`, `Biaya gaji` → `reports.payrolls`, `Laporan`) |
+| 2. Kelompok, urutan, label, badge 7 peran | selesai | badb93e | `RoleSplitNavigationTest`, `SidebarSubmenuTest`, `RbacAuthorizationTest` | Hitungan badge `sidebarCounts` disiapkan di `AppServiceProvider` `View::composer('components.sidebar')` (tanpa query di Blade). Submenu tetap dipertahankan sementara sampai VIS-6–VIS-8 |
+| 3. Kepala sidebar satu blok tenant | selesai | badb93e | visual (`gm`, `super`, `admin`) | Hapus `<x-product-mark>` di sidebar; satu blok `.ws` dengan sub `HRMS` |
+| 4. Blok bawah `.sidebot` & tombol keluar | selesai | badb93e | `AccountSettingsTest`, `ButtonVariantTest` | Hapus `Akun Saya` & `Notifikasi` dari sidebar; `.me` jadi tautan ke `settings.account` + chevron; tombol keluar (`btn danger sm`) dipindah ke `settings/account.blade.php` |
+| 5. Hapus submenu Pengaturan Admin | selesai | badb93e | `CompanyPolicySettingsTest` | Admin hanya menampilkan tautan tunggal `Pengaturan` (`settings.index`) |
+| 6. ⏸K1 Hapus dropdown `+ Buat` topbar | selesai | badb93e | `RoleSplitNavigationTest` | Dropdown `+ Buat` dihapus dari `layouts/app.blade.php` |
+| 7. Breadcrumb topbar peta nama baku | selesai | badb93e | `ReimbursementManagementTest` | Peta `$crumbParents` di `layouts/app.blade.php` (`Beranda › <Induk> › <Halaman>`) |
+| 8. Taiwan & karyawan: label `Akun saya` | selesai | badb93e | `P211TaiwanEnhancementsTest`, `P24AccountAndEmployeePortalTest` | Label `Akun & bahasa` / `Akun Saya` diseragamkan ke `Akun saya` |
+- Keputusan pemilik (⏸) yang diterapkan:
+  - K1: Dropdown `+ Buat` di topbar dihapus.
+  - K2: Menu Admin tanpa `Peran & izin` (tetap khusus Super Admin).
+  - K3: Menu Taiwan tanpa `Cuti & izin`, `Lembur`, dan `Reimburse` lokal.
+  - K4: Menu CEO `Biaya gaji` menuju `reports.payrolls`.
+  - K5: Menu Lead tanpa tautan `Cuti tim`.
+- Test yang diubah:
+  - `RoleSplitNavigationTest::test_every_sidebar_link_returns_200_for_all_seven_roles`: diperluas dari 3 peran ke seluruh 7 peran (`super_admin`, `company_admin`, `manager_hrd`, `ceo`, `rd_leader`, `taiwan_account`, `employee`).
+  - `SidebarSubmenuTest`: diperbarui ke label & struktur baru (`Beranda`, `Tenant`, `Perusahaan`, `Paket & kuota`, `Akses`, `Peran & izin`, `Audit trail`, `Status layanan`, `Integrasi`, `Pendaftaran wajah`, `Tim`, tanpa `data-nx="pengaturan"`).
+  - `SidebarLeaveOvertimeMenuTest`: `Cuti &amp; Izin` → `Cuti &amp; izin`.
+  - `LocalizationTest`: `Absensi` → `Kehadiran`, `Pendaftaran Wajah` → `Pendaftaran wajah`, `Face Enrollment` → `Face enrollment`, `Office & attendance rules` → `Settings`.
+  - `RbacAuthorizationTest`: diperbarui ke label menu baru per peran.
+  - `AccountSettingsTest`: `My Account` → `My account`.
+  - `CompanyPolicySettingsTest`: `route('settings.account')` → `route('settings.index')` (hub pengaturan).
+  - `I18nLocalizationTest`: `Audit Trail Sistem` → `Audit trail`.
+  - `P210SuperAdminEnhancementsTest`: `Paket & Kuota` → `Paket & kuota`, `Status Layanan` → `Status layanan`.
+  - `P211TaiwanEnhancementsTest`: diperbarui ke menu Taiwan K3 (`Pantau`, `Kehadiran`, `Karyawan`, `Penggajian`, `Pengajuan ke pusat`, `Laporan`, tanpa `leave-requests` & `overtimes`).
+  - `P24AccountAndEmployeePortalTest`: 2 menu sidebar karyawan (`Aplikasi mobile`, `Akun saya`).
+  - `ReimbursementManagementTest`: `Reimbursement` → `Reimburse &amp; ke pusat`.
+- Catatan gate: `pint` passed, `check-translations.php` 0 missing (6889 translated), `npm run build` passed, `php artisan test` 1599 tests (1598 passed, 1 skipped pre-existing), `phpstan` 1 error pre-existing (`ApprovalApiController.php:177`, 0 error baru).
+- TITIK CEK — perlu review pemilik.
