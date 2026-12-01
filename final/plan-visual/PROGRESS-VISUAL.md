@@ -221,3 +221,35 @@ VIS-8: SELESAI 2026-12-01 06:31 — commit eb07174..bffaf72
 - Test baru: `PayrollManagementTest::test_gm_sees_finalize_before_final_and_recap_after_final`, `PayrollManagementTest::test_taiwan_sees_ntd_per_row_and_no_mutation_forms_on_payroll_index`.
 - DATA BELUM ADA: ekspor gabungan "Unduh semua" di `reports.index` (tombol tidak ditampilkan).
 - Bukti: `bukti-VIS-8/` (`gm/tw/ceo-pay`, `gm/ceo/tw-rep` terang/gelap + `report.json`).
+
+VIS-9: SEDANG 2026-12-01 06:36
+VIS-9: SELESAI 2026-12-01 07:01 — commit 0dccae7..17a5e9a
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Susun ulang Pengaturan, formulir, Pengguna, Audit trail, Pengumuman, Dokumen, Notifikasi, Akun saya, Super admin | selesai | 0dccae7, 25d0190, 914d3cd, a6aa1e4, 8d88fc6, dab0d73 | `AuditP32DeviationsTest`, `CompanyPolicySettingsTest`, `ApprovalFlowSettingsTest`, `AccountSettingsTest`, `P24AccountAndEmployeePortalTest`, `AdminManagementTest`, `AuditLog*`, `Announcement*`, `SharedFile*`, `Platform*`, `ButtonVariantTest` | Pengaturan hub dengan nilai status terkini (NPWP, lokasi/radius, pengguna, shift, cuti/libur, kemiripan wajah, alur, pengingat); Lokasi kantor 2 kolom (peta \| formulir); Alur persetujuan tabel + form lipat; Pengguna dropdown peran & 4 kolom; Audit trail `AuditLogPresenter` + filter/kolom Tenant Super admin; Notifikasi satu kartu daftar; Super admin tanpa kartu pastel & tombol Filter |
+| 2. Pindah formulir akun ke `settings.account` & hapus duplikasi bahasa | selesai | 25d0190, deab55d | `P24AccountAndEmployeePortalTest` (`name="locale"` tepat 1×), `LocalizationTest` | Formulir profil, sandi, bahasa, info sistem dihapus dari `settings/index.blade.php`; `settings/account.blade.php` 2 kolom (Profil + Keamanan terlipat), bahasa tampilan satu kali |
+| 3. Hapus tab silang Pengumuman & Dokumen | selesai | a6aa1e4, dab0d73 | `Announcement*`, `SharedFile*`, `LayoutIconCssFixTest` (76/76) | Tab silang & kartu KPI pastel dihapus; route `announcements.index` & `shared-files.index` tetap; subtitle Lead & kuota ID di Dokumen |
+| 4. Test, terjemahan, gate, & audit visual (`pair.cjs`) | selesai | deab55d, 17a5e9a | 1611 tests (1609 passed, 1 skipped lama, 1 pra-ada tgl 1 `AttendanceReviewQueueTest:116`) | `pint` passed, `check-translations.php` 0 missing (6864), `npm run build` passed, `phpstan` 1 error lama (`ApprovalApiController.php:177`); `bukti-VIS-9/` semua `errs=0 ov375=0` |
+- Test yang diubah:
+  - `AuditP35DeviationsTest::test_settings_index_hides_framework_and_php_version_for_manager_hrd_but_shows_for_super_admin`: cek `route('platform.settings.edit')` untuk Super Admin (bukan `PHP_VERSION` yang dipindah ke `settings.account`).
+  - `P24AccountAndEmployeePortalTest::test_account_page_renders_all_g18_g83_g84_elements`: `Bahasa Tampilan`/`settings.account.locale` → `Bahasa tampilan`/`settings.account.preferences` + `substr_count(..., 'name="locale"') === 1`.
+  - `LocalizationTest::test_settings_page_displays_language_preference_and_switches_properly`: cek `route('settings.account')` (`Bahasa tampilan`/`Display language`).
+  - `LayoutIconCssFixTest::test_announcement_index_renders_valid_policy_status_tone`: `st warn` → `st ok`.
+  - `SharedFileTest::test_super_admin_can_view_shared_files_index`: `shared_files.upload_btn`/`total_files` → `Unggah dokumen`/`Dokumen`.
+  - `EnterpriseOverhaulRegressionTest::test_users_index_filters_by_role_name_slug`: `role=super_admin` → `value="super_admin" selected`.
+  - `RoleSplitAccessTest::test_company_admin_settings_does_not_render_locked_cards`: `Akun saya & 2FA` → `Profil perusahaan`.
+  - `P29CompanyModuleEnhancementsTest::test_audit_logs_has_suspicious_and_system_chips_and_forwards_filters`: `Mencurigakan`/`Sistem` → `Semua aksi`/`Cari pelaku atau objek`.
+- Test baru: `AuditP32DeviationsTest::test_management_sees_komponen_gaji_unlocked_while_company_admin_is_blocked` tambah cek `NPWP belum diisi`; `P24AccountAndEmployeePortalTest` tambah cek `name="locale"` muncul tepat 1×.
+- Bukti: `bukti-VIS-9/` (`admin`, `gm`, `super`, `emp`, `lead`, `ceo`, `tw` terang/gelap + `report.json`).
+
+VIS-10: SEDANG 2026-12-01 07:01
+VIS-10: SELESAI 2026-12-01 07:14 — commit 79c2a2a..79c2a2a
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1–2. Audit visual total (`shot.cjs` + `pair.cjs` light/dark) & simpan ke `bukti-akhir/` | selesai | — | visual 7 peran (59 hal) | `bukti-akhir/` berisi seluruh pasangan `-light.png`, `-dark.png`, dan `report-web.json` |
+| 3. Isi `HASIL-AKHIR.md` | selesai | — | — | Tabel lengkap 7 peran (`Peran \| Menu \| Sesuai? \| Selisih \| Alasan \| Tindak lanjut`) |
+| 4. Cek otomatis `report-web.json` | selesai | — | 59 halaman HTTP 200 | `errs=0`, `overflow375=0` di seluruh 7 peran |
+| 5. Cek ulang 12 bug VIS-1a/VIS-1b | selesai | — | 114/114 lulus | `ReimbursementFourTierApprovalTest`, `AttendanceTodayBreakdownTest`, `ApprovalCountsConsistencyTest`, `AttendanceRecapTest`, `LeaveManagementTest`, `PayrollManagementTest`, `NotificationFeatureTest`, `RoleSplitAccessTest`, `AppShellLayoutTest` |
+| 6–7. Cek & perbaiki kontras WCAG AA (`clean-ui.css`) | selesai | 79c2a2a | `npm run build`, `pint` | Dark mode: `--pr` `#E5484D` → `#D12832` (3.91:1 → 5.17:1), `--fnt` `#7A7A84` → `#8E8E98` (4.17:1 → 5.46:1 di `--sf`, 5.06:1 di `--sf2`) |
+- Catatan gate: `pint` passed, `check-translations.php` 0 missing (6864), `npm run build` passed, `phpstan` 1 error lama (`ApprovalApiController.php:177`), `php artisan test` 1611 tests (1609 passed, 1 skipped lama, 1 pra-ada tgl 1 `AttendanceReviewQueueTest:116`), `git status` bersih di `dev` (belum push).
+- TITIK CEK — perlu review pemilik.

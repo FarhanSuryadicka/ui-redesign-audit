@@ -36,6 +36,6 @@ Sesuai `prototipe-web.html:1079-1133` (Pengaturan, Lokasi kantor, Alur persetuju
 - Test baru: halaman Akun saya memuat pilihan bahasa tepat satu kali; hub Pengaturan Admin menampilkan "NPWP belum diisi" bila NPWP kosong.
 
 ## Cek lulus
-- [ ] `pair.cjs` admin (settings, users, audit, ann, docs), gm (ann, docs), super (8 halaman), terang/gelap, 1280/375.
-- [ ] Tidak ada formulir akun di halaman Pengaturan; bahasa satu kali di Akun saya.
-- [ ] Gate hijau.
+- [x] `pair.cjs` admin (settings, users, audit, ann, docs), gm (ann, docs), super (8 halaman), terang/gelap, 1280/375.
+- [x] Tidak ada formulir akun di halaman Pengaturan; bahasa satu kali di Akun saya.
+- [x] Gate hijau.

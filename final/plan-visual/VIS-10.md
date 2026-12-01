@@ -16,7 +16,7 @@ Mengulang audit 30 Nov dengan alat yang sama dan membuktikan web sudah sesuai pr
 7. Kontras: cek tombol utama gelap dan teks abu di kartu (catatan lama: tombol utama gelap 3,9:1) terhadap WCAG AA (teks biasa ≥ 4,5:1, teks besar ≥ 3:1), mis. hitung dari nilai token di `clean-ui.css`; perbaiki lewat token.
 
 ## Cek lulus
-- [ ] `HASIL-AKHIR.md` lengkap untuk 7 peran.
-- [ ] Semua tautan sidebar 200, tidak ada geser horizontal di 375 px, tidak ada error JS.
-- [ ] 12 bug VIS-1a/VIS-1b tidak muncul lagi.
-- [ ] Gate hijau, `git status` bersih, belum push (pemilik yang memutuskan).
+- [x] `HASIL-AKHIR.md` lengkap untuk 7 peran.
+- [x] Semua tautan sidebar 200, tidak ada geser horizontal di 375 px, tidak ada error JS.
+- [x] 12 bug VIS-1a/VIS-1b tidak muncul lagi.
+- [x] Gate hijau, `git status` bersih, belum push (pemilik yang memutuskan).
