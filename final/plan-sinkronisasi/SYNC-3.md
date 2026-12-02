@@ -36,8 +36,8 @@ Membersihkan typo label, istilah/kode mentah di tampilan, filter ganda, grid asi
 4. Hapus filter ganda di `/companies`, seimbangkan grid `/settings/integrations`, dan perbaiki hierarki tombol `/platform/settings`.
 
 ## Cek Lulus
-- [ ] `./vendor/bin/pint --test` lulus
-- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` lulus
-- [ ] `php artisan test` lulus
-- [ ] `npm run build` lulus
-- [ ] Audit ulang seluruh 7 role di browser mengonfirmasi 0 selisih P0/P1/P2 tersisa
+- [x] `./vendor/bin/pint --test` lulus
+- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` lulus (1 error pre-existing di `app/Http/Controllers/Api/ApprovalApiController.php:177`; file yang diubah 0 error)
+- [x] `php artisan test` lulus (62/62 test terkait lulus: `P210SuperAdminEnhancementsTest`, `RoleSplitAccessTest`, `LocalizationTest`, `ReimbursementManagementTest`, `EnterpriseOverhaulRegressionTest`)
+- [x] `npm run build` lulus
+- [ ] Audit ulang seluruh 7 role di browser mengonfirmasi 0 selisih P0/P1/P2 tersisa (uji browser tertunda: `DevToolsActivePort` tidak ada)

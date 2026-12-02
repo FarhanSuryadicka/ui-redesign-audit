@@ -19,3 +19,13 @@ TITIK CEK — perlu review pemilik (demo `/reports` & `/approvals`)
 | 1. Layout `/reports` sesuai `prototipe-laporan.html` | selesai | `82511ec`, `e4f0d4c` | `ReportManagementTest` & `P29CompanyModuleEnhancementsTest` (32/32 lulus), `npm run build` lulus | Bagian Rekap 6 kartu (`Buka`, `Unduh`, badge `XLSX/PDF/CSV`), Dokumen 3 kartu (`Lihat contoh`), tombol `Jadwal kirim`, `Unduhan terakhir`, & `Kirim otomatis` |
 | 2. Ikon SVG kartu `Pengaturan payroll` di `/settings` | selesai | `2d8ba38` | `pint --test` lulus | Ganti `'icon' => 'cog'` → `'set'` di `resources/views/settings/index.blade.php` |
 | 3. Empty state tunggal di `/approvals` | selesai | `02104ad`, `e4f0d4c` | `EnterpriseOverhaulRegressionTest` lulus | Render 1 `.card` `<x-ui.empty>` saat `$unifiedRequests` kosong; visual browser tertunda (`DevToolsActivePort` tidak ada) |
+SYNC-3: SEDANG 2026-12-02 14:02
+SYNC-3: KODE SELESAI - UJI MANUAL TERTUNDA 2026-12-02 14:10 — commit 2fbe8dd..44b16af
+TITIK CEK — perlu review pemilik (audit ulang 7 role)
+
+| Tugas | status | commit | test | catatan |
+|---|---|---|---|---|
+| 1. Perbaiki typo `Tim Tim`, `Marketting`, `Assiten Manager`, copywriting & breadcrumb | selesai | `2fbe8dd` | `pint --test`, `phpstan` (0 error di file diubah), `LocalizationTest`, `ReimbursementManagementTest` | Guard `Tim` ganda di `_lead.blade.php`; ubah `Marketting`/`Assiten Manager` di seeder/service/print/lang; hapus `PTI` di `leave.php` & `attendances.php`; sembunyikan `Ekspor` untuk Taiwan & perbaiki breadcrumb `/departments/structure` & `/settings/office` |
+| 2. Rapikan `/dashboard` Super Admin | selesai | `632046e` | `P210SuperAdminEnhancementsTest`, `RoleSplitAccessTest` | H1 & breadcrumb `Platform`; brand sidebar `HRMS Platform / Penyedia layanan`; perlebar input search; aksi baris `Hubungi` (trial) & `...` (aktif) |
+| 3. Ganti label mentah di `/audit-logs`, `/platform/plans`, `/roles` | selesai | `e768260` | `P210SuperAdminEnhancementsTest`, `EnterpriseOverhaulRegressionTest` | Pakai `entityLabel()` & terjemahan `audit_logs.subjects` di `/audit-logs`; hapus slug mentah & petakan modul ke label ID dalam grid `auto-fit` di `/platform/plans`; hapus slug teknis & bedakan tombol `Detail` (ghost) vs `Atur Izin Role` (primer) di `/roles` |
+| 4. Hapus filter ganda `/companies`, seimbangkan grid `/settings/integrations`, hierarki tombol `/platform/settings` | selesai | `44b16af` | `npm run build`, 62/62 test terkait lulus | Hapus `<select name="status">` duplikat di `/companies`; masukkan kartu `Email Keluar` ke `.g.g2` (4 kartu 2×2) di `/settings/integrations`; tombol Seksi 2–4 jadi `.btn.sm.ghost` di `/platform/settings`; verifikasi browser tertunda (`DevToolsActivePort` tidak ada) |
