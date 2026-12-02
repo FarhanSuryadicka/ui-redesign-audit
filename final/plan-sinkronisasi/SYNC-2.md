@@ -35,4 +35,4 @@ Menyelaraskan halaman `/reports` dengan `prototipe-laporan.html` serta memperbai
 - [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` (0 error pada file SYNC-2; 1 pre-existing error di `app/Http/Controllers/Api/ApprovalApiController.php:177`)
 - [ ] `php artisan test` (32/32 test laporan & 22/24 test regresi/i18n/matrix lulus; 2 kegagalan pre-existing di luar SYNC-2: `dashboard/_gm.blade.php:75` pada `TranslationCheckerScriptTest` dan `AttendanceCorrectionApiTest:114`)
 - [x] `npm run build` lulus
-- [ ] Verifikasi visual `/reports`, `/settings`, dan `/approvals` di browser cocok dengan prototipe (tertunda: `DevToolsActivePort` tidak ada)
+- [x] Verifikasi visual `/reports`, `/settings`, dan `/approvals` di browser cocok dengan prototipe (diverifikasi via `chrome-devtools-full` pada `http://127.0.0.1:8000`: 6 kartu Rekap + 3 kartu Dokumen + `Jadwal kirim` di `/reports`, ikon `#i-set` di `/settings`, dan single empty state di `/approvals`)

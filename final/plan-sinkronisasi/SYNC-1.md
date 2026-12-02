@@ -43,4 +43,4 @@ Menyelaraskan kerangka utama (sidebar, topbar, breadcrumb, banner read-only, lin
 - [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` (0 error di file SYNC-1; 1 error pre-existing di `ApprovalApiController.php:177`)
 - [ ] `php artisan test` (1619/1622 lulus; 2 gagal pre-existing di `_gm.blade.php:75` dan `AttendanceCorrectionApiTest:114`, 1 skipped)
 - [x] `npm run build` lulus
-- [ ] Screenshot ulang ke-7 role menunjukkan sidebar, breadcrumb, banner read-only, dan link kartu sesuai `prototipe-web.html` (tertunda: `chrome-devtools` MCP gagal terhubung karena `DevToolsActivePort` tidak tersedia; verifikasi HTTP 200/302 seluruh 7 role lulus via kernel script)
+- [x] Screenshot ulang ke-7 role menunjukkan sidebar, breadcrumb, banner read-only, dan link kartu sesuai `prototipe-web.html` (diverifikasi via `chrome-devtools-full` pada `http://127.0.0.1:8000` untuk 7 role: `super_admin`, `company_admin`, `manager_hrd`, `ceo`, `rd_leader`, `taiwan_account`, `employee`)

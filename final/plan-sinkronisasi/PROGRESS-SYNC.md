@@ -29,3 +29,7 @@ TITIK CEK — perlu review pemilik (audit ulang 7 role)
 | 2. Rapikan `/dashboard` Super Admin | selesai | `632046e` | `P210SuperAdminEnhancementsTest`, `RoleSplitAccessTest` | H1 & breadcrumb `Platform`; brand sidebar `HRMS Platform / Penyedia layanan`; perlebar input search; aksi baris `Hubungi` (trial) & `...` (aktif) |
 | 3. Ganti label mentah di `/audit-logs`, `/platform/plans`, `/roles` | selesai | `e768260` | `P210SuperAdminEnhancementsTest`, `EnterpriseOverhaulRegressionTest` | Pakai `entityLabel()` & terjemahan `audit_logs.subjects` di `/audit-logs`; hapus slug mentah & petakan modul ke label ID dalam grid `auto-fit` di `/platform/plans`; hapus slug teknis & bedakan tombol `Detail` (ghost) vs `Atur Izin Role` (primer) di `/roles` |
 | 4. Hapus filter ganda `/companies`, seimbangkan grid `/settings/integrations`, hierarki tombol `/platform/settings` | selesai | `44b16af` | `npm run build`, 62/62 test terkait lulus | Hapus `<select name="status">` duplikat di `/companies`; masukkan kartu `Email Keluar` ke `.g.g2` (4 kartu 2×2) di `/settings/integrations`; tombol Seksi 2–4 jadi `.btn.sm.ghost` di `/platform/settings`; verifikasi browser tertunda (`DevToolsActivePort` tidak ada) |
+
+SYNC-1: SELESAI 2026-12-03 05:31 — verifikasi visual browser 7 role lulus (`chrome-devtools-full`)
+SYNC-2: SELESAI 2026-12-03 05:31 — verifikasi visual browser `/reports`, `/settings`, `/approvals` lulus (`chrome-devtools-full`)
+SYNC-3: SELESAI 2026-12-03 05:31 — verifikasi visual browser 7 role & halaman target lulus (`chrome-devtools-full`)
