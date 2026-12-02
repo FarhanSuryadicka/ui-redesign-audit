@@ -10,6 +10,9 @@ Membersihkan typo label, istilah/kode mentah di tampilan, filter ganda, grid asi
 1. **Typo & Copywriting**:
    - **R&D Leader `/dashboard`** (`./bukti/rd-leader-dashboard-live.png`): subtitle tertulis `Tim Tim · 0 orang` → ubah menjadi `Tim Technology · {n} orang` (atau nama departemen dinamis tanpa kata `Tim` ganda).
    - **CEO `/dashboard`** (`./bukti/ceo-dashboard-live.png`): departemen tertulis `Marketting` (double `t`) → perbaiki menjadi `Marketing` di view/seeder/DB.
+   - **Management `/leave-requests`** (`./bukti/management-leave-requests-live.png`): empty state masih hardcode `"karyawan PTI"`.
+   - **Management `/reimbursements`** (`./bukti/management-reimbursements-live.png`): empty state pakai kata Inggris `"reimbursement"`, dan Taiwan Account masih melihat tombol `Ekspor`.
+   - **Admin `/settings/office`** (`./bukti/admin-settings-office-live.png`): breadcrumb `Kantor & aturan absen` tidak seragam dengan H1 `Lokasi kantor`.
 2. **Super Admin `/dashboard` (`./bukti/super-admin-dashboard-live.png`)**:
    - H1 tertulis `Beranda` (prototipe `Platform`), brand `PL Platform SaaS` (prototipe `HR HRMS Platform / Penyedia layanan`), `Pengaturan platform` di grup `SISTEM` (prototipe di footer).
    - Input pencarian `Cari tenant atau dom...` placeholder-nya terpotong (perlebar input).

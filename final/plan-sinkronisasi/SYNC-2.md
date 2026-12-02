@@ -17,6 +17,10 @@ Menyelaraskan halaman `/reports` dengan `prototipe-laporan.html` serta memperbai
    - Kartu `Pengaturan payroll` di bagian `KEUANGAN & SISTEM` memiliki kotak ikon merah muda tanpa ikon SVG.
 3. **Empty State Ganda di `/approvals` (`./bukti/management-approvals-live.png`)**:
    - Saat tidak ada pengajuan menunggu, panel kiri (daftar) dan panel kanan (detail) keduanya menampilkan blok `Semua sudah diputuskan / Pengajuan baru akan muncul di sini.` secara ganda.
+4. **Halaman `/reports/payrolls` (`./bukti/management-reports-payrolls-live.png`)**:
+   - Kepala halaman memiliki 5 tombol setara (`Lihat Laporan Lembur`, `Laporan Gabungan`, `CSV`, `Excel`, `PDF`) plus tautan duplikat `< Kembali` di atas H1 (sudah ada `<` di topbar).
+5. **Halaman `/settings/approval-flow` (`./bukti/admin-settings-approval-flow-live.png`)**:
+   - Menampilkan 5 tombol merah primer `Ubah` bertumpuk, raw key `Company_admin`, dan tombol header `Buka inbox` untuk Admin Perusahaan (padahal `/approvals` 403).
 
 ## Tugas
 1. Periksa controller dan view `/reports` (`ReportController` / `resources/views/reports/*.blade.php`) dan implementasikan layout `prototipe-laporan.html` (bagian Rekap 6 kartu dengan `Buka`, `Unduh`, format badge `XLSX/PDF/CSV`, bagian Dokumen 3 kartu dengan `Lihat contoh`, dan `Jadwal kirim`).

@@ -22,6 +22,14 @@ Menyelaraskan kerangka utama (sidebar, topbar, breadcrumb, banner read-only, lin
    - Live memakai tombol bordered (`Audit trail`, `Buka semua`, `Lihat kehadiran`, `Rekap bulanan`, `Buka`, `Laporan`, `Semua pengajuan`, `Penggajian`); prototipe memakai text link merah (`.lk`).
 6. **Employee (`/dashboard`)**:
    - `./bukti/employee-dashboard-live.png`: item `Aplikasi mobile` di sidebar tidak aktif merah, breadcrumb `Beranda` (seharusnya `Aplikasi mobile`), dan tombol `Ke Akun saya` merah primer (prototipe 3 tombol netral sejajar).
+7. **Error 500 / 403 & Gate Menu Tidak Konsisten**:
+   - **`/employees` HTTP 500** (`no such table: teams` di SQLite lokal — cek status migrasi `php artisan migrate`).
+   - **`/face-enrollments` HTTP 403** untuk `company_admin` dan `manager_hrd` (padahal `Persiapan sistem` di beranda Admin menyebut pendaftaran wajah).
+   - **`/settings` Admin Perusahaan**: kartu `Pengaturan payroll` (`/payrolls/settings`) tampil terbuka lalu 403 saat diklik, sedangkan `Komponen gaji` (`/payrolls/components`) malah 200.
+   - **`/leave-requests` HTTP 403** untuk `rd_leader` (menyebabkan menu `Cuti tim` absen).
+   - **`/users/invitations`**: status 200 dengan `<title>` kosong dan `<h1>` `null`.
+8. **Dark Mode & Mobile (`./bukti/management-dashboard-dark-live.png`, `./bukti/management-dashboard-mobile-dark-live.png`)**:
+   - Sudah **lulus** (kontras rapi, `hOverflow: false` tanpa geser samping).
 
 ## Tugas
 1. Inspeksi `resources/views/components/sidebar.blade.php`, `resources/views/layouts/app.blade.php`, dan view beranda terkait (`dashboard.blade.php` / partial per role).
