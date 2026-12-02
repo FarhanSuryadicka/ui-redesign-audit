@@ -31,8 +31,8 @@ Menyelaraskan halaman `/reports` dengan `prototipe-laporan.html` serta memperbai
 3. Perbaiki `resources/views/approvals/index.blade.php` agar saat antrean kosong tidak merender 2 empty state identik berdampingan.
 
 ## Cek Lulus
-- [ ] `./vendor/bin/pint --test` lulus
-- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` lulus
-- [ ] `php artisan test` lulus
-- [ ] `npm run build` lulus
-- [ ] Verifikasi visual `/reports`, `/settings`, dan `/approvals` di browser cocok dengan prototipe
+- [x] `./vendor/bin/pint --test` lulus
+- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` (0 error pada file SYNC-2; 1 pre-existing error di `app/Http/Controllers/Api/ApprovalApiController.php:177`)
+- [ ] `php artisan test` (32/32 test laporan & 22/24 test regresi/i18n/matrix lulus; 2 kegagalan pre-existing di luar SYNC-2: `dashboard/_gm.blade.php:75` pada `TranslationCheckerScriptTest` dan `AttendanceCorrectionApiTest:114`)
+- [x] `npm run build` lulus
+- [ ] Verifikasi visual `/reports`, `/settings`, dan `/approvals` di browser cocok dengan prototipe (tertunda: `DevToolsActivePort` tidak ada)
