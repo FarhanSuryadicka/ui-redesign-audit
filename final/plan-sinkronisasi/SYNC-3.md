@@ -13,6 +13,9 @@ Membersihkan typo label, istilah/kode mentah di tampilan, filter ganda, grid asi
    - **Management `/leave-requests`** (`./bukti/management-leave-requests-live.png`): empty state masih hardcode `"karyawan PTI"`.
    - **Management `/reimbursements`** (`./bukti/management-reimbursements-live.png`): empty state pakai kata Inggris `"reimbursement"`, dan Taiwan Account masih melihat tombol `Ekspor`.
    - **Admin `/settings/office`** (`./bukti/admin-settings-office-live.png`): breadcrumb `Kantor & aturan absen` tidak seragam dengan H1 `Lokasi kantor`.
+   - **Struktur Organisasi `/departments/structure`** (`./bukti/management-departments-structure-live.png`): typo `Marketting` (departemen & jabatan) dan `Assiten Manager` → `Asisten Manager`; breadcrumb duplikat `Beranda > Struktur organisasi > Struktur Organisasi`; `Kepala: -` selalu kosong di semua kartu.
+   - **Matriks Bulanan `/attendances/matrix`** (`./bukti/management-attendances-matrix-live.png`): filter pakai `Filter` merah + `Reset` dan 3 tombol di header (`Evaluasi keterlambatan`, `Cetak`, `Ekspor Excel`).
+   - **Error 500 `/teams`**: sama seperti `/employees`, gagal `no such table: teams` di SQLite lokal.
 2. **Super Admin `/dashboard` (`./bukti/super-admin-dashboard-live.png`)**:
    - H1 tertulis `Beranda` (prototipe `Platform`), brand `PL Platform SaaS` (prototipe `HR HRMS Platform / Penyedia layanan`), `Pengaturan platform` di grup `SISTEM` (prototipe di footer).
    - Input pencarian `Cari tenant atau dom...` placeholder-nya terpotong (perlebar input).
