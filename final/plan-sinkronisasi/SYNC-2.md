@@ -21,6 +21,9 @@ Menyelaraskan halaman `/reports` dengan `prototipe-laporan.html` serta memperbai
    - Kepala halaman memiliki 5 tombol setara (`Lihat Laporan Lembur`, `Laporan Gabungan`, `CSV`, `Excel`, `PDF`) plus tautan duplikat `< Kembali` di atas H1 (sudah ada `<` di topbar).
 5. **Halaman `/settings/approval-flow` (`./bukti/admin-settings-approval-flow-live.png`)**:
    - Menampilkan 5 tombol merah primer `Ubah` bertumpuk, raw key `Company_admin`, dan tombol header `Buka inbox` untuk Admin Perusahaan (padahal `/approvals` 403).
+6. **Sub-tab Kehadiran (`/attendances/recap` & `/attendances/corrections`)**:
+   - **`/attendances/corrections`** (`./bukti/management-attendances-corrections-live.png`): tab status `Menunggu Disetujui Ditolak Dibatalkan Semua` ter-render sebagai teks polos tanpa styling pill/tab; placeholder input `Cari nama atau NIK kary` terpotong; menu sidebar `Kehadiran` tidak aktif merah.
+   - **`/attendances/recap`** (`./bukti/management-attendances-recap-live.png`): kepala halaman punya 5 tombol (`Kunci Rekap`, switcher, `Evaluasi Keterlambatan Presensi`, `Unduh Detail Harian`, `Unduh Excel`); tombol `Kunci Rekap` putih terang di dark mode; ada 2 tombol merah primer (`Unduh Excel` + `Terapkan Filter`); menu sidebar `Kehadiran` tidak aktif merah. Prototipe (`prototipe-web.html` tab `Rekap bulanan`) jauh lebih ringkas (hanya switcher + `Ekspor` + banner info + tabel ringkas).
 
 ## Tugas
 1. Periksa controller dan view `/reports` (`ReportController` / `resources/views/reports/*.blade.php`) dan implementasikan layout `prototipe-laporan.html` (bagian Rekap 6 kartu dengan `Buka`, `Unduh`, format badge `XLSX/PDF/CSV`, bagian Dokumen 3 kartu dengan `Lihat contoh`, dan `Jadwal kirim`).
