@@ -39,8 +39,8 @@ Menyelaraskan kerangka utama (sidebar, topbar, breadcrumb, banner read-only, lin
 5. Perbaiki active state sidebar, breadcrumb, dan styling tombol pada halaman Employee `/dashboard`.
 
 ## Cek Lulus
-- [ ] `./vendor/bin/pint --test` lulus
-- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` lulus
-- [ ] `php artisan test` lulus
-- [ ] `npm run build` lulus
-- [ ] Screenshot ulang ke-7 role menunjukkan sidebar, breadcrumb, banner read-only, dan link kartu sesuai `prototipe-web.html`
+- [x] `./vendor/bin/pint --test` lulus
+- [ ] `./vendor/bin/phpstan analyse --memory-limit=2G` (0 error di file SYNC-1; 1 error pre-existing di `ApprovalApiController.php:177`)
+- [ ] `php artisan test` (1619/1622 lulus; 2 gagal pre-existing di `_gm.blade.php:75` dan `AttendanceCorrectionApiTest:114`, 1 skipped)
+- [x] `npm run build` lulus
+- [ ] Screenshot ulang ke-7 role menunjukkan sidebar, breadcrumb, banner read-only, dan link kartu sesuai `prototipe-web.html` (tertunda: `chrome-devtools` MCP gagal terhubung karena `DevToolsActivePort` tidak tersedia; verifikasi HTTP 200/302 seluruh 7 role lulus via kernel script)
